@@ -10,6 +10,10 @@ import requests
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.http import HttpResponse
+from math import ceil
+
+
+from django.utils.functional import cached_property
 # Create your views here.
 
 def base(request):
@@ -213,14 +217,31 @@ def crm_lead(request):
 def landingservice(request):
     return render(request, 'main/landingservice.html')
 
+class FeaturedPaginator(Paginator):
+    """Page 1 holds one extra post for the featured card."""
+
+    @cached_property
+    def num_pages(self):
+        return ceil(max(self.count - 1, 1) / self.per_page)
+
+    def page(self, number):
+        number = self.validate_number(number)
+        bottom = 0 if number == 1 else (number - 1) * self.per_page + 1
+        top = number * self.per_page + 1
+        return self._get_page(self.object_list[bottom:top], number, self)
+
+
 def blog(request):
     blogs = Blog.objects.all().order_by('-created_at')
     query = request.GET.get('q', '').strip()[:100]
     if query:
         blogs = blogs.filter(Q(title__icontains=query) | Q(content__icontains=query))
-    paginator = Paginator(blogs, 6)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
+
+    # Search results have no featured card, so they use normal pagination
+    paginator_class = Paginator if query else FeaturedPaginator
+    paginator = paginator_class(blogs, 6)
+
+    page_obj = paginator.get_page(request.GET.get('page'))
     page_range = paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1)
 
     return render(request, 'main/blog.html', {
@@ -275,7 +296,7 @@ def news_detail(request, slug):
 
 def blog_detail(request, slug):
     blog = get_object_or_404(Blog, slug=slug)
-    related_blogs = Blog.objects.exclude(id=blog.id)[:4]
+    related_blogs = Blog.objects.exclude(id=blog.id).order_by('-created_at')[:4]
     canonical_url = request.build_absolute_uri()
     faqs = blog.faqs.all()   # 👈 fetch related FAQs
     if request.method == 'POST':
