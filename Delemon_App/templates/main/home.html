@@ -1,3122 +1,804 @@
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Digital Marketing Agency in Dubai | SEO & Web Development{% endblock %}
 {% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Digital Marketing Agency in Dubai | SEO & Web Development{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/" />{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/reels.css' %}?v=4">
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'dt/reels.js' %}?v=2" defer></script>
+{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Dubai digital marketing agency for SEO, Meta & Google Ads, social media, web and app development, and real estate lead generation across 100+ UAE industries.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Delemon Technology | Digital Marketing Agency in Dubai">
+<meta property="og:description" content="SEO, paid media, social, websites and apps under one roof, measured on leads and sales.">
+<meta property="og:url" content="https://www.delemontechnology.com/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Delemon Technology for Marketing and PR",
+  "url": "https://www.delemontechnology.com/",
+  "logo": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
+  "image": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
+  "telephone": "+971503482299",
+  "email": "sales@delemontechnology.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Office 407, 4th Floor, Al Moosa Tower 1, Sheikh Zayed Road",
+    "addressLocality": "Dubai",
+    "addressCountry": "AE"
+  },
+  "areaServed": "United Arab Emirates",
+  "sameAs": [
+    "https://www.instagram.com/delemon_technology",
+    "https://www.linkedin.com/company/delemon-technology/",
+    "https://www.facebook.com/profile.php?id=61554857870065"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "I need to boost my online presence. How can your digital marketing services help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our strategic digital marketing approach enhances visibility, engages your target audience and boosts conversions across search, social and paid media." } },
+    { "@type": "Question", "name": "Can you revamp my e-commerce platform for better user experience and increased sales?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our tailored e-commerce solutions improve user experience and drive higher conversions on Shopify, WooCommerce, Magento and custom stores." } },
+    { "@type": "Question", "name": "Our website is outdated and not mobile-friendly. How can your web development services help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We specialise in modern web development, creating fast, visually appealing, responsive websites built for search engines and conversions." } },
+    { "@type": "Question", "name": "How can your strategies help create and manage effective online ads?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our team crafts and manages targeted campaigns on Meta, Google and Bing, optimised for cost per lead and return on ad spend." } },
+    { "@type": "Question", "name": "We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. From website design to comprehensive digital marketing, we support startups with end-to-end solutions run by one team." } }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
-
-<head>
-
-    <meta name="facebook-domain-verification" content="aja7667ybaut6kobwhsegxwxvb6kwv" />
-
-    <meta content="Digital marketing Dubai, web development Dubai, SEO services Dubai, social media marketing Dubai, web design Dubai, PPC Dubai, online advertising Dubai, e-commerce development Dubai, content marketing Dubai, branding Dubai, digital strategy Dubai." name="keywords">
-    <meta content="Dubai digital marketing agency for real estate brands. SEO, Google Ads & Web Development that deliver 50+ leads in 90 days." name="description">
-    <meta property="og:title" content="Delemontechnology|Digital Marketing Agency In Dubai">
-    <meta property="og:description" content="Digital marketing Dubai, web development Dubai, SEO services Dubai, social media marketing Dubai, web design Dubai, PPC Dubai, online advertising Dubai, e-commerce development Dubai, content marketing Dubai, branding Dubai, digital strategy Dubai." >
-    <meta property="og:url" content="https://www.delemontechnology.com/">
-
-
-
-
-
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="canonical" href="https://www.delemontechnology.com/"/>
-</head>
-<style>
-
-.main-section { margin-top: 0 !important; }
-
-  .description{
-        display: none;
-        margin-top: 10px;
-        text-align:justify;
-        font-size:14px;
-    }
- 
-.bg-video-container {
-  position: relative;
-  width: 100%;
- height: 100vh;
-   margin:0;
-}
-
-/* Video */
-.bg-video {
- position: absolute;
-top: 0; left: 0; 
-width: 100%; 
-height: 100%; 
-object-fit: cover;
-}
-
-.overlay-bg-video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  padding: 30px;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  overflow-y: auto;
-}
-
-.bg-video-mobile { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
-
-.overlay-bg-video h1 {
-  font-size: 40px;
-  color: white;
-  line-height: 1.5;
-  font-weight: 700;
-  text-align: center;
-  /*margin-top: -50px;*/
-}
-.overlay-bg-video h1 span{
-    color: #FAB206;
-}
-
-.overlay-bg-video-first-p {
-  font-size: 15px;
-  color: white;
-  text-align: center;
-  width: 60%;
-
-}
-.overlay-bg-video-last-p{
-    font-size: 14px;
-    color: white;
-    text-align: center;
-    width: 60%;
-}
-.social-media-video{
-    height: 60px;
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    justify-content: center;
-}
-.social-media-video a{
-    text-decoration: none;
-    color: white;
-}
-.social-media-video i{
-    color: white;
-    font-size: 14px;
-    margin-right: 10px;
-    display: flex;
-    height: 30px;
-    width: 30px;
-    border: 2px solid white;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-}
-    .services {
-        height: 90vh;
-        width: 100%;
-        background-color: white;
-        display: flex;
-        align-items:center;
-        justify-content:center;
-        flex-direction: row;
-    }
-
-    .services-head h2{
-        -webkit-text-stroke: 1px black;
-        color: transparent;
-        font-size: 76px;
-    }
-    .services-content{
-        width: 40%;
-        height: 100%;
-        display: flex;
-        justify-content: space-evenly;
-        flex-direction: column;
-        padding-left: 2%;
-        color: black;
-
-    }
-    .services-links{
-        border-left: 2px solid black;
-        padding-left: 20px;
-        display: flex;
-        height: 60%;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-between;
-    }
-    .services-links a:hover{
-        transform: scale(1.4);
-        padding-left: 10%;
-        transition: transform 0.7s ease-out;
-
-    }
-    .services-content-changing{
-        width: 50%;
-        height: 100%;
-        display: flex;
-        padding: 20px;
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: space-evenly;
-    }
-    .services-content a{
-        color: black;
-        text-decoration: none;
-        font-size: 16px;
-    }
-    .our-work{
-        height: 90vh;
-        width: 100%;
-        background-color: black;
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-        flex-direction: column;
-    }
-    .our-work-header{
-        width: 90%;
-        display: flex;
-        align-items: flex-start;
-        justify-content: flex-start;
-
-    }
-    .our-work h2{
-        -webkit-text-stroke: 1px white;
-        color: transparent;
-        font-size: 76px;
-    }
-
-.wrapper {
-	max-width: 1100px;
-	width: 100%;
-	position: relative;
-
-}
-
-.wrapper i {
-	height: 50px;
-	width: 50px;
-	background: rgb(118, 233, 118);
-	text-align: center;
-	line-height: 50px;
-	border-radius: 50%;
-	cursor: pointer;
-	position: absolute;
-	top: 50%;
-	font-size: 1.25 rem;
-	transform: translateY(-50%);
-	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23);
-
-}
-
-.wrapper i:first-child {
-	left: -22px;
-    z-index: 5;
-
-}
-
-.wrapper i:last-child {
-	right: -22px;
-
-}
-
-.wrapper .carousel {
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: calc((100% / 4) - 12px);
-	gap: 16px;
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
-	scroll-behavior: smooth;
-	scrollbar-width: 0;
-}
-
-.carousel::-webkit-scrollbar {
-	display: none;
-}
-
-.carousel :where(.card, .img) {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
-.carousel.dragging {
-	scroll-snap-type: none;
-	scroll-behavior: auto;
-}
-
-.carousel.no-transition {
-	scroll-behavior: auto;
-}
-
-.carousel.dragging .card {
-	cursor: grab;
-	user-select: none;
-}
-
-.carousel .card {
-	scroll-snap-align: start;
-	height: 350px;
-	list-style: none;
-	background: #000000;
-	display: flex;
-	cursor: pointer;
-	width: 90%;
-	padding-bottom: 15px;
-	align-items: center;
-	justify-content: center;
-	flex-direction: column;
-}
-
-.card .img {
-	background: green;
-	width: 250px;
-	height: 300px;
-	border-radius: 50%;
-
-}
-.card .img img {
-	width:100%;
-	height: 100%;
-    filter: gray; /* IE5+ */
-      -webkit-filter: grayscale(1); /* Webkit Nightlies & Chrome Canary */
-      -webkit-transition: all .8s ease-in-out;
-	object-fit: cover;
-}
-.card .img img:hover{
-    filter: none;
-      -webkit-filter: grayscale(0);
-      -webkit-transform: scale(1.01);
-}
-.card h2 {
-	font-weight: 400;
-    font-size: 16px;
-    color: white;
-    text-transform: uppercase;
-}
-
-.card span {
-	color: #6a6d78;
-	font-size: 14px;
-
-}
-    .brand {
-    height: 60vh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content:space-evenly;
-    flex-direction: column;
-}
-.brand-head {
-    width: 90%; /* Adjusted width for better responsiveness */
-    display: flex;
-    height: auto;
-    align-items:flex-start;
-    justify-content: center;
-    flex-direction: column;
-}
-
-.brand-head h2 {
-    font-size: 30px;
-    color: black;
-}
-.brand-head h2 span{
-    color:#FAB206;
-}
-
-.brand-head h3 {
-    font-size: 30px;
-    color: #FAB206;
-}
-
-.logo-container {
-    display: flex;
-    width: 90%;
-    flex-direction:row;
-    height: 30vh;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo-container img {
-    width: 150px;
-        object-fit:contain;
-    height: 100px; /* Adjusted width for better responsiveness */
-}
-   .testimonial {
-        width: 100%;
-        height: 100vh;
-
-
-    }
-
-    .testimonial-content {
-        display: flex;
-
-        justify-content: center;
-        align-items: center;
-        text-align: justify;
-
-
-
-
-    }
-
-    .test-cards {
-        position: relative;
-        list-style-type: none;
-        /* padding: 10px; */
-
-
-
-    }
-
-    .test-card p {
-        padding: 20px;
-        text-align: left;
-        font-size: 15px;
-        font-weight: 400;
-        color: #333;
-        font-family: "Dosis", serif;
-    }
-
-    .test-card {
-        position: absolute;
-        left: 0;
-        z-index: 2;
-        top: 200px;
-        /* height: auto; */
-        /* Move the card 20px higher */
-
-        background: #fff;
-
-        border-radius: 30px;
-        padding: 40px;
-        box-shadow: 0 0 40px #000;
-        transform: translateY(0) rotate(4deg) translateX(25px) scale(1);
-        transform-origin: 0 0;
-
-        transition: transform 0.6s cubic-bezier(.8, .2, .1, 0.8) 0.1s,
-            background 0.4s linear;
-
-        cursor: pointer;
-        user-select: none;
-        width: 35em;
-        height: 350px;
-
-    }
-
-
-    .card--next {
-        z-index: 5;
-        transform: translateY(-25px) rotate(4deg) translateX(25px) scale(1);
-    }
-
-    .card--out {
-        animation: card-out 0.6s cubic-bezier(.8, .2, .1, 0.8);
-        transform: translateY(-50px) rotate(8deg) translateX(55px) scale(0.95);
-        z-index: 1;
-        background: #bbb;
-    }
-
-    .card--current {
-        cursor: auto;
-        user-select: auto;
-        position: relative;
-        z-index: 10;
-        opacity: 1;
-        background: #fffefe;
-        /* background-image: linear-gradient(-225deg, #d7eae4 0%, #ffff 100%); */
-
-        transform: rotate(-1deg) translateX(0%) scale(1);
-    }
-
-    @keyframes card-out {
-        0% {
-            z-index: 20;
-            transform: translateY(0px) rotate(-4deg);
-        }
-
-        50% {
-            transform: translateY(-120%) rotate(-5deg) translateX(-40px);
-        }
-
-        80% {
-            z-index: 1;
-        }
-
-        100% {
-            transform: translateY(-50px) rotate(8deg) translateX(55px) scale(0.95);
-        }
-    }
-
-
-.prev-button,
-.next-button {
-    text-decoration: none;
-    font-size: 24px;
-    color: #333;
-    margin-top: 10px;
-    cursor: pointer;
-}
-
-/* Style for better visibility of arrow buttons */
-.prev-button:hover,
-.next-button:hover {
-    color: #FAB206;
-}
-.faq-section{
-    height: 90vh;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    display: flex;
-    background-color: #E3E3E3;
-}
-.faq-section-header{
-    width: 90%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-.faq-section-header h3{
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
-        color: transparent;
-        font-size: 70px;
-}
-.faq-cards{
-    display: flex;
-    width: 90%;
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-}
-.faq-card{
-    position:relative;
-     overflow:hidden;
-     width: 220px;
-      height:300px;
-      display: flex;
-      cursor: pointer;
-      align-items: flex-start;
-      padding: 20px;
-      flex-direction: column;
-      background-color: white;
-      justify-content: space-evenly;
-
-}
-.card-overlay{padding:20px; position:absolute; background:rgba(0,0,0,.5);
-  left:0;
-  top: 100%;
-  width:100%;
-  height:100%;
-  z-index: 1;
-  transition:all 350ms cubic-bezier(0, 0, 0.2, 1);
-  display:flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items:flex-start;
-  background:rgb(0, 0, 0)
-}
-.faq-card:hover .card-overlay{
-  top: 0;
-}
-
-.card-overlay.left{  left:-100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.left {
-  left: 0;
-}
-
-.card-overlay.right{  left:100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.right {
-  left: 0;
-}
-.faq-card:hover .card-overlay.top{  left:0;
-  top: -100%;
-}
-.faq-card:hover .card-overlay.top {
-left: 0;
-  top: 0;
-}
-.faq-card h2{
-    -webkit-text-stroke: 1px #FAB206;
-        color: transparent;
-        font-size: 50px;
-        font-family: "Manrope", sans-serif;
-}
-.faq-question{
-    font-size: 14px;
-    font-weight: 700;
-    font-family: "Manrope", sans-serif;
-}
-.card-overlay p{
-    font-size: 10px;
-    color: white;
-    font-family: "Manrope", sans-serif;
-}
-.faq-card i{
-    height: 30px;
-    width: 30px;
-    border: 2px solid #FAB206;
-    background-color: white;
-    color:#FAB206;
-    font-size: 12px;
-    justify-content: center;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-}
-.social-media-section{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    height: auto;
-}
-.social-header{
-    height: auto;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content:center;
-    align-items: center;
-}
-.social-icons{
-    width: 200px;
-    display: flex;
-    height: 50px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.social-icons i{
-    font-size: 20px;
-    color:black;
-}
-.social-header h2{
-    font-size: 30px;
-}
-.social-header h5{
-    letter-spacing: 2px;
-}
-.social-contents{
-    width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction:row;
-    /*gap: 12px;*/
-}
-.social-image{
-    height: 220px;
-    width: 220px;
-    position: relative;
-}
-.social-image img{
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-}
-.social-overlay{
-    position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 100%);
-}
-.social-overlay i{
-    color: white;
-    font-size: 25px;
-}
-#lottie-animation{
-    width:400px;
-    height:400px;
-}
-#description-1{
-    font-size:14px;
-}
-
-    .bg-video-mobile{
-        display:none;
-    }
-@media(min-width:320px) and (max-width:480px){
-    i{
-        overflow-y:hidden;
-    }
-        .overlay-bg-video h1{
-        font-size: 25px;
-        line-height:1.2;
-    }
-    .bg-video-container{
-         height: 100svh; 
-    }
-    .bg-video-mobile{
-        display:block;
-    }
-    .bg-video{
-        display:none;
-    }
-    .overlay-bg-video{
-         width: 100%; height: 100%;
-    }
-    .overlay-bg-video-first-p{
-        font-size:12px;
-        width:90%;
-    }
-    .overlay-bg-video-last-p{
-        width: 90%;
-        font-size:12px;
-    }
-    #description-1{
-        display:none;
-    }
-
-    .services-links{
-        height:70%;
-    }
-    .services{
-        height:70vh;
-    }
-    .services-head h2{
-        font-size:30px;
-        overflow-y:hidden;
-    }
-    #lottie-animation{
-        height:200px;
-        width:200px;
-    }
-    .our-work-header h2{
-        font-size:35px;
-        overflow-y:hidden;
-    }
-    .our-work{
-        height:70vh;
-    }
-    .wrapper .carousel {
-	grid-auto-columns: calc((100% / 2) - 0px);
-}
-.card .img{
-    border-radius:0px;
-}
-.wrapper span{
-    overflow-y:hidden;
-}
-.brand{
-    height:50vh;
-}
-.brand-head h2 span{
-    color:#FAB206;
-}
-.brand-head h2{
-    overflow-y:hidden;
-    font-size:18px;
-}
-.brand-head h3{
-    overflow-y:hidden;
-}
-.logo-container{
-    height:30vh;
-    width:100%;
-    flex-wrap:wrap;
-    justify-content:space-evenly;
-}
-.logo-container img{
-    width:90px;
-    height:60px;
-    object-fit:contain;
-}
-.faq-section{
-    height:auto;
-}
-.faq-cards{
-    height:340px;
-    overflow-x:auto;
-}
-.faq-section-header h3{
-    font-size:35px;
-    overflow-y:hidden;
-    margin-top:10px;
-    margin-bottom:10px;
-}
-.faq-card{
-    min-width:220px;
-    margin-right:10px;
-}
-.faq-card p{
-    font-size:12px;
-}
- .social-media-section{
-        height:auto;
-        margin-bottom:10px;
-    }
-    .social-contents{
-    width:98%;
-    flex-wrap:wrap;
-    height:auto;
-    gap:10px;
-}
-.social-image{
-    width:48%;
-    height:180px;
-}
-.social-header h5{
-   overflow-y:hidden;
-}
-.social-header h2{
-    overflow-y:hidden;
-}
-.social-header{
-    height:auto;
-    margin-top:10px;
-}
-.social-medias{
-   z-index:9999;
-}
-.social-medias i{
-    overflow-y:hidden;
-}
-/*.message-box{*/
-/*    z-index:100;*/
-/*}*/
-.card-overlay p{
-    font-size:10px;
-}
-        
-}
-.services-listing-cards{
-    width: 90%;
-    margin: auto;
-    height: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content:space-between;
-}
-.industries-cards{
-    width: 250px;
-    height: 70px;
-    background-color:#F2F2F2;
-    margin-bottom: 20px;
-    border-radius: 5px;
-    display: flex;
-    flex-direction: row;
-    padding-left: 10px;
-    align-items: center;
-    justify-content: flex-start;
-    transition: all 0.3s ease;
-}
-.industries-cards i{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: white;
-    height: 50px;
-    width: 50px;
-    font-size: 20px;
-    border-radius: 5px;
-    margin-right: 10px;
-}
-.industries-cards span{
-    font-size: 12px;
-    color: black;
-    font-weight: 700;
-}
-.industries-cards:hover{
-    cursor: pointer;
-    transition: all 0.3s ease;
-    background-image: linear-gradient(to right top, #fab206, #f8bd00, #f4c800, #f0d305, #ebde12);
-}
-.industries-cards:hover i{
-    background-color:#f0d305;
-    color:white;
-}
-.speak-to-us-btn{
-    background-image: linear-gradient(to right top, #fab206, #f8bd00, #f4c800, #f0d305, #ebde12);
-    color: white;
-    border: hidden;
-    outline: none;
-    height: 40px;
-    font-weight: 600;
-    width: 150px;
-    font-size: 15px;
-    border-radius: 20px;
-}
-.expertise{
-    font-size: 18px;
-    font-weight: 700;
-    color: rgb(179, 179, 179);
-}
-.industries-head{
-    font-size: 30px;
-    font-weight: 700;
-}
-.industries-text{
-    padding: 5%;
-}
-    .success-details{
-        height: auto;
-        background-color: #000;
-        width: 100%;
-    }
-    .success-details h3{
-        font-size: 25px;
-        font-weight: 400;
-        color: #fff;
-        text-align: center;
-    }
-    .success-details h2{
-        font-size: 35px;
-        font-weight: 600;
-        text-align: center;
-        color: #fff;
-    }
-    .key-card{
-        width: 100%;
-        height: 200px;
-    }
-    .key-card img{
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-@keyframes slide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-.logos {
-  width:100%;
-  padding: 20px 0;
-  background: white;
-  overflow-x:hidden;
-  white-space: nowrap;
-  position: relative;
-}
-.logos:before,
-.logos:after {
-  position: absolute;
-  top: 0;
-  width: 250px;
-  height: 100%;
-  content: "";
-  z-index: 2;
-}
-
-.logos:before {
-  left: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0), white);
-}
-
-.logos:after {
-  right: 0;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), white);
-}
-
-.logos:hover .logos-slide {
-  animation-play-state: paused;
-}
-
-.logos-slide {
-  display: inline-block;
-  animation: 25s slide infinite linear;
-}
-
-.logos-slide img {
-  height: 100px;
-  width:100px;
-  margin-right:50px;
-  object-fit:contain;
-}
-@media(min-width:320px) and (max-width:480px){
-    .industries-text{
-        padding: 3%;
-    }
-    .services-listing-cards{
-        width: 100%;
-        align-items: center;
-        justify-content: center;
-    }
-    .industries-head{
-        font-size:20px;
-    }
-    .industries-text p{
-        font-size:12px;
-    }
-    .logos:after{
-        background:none;
-    }
-    .logos:before{
-        background:none;
-    }
-}
-.insights-listing-cards{
-    width: 90%;
-    margin: auto;
-    height: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content:space-evenly;
-}
-.insights-cards{
-    width: 220px;
-    height: 220px;
-    background-color:white;
-    margin-bottom: 20px;
-    display: flex;
-    border-radius: 10px;
-    flex-direction: column;
-    padding: 4%;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-.insights-cards p{
-    font-size: 12px;
-    text-align: center;
-    font-weight: 600;
-}
-.insights-cards i{
-    font-size: 45px;
-    color: black;
-    margin-bottom: 20px;
-}
-.insights-cards span{
-    font-size: 14px;
-    color: black;
-    font-weight: 700;
-}
-.insights-cards:hover{
-    cursor: pointer;
-    transition: all 0.3s ease;
-    background-image: linear-gradient(to right top, #fab206, #f8bd00, #f4c800, #f0d305, #ebde12);
-}
-.insights-cards:hover i{
-    color: white;
-}
-.insights-cards:hover span{
-    color: white;
-}
-.insights-cards:hover p{
-    color: white;
-}
-.speak-to-us{
-    background-image: linear-gradient(to right top, #fab206, #f8bd00, #f4c800, #f0d305, #ebde12);
-    color: white;
-    border: hidden;
-    outline: none;
-    height: 40px;
-    font-weight: 600;
-    width: 150px;
-    font-size: 15px;
-    border-radius: 20px;
-}
-.service-insights{
-    font-size: 18px;
-    font-weight: 700;
-    color: rgb(179, 179, 179);
-}
-.service-insights-head{
-    font-size: 30px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-.insights-text{
-    padding: 5%;
-}
-.insights-text p{
-    font-size:14px;
-}
-@media(min-width:320px) and (max-width:480px){
-    .modal-body{
-        padding:3%;
-    }
-    .insights-text{
-        padding: 3%;
-    }
-    .insights-listing-cards{
-        width: 100%;
-        align-items: center;
-        justify-content: center;
-    }
-    .insights-text p{
-        font-size: 12px;
-    }
-    .service-insights-head{
-        font-size: 20px;
-    }
-    .categories > ul > li   {
-        margin:0;
-    }
-}
-.class-a,
-.class-a:active,
-.class-a:focus {
-            color: #6f6f6f;
-            text-decoration: none;
-            transition-timing-function: ease-in-out;
-            -ms-transition-timing-function: ease-in-out;
-            -moz-transition-timing-function: ease-in-out;
-            -webkit-transition-timing-function: ease-in-out;
-            -o-transition-timing-function: ease-in-out;
-            transition-duration: .2s;
-            -ms-transition-duration: .2s;
-            -moz-transition-duration: .2s;
-            -webkit-transition-duration: .2s;
-            -o-transition-duration: .2s;
-        }
-.fancy-title-view1 {
-    float: left;
-    width: 100%;
-    margin-bottom: 70px;
-    text-align: center;
-}
-.fancy-title-view1 h2 {
-    margin-bottom: 8px;
-    font-size: 40px;
-    font-weight: 700;
-    display: block;
-}
-.fancy-title-view1 h2 span{
-    color:#fab206;
-}
-.fancy-title-view1 p {
-    margin-bottom: 0px;
-    display: inline-block;
-    width: 65%;
-}
-.fancy-title-view1 i {
-    font-size: 22px; }
-.fancy-title-view1-color h2,
-.fancy-title-view1-color p {
-    color: #ffffff;
-}
-
-        .light-transparent {
-    /*position: absolute;*/
-    left: 0px;
-    top: 0px;
-    width: 100%;
-    height: 100%;
-    opacity: 0.65;
-}
-.categories-view1-full {
-    padding: 60px 0px 60px 0px;
-    margin-top: 0;
-    margin-bottom: 0;
-      background-image: url(https://wallpapers.com/images/hd/plain-background-02rtrk0zqh6nvdeo.jpg);
-    background-size: cover;
-    /*position: relative;*/
-    min-height: 100vh;
-    
-}
-.categories,.categories-view1-wrap {
-    float: left;
-    width: 100%;
-}
-.categories ul li       { list-style: none; }
-.categories > ul > li   {
-    float: none;
-    display: inline-block;
-    margin: 0px 0px 30px 0px;
-    vertical-align: top;
-}
-.categories-view1-wrap {
-    box-shadow: 0px 0px 25px 0px rgba(0,0,0,0.08);
-    padding: 30px 50px 30px 95px;
-    border-radius: 10px;
-    position: relative;
-    background-color: #ffffff;
-}
-.categories-view1 i {
-    position: absolute;
-    left: 0px;
-    top: 50%;
-    font-size: 30px;
-        color: #FAB206;
-    width: 70px;
-    height: 70px;
-    border-radius: 0 100% 100% 0;
-    text-align: center;
-    padding-top: 18px;
-    margin-top: -36px;
-    background-color: #ffffff;
-    border: 1px solid #eee;
-    border-left: none;
-    -webkit-transition: all 0.4s ease-in-out;
-       -moz-transition: all 0.4s ease-in-out;
-        -ms-transition: all 0.4s ease-in-out;
-         -o-transition: all 0.4s ease-in-out;
-            transition: all 0.4s ease-in-out;
-}
-.categories-view1 li:hover i {
-    color: #ffffff;
-    background-color: #FAB206;
-}
-.categories-view1 a {
-    display: block;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 0px;
-}
-.categories-view1 small {
-    font-size: 13px;
-    color: #666;
-}
-.categories-view1 span {
-    position: absolute;
-    right: 5px;
-    top: 8px;
-    font-size: 90px;
-    font-weight: 500;
-    color: #999;
-    opacity: 0.07;
-    line-height: 1;
-}
-.main-load-btn {
-    float: left;
-    width: 100%;
-    text-align: center;
-    margin: 30px 0px;
-}
-.main-load-btn a {
-    display: inline-block;
-    line-height: 1;
-    padding: 18px 45px;
-    color: #ffffff;
-    border-radius: 40px;
-    font-size: 16px;
-    font-weight: 600;
-    -webkit-transition: all 0.4s ease-in-out;
-    -moz-transition: all 0.4s ease-in-out;
-    -ms-transition: all 0.4s ease-in-out;
-    -o-transition: all 0.4s ease-in-out;
-    transition: all 0.4s ease-in-out;
-    background-color: #FAB206;
-}
-.main-load-btn a:hover {
-    background-color: white;
-    color:black;
-}
-.more-spacer {
-    float: left;
-    width: 100%;
-    margin: 5px 0px;
-}
-.awards-logos{
-    width:100%;
-    height:100px;
-    display:flex;
-    flex-direction:row;
-    align-items:center;
-    justify-content:space-between;
-}
-
-.free-consultation-section-mobile{
-    display: flex;
-    height:120px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-.free-consultation-section-mobile select{
-    width: 300px;
-    height: 45px;
-    border: hidden;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom:10px;
-    padding-left: 10px;
-    padding-right: 10px;
-    outline: none;
-    border-radius:20px;
-}
-.free-consultation-section-mobile select option{
-    font-size: 14px;
-}
-.free-quote-btn-mobile{
-    width: 300px;
-    height: 45px;
-    font-size: 14px;
-    color: white;
-    background-color: #FAB206;
-    border: hidden;
-    font-weight: 700;
-    letter-spacing: 1px;
-    border-radius:20px;
-}
-.free-consultation-section{
-    height:80px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-.free-consultation-section select{
-    width: 300px;
-    height: 45px;
-    border: hidden;
-    font-size: 14px;
-    font-weight: 700;
-    padding-left: 10px;
-    padding-right: 10px;
-    outline: none;
-    border-radius:10px 0 0 10px;
-}
-.free-consultation-section select option{
-    font-size: 14px;
-}
-.free-quote-btn{
-    width: 150px;
-    height: 45px;
-    font-size: 14px;
-    color: white;
-    background-color: #FAB206;
-    border: hidden;
-    font-weight: 700;
-    letter-spacing: 1px;
-    border-radius: 0 10px 10px 0;
-}
-.modal-body{
-    padding:8%;
-}
-.modal-body p{
-    font-size: 14px;
-}
-.free-quote-form input{
-    width: 100%;
-  height: 40px;
-  font-size: 14px;
-  transition: 0.6s;
-  border: none;
-  border-bottom: 2px solid #CCC;
-  background-color: transparent;
-}
-.free-quote-form input:focus{
-    outline: none;
-    border-bottom: 2px solid #FAB206;
-}
-.free-quote-form select{
-    width: 100%;
-  height: 40px;
-  font-size: 14px;
-  transition: 0.6s;
-  border: none;
-  border-bottom: 2px solid #CCC;
-  background-color: transparent;
-}
-.free-quote-form button{
-    width: 100px;
-    height: 40px;
-    background-color: #FAB206;
-    color: white;
-    border-radius: 20px;
-    border: hidden;
-    font-size: 12px;
-}
-.free-quote-form label{
-    font-weight: 600;
-    font-size: 14px;
-}
-@media(min-width:768px) and (max-width:1024px){
-    .overlay-bg-video-last-p{
-        display:none;
-    }
-   
-}
-</style>
-<div class="bg-video-container">
-    <video class="bg-video" autoplay muted loop>
-    <source src="{% static 'img/delemon-bg-video.mp4' %}"/>
-    </video>
-     <video class="bg-video-mobile" autoplay muted loop>
-    <source src="{% static 'img/delemon-bg-mobile-new.mp4' %}"/>
-    </video>
-    <div class="overlay-bg-video">
-         {% comment %} <h1><b>No.1 <span>Digital Marketing</span> Agency <br>for 100+ UAE Industries</b></h1> {% endcomment %}
-         <h1><b>Leading <span>IT Solutions</span> Provider <br>for 100+ UAE Industries</b></h1>
-
-         <p class="mb-3 overlay-bg-video-first-p">Unlock the pinnacle of Google rankings and reign supreme for the long haul with our unparalleled SEO services in Dubai.</p>
-         <div class="d-none d-sm-block">
-         <div class="free-consultation-section">
-    <select name="" id="">
-        <option value="">DIGITAL MARKETING</option>
-            <option value="">Social Media Marketing</option>
-            <option value="">Web Design Development</option>
-    </select>
-    <button data-bs-toggle="modal" data-bs-target="#exampleModal" class="free-quote-btn">FREE QUOTE</button>
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">GET A FREE QUOTE</h5>
-          <button type="button" style="background-color: #FAB206;color: white;" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<main class="dt-home">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="dt-hero dt-hero--orbit dt-dark" data-dt-spotlight data-dt-progress="out">
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+    <div class="dt-container dt-hero__inner dt-hero__inner--center">
+      <div class="dt-hero__copy">
+        <a class="dt-pill" href="{% url 'about' %}" data-reveal>
+          <span class="dt-pill__tag">Dubai</span> Google Partner &amp; Meta Business Partner <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <h1 class="dt-display" data-reveal="split" data-dt-split style="--d:80ms">Real Estate Marketing agency in  <em class="dt-accent">Dubai</em></h1>
+        <p class="dt-lead" data-reveal style="--d:160ms">We Help Dubai Businesses Get Real Calls, &amp; Real Leads & Real Sales With SEO, & Google Ads & Websites That Convert.</p>
+        <div class="dt-hero__ctas" data-reveal style="--d:240ms">
+          <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>Get a free growth plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <a class="dt-btn dt-btn--ghost dt-btn--lg" href="{% url 'projects' %}#campaigns" data-dt-magnetic>See real results</a>
+          <div class="dt-hero__trust">
+            <div class="dt-avatars" aria-hidden="true">
+              <img src="{% static 'img/malak.jpeg' %}" alt="" width="38" height="38">
+              <img src="{% static 'img/ali.jpeg' %}" alt="" width="38" height="38">
+              <img src="{% static 'img/nasser.jpeg' %}" alt="" width="38" height="38">
+              <img src="{% static 'img/tanweer.jpeg' %}" alt="" width="38" height="38">
+            </div>
+            <div>
+              <span class="dt-stars" aria-hidden="true">★★★★★</span>
+              <strong>4.8/5</strong> from 450+ Google reviews
+            </div>
+          </div>
         </div>
-        <div class="modal-body p-5">
-            <p class="mb-5 text-center">If you have any requirement please share with us at <span style="color: #FAB206;">sales@delemontechnology.com</span> or simply send us your inquiry by filling out the form below.</p>
-          <form class="free-quote-form" id="contact-form-3" action="https://api.web3forms.com/submit" method="POST" onsubmit="return submitForm3(event)">
-              <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                <input type="hidden" name="subject" id="" value="Free Quote Request From Delemon Website">
-       <div class="row mb-5">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Name</label>
-            <input type="text" id="name-quote" name="name" placeholder="Enter Name" required>
+      </div>
+
+      <div class="fx-bus" data-fx-bus data-reveal style="--d:420ms">
+      <div class="fx-planet fx-sun" aria-hidden="true"><span class="fx-sun__rays"></span><span class="fx-sun__surface"></span><span class="fx-planet__rim"></span><span class="fx-planet__sweep"></span></div>
+        <div class="fx-bus__rail" aria-hidden="true"><i class="fx-bus__pulse"></i><i class="fx-bus__pulse fx-bus__pulse--b"></i></div>
+        <div class="fx-bus__side">
+          <span class="fx-bus__cap">Channels</span>
+          <ul class="fx-bus__chips">
+            <li class="fx-bus__chip" data-ch="meta"><i class="fa-brands fa-meta" aria-hidden="true"></i>Meta Ads</li>
+            <li class="fx-bus__chip" data-ch="google"><i class="fa-brands fa-google" aria-hidden="true"></i>Google Ads</li>
+            <li class="fx-bus__chip" data-ch="seo"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>SEO</li>
+            <li class="fx-bus__chip" data-ch="social"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Social</li>
+          </ul>
         </div>
-    </div>
-    <div class="col">
-        <div class="d-flex flex-column">
-        <label for="">Inquiring about</label>
-        <select name="Enquiry" id="about-quote">
-            <option value="Digital Marketing">Digital Marketing</option>
-            <option value="Social Media Marketing">Social Media Marketing</option>
-            <option value="Web Design Development">Web Design Development</option>
-        </select>
-    </div>
-</div>
-       </div>
-       <div class="row mb-5">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Email</label>
-            <input type="text" id="email-quote" name="email" placeholder="Enter Email" required>
+        <div class="fx-bus__core" aria-hidden="true"><img src="{% static 'img/delemon-logo.png' %}" alt="" width="56" height="56"></div>
+        <div class="fx-bus__side fx-bus__side--out">
+          <span class="fx-bus__cap">Outcomes</span>
+          <ul class="fx-bus__chips">
+            <li class="fx-bus__chip"><i class="fa-solid fa-database" aria-hidden="true"></i>CRM</li>
+            <li class="fx-bus__chip"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</li>
+            <li class="fx-bus__chip"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>Meetings</li>
+          </ul>
         </div>
+        <p class="fx-bus__feed" aria-hidden="true"><span class="fx-bus__live">Live</span><b data-fx-feed-t>New enquiry · Meta lead form</b><span data-fx-feed-s>2-bed off-plan · sent to CRM</span></p>
+      </div>
     </div>
-    <div class="col">
-        <div class="d-flex flex-column">
-        <label for="">Phone</label>
-        <input type="text" id="phone-quote" name="phone" placeholder="Enter Phone" required>
+
+    <div class="dt-hero__badges">
+      <div class="dt-container dt-hero__badges-inner">
+        <p>Certified &amp; recognised</p>
+        <ul>
+          <li><img src="{% static 'img/svg.svg' %}" alt="MENA Search Awards" width="150" height="44"></li>
+          <li><img src="{% static 'img/svg2.svg' %}" alt="Google Partner" width="90" height="42"></li>
+          <li><img src="{% static 'img/svg3.svg' %}" alt="Meta Business Partner" width="110" height="38"></li>
+          <li><img src="{% static 'img/svg4.svg' %}" alt="HubSpot Certified Partner" width="97" height="44"></li>
+          <li><img src="{% static 'img/svg5.svg' %}" alt="Semrush Certified" width="86" height="44"></li>
+        </ul>
+      </div>
     </div>
-</div>
-       </div>
-       <div class="row mb-4">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Company Name</label>
-            <input type="text" id="company-quote" name="company" placeholder="Enter company name">
+  </section>
+
+  <!-- ============================== CLIENT LOGOS ============================== -->
+  <section class="dt-logos" aria-label="Clients">
+    <div class="dt-container">
+      <p class="dt-logos__label"><strong>Trusted by 100+ brands</strong> across the UAE, from boutique brokerages to established developers</p>
+    </div>
+    <div class="dt-marquee" data-dt-marquee style="--dt-marquee-s:80s">
+      <div class="dt-marquee__track">
+        <ul class="dt-marquee__list">
+          <li class="dt-marquee__item"><img src="{% static 'img/client_acadia1.webp' %}" alt="Acadia" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_bkb.png' %}" alt="BKB Signature Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_discovery.webp' %}" alt="Discovery Homes" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_aijustoffplan1.webp' %}" alt="AI Just Offplan" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_hanland1.webp' %}" alt="Hanland Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_kaysan.png' %}" alt="Kaysan Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_kif_consultancy1.webp' %}" alt="KIF Consultancy" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_five_luxury1.webp' %}" alt="Five Luxury Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_buy_offplan1.webp' %}" alt="Buy Offplan UAE" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_livington1.webp' %}" alt="Livington Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_ktop.png' %}" alt="Key to Paradise Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_lovino.webp' %}" alt="Lovino Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_aile1.webp' %}" alt="AILE" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_lumena1.webp' %}" alt="Lumena" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_kif_realty1.webp' %}" alt="KIF Realty" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_goldvault.png' %}" alt="Gold Vault" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_leadersfort1.webp' %}" alt="Leaders Fort Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_cash_buyer1.webp' %}" alt="Cash Buyer Property" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_legacy1.webp' %}" alt="Legacy" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_kismet1.webp' %}" alt="Kismet Homes" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_distress_deal1.webp' %}" alt="Distress Deal" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_he_properties1.webp' %}" alt="HE Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_lohana1.webp' %}" alt="Lohana" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_fibs1.webp' %}" alt="FIBS" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_oromax.jpeg' %}" alt="oromax" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_hayat.png' %}" alt="hayat" loading="lazy"></li>
+
+        </ul>
+      </div>
+    </div>
+    <div class="dt-marquee dt-marquee--reverse" data-dt-marquee style="--dt-marquee-s:90s">
+      <div class="dt-marquee__track">
+        <ul class="dt-marquee__list">
+          <li class="dt-marquee__item"><img src="{% static 'img/client_utopia1.webp' %}" alt="Realty Utopia" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_omega1.webp' %}" alt="Omega Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_royal1.webp' %}" alt="Royal Ideal Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_spacesmith.webp' %}" alt="Spacesmith Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_positive1.webp' %}" alt="Positive Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_zamindaar.png' %}" alt="Zamindaar Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_rose_island1.webp' %}" alt="Rose Island Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_offplan_market1.webp' %}" alt="Offplan Market" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_viona.webp' %}" alt="Viona Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_topten1.webp' %}" alt="Top Ten Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_xopp1.webp' %}" alt="X-OPP" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_rich_brokers1.webp' %}" alt="Rich Brokers" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_stride_homes1.webp' %}" alt="Stride Homes" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_noor1.webp' %}" alt="Noor" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_orangespace.jpeg' %}" alt="Orange Spaces" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_nborn1.webp' %}" alt="Nborn Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_whiterock1.webp' %}" alt="Whiterock Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_quantis1.webp' %}" alt="Quantis" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_seeknsettle.svg' %}" alt="Seek n Settle" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_parva1.webp' %}" alt="Parva" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_neos1.webp' %}" alt="Neos Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_rada1.webp' %}" alt="Rada" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_young&right1.webp' %}" alt="Young &amp; Right" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_mega.jpeg' %}" alt="mega" loading="lazy"></li>
+
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STATEMENT + STATS ============================== -->
+  <section class="dt-section">
+    <div class="dt-container">
+      <p class="dt-eyebrow" data-reveal>Who we are</p>
+      <p class="dt-statement" data-dt-words>Drawing from a decade of expertise, Delemon Technology brings search engine optimisation, tailored web design, branding, social media marketing and strategic management <em>under one roof</em>, so every campaign, page and lead works towards the same goal: <em>your growth.</em></p>
+
+      <div class="dt-stats" data-reveal>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span class="dt-stat__pre">AED</span><span data-dt-count="100">100</span><span class="dt-stat__suf">M+</span></div>
+          <p class="dt-stat__label">in sales generated for our clients</p>
         </div>
-    </div>
-       </div>
-       <button type="submit">SUBMIT</button>
-          </form>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="10">10</span><span class="dt-stat__suf">+</span></div>
+          <p class="dt-stat__label">years of experience</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="4.8" data-dt-decimals="1">4.8</span><span class="dt-stat__suf">/5</span></div>
+          <p class="dt-stat__label">average Google rating</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="100">100</span><span class="dt-stat__suf">+</span></div>
+          <p class="dt-stat__label">happy clients across the UAE</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="5">5</span><span class="dt-stat__suf">+</span></div>
+          <p class="dt-stat__label">industry awards and counting</p>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ============================== KINETIC SERVICES BAND ============================== -->
+  <!-- Decorative shortcut: every service here is also linked in the explorer below, the menu and the footer -->
+  <div class="dt-kinetic" data-dt-kinetic aria-hidden="true">
+   <div class="dt-kinetic__pin">
+    <div class="dt-kinetic__row">
+      <a href="{% url 'seo' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">SEO</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ppc' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Google Ads</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'social' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Social media</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'web' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Web development</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'branding' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Branding</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'content' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Content</a><span class="dt-kinetic__sep">✦</span>
+    </div>
+    <div class="dt-kinetic__row dt-kinetic__row--outline">
+      <a href="{% url 'real_estate_lead_agency' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Lead generation</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'mobile' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">App development</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ecommerce' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">E-commerce</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'uiux' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">UI/UX design</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'influencer' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Influencers</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'pps' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Podcasts</a><span class="dt-kinetic__sep">✦</span>
+    </div>
+   </div>
   </div>
-</div>
-</div>
-         <div class="d-block d-sm-none">
-         <div class="free-consultation-section-mobile">
-    <select name="" id="">
-        <option value="">DIGITAL MARKETING</option>
-            <option value="">Social Media Marketing</option>
-            <option value="">Web Design Development</option>
-    </select>
-    <button data-bs-toggle="modal" data-bs-target="#exampleModal2" class="free-quote-btn-mobile">FREE QUOTE</button>
-    <div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">GET A FREE QUOTE</h5>
-          <button type="button" class="btn-close" style="background-color:#FAB206;" data-bs-dismiss="modal" aria-label="Close"></button>
+
+  <!-- ============================== SERVICES EXPLORER ============================== -->
+  <section class="dt-section dt-section--white" id="services">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">What we do</p>
+          <h2 class="dt-h2" data-dt-split>Everything your brand needs to <em class="dt-accent">grow online</em></h2>
         </div>
-        <div class="modal-body">
-            <p class="mb-5 text-center">If you have any requirement please share with us at <span style="color: #FAB206;">sales@delemontechnology.com</span> or simply send us your inquiry by filling out the form below.</p>
-          <form class="free-quote-form" id="contact-form-3-mobile" action="https://api.web3forms.com/submit" method="POST" onsubmit="return submitFormmobile(event)">
-                <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                <input type="hidden" name="subject" id="" value="Free Quote Request From Delemon Website">
-       <div class="row mb-5">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter Name" required>
+        <div data-reveal style="--d:100ms">
+          <p class="dt-lead">Explore our core services below, or browse all 50 specialist services, from Shopify builds to Google Ads for real estate.</p>
+          <div class="dt-section-head__actions"><a class="dt-link-arrow" href="{% url 'services' %}">Browse all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
         </div>
-    </div>
-    <div class="col">
-        <div class="d-flex flex-column">
-        <label for="">Inquiring about</label>
-        <select name="Enquiry" id="">
-            <option value="Digital Marketing">Digital Marketing</option>
-            <option value="Social Media Marketing">Social Media Marketing</option>
-            <option value="Web Design Development">Web Design Development</option>
-        </select>
-    </div>
-</div>
-       </div>
-       <div class="row mb-5">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Email</label>
-            <input type="text" id="email" name="email" placeholder="Enter Email" required>
+      </div>
+
+      <div class="dt-explorer" data-dt-tabs data-dt-tabs-hover data-dt-progress>
+        <div class="dt-explorer__list" role="tablist" aria-label="Core services" aria-orientation="vertical" data-reveal>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-1" aria-controls="svc-panel-1" aria-selected="true">
+            <span class="dt-explorer__num">01</span><span class="dt-explorer__name">Social media marketing</span><span class="dt-explorer__tag">Boost engagement &amp; reach</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-2" aria-controls="svc-panel-2" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">02</span><span class="dt-explorer__name">Web development</span><span class="dt-explorer__tag">Elevate your online presence</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-3" aria-controls="svc-panel-3" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">03</span><span class="dt-explorer__name">App development</span><span class="dt-explorer__tag">Innovative mobile solutions</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-4" aria-controls="svc-panel-4" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">04</span><span class="dt-explorer__name">Search engine marketing</span><span class="dt-explorer__tag">Reach buyers, drive conversions</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-5" aria-controls="svc-panel-5" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">05</span><span class="dt-explorer__name">Search engine optimisation</span><span class="dt-explorer__tag">Rank higher, sell more</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-6" aria-controls="svc-panel-6" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">06</span><span class="dt-explorer__name">Podcast production</span><span class="dt-explorer__tag">Broadcast with clarity</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
-    </div>
-    <div class="col">
-        <div class="d-flex flex-column">
-        <label for="">Phone</label>
-        <input type="text" id="phone" name="phone" placeholder="Enter Phone" required>
-    </div>
-</div>
-       </div>
-       <div class="row mb-4">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Company Name</label>
-            <input type="text" id="company" name="company" placeholder="Enter company name">
-        </div>
-    </div>
-       </div>
-       <button type="submit">SUBMIT</button>
-          </form>
+
+        <div class="dt-explorer__panels" data-reveal style="--d:120ms">
+          <div class="dt-explorer__panel is-active" role="tabpanel" data-dt-tilt="3" id="svc-panel-1" aria-labelledby="svc-tab-1">
+            <span class="dt-explorer__big" aria-hidden="true">01</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+            <h3>Social media that builds audiences and books enquiries</h3>
+            <p>As a leading social media marketing agency in Dubai, we create strategies that grow your presence, spark engagement and turn followers into customers, with every campaign tracked to the lead.</p>
+            <ul class="dt-checks">
+              <li>Content strategy &amp; monthly calendars</li>
+              <li>Reels, carousels &amp; short-form video</li>
+              <li>Meta &amp; TikTok ad campaigns</li>
+              <li>Community management &amp; reporting</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'social_media_marketing_agency_dubai' %}">Social media agency Dubai</a>
+              <a href="{% url 'content' %}">Content marketing</a>
+              <a href="{% url 'influencer' %}">Influencer marketing</a>
+              <a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'social' %}">Explore social media marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-2" aria-labelledby="svc-tab-2">
+            <span class="dt-explorer__big" aria-hidden="true">02</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+            <h3>Websites engineered to convert visitors into customers</h3>
+            <p>Our Dubai-based developers build fast, secure and user-friendly websites, from corporate sites and landing pages to full online stores, so your digital presence works as hard as your sales team.</p>
+            <ul class="dt-checks">
+              <li>Custom design &amp; development</li>
+              <li>Shopify, WooCommerce &amp; Magento stores</li>
+              <li>SEO-ready, mobile-first builds</li>
+              <li>Analytics &amp; conversion tracking</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'ecommerce' %}">E-commerce</a>
+              <a href="{% url 'shopify' %}">Shopify</a>
+              <a href="{% url 'wordpress' %}">WordPress</a>
+              <a href="{% url 'uiux' %}">UI/UX design</a>
+              <a href="{% url 'customeweb' %}">Custom software</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'web' %}">Explore web development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-3" aria-labelledby="svc-tab-3">
+            <span class="dt-explorer__big" aria-hidden="true">03</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+            <h3>Mobile apps that help your business stand out</h3>
+            <p>We design and build mobile apps tailored to your goals, from customer apps to internal tools, as one of Dubai's trusted app development teams.</p>
+            <ul class="dt-checks">
+              <li>Native iOS &amp; Android apps</li>
+              <li>Flutter cross-platform apps</li>
+              <li>UX research, design &amp; prototyping</li>
+              <li>Testing &amp; quality assurance</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'ios' %}">iOS apps</a>
+              <a href="{% url 'android' %}">Android apps</a>
+              <a href="{% url 'flutter' %}">Flutter apps</a>
+              <a href="{% url 'softwaretesting' %}">Testing &amp; QA</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'mobile' %}">Explore app development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-4" aria-labelledby="svc-tab-4">
+            <span class="dt-explorer__big" aria-hidden="true">04</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+            <h3>Paid search managed for cost per lead, not clicks</h3>
+            <p>Our Google Ads and Bing Ads specialists build tailored search marketing strategies that put you in front of buyers at the moment they are searching, and keep optimising until the numbers work.</p>
+            <ul class="dt-checks">
+              <li>Search, Performance Max &amp; display</li>
+              <li>Keyword &amp; competitor research</li>
+              <li>Landing pages &amp; conversion tracking</li>
+              <li>Clear reporting on cost per lead</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'sem' %}">Search engine marketing</a>
+              <a href="{% url 'googleads' %}">Google Ads for real estate</a>
+              <a href="{% url 'google_ads_agency_real_estate' %}">Google Ads agency</a>
+              <a href="{% url 'advertising' %}">Advertising &amp; media buying</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'ppc' %}">Explore PPC management <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-5" aria-labelledby="svc-tab-5">
+            <span class="dt-explorer__big" aria-hidden="true">05</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span>
+            <h3>SEO services in Dubai that compound every month</h3>
+            <p>As a premier SEO agency in Dubai, we improve your rankings, grow organic traffic and keep your brand visible in a competitive market, with technical fixes, content and authority working together.</p>
+            <ul class="dt-checks">
+              <li>Technical SEO audits &amp; fixes</li>
+              <li>Keyword strategy &amp; content</li>
+              <li>Local SEO &amp; Google Business Profile</li>
+              <li>Authority building &amp; digital PR</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a>
+              <a href="{% url 'content' %}">Content marketing</a>
+              <a href="{% url 'research' %}">Market research</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'seo' %}">Explore SEO services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-6" aria-labelledby="svc-tab-6">
+            <span class="dt-explorer__big" aria-hidden="true">06</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></span>
+            <h3>Podcasts produced end to end in Dubai</h3>
+            <p>We turn your ideas into professional, engaging podcasts, handling everything from pre-production planning to post-production polish so your show stands out.</p>
+            <ul class="dt-checks">
+              <li>Content planning &amp; scripting</li>
+              <li>State-of-the-art studio access</li>
+              <li>Expert hosting</li>
+              <li>Seamless editing &amp; post-production</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'animation' %}">Animation &amp; motion</a>
+              <a href="{% url 'digital_design' %}">Digital design</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'pps' %}">Explore podcast production <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
-</div>
-<div class="d-none d-sm-block" style="width:60%;">
-         <div class="awards-logos">
-             <img src="{% static 'img/svg.svg' %}">
-             <img src="{% static 'img/svg2.svg' %}">
-             <img src="{% static 'img/svg3.svg' %}">
-             <img src="{% static 'img/svg4.svg' %}">
-             <img src="{% static 'img/svg5.svg' %}">
-         </div>
-         </div>
+  </section>
 
-         <p class="overlay-bg-video-last-p mt-2">Drawing from a decade of expertise, Delemon Presents an expansive suite of digital marketing solutions, spanning <b> Search Engine Optimization (SEO), Tailored Web Design, Branding Expertise, Social Media Marketing, and Strategic Management.</b></p>
-     </div>
-    </div>
-
-
-<div class="social-medias">
-<div class="social-medias-sub" data-bs-toggle="tooltip" data-bs-placement="right" title="Chat with us">
-<a href="http://wa.me/+971503482299" class="text-decoration-none" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-</div>
-<div class="social-medias-sub" data-bs-toggle="tooltip" data-bs-placement="right" title="Mail to us">
-<a href="mailto:sales@delemontechnology.com" class="text-decoration-none" target="_blank"><i class="fa-solid fa-envelope"></i></a>
-</div>
-<div class="social-medias-sub" data-bs-toggle="tooltip" data-bs-placement="right" title="Call us">
-<a href="tel:+971503482299" class="text-decoration-none" target="_blank"><i class="fa-solid fa-square-phone"></i></a>
-</div>
-</div>
-
-<div class="main-section categories-view1-full">
-        <span class="light-transparent"></span>
-        <div class="container">
-            <div class="row">
-
-                <div class="col-md-12">
-
-                    <div class="fancy-title-view1 fancy-title-view1-color">
-                        <h2 class=""><span>Our</span> Services</h2>
-                        <p> Explore our range of services today and experience the difference with Delemon Technology.</p>
-                    </div>
-
-                    <div class="categories categories-view1">
-                        <ul class="row">
-                            <li class="col-lg-4 col-md-6">
-                                <div class="categories-view1-wrap" onclick="toggleDescription(this)">
-
-                                    <i class="fa-solid fa-file-video"></i>
-                                    <a class="class-a" href="{% url 'digital' %}">SocialMedia Marketing</a>
-                                    <small>Boost Engagement & Reach</small>
-                                    <span>01</span>
-                                    <p class="description">As the No.1 Digital Marketing Agency for 100+ UAE Industries, and a leading Social Media Marketing Agency in Dubai, UAE, we specialize in creating innovative strategies that boost online presence, drive audience engagement, and deliver measurable results, ensuring success in today’s competitive digital landscape.</p>
-                                </div>
-                            </li>
-                            <li class="col-lg-4 col-md-6">
-                                <div class="categories-view1-wrap" onclick="toggleDescription(this)">
-
-                                     <i class="fa-solid fa-cart-shopping"></i>
-                                    <a href="{% url 'web' %}" class="class-a">Web Development</a>
-                                    <small>Elevate Online Presence</small>
-                                    <p class="description">
-                                        Delemon Technology, a leading web development company in Dubai, creates innovative, user-friendly websites that help businesses thrive online. Whether you're a startup or enterprise, we ensure your digital presence shines. As the No.1 digital marketing agency for 100+ UAE industries, we also offer expert marketing solutions to drive growth and success.
-                                    </p>
-                                    <span>02</span>
-                                </div>
-                            </li>
-                            <li class="col-lg-4 col-md-6">
-                                <div class="categories-view1-wrap" onclick="toggleDescription(this)">
-                                    <i class="fa-brands fa-app-store-ios"></i>
-                                    <a class="class-a" href="{% url 'mobile' %}">App Development</a>
-                                    <small>Innovate Mobile Solutions</small>
-                                    <p class="description">In today’s fast moving digital world, having a strong mobile app can make your business stand out. At Delemon Technology, recognized as the No.1 Digital Marketing Agency for 100+ UAE Industries, we create innovative mobile app development Dubai solutions tailored to your unique needs. As one of the top app developers in Dubai, we focus on delivering apps that help you achieve your business goals</p>
-                                    <span>03</span>
-                                </div>
-                            </li>
-                            <li class="col-lg-4 col-md-6">
-                                <div class="categories-view1-wrap" onclick="toggleDescription(this)">
-                                      <i class="fa-solid fa-magnifying-glass-chart"></i>
-                                    <a class="class-a" href="{% url 'sem' %}">Search Engine Marketing</a>
-                                    <small>Enhance Reach & Drive Conversions</small>
-                                    <p class="description">Delemon Technology, the No.1 digital marketing agency for 100+ UAE industries, offers expert PPC management services. Our Google Ads and Bing Ads specialists deliver customized SEM strategies to connect you with your target audience. Boost your business with tailored digital marketing solutions. Achieve your marketing goals with us!</p>
-                                    <span>04</span>
-                                </div>
-                            </li>
-                            <li class="col-lg-4 col-md-6">
-                                <div class="categories-view1-wrap"onclick="toggleDescription(this)">
-                                      <i class="fa-solid fa-code"></i>
-                                    <a class="class-a" href="{% url 'seo' %}">Search Engine Optimization</a>
-                                    <small>Optimize Online Sales</small>
-                                    <p class="description">The best SEO services in Dubai. As a premier SEO agency in Dubai, we provide expert search engine optimization strategies to improve your website’s search rankings and increase visibility. Our team is dedicated to driving organic traffic and elevating your brand’s digital presence. Trust the best SEO agency in Dubai to help your website achieve outstanding results in the competitive digital market. Delemon Technology is proud to be the No.1 Digital Marketing Agency for 100+ UAE industries.</p>
-                                    <span>05</span>
-                                </div>
-                            </li>
-                            <li class="col-lg-4 col-md-6">
-                                <div class="categories-view1-wrap" onclick="toggleDescription(this)">
-                                    <i class="fa-solid fa-laptop-code"></i>
-                                    <a class="class-a" href="{% url 'pps' %}">Podcast Production</a>
-                                    <small>Broadcast Your Message with Clarity</small>
-                                    <p class="description">At Delemon Technology, we offer premium podcast production services in Dubai, UAE, designed to turn your ideas into professional, engaging podcasts. From pre-production planning to post-production polishing, we handle it all. Our services include content creation, access to state-of-the-art studios, expert hosting, and seamless editing to ensure your podcast stands out in the market.</p>
-                                    <span>06</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="more-spacer"></div>
-                    <div class="main-load-btn"> <a href="{% url 'services' %}" class=" text-decoration-none">Browse All Services</a> </div>
-
-                </div>
-
-            </div>
+  <!-- ============================== REAL ESTATE FUNNEL ============================== -->
+  <section class="dt-section dt-dark dt-funnel" id="real-estate" data-dt-spotlight data-dt-progress>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container" style="position:relative">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">Why Delemon</p>
+          <h2 class="dt-h2" data-dt-split>One team for every part of your <em class="dt-accent">real estate lead</em></h2>
         </div>
-    </div>
+        <p class="dt-lead" data-reveal style="--d:100ms">Most agencies in Dubai use one company for ads, another for the website and a third for the CRM, and leads slip through the gaps. Our marketers and developers sit in the same office, so a new off-plan launch page, its campaigns and its CRM tracking are planned and built together.</p>
+      </div>
 
-<script>
-    function toggleDescription(categories) {
-    let desc = categories.querySelector(".description");
-    desc.style.display = desc.style.display === "none" || desc.style.display === "" ? "block" : "none";
-}
-</script>
-
-<!-- ------------------------------------------------- OUR CLIENTS SECTION ---------------------------------------------- -->
-<style>
-.cls-wrap {
-    width: 100%;
-    padding: 60px 20px 40px;
-    background-color: #fbfaf9;
-    background: url("{% static 'img/map.png' %}");
-    background-size: cover;
-    background-position: top;
-    background-repeat: no-repeat;
-    box-sizing: border-box;
-    font-family: 'Lato', sans-serif;
-    position: relative;
-}
-
-.cls-wrap::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.8);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.cls-wrap > * {
-    position: relative;
-    z-index: 1;
-}
-
-.cls-header {
-    text-align: center;
-    margin-bottom: 52px;
-}
-
-.cls-header h2 {
-    font-size: 40px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #1a1a1a;
-    margin: 0 0 12px;
-    letter-spacing: -0.5px;
-}
-
-.cls-divider {
-    width: 44px;
-    height: 3px;
-    background: #FAB206;
-    margin: 0 auto 18px;
-    border-radius: 2px;
-}
-
-.cls-header p {
-    font-size: 16px;
-    color: #444;
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 1.75;
-}
-
-.cls-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 1300px;
-    margin: 0 auto;
-}
-
-.cls-cell {
-    width: 14.28%;
-    min-width: 130px;
-    height: 105px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 16px;
-    box-sizing: border-box;
-    transition: background 0.2s ease;
-}
-
-.cls-cell:hover {
-    background: rgba(255, 255, 255, 0.6);
-}
-
-/* Normal logos */
-.cls-cell img {
-    width: 100px;
-    height: 50px;
-    object-fit: contain;
-    filter: grayscale(100%) brightness(0.15);
-    transition: filter 0.3s ease;
-}
-
-/* Normal logos become colored on hover */
-.cls-cell:hover img {
-    filter: grayscale(0%) brightness(1);
-}
-
-
-/* =====================================================
-   KTOP & ORANGE SPACE - PNG DEFAULT / JPEG ON HOVER
-   ===================================================== */
-
-.cls-cell.hover-logo {
-    position: relative;
-}
-
-/* Both images occupy the same position */
-.cls-cell.hover-logo img {
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-    transition: opacity 0.3s ease;
-}
-
-/* PNG visible by default */
-.cls-cell.hover-logo .logo-default {
-    opacity: 1;
-    filter: none !important;
-}
-
-/* JPEG hidden by default */
-.cls-cell.hover-logo .logo-hover {
-    opacity: 0;
-    filter: none !important;
-}
-
-/* Hide PNG when hovering */
-.cls-cell.hover-logo:hover .logo-default {
-    opacity: 0;
-}
-
-/* Show JPEG when hovering */
-.cls-cell.hover-logo:hover .logo-hover {
-    opacity: 1;
-}
-
-
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
-
-@media (max-width: 768px) {
-
-    .cls-cell {
-        width: 36.33%;
-        min-width: unset;
-        height: 85px;
-        padding: 8px 10px;
-    }
-
-    .cls-cell img {
-        width: 85px;
-        height: 42px;
-    }
-
-    /* Keep KTOP & Orange Space size */
-    .cls-cell.hover-logo img {
-        width: 100px;
-        height: 100px;
-    }
-
-    .cls-header h2 {
-        font-size: 28px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .cls-cell {
-        width: 50%;
-    }
-
-    .cls-cell.hover-logo img {
-        width: 90px;
-        height: 90px;
-    }
-}
-</style>
-
-<div class="cls-wrap">
-    <div class="cls-header">
-        <h2>Brands That Trust Us</h2>
-        <div class="cls-divider"></div>
-        <p>We are proud to have partnered with 50+ businesses across the UAE and beyond.</p>
-    </div>
-    <div class="cls-grid">
-        <div class="cls-cell"><img src="{% static 'img/client_fibs1.webp' %}" style="width:160px;height:160px;" alt="FIBS Consultancy"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_xopp1.webp' %}" style="width:160px;height:160px;" alt="X-OPP"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_positive1.webp' %}" style="width:90px;height:90px;" alt="Positive Properties"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_legacy1.webp' %}" style="width:110px;height:110px;" alt="Legacy Elite Real Estae"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_buy_offplan1.webp' %}" style="width:160px;height:160px;" alt="BUY Offplan UAE"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_cash_buyer1.webp' %}" style="width:160px;height:160px;" alt="Cash Buyer Property"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_aijustoffplan1.webp' %}" style="width:160px;height:160px;" alt="Ai Justoffplan"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_distress_deal1.webp' %}" style="width:120px;height:120px;" alt="Distress Deal"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_offplan_market1.webp' %}" style="width:130px;height:130px;" alt="Offplan Market"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_leadersfort1.webp' %}" style="width:170px;height:170px;" alt="Leaders Fort"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_livington1.webp' %}" style="width:120px;height:120px;" alt="Livington Properties"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_rada1.webp' %}" style="width:150px;height:150px;" alt="Rada Infinity"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_five_luxury1.webp' %}" style="width:60px;height:60px;"  alt="Five Luxury"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_rose_island1.webp' %}" style="width:130px;height:130px;"  alt="Rose Island"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_lumena1.webp' %}" style="width:120px;height:120px;" alt="Lumena"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_nborn1.webp' %}" style="width:120px;height:120px;" alt="NBorn"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_noor1.webp' %}" style="width:120px;height:120px;" alt="Noor Ishraq"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_newport1.webp' %}" style="width:70px;height:70px;" alt="NewPort Homes"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_omega1.webp' %}" alt="Omega Real estate"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_darryl_davy1.webp' %}" style="width:120px;height:120px;" alt="Justoffplan.ae"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_aile1.webp' %}" style="width:160px;height:160px;" alt="Aile Properties"></div>     
-        <div class="cls-cell"><img src="{% static 'img/client_stride_homes1.webp' %}" style="width:70px;height:70px;" alt="Stride Homes"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_topten1.webp' %}" style="width:100px;height:100px;" alt="Topten Properties"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_kif_consultancy1.webp' %}" style="width:120px;height:120px;" alt="KIF Consultancy"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_hanland1.webp' %}" style="width:100px;height:100px;" alt="Hanland"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_utopia1.webp' %}" style="width:80px;height:80px;" alt="Utopia"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_acadia1.webp' %}" style="width:70px;height:70px;" alt="Acadia"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_young&right1.webp' %}" style="width:150px;height:150px;" alt="Young and Right"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_lohana1.webp' %}" style="width:120px;height:120px;" alt="Lohana"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_royal1.webp' %}" style="width:110px;height:110px;" alt="Royal Ideal"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_he_properties1.webp' %}" style="width:120px;height:120px;" alt="HE Properties"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_neos1.webp' %}" style="width:140px;height:140px;" alt="NEOS"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_kif_realty1.webp' %}" style="width:70px;height:70px;" alt="KIF Realty"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_kismet1.webp' %}" style="width:150px;height:150px;" alt="Kismet Homes"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_rich_brokers1.webp' %}" style="width:70px;height:70px;" alt="Rich Brokers"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_whiterock1.webp' %}" style="width:110px;height:110px;" alt="WhiteRock Properties"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_quantis1.webp' %}" style="width:120px;height:120px;" alt="Quantis"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_parva1.webp' %}" style="width:120px;height:120px;" alt="Parva Realty"></div>
-        <div class="cls-cell hover-logo"><img class="logo-default" src="{% static 'img/client_ktop.png' %}"alt="KTOP">
-        <img class="logo-hover" src="{% static 'img/client_ktop.jpeg' %}"alt="KTOP"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_kaysan.png' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell hover-logo"> <img class="logo-default" src="{% static 'img/client_orangespace.png' %}"alt="Orange Space">
-        <img class="logo-hover" src="{% static 'img/client_orangespace.jpeg' %}"alt="Orange Space"></div>
-        <div class="cls-cell"><img src="{% static 'img/client_spacesmith.webp' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_viona.webp' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_zamindaar.png' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_lovino.webp' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_discovery.webp' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_bkb.png' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_seeknsettle.svg' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/client_goldvault.png' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/acot.svg' %}" style="width:120px;height:120px;" alt=""></div>
-        <div class="cls-cell"><img src="{% static 'img/sansav.png' %}" style="width:120px;height:120px;" alt=""></div>
-        
-        <!-- To ad
-         d more: copy any cls-cell line and increment the number -->
-    </div>
-
-</div>
-
-<!-- --------------------------------------------END CLIENTS SECTION-------------------------------------------->
-
-
-
-<div class="container-fluid mt-3 mb-3" style="background-color: #F4F4F4;">
-<div class="row gx-4 gy-4">
-    <div class="col-md-6 insights-text">
-        <h5 class="service-insights mb-3">WHY DELEMON</h5>
-
-        <h2 class="service-insights-head mb-3">
-            One Team for Every Part of Your Real Estate Lead
-        </h2>
-
-        <p class="mb-4">
-            Most real estate agencies in Dubai work with one company for ads,
-            another for the website, and a third for the CRM. Leads slip through
-            the gaps between them. Delemon Technology runs the whole funnel
-            under one roof. We build the property website and landing pages,
-            run the Meta Ads and Google Ads campaigns, handle SEO for your
-            projects and areas, and connect every enquiry to your CRM so your
-            agents can respond within minutes. Because our marketers and
-            developers sit in the same office, a campaign change or a new
-            off-plan launch page goes live in days, not weeks. We work only with
-            what we can measure: cost per lead, lead quality, and meetings booked
-            for your sales team.
-        </p>
-
-        <button class="speak-to-us" onclick="window.location.href='{% url 'contact' %}'">
-            Contact Us
-        </button>
-    </div>
-
-    <div class="col-md-6 pt-4">
-        <div class="insights-listing-cards">
-            <div class="insights-cards">
-                <i class="fa-solid fa-chart-line"></i>
-                <span>REVENUE</span>
-                <p class="mt-2">Generated over AED 100M in sales for our clients</p>
-            </div>
-
-            <div class="insights-cards">
-                <i class="fa-solid fa-comments"></i>
-                <span>REVIEWS</span>
-                <p class="mt-2">450+ reviews on Google with a 4.8/5 rating</p>
-            </div>
-
-            <div class="insights-cards">
-                <i class="fa-solid fa-award"></i>
-                <span>AWARDS</span>
-                <p class="mt-2">5+ awards and counting</p>
-            </div>
-
-            <div class="insights-cards">
-                <i class="fa-solid fa-users"></i>
-                <span>CLIENTS</span>
-                <p class="mt-2">100+ Happy clients</p>
-            </div>
+      <div class="dt-steps" data-dt-steps data-reveal>
+        <div class="dt-steps__nav" role="tablist" aria-label="How the lead engine works">
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-1" aria-controls="st-panel-1" aria-selected="true"><span class="dt-steps__idx">1</span><span class="dt-steps__txt">Property website &amp; landing pages</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-2" aria-controls="st-panel-2" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">2</span><span class="dt-steps__txt">Meta Ads &amp; Google Ads</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-3" aria-controls="st-panel-3" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">3</span><span class="dt-steps__txt">SEO for projects &amp; areas</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-4" aria-controls="st-panel-4" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">4</span><span class="dt-steps__txt">CRM &amp; WhatsApp integration</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-5" aria-controls="st-panel-5" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">5</span><span class="dt-steps__txt">Meetings for your sales team</span><span class="dt-steps__bar"></span></button>
         </div>
-    </div>
-</div>
-</div>
 
-
-
-<div class="faq-section">
-    <div class="faq-section-header">
-        <h3>FAQ</h3>
-    </div>
-    <div class="faq-cards">
-            <div class="faq-card">
-    <h2>1</h2>
-    <p class="faq-question">I need to boost my online presence. How can your digital marketing services help?</p>
-    <i class="fa-solid fa-arrow-right-long"></i>
-    <div class="card-overlay">
-        <h2>1</h2>
-    <p>Our strategic digital marketing approach enhances visibility, engages your target audience, and boosts conversions. Check our case studies for proven success.</p>
+        <div class="dt-steps__panels">
+          <div class="dt-steps__panel is-active" role="tabpanel" id="st-panel-1" aria-labelledby="st-tab-1">
+            <div>
+              <p class="dt-steps__kicker">Step 01 · Build</p>
+              <h3>Property websites and launch pages built to convert</h3>
+              <p>We build fast property websites and off-plan launch pages designed to turn visitors into enquiries, with tracking wired in from day one.</p>
+              <ul class="dt-checks"><li>A launch page for every new project</li><li>Mobile-first, fast-loading layouts</li><li>Pixel, GA4 &amp; conversion tracking set up</li></ul>
+              <a class="dt-link-arrow" href="{% url 'web' %}">Web development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-         </div>
-         <div class="faq-card">
-            <h2>2</h2>
-            <p class="faq-question">Can you revamp my e-commerce platform for better user experience and increased sales?</p>
-            <i class="fa-solid fa-arrow-right-long"></i>
-            <div class="card-overlay left">
-                <h2>2</h2>
-            <p>Absolutely! Our tailored e-commerce solutions improve user experience and drive higher conversions. Explore our e-commerce portfolio for results.</p>
-                    </div>
-                 </div>
-                 <div class="faq-card">
-                    <h2>3</h2>
-                    <p class="faq-question">Our website is outdated and not mobile-friendly. How can your web development services help?</p>
-                    <i class="fa-solid fa-arrow-right-long"></i>
-                    <div class="card-overlay right">
-                        <h2>3</h2>
-                    <p>We specialize in modern web development, creating visually appealing, responsive websites. View our projects for examples of successful transformations.</p>
-                            </div>
-                         </div>
-                         <div class="faq-card">
-                            <h2>4</h2>
-                            <p class="faq-question">Interested in targeted advertising campaigns. How can your strategies help create and manage effective online ads?</p>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                            <div class="card-overlay top">
-                                <h2>4</h2>
-                            <p>Our team excels in crafting and managing targeted ad campaigns, maximizing ROI. Check our success stories for proven results.</p>
-                                    </div>
-                                 </div>
-                                 <div class="faq-card">
-                                    <h2>5</h2>
-                                    <p class="faq-question">We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?</p>
-                                    <i class="fa-solid fa-arrow-right-long"></i>
-                                    <div class="card-overlay left">
-                                        <h2>5</h2>
-                                    <p>Absolutely! From website design to comprehensive digital marketing, we support startups with end-to-end solutions. Explore our startup success stories for insights.</p>
-                                            </div>
-                                         </div>
-    </div>
-    </div>
-<div class="container-fluid mt-5 mb-3">
-    <div class="row gx-4 gy-4">
-        <div class="col-md-6 industries-text">
-<h5 class="expertise mb-3">EXPERTISE</h5>
-<h2 class="industries-head mb-3">INDUSTRIES WE SERVE</h2>
-<p class="mb-4">We serve a gigantic range of industries, from Dubai’s best bars and restaurants to respected educational institutions, and healthcare providers to major electrical brands. The thing with SEO is this: it doesn’t discriminate, and instead can be adapted for every conceivable industry. But while our SEO techniques can be used for any niche, we like to go the extra mile, spending time to truly understand your business and its values. It’s this personalised service that marks us out from the competition.</p>
-<button class="speak-to-us-btn" onclick="window.location.href='{% url 'contact' %}'">Contact Us</button>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__bar"><i></i><i></i><i></i><span class="dt-mock__url">yourproject.ae/launch</span></div>
+                <div class="dt-mock__hero"><b>Waterfront residences,<br>handover 2027</b><small>1–3 bed apartments · flexible payment plan</small><span class="dt-mock__btn">Register interest</span></div>
+                <div class="dt-mock__lines"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-2" aria-labelledby="st-tab-2">
+            <div>
+              <p class="dt-steps__kicker">Step 02 · Attract</p>
+              <h3>Campaigns built for qualified leads, not cheap clicks</h3>
+              <p>We run Meta Ads and Google Ads around your projects and buyer profiles, for local residents and overseas investors alike.</p>
+              <ul class="dt-checks"><li>Meta lead forms &amp; instant experiences</li><li>Google Search for high-intent buyers</li><li>Audience targeting for UAE &amp; overseas investors</li></ul>
+              <a class="dt-link-arrow" href="{% url 'real_estate_lead_agency' %}">Real estate lead generation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__ad"><span class="dt-mock__ad-media"></span><span><strong>Own a sea-view apartment</strong><small>Sponsored · Instant form</small><span class="dt-mock__tag">Get brochure</span></span></div>
+                <div class="dt-mock__ad"><span class="dt-mock__ad-media" style="background:linear-gradient(135deg,#20314a,#4d7bb5)"></span><span><strong>Off-plan apartments in Dubai</strong><small>Ad · Starting prices &amp; payment plans</small><span class="dt-mock__tag">Call now</span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-3" aria-labelledby="st-tab-3">
+            <div>
+              <p class="dt-steps__kicker">Step 03 · Rank</p>
+              <h3>Be found for the projects and areas buyers search</h3>
+              <p>We handle SEO for your projects, communities and developers, so you keep earning enquiries long after a campaign ends.</p>
+              <ul class="dt-checks"><li>Area &amp; project landing pages</li><li>Technical SEO and site speed</li><li>Local SEO &amp; Google Business Profile</li></ul>
+              <a class="dt-link-arrow" href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <ul class="dt-mock__serp">
+                  <li class="is-you"><span class="dt-mock__rank">1</span><span><b>Your agency · Off-plan in Dubai Hills</b><small>yourproject.ae</small></span></li>
+                  <li><span class="dt-mock__rank">2</span><span><b>Property portal listing</b><small>portal.com</small></span></li>
+                  <li><span class="dt-mock__rank">3</span><span><b>Competitor brokerage</b><small>competitor.ae</small></span></li>
+                  <li><span class="dt-mock__rank">4</span><span><b>Developer page</b><small>developer.com</small></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-4" aria-labelledby="st-tab-4">
+            <div>
+              <p class="dt-steps__kicker">Step 04 · Connect</p>
+              <h3>Every enquiry lands in your CRM, instantly</h3>
+              <p>We connect every form, call and chat to your CRM and alert your agents on WhatsApp, so they can respond within minutes while the buyer is still interested.</p>
+              <ul class="dt-checks"><li>CRM integration &amp; lead routing</li><li>Instant WhatsApp alerts for agents</li><li>Source tracking for every lead</li></ul>
+              <a class="dt-link-arrow" href="{% url 'contact' %}">Talk to our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__head"><b>New leads</b><span class="dt-mock__pill dt-mock__pill--gold">Live</span></div>
+                <div style="margin-top:10px">
+                  <div class="dt-mock__lead"><span class="dt-mock__avatar">SA</span><span><b>2-bed enquiry</b><small>Meta lead form · assigned to agent</small></span><span class="dt-mock__pill">WhatsApp sent</span></div>
+                  <div class="dt-mock__lead"><span class="dt-mock__avatar">RK</span><span><b>Villa viewing request</b><small>Google Search · assigned to agent</small></span><span class="dt-mock__pill">WhatsApp sent</span></div>
+                  <div class="dt-mock__lead"><span class="dt-mock__avatar">MJ</span><span><b>Payment plan question</b><small>SEO landing page · new</small></span><span class="dt-mock__pill dt-mock__pill--gold">Routing</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-5" aria-labelledby="st-tab-5">
+            <div>
+              <p class="dt-steps__kicker">Step 05 · Measure</p>
+              <h3>We report on what you care about</h3>
+              <p>Cost per lead, lead quality and meetings booked for your sales team. Budget moves to whatever brings real buyers.</p>
+              <ul class="dt-checks"><li>Regular performance reporting</li><li>Creative &amp; audience testing</li><li>Budget shifted to what converts</li></ul>
+              <a class="dt-link-arrow" href="{% url 'marketing' %}">Dubai real estate marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__head"><b>Sales meetings this week</b><span class="dt-mock__pill">Booked</span></div>
+                <div class="dt-mock__days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+                <div class="dt-mock__cal">
+                  <span class="is-booked"></span><span></span><span class="is-booked"></span><span></span><span class="is-booked"></span>
+                  <span></span><span class="is-booked"></span><span class="is-booked"></span><span></span><span></span>
+                  <span class="is-booked"></span><span></span><span></span><span class="is-booked"></span><span class="is-booked"></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="col-md-6">
-<div class="services-listing-cards">
-    <div class="industries-cards" onclick="window.location.href='{% url 'ecommerce' %}'">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span>E COMMERCE</span>
+      </div>
+
+      <div class="dt-kpis" data-dt-spotlight-cards>
+        <div class="dt-kpi" data-reveal><i class="fa-solid fa-coins" aria-hidden="true"></i><div><strong>Cost per lead</strong><span>What every enquiry costs you, by channel and campaign.</span></div></div>
+        <div class="dt-kpi" data-reveal style="--d:100ms"><i class="fa-solid fa-user-check" aria-hidden="true"></i><div><strong>Lead quality</strong><span>Real buyers and investors, not form fillers.</span></div></div>
+        <div class="dt-kpi" data-reveal style="--d:200ms"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><div><strong>Meetings booked</strong><span>The number your sales team actually feels.</span></div></div>
+      </div>
     </div>
-    <div class="industries-cards">
-        <i class="fa-solid fa-graduation-cap"></i>
-        <span>EDUCATION</span>
-    </div>
-    <div class="industries-cards" onclick="window.location.href='{% url 'digital' %}'">
-        <i class="fa-solid fa-bullhorn"></i>
-        <span>MARKETING</span>
-    </div>
-    <div class="industries-cards" onclick="window.location.href='{% url 'mobile' %}'">
-        <i class="fa-brands fa-app-store-ios"></i>
-        <span>MOBILE APP</span>
-    </div>
-    <div class="industries-cards">
-        <i class="fa-solid fa-hotel"></i>
-        <span>HOSPITALITY & HOTELS</span>
-    </div>
-    <div class="industries-cards">
-        <i class="fa-solid fa-plane-departure"></i>
-        <span>TRAVEL</span>
-    </div>
-    <div class="industries-cards">
-        <i class="fa-solid fa-heart-pulse"></i>
-        <span>HEALTH CARE</span>
-    </div>
-    <div class="industries-cards">
-        <i class="fa-solid fa-house"></i>
-        <span>REAL-ESTATE</span>
-    </div>
-    <div class="industries-cards">
-        <i class="fa-solid fa-hand-holding-dollar"></i>
-        <span>FINANCE</span>
-    </div>
-</div>
+  </section>
+
+  <!-- ============================== LEAD CALCULATOR ============================== -->
+  <section class="dt-section" id="calculator">
+    <div class="dt-container dt-calc">
+      <div class="dt-calc__intro" data-reveal="fade">
+        <p class="dt-eyebrow">Plan your budget</p>
+        <h2 class="dt-h2" data-dt-split>What could your ad budget <em class="dt-accent">bring in?</em></h2>
+        <p class="dt-lead">Move the sliders to estimate leads, meetings and commission from a monthly campaign. The default AED 40 cost per lead is close to the blended AED 38 across nine recent Meta lead campaigns we manage.</p>
+        <p class="dt-calc__disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Estimates for planning only, not a guarantee. Results depend on your market, offer, creative and how quickly your team follows up.</p>
+      </div>
+
+      <div class="dt-calc__card" data-dt-calc data-dt-progress="in" data-reveal style="--d:120ms">
+        <div class="dt-calc__inputs">
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-budget">Monthly ad budget</label><output for="calc-budget" data-calc-out="budget">AED 15,000</output></div>
+            <input id="calc-budget" type="range" min="3000" max="150000" step="1000" value="15000" data-calc="budget">
+            <div class="dt-range__scale" aria-hidden="true"><span>AED 3K</span><span>AED 150K</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-cpl">Cost per lead</label><output for="calc-cpl" data-calc-out="cpl">AED 40</output></div>
+            <input id="calc-cpl" type="range" min="10" max="250" step="1" value="40" data-calc="cpl">
+            <div class="dt-range__scale" aria-hidden="true"><span>AED 10</span><span>AED 250</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-meet">Leads that become meetings</label><output for="calc-meet" data-calc-out="meet">8%</output></div>
+            <input id="calc-meet" type="range" min="1" max="30" step="1" value="8" data-calc="meet">
+            <div class="dt-range__scale" aria-hidden="true"><span>1%</span><span>30%</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-close">Meetings that close</label><output for="calc-close" data-calc-out="close">10%</output></div>
+            <input id="calc-close" type="range" min="1" max="40" step="1" value="10" data-calc="close">
+            <div class="dt-range__scale" aria-hidden="true"><span>1%</span><span>40%</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-comm">Average commission per deal</label><output for="calc-comm" data-calc-out="comm">AED 50,000</output></div>
+            <input id="calc-comm" type="range" min="5000" max="300000" step="5000" value="50000" data-calc="comm">
+            <div class="dt-range__scale" aria-hidden="true"><span>AED 5K</span><span>AED 300K</span></div>
+          </div>
         </div>
-    </div>
-</div>
-
-<style>.gold-divider{
-    width: 280px;
-    height: 2px;
-    margin: 80px auto;
-    margin-bottom: 20px;
-    background: linear-gradient(
-        to right,
-        transparent,
-        #b8860b,
-        #f5d36a,
-        #b8860b,
-        transparent
-    );
-    border-radius: 50px;
-}</style>
-
-<div class="success-details pt-4 pb-4">
-    <div class="container mt-4 mb-4">
-        <h3 class="mb-3">PROCESS OF WORK</h3>
-        <h2 class="mb-5">INTRODUCING OUR 3 KEY PILLARS OF SUCCESS</h2>
-        <div class="row gx-3 gy-3">
-            <div class="col-md-4">
-                <div class="key-card">
-                    <img src="{% static 'img/webfooter-1.jpg' %}" alt="">
-                </div>
-            </div>
-            <div class="col-md-4">
-                 <div class="key-card">
-                    <img src="{% static 'img/webfooter-2.jpg' %}" alt="">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="key-card">
-                    <img src="{% static 'img/webfooter-3.jpg' %}" alt="">
-                </div>
-                
-            </div>
+        <div class="dt-calc__out" data-dt-spotlight>
+          <div class="dt-calc__hero"><span>Estimated leads per month</span><strong><span data-calc-res="leads">375</span><small>leads</small></strong></div>
+          <div class="dt-calc__list">
+            <div><span>Sales meetings</span><strong data-calc-res="meetings">30</strong></div>
+            <div><span>Closed deals</span><strong data-calc-res="deals">3.0</strong></div>
+            <div class="is-gold"><span>Estimated commission</span><strong data-calc-res="revenue">AED 150,000</strong></div>
+            <div><span>Return on ad spend</span><strong data-calc-res="roas">10.0×</strong></div>
+          </div>
+          <button type="button" class="dt-btn dt-btn--gold dt-btn--block" data-dt-quote="Real estate lead generation" data-dt-calc-cta>Get a real forecast <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
+      </div>
     </div>
-    <div class="gold-divider"></div>
-</div>
+  </section>
 
-
-
-
-<!-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>testimonial<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->
-
- <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
- 
-        body {
-            font-family:Verdana, Geneva, Tahoma, sans-serif;
-        }
- 
-        .review-section {
-            width: 100%;
-            background-color: #000;
-            padding: 60px 20px;
-            position: relative;
-            overflow: hidden;
-        }
- 
-        .review-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
- 
-        .review-header h2 {
-            font-size: 36px;
-            color: white;
-            font-weight: 700;
-            margin: 0 0 10px;
-        }
- 
-        .review-header h2 span {
-            color: #FAB206;
-            font-style: italic;
-        }
- 
-        .review-header p {
-            color: #aaa;
-            font-size: 14px;
-        }
- 
-        .review-wrapper {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-        }
- 
-        .review-track {
-            display: flex;
-            gap: 20px;
-            width: max-content;
-            will-change: transform;
-        }
- 
-        .review-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background-color: #1a1a1a;
-            border: 1px solid #FAB206;
-            color: #FAB206;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            transition: all 0.3s ease;
-        }
- 
-        .review-nav-btn:hover {
-            background-color: #FAB206;
-            color: #000;
-        }
- 
-        .review-nav-prev {
-            left: 0;
-        }
- 
-        .review-nav-next {
-            right: 0;
-        }
- 
-        @media (max-width: 480px) {
-            .review-nav-btn {
-                width: 34px;
-                height: 34px;
-                font-size: 14px;
-            }
-        }
- 
-            .review-card {
-                background-color: #1a1a1a;
-                border-radius: 12px;
-                padding: 25px;
-                min-height: 320px;
-                border: 1px solid #333;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                transition: all 0.3s ease;
-                cursor: pointer;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-                position: relative;
-                overflow: hidden;
-                flex: 0 0 300px;
-                width: 300px;
-            }
- 
-        .review-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, #FAB206, transparent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-            z-index: 2;
-        }
- 
-        .review-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(250, 178, 6, 0.15);
-            border-color: #FAB206;
-        }
- 
-        .review-card:hover::before {
-            transform: scaleX(1);
-        }
- 
-        .review-card > * {
-            position: relative;
-            z-index: 2;
-        }
-    
-            .review-quote {
-                font-size: 32px;
-                color: #FAB206;
-                margin-bottom: 15px;
-                opacity: 0.6;
-                line-height: 1;
-            }
-    
-            .review-text {
-                    font-size: 14px;
-                    line-height: 1.6;
-                    color: #e0e0e0;
-                    margin-bottom: 20px;
-
-                    display: -webkit-box;
-                    -webkit-line-clamp: 4;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-
-                    /* Same height for all cards */
-                    min-height: calc(1.6em * 4); /* 4 lines */
-                }
-        .review-text.show-badge::after {
-            content: '...';
-            color: #FAB206;
-            font-weight: bold;
-        }
- 
-      .review-rating {
-    display: flex;
-    gap: 5px;
-    margin-bottom: 15px;
-    align-items: center;      /* ← Added */
-    line-height: 1;           /* ← Added */
-    height: fit-content;      /* ← Added */
-}
-
-.review-rating i {
-    color: #FAB206;
-    font-size: 14px;
-    line-height: 1;                    /* ← Added */
-    display: inline-flex;              /* ← Changed from default */
-    align-items: center;               /* ← Added */
-    justify-content: center;           /* ← Added */
-    width: 14px;                       /* ← Added fixed width */
-    height: 14px;                      /* ← Added fixed height */
-}
- 
-        .review-client {
-            border-top: 1px solid #444;
-            padding-top: 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
- 
-        .client-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            border: 2px solid #FAB206;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
- 
-        .client-details h4 {
-            font-size: 13px;
-            color: #FAB206;
-            font-weight: 700;
-            margin: 0 0 3px 0;
-        }
- 
-        .client-details p {
-            font-size: 11px;
-            color: #888;
-            margin: 0;
-        }
- 
-        /* Modal Styles */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.8);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
- 
-        .modal-overlay.active {
-            display: flex;
-            opacity: 1;
-        }
- 
-        .modal-content {
-            background-color: #1a1a1a;
-            border: 1px solid #FAB206;
-            border-radius: 12px;
-            padding: 40px;
-            max-width: 600px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 20px 60px rgba(250, 178, 6, 0.2);
-            animation: slideUp 0.3s ease;
-        }
- 
-        @keyframes slideUp {
-            from {
-                transform: translateY(50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
- 
-        .modal-close {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            width: 40px;
-            height: 40px;
-            background-color: transparent;
-            border: 1px solid #FAB206;
-            border-radius: 50%;
-            color: #FAB206;
-            font-size: 24px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
- 
-        .modal-close:hover {
-            background-color: #FAB206;
-            color: #000;
-        }
- 
-        .modal-quote {
-            font-size: 48px;
-            color: #FAB206;
-            margin-bottom: 20px;
-            opacity: 0.6;
-            line-height: 1;
-        }
- 
-        .modal-text {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #e0e0e0;
-            margin-bottom: 30px;
-        }
- 
-        .modal-rating {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 25px;
-        }
- 
-        .modal-rating i {
-            color: #FAB206;
-            font-size: 18px;
-        }
- 
-        .modal-client {
-            border-top: 1px solid #444;
-            padding-top: 25px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
- 
-        .modal-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 2px solid #FAB206;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
- 
-        .modal-client-details h4 {
-            font-size: 15px;
-            color: #FAB206;
-            font-weight: 700;
-            margin: 0 0 5px 0;
-        }
- 
-        .modal-client-details p {
-            font-size: 12px;
-            color: #888;
-            margin: 0;
-        }
- 
-        /* Scrollbar styling */
-        .modal-content::-webkit-scrollbar {
-            width: 8px;
-        }
- 
-        .modal-content::-webkit-scrollbar-track {
-            background: #0a0a0a;
-            border-radius: 10px;
-        }
- 
-        .modal-content::-webkit-scrollbar-thumb {
-            background: #FAB206;
-            border-radius: 10px;
-        }
- 
-        .modal-content::-webkit-scrollbar-thumb:hover {
-            background: #ffc639;
-        }
- 
-        /* Mobile Responsive */
-        @media (max-width: 1024px) {
-            .review-track {
-                gap: 16px;
-            }
- 
-            .review-card {
-                padding: 20px;
-                min-height: 300px;
-                flex-basis: 280px;
-                width: 280px;
-            }
- 
-            .review-text {
-                font-size: 13px;
-                -webkit-line-clamp: 3;
-            }
-        }
- 
-        @media (max-width: 768px) {
-            .review-section {
-                padding: 40px 15px;
-            }
- 
-            .review-header h2 {
-                font-size: 28px;
-            }
- 
-            .review-track {
-                gap: 12px;
-            }
- 
-            .review-card {
-                padding: 18px;
-                min-height: 280px;
-                flex-basis: 250px;
-                width: 250px;
-            }
- 
-            .review-text {
-                font-size: 12px;
-                line-height: 1.5;
-                -webkit-line-clamp: 3;
-            }
- 
-            .modal-content {
-                padding: 30px;
-            }
-        }
- 
-        @media (max-width: 480px) {
-            .review-section {
-                padding: 30px 10px;
-            }
- 
-            .review-header h2 {
-                font-size: 22px;
-            }
- 
-            .review-header p {
-                font-size: 12px;
-            }
- 
-            .review-track {
-                gap: 10px;
-            }
- 
-            .review-card {
-                padding: 15px;
-                min-height: 260px;
-                flex-basis: 200px;
-                width: 200px;
-            }
- 
-            .review-quote {
-                font-size: 24px;
-            }
-
-            .review-text {
-                font-size: 11px;
-                -webkit-line-clamp: 2;
-            }
- 
-            .client-details h4 {
-                font-size: 12px;
-            }
- 
-            .client-details p {
-                font-size: 10px;
-            }
- 
-            .modal-content {
-                padding: 25px;
-                width: 95%;
-                max-height: 90vh;
-            }
- 
-            .modal-quote {
-                font-size: 36px;
-            }
- 
-            .modal-text {
-                font-size: 14px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="review-section">
-        <div class="review-header">
-            <h2>WHAT <span>OUR</span> CLIENT SAY</h2>
-            <p>Real testimonials from satisfied clients</p>
-        </div>
- 
-        <div class="review-wrapper">
-            <button class="review-nav-btn review-nav-prev" id="reviewPrev" aria-label="Previous">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button class="review-nav-btn review-nav-next" id="reviewNext" aria-label="Next">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            <div class="review-track" id="reviewTrack">
-
-                 <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"Their team is responsive, knowledgeable, and always ready to provide support whenever needed. It has been a pleasure working with them, and I highly recommend Delemon Technology to any business looking for a reliable digital marketing partner.","name":"Malak","title":"Manager, Leaders Fort Real Estate","avatar":"https://via.placeholder.com/60?text=M"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">Their team is responsive, knowledgeable, and always ready to provide support whenever needed. It has been a pleasure working with them, and I highly recommend Delemon Technology to any business looking for a reliable digital marketing partner.</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/malak.jpeg' %}" alt="Malak" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Malak</h4>
-                            <p>Manager <br> Leaders Fort Real Estate</p>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"It has been a pleasure working with Delemon Technology, and I highly recommend them to anyone looking for a reliable and experienced technology and digital solutions partner. I look forward to continuing our successful collaboration.","name":"Ali Asgar","title":"Sales Executive Director Properties","avatar":"https://via.placeholder.com/60?text=AA"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text">It has been a pleasure working with Delemon Technology, and I highly recommend them to anyone looking for a reliable and experienced technology and digital solutions partner. I look forward to continuing our successful collaboration.</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/ali.jpeg' %}" alt="Ali Asgar" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Ali Asgar</h4>
-                            <p>Sales Executive Director<br> Properties</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"We have been working with Delemon Technology for more than 1 year, and our experience has been excellent. They are very active, professional, responsive, and always provide high-quality service. Their team is reliable and understands our needs very well. Highly recommended!","name":"Nasser Dehghan","title":"CEO, ALKHAIL Real Estate","avatar":"https://via.placeholder.com/60?text=ND"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">We have been working with Delemon Technology <br> for more than 1 year, and our experience has been excellent. They are very active, professional, responsive, and always provide high-quality service. Their team is reliable and understands our needs very well. Highly recommended!</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/nasser.jpeg' %}" alt="Nasser Dehghan" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Nasser Dehghan</h4>
-                            <p>CEO <br> AlkhAail Real Estate,</p>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"We have been working with Delemon Technology for 1 month for lead generation and digital marketing in the Dubai real estate (off-plan) market. The team has been professional, responsive, and supportive throughout the process. They clearly explained their strategy and handled campaign setup, SEO, and advertising plans in a well-structured and organized manner. Communication via WhatsApp and email has been smooth and efficient. Overall, the experience has been very positive with initial leads and improved visibility.","name":"Tanweer Nadir Khan","title":"CEO, Discovery Homes Real Estate","avatar":"https://via.placeholder.com/60?text=TN"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">We have been working with Delemon Technology for 1 month for lead generation and digital marketing in the Dubai real estate (off-plan) market. The team has been professional, responsive, and supportive throughout the process...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/tanweer.jpeg' %}" alt="Tanweer Nadir Khan" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Tanweer Nadir Khan</h4>
-                            <p>CEO <br> Discovery Homes Real Estate</p>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card  -->
-            
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"Great team with quick response and excellent service. Highly recommended!","name":"Anjana Sugunan","title":"Sales Manager, Luxe Haven Realty LLC","avatar":"https://via.placeholder.com/60?text=AS"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text">Great team with quick response and excellent service. Highly recommended!</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/anjna.jpeg' %}" alt="Anjana Sugunan" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Anjana Sugunan</h4>
-                            <p>Sales Manager <br>  Luxe Haven Realty LLC</p>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card -->
-                <div class="review-card" data-review='{"quote":"Excellent digital marketing company with strong expertise in lead generation. Their team helped improve our online reach and brought quality leads consistently. Professional, responsive, and highly recommended for businesses looking to grow.","name":"Siddhant Jain","title":"Range International","avatar":"https://via.placeholder.com/60?text=SJ"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">Excellent digital marketing company with strong expertise in lead generation. Their team helped improve our online reach and brought quality leads consistently...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/sidharth.jpeg' %}" alt="Siddhant Jain" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Siddhant Jain</h4>
-                            <p>Range International</p>
-                        </div>
-                    </div>
-                </div>
-                
- 
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"Great support, fast response, and one of the best leads in the market, at our first campaign with them we managed to have 4 meetings with different clients!","name":"Anwar Hamada","title":"CEO","avatar":"https://via.placeholder.com/60?text=AH"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text">Great support, fast response, and one of the best leads in the market, at our first campaign with them we managed to have 4 meetings with different clients!!</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/anwar.jpeg' %}" alt="Anwar Hamada" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Anwar Hamada</h4>
-                            <p>CEO</p>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"We have been working with Delemon Technology for the past two years, and our experience has been outstanding. Their team has consistently delivered high-quality digital marketing services, including SEO, lead generation, social media marketing, and creative content that has helped strengthen our online presence. What sets Delemon Technology apart is their professionalism, transparency, and commitment to achieving results. They understand the real estate market very well and always provide effective strategies that generate quality leads and measurable growth.","name":"Global Marketing Solutions","title":"Global Marketing Solutions","avatar":"https://via.placeholder.com/60?text=GMS"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">We have been working with Delemon Technology for the past two years, and our experience has been outstanding. Their team has consistently delivered high-quality digital marketing services...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/malak.jpeg' %}" alt="Global Marketing Solutions" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Malak</h4>
-                            <p>Manager <br> Leaders Fort Real Estatep>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"They are reliable, proactive, and always ready to support our business whenever required. I highly recommend Delemon Technology to any company looking for a dependable IT, website, SEO, and digital marketing partner. Excellent service and fully deserving of 5 stars.","name":"Paresh Kumar","title":"CEO, MONARCH CAPITAL REAL ESTATE LLC","avatar":"https://via.placeholder.com/60?text=PK"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">They are reliable, proactive, and always ready to support our business whenever required. I highly recommend Delemon Technology to any company looking for a dependable IT, website, SEO, and digital marketing partner...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/pareeshkumar.jpeg' %}" alt="Paresh Kumar" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Paresh Kumar</h4>
-                            <p>CEO <br> Monarch Capital Real Estat LLC</p>
-                        </div>
-                    </div>
-                </div>
- 
-                <!-- Card  -->
-                <div class="review-card" data-review='{"quote":"I would like to express my sincere appreciation to Delemon Technology for their outstanding work and professionalism. Although I\'ve only been working with them for one month, I am extremely satisfied with the quality of their service, communication, and dedication. Their team is highly skilled, responsive, and always willing to go the extra mile to ensure everything is completed to a high standard. A special thanks to Mr. Farshad, whose leadership, experience, and commitment have made a significant difference. He and his team are knowledgeable, professional, and genuinely focused on delivering the best possible results.","name":"Premium Brands Co","title":"Premium Brands Co","avatar":"https://via.placeholder.com/60?text=PBC"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">I would like to express my sincere appreciation to Delemon Technology for their outstanding work and professionalism...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/ali.jpeg' %}" alt="Premium Brands Co" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Ali Asgar</h4>
-                            <p>Sales Executive Director <br>Kaysan Properties</p>
-                        </div>
-                    </div>
-                </div>
- 
- 
-                <!-- Card -->
-                <div class="review-card" data-review='{"quote":"Working with Delemon Technology has been an excellent experience. Their team demonstrated professionalism, creativity, and a strong commitment to delivering high-quality results. They understood our requirements perfectly, maintained clear communication throughout the project, and delivered everything on schedule. Their dedication to customer satisfaction is truly commendable. I would confidently recommend Delemon Technology to anyone seeking reliable digital services.","name":"Bassam","title":"Managing Director Domaine Properties","avatar":"https://via.placeholder.com/60?text=B"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">Working with Delemon Technology has been an excellent experience. Their team demonstrated professionalism, creativity, and a strong commitment to delivering high-quality results...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/bassam.jpeg' %}" alt="Bassam" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Bassam</h4>
-                            <p>Managing Director <br>Domaine Properties</p>
-                        </div>
-                    </div>
-                </div>
-
-                 <div class="review-card" data-review='{"quote":"I had a great experience working with Delemon Technology. Their marketing strategies generated high-quality leads and helped grow both my real estate business in Dubai and my holiday homes business in India. The team is professional, responsive, and result-oriented. I highly recommend Delemon Technology to anyone looking to expand their business through effective digital marketing.","name":"Manoj Thangaraj","title":"Managing Director, Noor Ishraq Real Estate","avatar":"https://via.placeholder.com/60?text=MT"}'>
-                    <div>
-                        <div class="review-quote">"</div>
-                        <p class="review-text show-badge">I had a great experience working with Delemon Technology. Their marketing strategies generated high-quality leads and helped grow both my real estate business in Dubai and my holiday homes business in India...</p>
-                    </div>
-                    <div class="review-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div class="review-client">
-                        <img src="{% static 'img/manoj.jpeg' %}" alt="Manoj Thangaraj" class="client-avatar">
-                        <div class="client-details">
-                            <h4>Manoj Thangaraj</h4>
-                            <p>Managing Director, <br>Noor Ishraq Real Estate</p>
-                        </div>
-                    </div>
-                </div>
- 
-            </div>
-        </div>
+  <!-- ============================== INDUSTRIES ============================== -->
+  <section class="dt-section dt-section--paper2">
+    <div class="dt-container dt-industries">
+      <div class="dt-industries__copy" data-reveal="fade">
+        <p class="dt-eyebrow">Expertise</p>
+        <h2 class="dt-h2" data-dt-split>Industries <em class="dt-accent">we serve</em></h2>
+        <p class="dt-lead">From Dubai's best restaurants to respected schools, healthcare providers and major brands, our methods adapt to every industry. We take the time to understand your business and its values, and that personal approach is what sets us apart.</p>
+        <button type="button" class="dt-btn dt-btn--dark" data-dt-quote data-dt-magnetic>Discuss your industry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <ul class="dt-ind-grid" data-dt-spotlight-cards data-dt-progress>
+        <li class="dt-ind" data-reveal><i class="fa-solid fa-building" aria-hidden="true"></i><span>Real estate</span></li>
+        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>E-commerce</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Healthcare</span></li>
+        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-hotel" aria-hidden="true"></i><span>Hospitality &amp; hotels</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Education</span></li>
+        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>Finance</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i><span>Travel</span></li>
+        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Mobile apps</span></li>
+        <li class="dt-ind" data-reveal style="--d:240ms"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Marketing</span></li>
+      </ul>
     </div>
- 
-    <!-- Modal for full review -->
-    <div class="modal-overlay" id="reviewModal">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose" aria-label="Close">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-quote">"</div>
-            <p class="modal-text" id="modalText"></p>
-            <div class="modal-rating" id="modalRating">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-            </div>
-            <div class="modal-client">
-                <img id="modalAvatar" src="" alt="Client" class="modal-avatar">
-                <div class="modal-client-details">
-                    <h4 id="modalName"></h4>
-                    <p id="modalTitle"></p>
-                </div>
-            </div>
-        </div>
+  </section>
+
+  <!-- ============================== PROCESS ============================== -->
+  <section class="dt-section">
+    <div class="dt-container dt-process">
+      <div class="dt-process__sticky" data-reveal="fade">
+        <p class="dt-eyebrow">Process of work</p>
+        <h2 class="dt-h2" data-dt-split>Our 3 key pillars of <em class="dt-accent">success</em></h2>
+        <p class="dt-lead">A simple, transparent way of working, so you always know what is happening, why, and what it is delivering.</p>
+      </div>
+      <div class="dt-process__list" data-dt-process data-dt-spotlight-cards>
+        <span class="dt-process__line" aria-hidden="true"><span></span></span>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">01 — Discover &amp; plan</p>
+          <h3>Understand the business before touching the budget</h3>
+          <p>We audit your market, competitors and current funnel, then agree targets you can measure: cost per lead, qualified leads and sales.</p>
+          <ul class="dt-tags"><li>Market research</li><li>Competitor audit</li><li>KPI plan</li></ul>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">02 — Build &amp; launch</p>
+          <h3>Launch fast, with tracking in place from day one</h3>
+          <p>Websites, landing pages, creatives and campaigns go live quickly, with analytics and CRM connections set up before the first click.</p>
+          <ul class="dt-tags"><li>Websites &amp; landing pages</li><li>Creative production</li><li>Campaign setup</li></ul>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">03 — Measure &amp; scale</p>
+          <h3>Double down on what brings real customers</h3>
+          <p>Regular reporting, constant testing and budget moved to the channels and creatives that convert, so results improve month after month.</p>
+          <ul class="dt-tags"><li>Reporting</li><li>A/B testing</li><li>Scaling winners</li></ul>
+        </article>
+      </div>
     </div>
- 
-    <script>
-        // Duplicate all cards once
-        const track = document.getElementById('reviewTrack');
-        const wrapper = document.querySelector('.review-wrapper');
-        const originalCards = Array.from(track.children);
-        originalCards.forEach(card => {
-            const clone = card.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            track.appendChild(clone);
-        });
- 
-        // Carousel JS
-        const prevBtn = document.getElementById('reviewPrev');
-        const nextBtn = document.getElementById('reviewNext');
-        let halfWidth = track.scrollWidth / 2;
-        let position = 0;
-        let isHovering = false;
-        let manualPauseUntil = 0;
-        const pxPerMs = halfWidth / 80000;
-        const nudgeAmount = 320;
- 
-        window.addEventListener('resize', () => {
-            halfWidth = track.scrollWidth / 2;
-        });
- 
-        wrapper.addEventListener('mouseenter', () => { isHovering = true; });
-        wrapper.addEventListener('mouseleave', () => { isHovering = false; });
- 
-        function wrap(pos) {
-            if (pos <= -halfWidth) pos += halfWidth;
-            if (pos > 0) pos -= halfWidth;
-            return pos;
-        }
- 
-        function nudge(delta) {
-            position = wrap(position - delta);
-            manualPauseUntil = performance.now() + 1200;
-        }
- 
-        prevBtn.addEventListener('click', () => nudge(-nudgeAmount));
-        nextBtn.addEventListener('click', () => nudge(nudgeAmount));
- 
-        let lastTime = performance.now();
-        function tick(now) {
-            const dt = now - lastTime;
-            lastTime = now;
-            const autoScrollActive = !isHovering && now > manualPauseUntil;
-            if (autoScrollActive) {
-                position = wrap(position - pxPerMs * dt);
-            }
-            track.style.transform = `translateX(${position}px)`;
-            requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
- 
-        // Modal functionality
-        const modal = document.getElementById('reviewModal');
-        const modalClose = document.getElementById('modalClose');
-        const modalText = document.getElementById('modalText');
-        const modalName = document.getElementById('modalName');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalAvatar = document.getElementById('modalAvatar');
- 
-        // Click card to open modal
-        track.addEventListener('click', (e) => {
-            const card = e.target.closest('.review-card');
-            if (card) {
-                const reviewData = JSON.parse(card.dataset.review);
-                modalText.textContent = reviewData.quote;
-                modalName.textContent = reviewData.name;
-                modalTitle.textContent = reviewData.title;
-                modalAvatar.src = reviewData.avatar;
-                modal.classList.add('active');
-            }
-        });
- 
-        // Close modal
-        modalClose.addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
- 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-            }
-        });
- 
-        // Close with Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                modal.classList.remove('active');
-            }
-        });
-    </script>
+  </section>
 
 
+  <!-- ============================== TESTIMONIALS ============================== -->
+  <section class="dt-section dt-section--white" style="overflow:hidden">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">What our clients say</p>
+          <h2 class="dt-h2" data-dt-split>Real words from <em class="dt-accent">real partners</em></h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <div class="dt-google-rating">
+            <i class="fa-brands fa-google" aria-hidden="true"></i>
+            <div><strong>4.8</strong> <span class="dt-stars" style="display:inline" aria-hidden="true">★★★★★</span><small>450+ reviews on Google</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dt-tst" data-dt-carousel data-dt-progress>
+      <div class="dt-tst__track" data-dt-carousel-track data-cursor="Drag" tabindex="0" aria-label="Client testimonials, scroll horizontally">
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Their team is responsive, knowledgeable, and always ready to provide support whenever needed. It has been a pleasure working with them, and I highly recommend Delemon Technology to any business looking for a reliable digital marketing partner.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/malak.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Malak</strong><small>Manager, Leaders Fort Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“We have been working with Delemon Technology for more than 1 year, and our experience has been excellent. They are very active, professional, responsive, and always provide high-quality service. Highly recommended!”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/nasser.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Nasser Dehghan</strong><small>CEO, AlkhAail Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Great support, fast response, and one of the best leads in the market. At our first campaign with them we managed to have 4 meetings with different clients!”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/anwar.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Anwar Hamada</strong><small>CEO</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“We have been working with Delemon Technology for lead generation and digital marketing in the Dubai real estate (off-plan) market. The team has been professional, responsive, and supportive throughout the process.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/tanweer.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Tanweer Nadir Khan</strong><small>CEO, Discovery Homes Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“I had a great experience working with Delemon Technology. Their marketing strategies generated high-quality leads and helped grow both my real estate business in Dubai and my holiday homes business in India.”</blockquote></div>
+          <figcaption class="dt-tst__person"><span class="dt-tst__initials" aria-hidden="true">MT</span><span><strong>Manoj Thangaraj</strong><small>Managing Director, Noor Ishraq Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Excellent digital marketing company with strong expertise in lead generation. Their team helped improve our online reach and brought quality leads consistently.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/sidharth.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Siddhant Jain</strong><small>Range International</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“They are reliable, proactive, and always ready to support our business whenever required. I highly recommend Delemon Technology to any company looking for a dependable IT, website, SEO, and digital marketing partner.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/pareeshkumar.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Paresh Kumar</strong><small>CEO, Monarch Capital Real Estate LLC</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“It has been a pleasure working with Delemon Technology, and I highly recommend them to anyone looking for a reliable and experienced technology and digital solutions partner. I look forward to continuing our successful collaboration.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/ali.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Ali Asgar</strong><small>Sales Executive Director, Kaysan Properties</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Working with Delemon Technology has been an excellent experience. Their team demonstrated professionalism, creativity, and a strong commitment to delivering high-quality results.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/bassam.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Bassam</strong><small>Managing Director, Domaine Properties</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Great team with quick response and excellent service. Highly recommended!”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/anjna.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Anjana Sugunan</strong><small>Sales Manager, Luxe Haven Realty LLC</small></span></figcaption>
+        </figure>
+      </div>
+      <div class="dt-container">
+        <div class="dt-tst__controls">
+          <div class="dt-tst__progress" aria-hidden="true"><span data-dt-carousel-progress></span></div>
+          <button type="button" class="dt-round-btn" data-dt-magnetic data-dt-carousel-prev aria-label="Previous testimonials"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          <button type="button" class="dt-round-btn" data-dt-magnetic data-dt-carousel-next aria-label="Next testimonials"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
 
+    <!-- Client video reviews (Instagram reels) -->
+    {% include "components/video_reviews.html" %}
+  
+  </section>
 
+  <!-- ============================== FAQ ============================== -->
+  <section class="dt-section">
+    <div class="dt-container dt-faq">
+      <div class="dt-faq__aside" data-reveal="fade">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2" data-dt-split>Questions, <em class="dt-accent">answered</em></h2>
+        <p class="dt-lead">The things clients usually ask before we start working together.</p>
+        <div class="dt-faq__help">
+          <strong>Still have a question?</strong>
+          <p>Talk to a specialist on WhatsApp or call +971 50 348 2299. Our team will get back to you shortly.</p>
+          <a class="dt-btn dt-btn--gold dt-btn--sm" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+        <details open>
+          <summary>I need to boost my online presence. How can your digital marketing services help?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Our strategic digital marketing approach enhances visibility, engages your target audience and boosts conversions across search, social and paid media. Explore our <a class="dt-link-arrow" style="border:0;padding:0" href="{% url 'projects' %}">projects</a> to see how we've helped other brands.</div></div>
+        </details>
+        <details>
+          <summary>Can you revamp my e-commerce platform for better user experience and increased sales?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Absolutely. Our tailored e-commerce solutions improve user experience and drive higher conversions on Shopify, WooCommerce, Magento and custom-built stores.</div></div>
+        </details>
+        <details>
+          <summary>Our website is outdated and not mobile-friendly. How can your web development services help?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>We specialise in modern web development, creating visually appealing, fast and responsive websites that are built for search engines and conversions from the start.</div></div>
+        </details>
+        <details>
+          <summary>How can your strategies help create and manage effective online ads?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Our team crafts and manages targeted campaigns on Meta, Google and Bing, optimised for cost per lead and return on ad spend, with clear reporting so you always know what your budget delivers.</div></div>
+        </details>
+        <details>
+          <summary>We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Absolutely. From website design to comprehensive digital marketing, we support startups with end-to-end solutions run by one team, so you can focus on building the business.</div></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
-
-
-
-    <div class="social-media-section pt-5 pb-5" style="background-color:#E3E3E3" >
-    <div class="social-header mb-3">
-    <h5>GET SOCIAL</h5>
-    <h2>Join the conversation</h2>
-
-    <div class="social-icons">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000">
-            <i class="fa-brands fa-facebook"></i>
+  <!-- ============================== INSIGHTS ============================== -->
+  {% if latest_blogs %}
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">Insights</p>
+          <h2 class="dt-h2" data-dt-split>Latest from the <em class="dt-accent">blog</em></h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="dt-lead">Practical ideas on SEO, paid media, social and technology for businesses in the UAE.</p>
+          <div class="dt-section-head__actions"><a class="dt-link-arrow" href="{% url 'blog' %}">All articles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+      <div class="dt-post-grid">
+        {% for post in latest_blogs %}
+        <a class="dt-post" href="{% url 'blog_detail' post.slug %}" data-reveal style="--d:{% widthratio forloop.counter0 1 100 %}ms" data-dt-tilt="5" data-dt-progress data-cursor="Read">
+          <div class="dt-post__media">{% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}</div>
+          <div class="dt-post__body">
+            <p class="dt-post__meta"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ post.created_at|date:"M j, Y" }}</span><span><i class="fa-regular fa-user" aria-hidden="true"></i>{{ post.author_name }}</span></p>
+            <h3 class="dt-post__title">{{ post.title }}</h3>
+            <p class="dt-post__excerpt">{{ post.content|striptags|truncatewords:24 }}</p>
+            <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
         </a>
-
-        <a href="http://wa.me/+971503482299">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-
-        <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a href="mailto:sales@delemontechnology.com">
-            <i class="fa-solid fa-envelope"></i>
-        </a>
+        {% endfor %}
+      </div>
     </div>
-</div>
+  </section>
+  {% endif %}
 
-
-        <div class="social-contents">
-            <div class="social-image">
-                <img src="{% static 'img/fb-5.jpg' %}" alt="">
-                <a href="https://www.facebook.com/photo/?fbid=122124037460161929&set=pcb.122124040514161929" target="_blank">
-                <div class="social-overlay">
-                    <i class="fa-brands fa-facebook"></i>
-                </div>
-            </a>
-                </div>
-    <div class="social-image">
-    <img src="{% static 'img/insta-first.jpg' %}" alt="">
-    <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-    <div class="social-overlay">
-        <i class="fa-brands fa-instagram"></i>
-    </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/insta-second.jpg' %}" alt="">
-        <a href="https://www.instagram.com/p/Cvb_Eprveg6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-instagram"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/fb-2.jpg' %}" alt="">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-facebook"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/li-first.jpg' %}" alt="">
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-linkedin"></i>
-        </div>
-    </a>
-    </div>
-        </div>
-    </div>
-
-
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-    $.fn.commentCards = function () {
-        return this.each(function () {
-            var $this = $(this),
-                $cards = $this.find('.test-card'),
-                $currentIndex = 0;
-
-            $cards.on('click', function () {
-                $cards.removeClass('card--current card--out card--next');
-                $cards.eq($currentIndex).addClass('card--out');  // Current card goes out
-
-                $currentIndex = ($currentIndex + 1) % $cards.length; // Move to the next card, loop back at the end
-
-                var $current = $cards.eq($currentIndex).addClass('card--current'),
-                    $next = $cards.eq(($currentIndex + 1) % $cards.length).addClass('card--next');
-            });
-
-            // Initialize the first card as current and the second one as next
-            $cards.first().addClass('card--current');
-            if ($cards.length > 1) {
-                $cards.eq(1).addClass('card--next');
-            }
-
-            $this.addClass('cards--active');
-        });
-    };
-
-    $('.test-cards').commentCards();
-
-
-
-</script>
-
-<script>
-    function submitFormmobile(event) {
-        event.preventDefault();
-        // Get form data
-        const form = document.getElementById('contact-form-3-mobile');
-        const formData = new FormData(form);
-
-        // Send form data asynchronously
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-                alert('Thank You for Contacting Us');
-                 $('#exampleModal2').modal('hide');
-                // Reset form fields
-            } else {
-                // Handle error
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-    }
-</script>
-<script>
-    function submitForm3(event) {
-        event.preventDefault();
-        // Get form data
-        const form = document.getElementById('contact-form-3');
-        const formData = new FormData(form);
-
-        // Send form data asynchronously
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-                alert('Thank You for Contacting Us');
-                 $('#exampleModal').modal('hide');
-                // Reset form fields
-            } else {
-                // Handle error
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-    }
-</script>
-    <!--Start of Tawk.to Script-->
-
+</main>
 {% endblock %}

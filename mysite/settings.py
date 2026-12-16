@@ -93,16 +93,79 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 #     } 
 # }
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv("DB_NAME"),
-        'USER': os.getenv("DB_USER"),
-        'PASSWORD': os.getenv("DB_PASSWORD"),
-        'HOST': os.getenv("DB_HOST",'localhost'),
-        'PORT': os.getenv("DB_PORT",5432),
+
+# ____________blog automation start_______________________#
+
+TIME_ZONE = "Asia/Dubai"
+USE_TZ = True
+
+for app in ["django_ckeditor_5", "import_export", "blog_automation"]:
+    if app not in INSTALLED_APPS:
+        INSTALLED_APPS.append(app)
+
+# Groq AI
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_WRITER_MODEL = "openai/gpt-oss-120b"   # long articles
+GROQ_FAST_MODEL = "openai/gpt-oss-20b"      # planning, JSON, meta
+
+# Blog automation
+BLOG_AUTHOR = "Admin"                       # match your existing blogs
+BLOG_GENERATE_TIME = (9, 0)
+BLOG_GENERATE_TIMEZONE = "Asia/Kolkata"     # use "Asia/Dubai" for 9 AM Dubai time
+AUTO_PUBLISH = False
+
+# Must be real files inside your media folder
+BLOG_DEFAULT_IMAGE = "blogs/your-existing-image.jpg"
+BLOG_DEFAULT_AUTHOR_IMAGE = "authors/your-existing-author.jpg"
+
+BLOG_AUDIENCE = ("real estate developers, brokerage firms and property agencies in "
+                 "the UAE, and business owners looking for SEO, lead generation, "
+                 "social media, Google Ads, web development and digital marketing")
+
+BLOG_BLOCK_INDIA = True
+BLOG_COMPANY = "Delemon Technology, a Dubai digital marketing and web development agency"
+
+BLOG_SERVICE_LINKS = {
+    "SEO services": "https://www.delemontechnology.com/seo-optimization-and-services",
+    "real estate SEO": "https://www.delemontechnology.com/real-estate-seo-service-uae/",
+    "real estate lead generation": "https://www.delemontechnology.com/real-estate-lead-generation-agency-dubai/",
+    "Google Ads for real estate": "https://www.delemontechnology.com/google-ads-for-dubai-real-estate/",
+    "social media marketing": "https://www.delemontechnology.com/social-media-marketing-agency-dubai/",
+    "content marketing": "https://www.delemontechnology.com/content-marketing-strategy-services",
+    "web development": "https://www.delemontechnology.com/web-development-and-design-solutions",
+    "digital marketing services": "https://www.delemontechnology.com/digital-marketing-and-advertising-services",
+}
+
+CKEDITOR_5_CONFIGS = {
+    "default": {
+        "toolbar": ["heading", "|", "bold", "italic", "link", "|",
+                    "bulletedList", "numberedList", "blockQuote", "|",
+                    "insertTable", "undo", "redo"],
     }
 }
+
+
+#__________________blog automation end_____________________________________#
+
+if os.getenv("DB_NAME"):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv("DB_NAME"),
+            'USER': os.getenv("DB_USER"),
+            'PASSWORD': os.getenv("DB_PASSWORD"),
+            'HOST': os.getenv("DB_HOST",'localhost'),
+            'PORT': os.getenv("DB_PORT",5432),
+        }
+    }
+else:
+    # Local development: no DB_NAME set, so use the SQLite file.
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 
@@ -136,11 +199,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
-
 USE_I18N = True
 
-USE_TZ = True
 
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'

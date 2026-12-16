@@ -7,7 +7,8 @@ urlpatterns = [
     path('base', views.base, name='base'),
     path('', views.home, name='home'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
-    path('homenew', views.homenew, name='homenew'),
+    # path('homenew', views.homenew, name='homenew'),
+    path('homenew', RedirectView.as_view(pattern_name='home', permanent=True), name='homenew'),
     path('lead_generation', views.lead_generation, name='lead_generation'),
     path('landingservice', views.landingservice, name='landingservice'),
     path('privacy-policy-digital-services', views.privacy, name='privacy'),
@@ -48,7 +49,7 @@ urlpatterns = [
     path('news/', views.news_list, name='news_list'),
     path('news/<slug:slug>/', views.news_detail, name='news_detail'),
     path('sitemap.xml', views.sitemap, name='sitemap'),
-    path("contact-submit/",views.contact_submit,name="contact_submit"),
+    path('contact-submit/',views.contact_submit,name="contact_submit"),
     
     # ------------- REDIRECTED VIEWS----------------- #
     path('advertising-and-media-buying', RedirectView.as_view(url='/advertising-for-better-experience', permanent=True), name='advertising_and_media_buying_redirect'),
@@ -125,7 +126,11 @@ urlpatterns = [
     path('ecommerce-website-development-dubai/', views.ecommerce_website_development_dubai, name='ecommerce-website-development-dubai'),
     path('social-media-marketing-agency-dubai/', views.social_media_marketing_agency_dubai, name='social_media_marketing_agency_dubai'),
     path('real-estate-marketing-agency-abudhabi/', views.real_estate_agency_abudhabi, name='real_estate_agency_abudhabi'),
-    
+    path('off-plan-campaigns-dubai/', views.offplan_campaigns, name='offplan_campaigns'),
+    path("areas-we-market/", views.areas_we_market, name="areas_we_market"),
+    path("website-audit/", views.website_audit, name="website_audit"),
+    path("website-audit/run/", views.website_audit_run, name="website_audit_run"),
+    path("crm-lead-response/", views.crm_lead, name="crm_lead_response"),
 
 ]
 

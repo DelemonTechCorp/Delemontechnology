@@ -607,8 +607,11 @@
         }
         .footer .input-group .btn{ border-width:2px; }
     </style>
+{% load static %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..800;1,400..700&family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="{% static 'dt/fonts.css' %}?v=1">
 </head>
-<body>
+<body class="dt-legacy">
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="container">

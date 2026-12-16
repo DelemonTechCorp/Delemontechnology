@@ -1,355 +1,305 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Branding Agency in Dubai | Brand Strategy, Identity & Guidelines{% endblock %}
 {% load static %}
-{% block content %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Branding Agency in Dubai | Brand Strategy, Identity & Guidelines{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/branding-for-better-experience" />
+{% endblock %}
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Branding</title>
-  <meta name="description" content="Delemon Technology is a branding agency in Dubai, UAE. We craft brand strategy, visual identity, messaging, and guidelines that scale across digital and print. Launch, refresh, or replatform your brand with confidence." />
-  <link rel="canonical" href="https://www.delemontechnology.com/branding-and-identity" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-</head>
+{% block head_meta %}
+<meta name="description"
+    content="Delemon Technology is a branding agency in Dubai, UAE. We craft brand strategy, visual identity, messaging, and guidelines that scale across digital and print. Launch, refresh, or replatform your brand with confidence.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Branding Agency in Dubai | Brand Strategy, Identity &amp; Guidelines">
+<meta property="og:description"
+    content="Delemon Technology is a branding agency in Dubai, UAE. We craft brand strategy, visual identity, messaging, and guidelines that scale across digital and print. Launch, refresh, or replatform your brand with confidence.">
+<meta property="og:url" content="https://www.delemontechnology.com/branding-for-better-experience">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Branding", "item": "https://www.delemontechnology.com/branding-for-better-experience" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What’s included in a brand identity?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Logo suite, color system, typography, iconography, grid, imagery style, and usage rules—delivered with practical templates your team can reuse." } },
+        { "@type": "Question", "name": "How long does a branding project take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Typical timelines: 2–3 weeks for a refresh; 4–6 weeks for full strategy + identity + guidelines, depending on scope and feedback cycles." } },
+        { "@type": "Question", "name": "Do you provide editable files?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes—Figma or Adobe source files plus export presets for web/print. We also include a brand kit your team can use instantly." } },
+        { "@type": "Question", "name": "Can you roll out the brand across channels?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We extend identity to website UI, social kits, sales decks, packaging, signage, and brand launch campaigns—end-to-end." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
 
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
 <style>
-  :root { --gold:#FAB206; --navy:#062f60; }
+    /* Service tiles whose picture is a small icon: the icon sits on a light chip instead of filling the media area */
+    .mk-icon {
+        aspect-ratio: auto;
+        height: 148px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(70% 120% at 50% 0%, rgba(250, 178, 6, .14), transparent 70%), var(--dt-paper-2);
+        border-bottom: 1px solid var(--dt-line);
+    }
 
-  h2{
-    font-family: "Lato", sans-serif;
-    font-style: normal;
-    font-size: 30px;
-    font-weight: 600;
-    text-transform:capitalize;
-    text-align:center;
-  }
-  h3{ font-family: "Lato", sans-serif; font-style: normal; }
+    .dm-tile__media.mk-icon img {
+        width: 84px;
+        height: 84px;
+        padding: 20px;
+        border-radius: 24px;
+        object-fit: contain;
+        background: linear-gradient(160deg, rgba(240, 243, 250, .96), rgba(214, 220, 234, .92));
+        border: 1px solid rgba(255, 255, 255, .5);
+        box-shadow: 0 0 0 1px rgba(170, 190, 255, .08), 0 14px 30px -18px rgba(0, 0, 0, .8);
+    }
 
-  /* ===== HERO (same structure & styles as Advertising page) ===== */
-  .web-page-bg {
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    background-repeat: no-repeat;
-    background-image:linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url('{% static "img/web-bg-2.jpg" %}');
-  }
-  .web-page-bg-icons{
-    width:10%; height:45%;
-    display:flex; align-items:center; justify-content:space-evenly; flex-direction:column;
-  }
-  .web-page-bg-1{ width:50%; height:100%; display:flex; align-items:flex-start; justify-content:center; flex-direction:column; }
-  .web-page-bg-2{ width:40%; height:90%; display:flex; align-items:center; justify-content:center; }
-  .web-page-bg-1 h1{ color:#fff; font-weight:800; font-size:35px; }
-  .web-page-bg-1-content p{ color:#fff; font-weight:300; font-size:14px; }
-  .icon-container{ width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:50%; }
-  .icon-container i{ color:#fff; font-size:13px; }
-  .icon-container:hover{ background:#fff; border:2px solid var(--gold); transition:.3s ease; }
-  .icon-container:hover i{ color:#000; }
+    @media (max-width: 640px) {
+        .mk-icon {
+            height: 124px;
+        }
 
-  /* ===== FORM (same component) ===== */
-  #web-page-form{ background:#fff; width:90%; padding:8%; height:auto; border-radius:10px; box-shadow:0 10px 22px rgba(0,0,0,.15); }
-  #web-page-form h3{ font-size:20px; font-weight:700; }
-  #web-page-form label{ font-size:12px; }
-  .web-page-form-input{ border:none; outline:none; padding-left:8px; width:100%; font-size:12px; height:36px; background:#F1EFF0; border-radius:6px; }
-  .web-page-form-button{ background:#fff; color:var(--gold); outline:none; width:120px; height:34px; font-size:12px; border:2px solid var(--gold); border-radius:6px; }
-  #form-bottom-p{ font-size:12px; color:#aaa; text-align:center; }
-  #web-page-form p span{ color:var(--gold); font-weight:600; }
+        .dm-tile__media.mk-icon img {
+            width: 72px;
+            height: 72px;
+            padding: 17px;
+            border-radius: 20px;
+        }
+    }
 
-  /* ===== VALUE SECTION (branding copy) ===== */
-  .web-page-container-2{ width:100%; display:flex; flex-direction:row; align-items:center; justify-content:space-evenly; gap:30px; }
-  .web-page-clients{ width:40%; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
-  .web-page-clients h2{ font-size:30px; font-weight:700; color:var(--navy); text-align:left; }
-  .web-page-clients p{ font-size:15px; text-align:justify; }
-  .web-page-clients-details{ width:45%; }
-  .web-page-clients-details img{ width:100%; border-radius:10px; }
+    html[data-dt-theme="light"] .mk-icon {
+        background: radial-gradient(70% 120% at 50% 0%, rgba(250, 178, 6, .2), transparent 70%), var(--dt-paper-2);
+    }
 
-  /* ===== SERVICES GRID (repurposed for branding) ===== */
-  .service-card-container{ display:grid; grid-template-columns:repeat(3,1fr); background:#f9f9f9; padding:20px; border-radius:20px; gap:20px; }
-  .services-card{ background:#fbfafae4; box-shadow:10px 10px 20px 5px rgba(0,0,0,.08); width:100%; padding:22px; border-radius:16px; }
-  .services-img{ display:flex; justify-content:center; }
-  .services-img img{ width:25%; min-width:72px; padding:18px; background-color:var(--gold); border-radius:50%;
-                     box-shadow:10px 10px 20px rgba(0,0,0,.2), 5px 5px 10px rgba(0,0,0,.1), inset 3px 3px 5px rgba(255,255,255,.2);
-                     margin-bottom:10%; }
-  .services-card h3{ text-transform:uppercase; font-weight:700; color:var(--gold); font-size:20px; margin-top:8px; text-align:center; }
-  .services-card p{ text-align:justify; font-size:14px; }
-
-  /* ===== PARTNERS (kept simple) ===== */
-  .logo.container h2{ margin-bottom:10px; }
-  .logo-img { padding:25px; display:flex; width:100%; height:auto; gap:18px; align-items:center; justify-content:center; flex-wrap:wrap; }
-  .logo-img img { height:38px; object-fit:contain; filter:grayscale(.1); }
-
-  /* ===== FAQ (same component & styles as Advertising page) ===== */
-  .faq-section{ min-height:60vh; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#E3E3E3; padding:40px 0; }
-  .faq-section-header{ width:90%; display:flex; align-items:flex-start; }
-  .faq-section-header h3{ -webkit-text-stroke:1px #000; color:transparent; font-size:70px; }
-  .faq-cards{ display:flex; width:80%; justify-content:space-between; flex-direction:row; align-items:center; gap:16px; flex-wrap:wrap; }
-  .faq-card{ position:relative; overflow:hidden; width:220px; height:300px; display:flex; cursor:pointer; align-items:flex-start; padding:20px;
-             flex-direction:column; background:#fff; justify-content:space-evenly; border-radius:14px; }
-  .faq-card h2{ -webkit-text-stroke:1px var(--gold); color:transparent; font-size:50px; font-family:"Manrope", sans-serif; }
-  .faq-question{ font-size:14px; font-weight:700; font-family:"Manrope", sans-serif; }
-  .faq-card i{ height:30px; width:30px; border:2px solid var(--gold); background:#fff; color:var(--gold); font-size:12px; justify-content:center;
-               border-radius:50%; display:flex; align-items:center; }
-  .card-overlay{ padding:20px; position:absolute; background:rgba(0,0,0,.9); left:0; top:100%; width:100%; height:100%; z-index:1;
-                 transition:all 350ms cubic-bezier(0,0,.2,1); display:flex; flex-direction:column; justify-content:space-evenly; align-items:flex-start; color:#fff; }
-  .faq-card:hover .card-overlay{ top:0; }
-  .card-overlay p{ font-size:12px; color:#fff; }
-
-  /* ===== Responsive ===== */
-  @media (max-width: 480px){
-    .web-page-bg{ flex-direction:column; height:auto; padding:32px 0; }
-    .web-page-bg-icons{ flex-direction:row; width:90%; height:auto; gap:10px; margin-bottom:12px; }
-    .web-page-bg-1{ width:90%; height:auto; }
-    .web-page-bg-1 h1{ font-size:22px; }
-    #web-page-form{ width:90%; }
-    .web-page-bg-2{ width:100%; }
-    .web-page-container-2{ flex-direction:column; }
-    .web-page-clients{ width:90%; }
-    .web-page-clients-details{ width:100%; }
-    .faq-section{ padding:24px 0; }
-    .faq-cards{ width:92%; overflow-x:auto; }
-    .faq-section-header h3{ font-size:38px; margin:10px 0; }
-    .service-card-container{ display:flex; flex-direction:column; }
-  }
+    html[data-dt-theme="light"] .dm-tile__media.mk-icon img {
+        background: #FFFFFF;
+        border-color: var(--dt-line);
+        box-shadow: 0 10px 24px -18px rgba(20, 30, 60, .3);
+    }
 </style>
+{% endblock %}
 
-<body>
-  <!-- ========================= HERO (same section; branding copy only) ========================= -->
-  <div class="web-page-bg">
-    <div class="web-page-bg-icons">
-      <div class="icon-container"><a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i class="fa-brands fa-facebook" aria-label="Facebook"></i></a></div>
-      <div class="icon-container"><a href="#"><i class="fa-brands fa-x-twitter" aria-label="X"></i></a></div>
-      <div class="icon-container"><a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i class="fa-brands fa-instagram" aria-label="Instagram"></i></a></div>
-      <div class="icon-container"><a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin-in" aria-label="LinkedIn"></i></a></div>
-      <div class="icon-container"><a href="#"><i class="fa-brands fa-youtube" aria-label="YouTube"></i></a></div>
-    </div>
+{% block content %}
+<main class="dt-page dt-page--branding">
 
-    <div class="web-page-bg-1">
-      <h1>BRANDING AGENCY IN DUBAI, UAE</h1>
-      <div class="web-page-bg-1-content">
-        <p>We build brands people remember: strategy, visual identity, messaging, and systems that scale across web, social, print, packaging, and product.</p>
-      </div>
-    </div>
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Branding &amp; identity</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">BRANDING AGENCY
+                        <em class="dt-accent">IN&nbsp;DUBAI,&nbsp;UAE</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">We build brands people remember: strategy, visual
+                        identity, messaging, and systems that scale across web, social, print, packaging, and
+                        product.</p>
+                    <div class="dm-social" data-reveal style="--d:240ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065&amp;sfnsn=wiwspwa&amp;mibextid=RUbZ1f"
+                            target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"
+                                aria-hidden="true"></i></a>
+                        <a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz" target="_blank"
+                            rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
 
-    <div class="web-page-bg-2">
-      <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validatecontact(event)">
-        <h3>Get a Free Brand Audit</h3>
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-            <input type="hidden" name="subject" value="Branding Enquiry — Delemon Technology">
-            <label for="name">Your Name</label>
-            <input type="text" placeholder="Enter your name" id="name" name="name" class="web-page-form-input" />
-            <p class="error-message" id="name-error"></p>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="email">Your Email</label>
-            <input type="text" name="email" id="email" placeholder="Enter your email" class="web-page-form-input" />
-            <p class="error-message" id="email-error"></p>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="phone">Your Number</label>
-            <input type="text" name="phonenumber" id="phone" placeholder="Enter your number" class="web-page-form-input" />
-            <p class="error-message" id="phone-error"></p>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="budget">Branding Budget (AED)</label>
-            <input type="text" name="budget" id="budget" placeholder="e.g., 25,000" class="web-page-form-input" />
-          </div>
-          <div class="col-12 mb-3">
-            <label for="message">Your Need</label>
-            <input type="text" name="message" id="message" placeholder="Brand refresh, identity, guidelines, website, packaging…" class="web-page-form-input" />
-          </div>
+                {% include "components/enquiry_form.html" with heading="Get a Free Brand Audit" subject="Branding Enquiry — Delemon Technology" budget_label="Branding Budget (AED)" budget_placeholder="e.g., 25,000" message_label="Your Need" message_placeholder="Brand refresh, identity, guidelines, website, packaging…" rfp_contact="sales@delemontechnology.com" %}
+            </div>
         </div>
-        <input type="submit" class="web-page-form-button" value="SUBMIT" />
-        <p class="mt-4" id="form-bottom-p">
-          For RFPs email <span>sales@delemontechnology.com</span>. For careers, please check our Careers section.
-        </p>
-      </form>
-    </div>
-  </div>
+    </section>
 
-  <!-- ========================= ABOUT / VALUE (branding content) ========================= -->
-  <div class="web-page-container-2 py-5">
-    <div class="web-page-clients">
-      <h2>Branding & Identity — Delemon Technology</h2>
-      <p>
-        We help ambitious companies in the UAE move from “logo-first” to “brand-first.” Our team shapes <strong>brand strategy</strong>, <strong>visual identity</strong>, and <strong>verbal systems</strong> that align your product, marketing, and culture.
-      </p>
-      <p>
-        From naming to launch, we create flexible, scalable brand systems—color, typography, grids, components, and content rules—so your team can produce on-brand assets fast across web, social, and print.
-      </p>
-    </div>
-    <div class="web-page-clients-details">
-      <img src="https://img.freepik.com/free-vector/flat-design-marketing-data-concept_23-2149158695.jpg" alt="Branding & Identity in Dubai">
-    </div>
-  </div>
-
-  <!-- ========================= BRANDING SERVICES ========================= -->
-  <div class="container mb-5 mt-3">
-    <h2>Our Branding Services</h2>
-    <div class="service-card-container mt-3">
-
-      <div class="services-card">
-        <div class="services-img">
-          <img src="https://cdn-icons-png.flaticon.com/128/1250/1250670.png" alt="Brand Strategy">
+    <!-- ============================== OVERVIEW ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">What we do</p>
+                <h2 class="dt-h2">Branding &amp; Identity&nbsp;— <em class="dt-accent">Delemon Technology</em></h2>
+                <p>We help ambitious companies in the UAE move from “logo-first” to “brand-first.” Our team shapes
+                    <strong>brand strategy</strong>, <strong>visual identity</strong>, and <strong>verbal
+                    systems</strong> that align your product, marketing, and culture.</p>
+                <p>From naming to launch, we create flexible, scalable brand systems—color, typography, grids,
+                    components, and content rules—so your team can produce on-brand assets fast across web, social, and
+                    print.</p>
+            </div>
+            <figure class="dm-visual dm-visual--tall" data-reveal="scale" style="--d:120ms">
+                <img src="https://img.freepik.com/free-vector/flat-design-marketing-data-concept_23-2149158695.jpg"
+                    alt="Branding &amp; Identity in Dubai" loading="lazy" decoding="async">
+            </figure>
         </div>
-        <h3>Brand Strategy</h3>
-        <p>Positioning, audience personas, competitive landscape, value proposition, and brand architecture that make your story clear and defensible.</p>
-      </div>
+    </section>
 
-      <div class="services-card">
-        <div class="services-img">
-          <img src="https://cdn-icons-png.flaticon.com/128/1829/1829586.png" alt="Visual Identity & Logo">
+    <!-- ============================== SERVICES ============================== -->
+    <section class="dt-section dt-section--paper2">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Our services</p>
+                <h2 class="dt-h2">Our Branding <em class="dt-accent">Services</em></h2>
+            </div>
+            <div class="dm-tiles">
+                <article class="dm-tile" data-reveal>
+                    <div class="dm-tile__media mk-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/128/1250/1250670.png"
+                            alt="Brand Strategy" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Brand Strategy</h3>
+                        <p>Positioning, audience personas, competitive landscape, value proposition, and brand
+                            architecture that make your story clear and defensible.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:80ms">
+                    <div class="dm-tile__media mk-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/128/1829/1829586.png"
+                            alt="Visual Identity &amp; Logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Identity &amp; Logo</h3>
+                        <p>Distinctive logos, color systems, typography, and component libraries—built for legibility,
+                            motion, and dark/light modes.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:160ms">
+                    <div class="dm-tile__media mk-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/128/1829/1829439.png"
+                            alt="Messaging &amp; Voice" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Messaging &amp; Voice</h3>
+                        <p>Taglines, brand voice, narrative pillars, and copy frameworks so every touchpoint sounds like
+                            you—consistently.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal>
+                    <div class="dm-tile__media mk-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/128/2921/2921226.png"
+                            alt="Brand Guidelines" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Brand Guidelines</h3>
+                        <p>Practical rules: usage, spacing, color ratios, imagery, iconography, motion, and
+                            accessibility standards your team can use daily.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:80ms">
+                    <div class="dm-tile__media mk-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/128/1829/1829436.png"
+                            alt="Digital Brand" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Digital Brand</h3>
+                        <p>Website &amp; product UI branding, component tokens, and pattern libraries for consistent,
+                            scalable digital experiences.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:160ms">
+                    <div class="dm-tile__media mk-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/128/3050/3050525.png"
+                            alt="Collateral &amp; Templates" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Collateral &amp; Kits</h3>
+                        <p>Sales decks, stationery, social templates, email signatures, and pitch materials—in editable
+                            formats for your team.</p>
+                    </div>
+                </article>
+            </div>
         </div>
-        <h3>Identity & Logo</h3>
-        <p>Distinctive logos, color systems, typography, and component libraries—built for legibility, motion, and dark/light modes.</p>
-      </div>
+    </section>
 
-      <div class="services-card">
-        <div class="services-img">
-          <img src="https://cdn-icons-png.flaticon.com/128/1829/1829439.png" alt="Messaging & Voice">
+    {% comment %}
+    "Tools & Platforms" logo row. The old page had this block switched off (it sat inside a comment tag), so it
+    stays switched off; it is kept here in the new markup in case it is wanted again. Check the logo files first:
+    they are hot-linked and several of them no longer exist.
+
+    <section class="dt-section dt-section--tight">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <h2 class="dt-h2">Tools &amp; <em class="dt-accent">Platforms</em></h2>
+            </div>
+            <ul class="dm-logos" data-reveal>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg"
+                        alt="Figma" loading="lazy" decoding="async"></li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Creative_Cloud_rainbow_icon.svg"
+                        alt="Adobe CC" loading="lazy" decoding="async"></li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Notion-logo.svg"
+                        alt="Notion" loading="lazy" decoding="async"></li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Google_Fonts_logo.svg"
+                        alt="Google Fonts" loading="lazy" decoding="async"></li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Webflow_logo.svg"
+                        alt="Webflow" loading="lazy" decoding="async"></li>
+            </ul>
         </div>
-        <h3>Messaging & Voice</h3>
-        <p>Taglines, brand voice, narrative pillars, and copy frameworks so every touchpoint sounds like you—consistently.</p>
-      </div>
+    </section>
+    {% endcomment %}
 
-      <div class="services-card">
-        <div class="services-img">
-          <img src="https://cdn-icons-png.flaticon.com/128/2921/2921226.png" alt="Brand Guidelines">
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>What’s included in a brand
+                        identity?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Logo suite, color system, typography, iconography, grid, imagery style, and usage
+                            rules—delivered with practical templates your team can reuse.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How long does a branding project
+                        take?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Typical timelines: 2–3 weeks for a refresh; 4–6 weeks for full strategy + identity +
+                            guidelines, depending on scope and feedback cycles.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Do you provide editable
+                        files?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Yes—Figma or Adobe source files plus export presets for web/print. We also include a brand
+                            kit your team can use instantly.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can you roll out the brand across
+                        channels?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>We extend identity to website UI, social kits, sales decks, packaging, signage, and brand
+                            launch campaigns—end-to-end.</div>
+                    </div>
+                </details>
+            </div>
         </div>
-        <h3>Brand Guidelines</h3>
-        <p>Practical rules: usage, spacing, color ratios, imagery, iconography, motion, and accessibility standards your team can use daily.</p>
-      </div>
-
-      <div class="services-card">
-        <div class="services-img">
-          <img src="https://cdn-icons-png.flaticon.com/128/1829/1829436.png" alt="Digital Brand">
-        </div>
-        <h3>Digital Brand</h3>
-        <p>Website & product UI branding, component tokens, and pattern libraries for consistent, scalable digital experiences.</p>
-      </div>
-
-      <div class="services-card">
-        <div class="services-img">
-          <img src="https://cdn-icons-png.flaticon.com/128/3050/3050525.png" alt="Collateral & Templates">
-        </div>
-        <h3>Collateral & Kits</h3>
-        <p>Sales decks, stationery, social templates, email signatures, and pitch materials—in editable formats for your team.</p>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ========================= PARTNERS / TOOLS ========================= -->
-  {% comment %} <div class="logo container">
-    <h2>Tools & Platforms</h2>
-    <div class="logo-img mb-5">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" alt="Figma">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Creative_Cloud_rainbow_icon.svg" alt="Adobe CC">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Notion-logo.svg" alt="Notion">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Google_Fonts_logo.svg" alt="Google Fonts">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Webflow_logo.svg" alt="Webflow">
-    </div>
-  </div> {% endcomment %}
-
-  <!-- ========================= FAQ (same component; branding questions) ========================= -->
-  <div class="faq-section">
-    <div class="faq-section-header">
-      <h3>FAQ</h3>
-    </div>
-
-    <div class="faq-cards">
-      <div class="faq-card">
-        <h2>1</h2>
-        <p class="faq-question">What’s included in a brand identity?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>1</h2>
-          <p>Logo suite, color system, typography, iconography, grid, imagery style, and usage rules—delivered with practical templates your team can reuse.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>2</h2>
-        <p class="faq-question">How long does a branding project take?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>2</h2>
-          <p>Typical timelines: 2–3 weeks for a refresh; 4–6 weeks for full strategy + identity + guidelines, depending on scope and feedback cycles.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>3</h2>
-        <p class="faq-question">Do you provide editable files?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>3</h2>
-          <p>Yes—Figma or Adobe source files plus export presets for web/print. We also include a brand kit your team can use instantly.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>4</h2>
-        <p class="faq-question">Can you roll out the brand across channels?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>4</h2>
-          <p>We extend identity to website UI, social kits, sales decks, packaging, signage, and brand launch campaigns—end-to-end.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================= SCRIPTS (same validation) ========================= -->
-  <script>
-    function validatecontact(event){
-      event.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-
-      const nameError = document.getElementById("name-error");
-      const emailError = document.getElementById("email-error");
-      const phoneError = document.getElementById("phone-error");
-
-      nameError.textContent = ""; emailError.textContent = ""; phoneError.textContent = "";
-      let isValid = true;
-
-      if(!name){ nameError.textContent = "This field is required"; isValid = false; }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if(!emailRegex.test(email)){ emailError.textContent = "Enter a valid email"; isValid = false; }
-      if(!phone){ phoneError.textContent = "This field is required"; isValid = false; }
-
-      if(isValid){ submitForm(); }
-      return false;
-    }
-    function submitForm(){
-      const form = document.getElementById('web-page-form');
-      const formData = new FormData(form);
-      fetch(form.action, { method:'POST', body:formData })
-        .then(res => {
-          if(res.ok){
-            alert('Thanks! We’ll share your brand audit soon.');
-            form.reset();
-          }else{
-            console.error('Form submission failed:', res.statusText);
-          }
-        })
-        .catch(err => console.error('Error:', err));
-    }
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
-  {% endblock %}
-</body>
-</html>
+    </section>
+</main>
+{% endblock %}

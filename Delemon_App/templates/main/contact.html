@@ -1,738 +1,244 @@
-<!DOCTYPE html>
-<html lang="en">
-{% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Contact Digital Marketing Experts in Dubai | Delemon{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>about</title>
-    <meta content="Leading digital marketing and web development agency in Dubai offering top-notch SEO, social media marketing, web design, and e-commerce solutions. Drive your business growth with our expert strategies tailored for Dubai's dynamic market." name="description">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/22.0.2/css/intlTelInput.css" integrity="sha512-OkSoWyaoScjXhOm87XO5hDz1E5buvm2aAkq+5zJmaYpylA0OKJ5no5qc4ZRrmApoaXEgXc3n0iyVS1q5FgiJjg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/22.0.2/js/intlTelInput.min.js" integrity="sha512-sbwOm2sd7b4Wnu0yHGKAnYnmSdJ6Sib1ZHPyyg3ITlxIbyocccgqCXLHJjEkJLXn+mfdezWGn2KWdGc1GIV64g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://www.delemontechnology.com/contact-digital-experts"/>
-</head>
-<style>
 
-    .contact{
-        height: 45vh;
-        width: 100%;
-        background-color: rgb(28, 25, 25);
-        display: flex;
-        align-items:center;
-        justify-content: space-evenly;
-        flex-direction: row;
-        color: white;
-    }
-    .contact-head{
-        width: 50%;
-        height: 70%;
-        display: flex;
-        align-items: flex-start;
-        justify-content:space-evenly;
-        flex-direction: column;
-    }
-    .contact-line{
-        width: 45%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .contact-line-1{
-        width: 30px;
-        height:2px;
-        background-color:white;
-    }
-    .contact-head h5{
-        font-size: 16px;
-        font-weight: 400;
-    }
-    .contact-head h1{
-        font-size: 50px;
-    }
-    .contact-sub{
-        width: 25%;
-        height: 50%;
-        display: flex;
-        align-items: flex-end;
-        justify-content: flex-end;
-    }
-    .contact-sub h4{
-        font-size: 16px;
-        line-height: 30px;
-        line-height: 1.2;
-        color: white;
-        font-weight: 400;
-    }
-    .contact-form{
-        width: 40%;
-        height: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        background-color: white;
-        border-radius: 10px;
-        padding: 20px;
-        margin-top: 50px;
-    }
-    .contact-form{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-    }
-#contact-form input{
-    outline:none;
-    width:100%;
-}
-    .address{
-        padding:30px;
-        margin-top:30px;
-        box-shadow: 0 5px 15px rgba(0,0,0,.1);
-        background-color: white;
-    }
-    .form-section{
-        padding:30px;
-        box-shadow: 0 5px 15px rgba(0,0,0,.1);
-        margin-top:30px;
-        background-color: white;
-        margin-bottom: 30px;
+{% block robots %}index, follow{% endblock %}
+{% block title %}Contact Digital Marketing Experts in Dubai | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/contact-digital-experts"/>{% endblock %}
 
-    }
-    .form-section input{
-        width:100%;
-        height:40px;
-        margin-top: 30px;
-        padding-left: 20px;
-
-    }
-    .form-section .btn{
-        width:100px;
-        height:40px;
-        background-color: black;
-        color: white;
-        text-transform: uppercase;
-    }
-    .contact-address{
-        padding:30px;
-        background-color: white;
-        margin-top:30px;
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-evenly;
-        flex-direction: column;
-        box-shadow: 0 5px 15px rgba(0,0,0,.1);
-
-    }
-    .contact-address p i{
-        margin-right: 10px;
-    }
-    .services{
-        padding:30px;
-        background-color: white;
-        margin-top:30px;
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-evenly;
-        flex-direction: column;
-        box-shadow: 0 5px 15px rgba(0,0,0,.1);
-    }
-    .socials{
-        background-color: white;
-        padding: 10px;
-        box-shadow: 0 5px 15px rgba(0,0,0,.1);
-        margin-top: 30px;height:100px;
-    }
-    .socials i{
-    width:40px;
-    height:40px;
-    border-radius:4px;
-    font-size:20px;display:flex;
-    align-items: center;
-    justify-content: center;
-}
-.socials .icon{
-    display:flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    width:100%;
-  }
-.socials .icon a{
-    color:black;
-    width:40px;
-        align-items: center;
-    justify-content: center;
-    height:40px;
-    display:flex;
-
-    text-decoration:none;
-}
-.socials i:hover{
-    background-color: black;
-    color:white;
-}
-    .social-media-section{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    height: auto;
-}
-.social-header{
-    height: auto;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content:center;
-    align-items: center;
-}
-.social-icons{
-    width: 200px;
-    display: flex;
-    height: 50px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.social-icons i{
-    font-size: 20px;
-    color:black;
-}
-.social-header h2{
-    font-size: 30px;
-}
-.social-header h5{
-    letter-spacing: 2px;
-}
-.social-contents{
-    width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-.social-image{
-    height: 220px;
-    width: 220px;
-    position: relative;
-}
-.social-image img{
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-}
-.social-overlay{
-    position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 100%);
-}
-.social-overlay i{
-    color: white;
-    font-size: 25px;
-}
-.error-message{
-    font-size:13px;
-    color:red;
-}
-.iti{
-    width: 100%;
-}
-#submitBtn {
-  width: 100%;
-  padding: 0.9rem 1.5rem;
-  background: #000;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  transition: opacity 0.2s;
-}
-
-/* Replaces .btn-loading — tied directly to disabled so no class toggling needed */
-#submitBtn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.btn-spinner {
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.75s linear infinite;
-  flex-shrink: 0;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-/* Replaces inline style toggling */
-.modal-overlay.active {
-  display: flex;
-}
-
-.modal-box {
-  background: #fff;
-  width: 90%;
-  max-width: 380px;
-  padding: 2.25rem 2rem;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
-}
-
-.success-icon {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  background: #22a05a;
-  color: #fff;
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-}
-
-.modal-box h4 {
-  font-size: 1.1rem;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-  color: #222;
-}
-
-.modal-box p {
-  color: #666;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
-}
-
-.modal-ok {
-  background: #000;
-  color: #fff;
-  border: none;
-  padding: 0.6rem 1.75rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-@media(min-width:320px) and (max-width:480px){
-    .contact{
-        flex-direction:column;
-        height:35vh;
-        padding-bottom:10px;
-    }
-    .contact h1{
-        font-size:25px;
-    }
-    .contact-head{
-        width:90%;
-    }
-    .contact-sub{
-        width:90%;
-    }
-    .contact-line{
-        width:85%;
-    }
-     .social-media-section{
-        height:auto;
-        margin-bottom:10px;
-    }
-    .social-contents{
-    width:98%;
-    flex-wrap:wrap;
-    height:auto;
-    gap:10px;
-}
-.social-image{
-    width:48%;
-}
-.social-header h5{
-   overflow-y:hidden;
-}
-.social-header h1{
-    overflow-y:hidden;
-}
-.social-header{
-    height:auto;
-    margin-top:10px;
-}
-}
-</style>
-<body>
-<div class="contact">
-    <div class="contact-head">
-        <div class="contact-line">
-            <div class="contact-line-1">
-            </div>
-            <h5>Digital Marketing Agency In Dubai</h5>
-        </div>
-        <h1>Contact Us</h1>
-    </div>
-    <div class="contact-sub">
-        <h4>At Digital Gravity, we have leading industry professionals and state-of-the-art technology to ensure your business and brands lifts up on the digital front.</h4>
-    </div>
-</div>
-<div style="background-color: #f8f8f8;">
-<div class="container" >
-    <div class="row">
-        <div class="col-md-8">
-            <div class="address">
-            <h2>DELEMON TECHNOLOGY</h2>
-            <i class="fa-solid fa-location-dot"></i> <span>Office 407, 4th Floor,Al Moosa Tower 1,
-        Sheikh Zayed Road,
-        Metro Station Near to Emirates Towers ,
-        Dubai, UAE</span><br><br>
-            <hr>
-            <p style="font-weight:500;">Phone: +971 50 348 2299</strong></p>
-            <p style="font-weight:500;">E-mail: sales@delemontechnology.com</p>
-            <p class="">At Delemon Technology, we are your one-stop solution for all things digital, providing comprehensive digital marketing services UAE, encompassing web design and e-commerce solutions. Our expertise empowers businesses to thrive in the online world. With a team of passionate experts and a track record of delivering exceptional results, we're here to help you take your online presence to the next level. Choose Delemon Technology for unparalleled digital marketing services in UAE, ensuring your business stands out and succeeds in the competitive digital landscape.</p>
-                </div>
-
-            <div class="form-section">
-                <h5>Contact Us</h5>
-            <form id="contact-form" method="POST" action="/contact-submit/">
-                {% csrf_token %}
-
-                <input type="hidden" id="countryCode" name="CountryCode">
-
-                <div>
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="name"
-                        name="Name"
-                        placeholder="Your Name"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <input
-                        type="email"
-                        class="form-control"
-                        id="email"
-                        name="Email"
-                        placeholder="Email"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <input
-                        type="tel"
-                        class="form-control"
-                        id="phone"
-                        name="PhoneNumber"
-                        placeholder="Phone No"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <textarea
-                        class="form-control"
-                        id="message"
-                        name="Message"
-                        placeholder="I want to know more"
-                    ></textarea>
-                </div>
-
-                <button type="submit" id="submitBtn">Submit</button>
-            </form>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="contact-address">
-                <h6><b>Contact</b></h6>
-                <p ><i class="fa-solid fa-building"></i>Office 407, 4th Floor, Al Moosa Tower 1,
-            Sheikh Zayed Road,
-            Metro Station Near to Emirates Towers ,
-            Dubai, UAE</p>
-                <p ><i class="fa-solid fa-phone"></i> +971 50 348 2299</p><br>
-                <p ><i class="fa-regular fa-envelope"></i> sales@delemontechnology.com</p>
-                </div>
-
-                <div class="socials">
-                    <h6><b>Social Links</b></h6>
-                    <div class="icon">
-                    <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://wa.me/+971503482299" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
-                    <a href="" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://www.linkedin.com/company/delemon-technology/mycompany/verification/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/delemon_technology/?igsh=emF2ajg3bm00cDUz" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    </div>
-                    </div>
-
-                    <div class="services">
-                        <h6><b>Services</b></h6>
-                        <p>- Web Development</p>
-                        <p>- Mobile App Development</p>
-                        <p>- Digital Marketing</p>
-                        <p>- Ecommerce Web Development</p>
-                        <p>- UI/UX Design</p>
-                        <p>- Content Marketing</p>
-                        <p>- Social Media Marketing</p>
-                        <p>- Real Estate Marketing</p>
-                        <p>- Video Animation</p>
-                    </div>
-            </div>
-
-    </div>
-
- </div>
-</div>
-
- <div class="social-media-section pt-5 pb-5" style="background-color:#E3E3E3" >
-<div class="social-header mb-3">
-    <h5>GET SOCIAL</h5>
-    <h2>Join the conversation</h2>
-
-    <div class="social-icons">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000">
-            <i class="fa-brands fa-facebook"></i>
-        </a>
-
-        <a href="http://wa.me/+971503482299">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-
-        <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a href="mailto:sales@delemontechnology.com">
-            <i class="fa-solid fa-envelope"></i>
-        </a>
-    </div>
-</div>
-        <div class="social-contents">
-            <div class="social-image">
-                <img src="{% static 'img/fb-5.jpg' %}" alt="">
-                <a href="https://www.facebook.com/photo/?fbid=122124037460161929&set=pcb.122124040514161929" target="_blank">
-                <div class="social-overlay">
-                    <i class="fa-brands fa-facebook"></i>
-                </div>
-            </a>
-                </div>
-    <div class="social-image">
-    <img src="{% static 'img/insta-first.jpg' %}" alt="">
-    <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-    <div class="social-overlay">
-        <i class="fa-brands fa-instagram"></i>
-    </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/insta-second.jpg' %}" alt="">
-        <a href="https://www.instagram.com/p/Cvb_Eprveg6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-instagram"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/fb-2.jpg' %}" alt="">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-facebook"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/li-first.jpg' %}" alt="">
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-linkedin"></i>
-        </div>
-    </a>
-    </div>
-        </div>
-    </div>
-<div id="successModal" class="modal-overlay">
-  <div class="modal-box">
-    <div class="success-icon">✓</div>
-    <h4>Inquiry Submitted</h4>
-    <p>Thank you for contacting us. Our team will get back to you shortly.</p>
-    <button class="modal-ok" onclick="closeModal()">OK</button>
-  </div>
-</div>
-<script>
-function showSuccessModal() {
-  document.getElementById("successModal").classList.add("active");
-  setTimeout(closeModal, 3000);
-}
-
-function closeModal() {
-  document.getElementById("successModal").classList.remove("active");
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("contact-form");
-  const submitBtn = document.getElementById("submitBtn");
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-
-    // Set loading state
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span class="btn-spinner"></span>Submitting…';
-
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        form.reset();
-        showSuccessModal();
-      } else {
-        alert(data.error || "Submission failed.");
+{% block head_meta %}
+<meta name="description" content="Leading digital marketing and web development agency in Dubai offering top-notch SEO, social media marketing, web design, and e-commerce solutions. Drive your business growth with our expert strategies tailored for Dubai's dynamic market.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Contact Delemon Technology | Digital Marketing Agency in Dubai">
+<meta property="og:description" content="Office 407, Al Moosa Tower 1, Sheikh Zayed Road, Dubai. Call or WhatsApp +971 50 348 2299.">
+<meta property="og:url" content="https://www.delemontechnology.com/contact-digital-experts">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "name": "Contact Delemon Technology",
+      "url": "https://www.delemontechnology.com/contact-digital-experts"
+    },
+    {
+      "@type": "ProfessionalService",
+      "name": "Delemon Technology",
+      "url": "https://www.delemontechnology.com/",
+      "image": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
+      "telephone": "+971503482299",
+      "email": "sales@delemontechnology.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Office 407, 4th Floor, Al Moosa Tower 1, Sheikh Zayed Road",
+        "addressLocality": "Dubai",
+        "addressCountry": "AE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+971503482299",
+        "contactType": "sales",
+        "areaServed": "AE",
+        "availableLanguage": ["English"]
       }
-    } catch (error) {
-      alert("Something went wrong. Please try again.");
-    } finally {
-      // Restore button
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = "Submit";
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.delemontechnology.com/contact-digital-experts" }
+      ]
     }
-  });
-});
-</script>
-<script>
-const input3 = document.querySelector("#phone");
-const iti3 = window.intlTelInput(input3, {
-    separateDialCode: true,
-    utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.3.5/js/utils.js",
-    initialCountry: "ae"
-});
-
-input3.addEventListener('input', function () {
-    const countryCodeInput = document.getElementById('countryCode');
-    const selectedCountryData = iti3.getSelectedCountryData();
-    countryCodeInput.value = '+' + selectedCountryData.dialCode;
-});
-
-function validatecontact(event) {
-    event.preventDefault();
-
-    var name = document.getElementById("name").value.trim();
-    var email = document.getElementById("email").value.trim();
-    var phone = document.getElementById("phone").value.trim();
-    var message = document.getElementById("message").value.trim();
-
-    var nameError = document.getElementById("name-error");
-    var emailError = document.getElementById("email-error");
-    var phoneError = document.getElementById("phone-error");
-
-    nameError.textContent = "";
-    emailError.textContent = "";
-    phoneError.textContent = "";
-
-    var isValid = true;
-
-    if (name === "") {
-        nameError.textContent = "This field is required";
-        isValid = false;
-    }
-
-    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (email === "") {
-        emailError.textContent = "This field is required";
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        emailError.textContent = "Please enter a valid email";
-        isValid = false;
-    }
-
-    if (phone === "") {
-        phoneError.textContent = "This field is required";
-        isValid = false;
-    }
-
-    if (isValid) {
-        submitForm();
-    }
-
-    return false;
-}
-
-function submitForm() {
-    const form = document.getElementById('contact-form');
-    const formData = new FormData(form);
-
-    fetch(form.action, {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => {
-        if (response.ok) {
-            alert('Thank you for contacting us. We will reach you soon.');
-            form.reset();
-        } else {
-            console.error('Form submission failed:', response.statusText);
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-    });
+  ]
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
 {% endblock %}
-</body>
-</html>
+
+{% block content %}
+<main class="dt-page dt-page--contact">
+
+  <section class="dt-page-hero dt-page-hero--compact dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span>
+      </nav>
+      <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Contact us</p>
+      <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Let's talk about your <em class="dt-accent">next move</em></h1>
+      <p class="dt-lead" data-reveal style="--d:160ms">Tell us where you want to be and we will come back with a clear plan, timeline and quote. Prefer to talk? Call or WhatsApp our team directly.</p>
+      <div class="dt-page-hero__meta" data-reveal style="--d:240ms">
+        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Al Moosa Tower 1, Sheikh Zayed Road</span>
+        <span><i class="fa-solid fa-phone" aria-hidden="true"></i>+971 50 348 2299</span>
+        <span><i class="fa-regular fa-envelope" aria-hidden="true"></i>sales@delemontechnology.com</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--tight">
+    <div class="dt-container dt-contact">
+
+      <aside class="dt-contact__aside" aria-label="Ways to reach us">
+        <a class="dt-ccard" href="tel:+971503482299" data-reveal>
+          <span class="dt-ccard__icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+          <span><small>Call us</small><strong>+971 50 348 2299</strong><span>Speak to our team about your project.</span></span>
+        </a>
+        <a class="dt-ccard" href="https://wa.me/971503482299?text=Hi%20Delemon%20Technology%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" data-reveal style="--d:80ms">
+          <span class="dt-ccard__icon dt-ccard__icon--wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+          <span><small>WhatsApp</small><strong>Chat with us</strong><span>Send a message, a brief or a screenshot.</span></span>
+        </a>
+        <a class="dt-ccard" href="mailto:sales@delemontechnology.com" data-reveal style="--d:160ms">
+          <span class="dt-ccard__icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+          <span><small>Email</small><strong>sales@delemontechnology.com</strong><span>Best for RFPs, briefs and documents.</span></span>
+        </a>
+        <a class="dt-ccard" href="https://www.google.com/maps/dir/?api=1&amp;destination=Al+Moosa+Tower+1+Sheikh+Zayed+Road+Dubai" target="_blank" rel="noopener" data-reveal style="--d:240ms">
+          <span class="dt-ccard__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+          <span><small>Visit us</small><strong>Office 407, Al Moosa Tower 1</strong><span>4th Floor, Sheikh Zayed Road, near Emirates Towers Metro, Dubai</span></span>
+        </a>
+        <a class="dt-ccard" href="{% url 'careers' %}" data-reveal style="--d:320ms">
+          <span class="dt-ccard__icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+          <span><small>Careers</small><strong>Looking for a job?</strong><span>See open roles and apply on our careers page.</span></span>
+        </a>
+      </aside>
+
+      <div class="dt-formcard" data-dt-form-host data-reveal style="--d:120ms">
+        <div data-dt-form-wrap>
+          <div class="dt-formcard__head">
+            <h2>Tell us about your project</h2>
+            <p>Three quick steps. It takes under a minute.</p>
+          </div>
+          <div class="dt-fprogress" data-dt-fprogress aria-hidden="true"></div>
+          <ol class="dt-fsteps" aria-hidden="true">
+            <li data-dt-fstep-label class="is-active"><span>1</span>Service</li>
+            <li data-dt-fstep-label><span>2</span>Details</li>
+            <li data-dt-fstep-label><span>3</span>Contact</li>
+          </ol>
+
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="Contact page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+
+            <fieldset class="dt-fstep dt-form__fieldset" data-dt-fstep>
+              <legend>What can we help you with?</legend>
+              <div class="dt-choices">
+                <label class="dt-choice"><input type="radio" name="service" value="Real estate lead generation" required><span><i class="fa-solid fa-building" aria-hidden="true"></i>Real estate leads</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="Digital marketing"><span><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Digital marketing</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="SEO"><span><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>SEO</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="Social media marketing"><span><i class="fa-solid fa-hashtag" aria-hidden="true"></i>Social media</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="Web development"><span><i class="fa-solid fa-code" aria-hidden="true"></i>Website</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="App development"><span><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Mobile app</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="Branding and design"><span><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Branding &amp; design</span></label>
+                <label class="dt-choice"><input type="radio" name="service" value="Other"><span><i class="fa-solid fa-ellipsis" aria-hidden="true"></i>Something else</span></label>
+              </div>
+              <p class="dt-field__error">Please choose what you need help with.</p>
+              <div class="dt-form__nav">
+                <button type="button" class="dt-btn dt-btn--dark" data-dt-next-step>Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="dt-fstep" data-dt-fstep hidden>
+              <legend>A few project details</legend>
+              <div class="dt-form__fieldset">
+                <span class="dt-form__label">Budget <span>(optional)</span></span>
+                <div class="dt-chiprow">
+                  <label class="dt-choice"><input type="radio" name="budget" value="Under AED 5K"><span>Under AED 5K</span></label>
+                  <label class="dt-choice"><input type="radio" name="budget" value="AED 5K–15K"><span>AED 5K–15K</span></label>
+                  <label class="dt-choice"><input type="radio" name="budget" value="AED 15K–50K"><span>AED 15K–50K</span></label>
+                  <label class="dt-choice"><input type="radio" name="budget" value="AED 50K+"><span>AED 50K+</span></label>
+                  <label class="dt-choice"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+                </div>
+              </div>
+              <div class="dt-field">
+                <label for="c-timeline">When would you like to start? <span>(optional)</span></label>
+                <select id="c-timeline" name="timeline">
+                  <option value="">Choose a timeline</option>
+                  <option>As soon as possible</option>
+                  <option>Within a month</option>
+                  <option>In 1–3 months</option>
+                  <option>Just exploring</option>
+                </select>
+              </div>
+              <div class="dt-field">
+                <label for="c-message">Tell us more <span>(optional)</span></label>
+                <textarea id="c-message" name="message" rows="4" maxlength="1500" placeholder="Your goals, current website, the projects or areas you want to promote…"></textarea>
+              </div>
+              <div class="dt-form__nav">
+                <button type="button" class="dt-btn dt-btn--outline" data-dt-prev-step><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+                <button type="button" class="dt-btn dt-btn--dark" data-dt-next-step>Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="dt-fstep" data-dt-fstep hidden>
+              <legend>How can we reach you?</legend>
+              <div class="dt-form__row">
+                <div class="dt-field">
+                  <label for="c-name">Full name</label>
+                  <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120">
+                  <p class="dt-field__error">Please enter your name.</p>
+                </div>
+                <div class="dt-field">
+                  <label for="c-company">Company <span>(optional)</span></label>
+                  <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="120">
+                </div>
+              </div>
+              <div class="dt-form__row">
+                <div class="dt-field">
+                  <label for="c-email">Email</label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160">
+                  <p class="dt-field__error">Please enter a valid email address.</p>
+                </div>
+                <div class="dt-field">
+                  <label for="c-phone">Phone / WhatsApp</label>
+                  <input id="c-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971" maxlength="20" data-dt-phone>
+                  <p class="dt-field__error">Please enter a valid phone number.</p>
+                </div>
+              </div>
+              <div class="dt-form__nav">
+                <button type="button" class="dt-btn dt-btn--outline" data-dt-prev-step><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+                <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Send my request</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+              </div>
+              <p class="dt-form__status" role="status" aria-live="polite"></p>
+              <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+            </fieldset>
+          </form>
+        </div>
+
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <div class="dt-success__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly. Need an answer right now? Message us on WhatsApp.</p>
+          <div class="dt-success__actions">
+            <a class="dt-btn dt-btn--gold" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+            <button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Office + map -->
+  <section class="dt-section dt-section--tight" style="padding-top:0">
+    <div class="dt-container dt-office">
+      <div class="dt-office__card" data-reveal>
+        <p class="dt-eyebrow">Our office</p>
+        <address><strong>Delemon Technology</strong>Office 407, 4th Floor, Al Moosa Tower 1<br>Sheikh Zayed Road, near Emirates Towers Metro<br>Dubai, United Arab Emirates</address>
+        <div class="dt-office__list">
+          <a href="tel:+971503482299"><i class="fa-solid fa-phone" aria-hidden="true"></i>+971 50 348 2299</a>
+          <a href="mailto:sales@delemontechnology.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i>sales@delemontechnology.com</a>
+          <span><i class="fa-solid fa-train-subway" aria-hidden="true"></i>Emirates Towers Metro Station</span>
+        </div>
+        <a class="dt-btn dt-btn--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Al+Moosa+Tower+1+Sheikh+Zayed+Road+Dubai" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="dt-map" data-reveal="scale" style="--d:120ms">
+        <iframe title="Map showing Al Moosa Tower 1 on Sheikh Zayed Road, Dubai" src="https://www.google.com/maps?q=Al+Moosa+Tower+1,+Sheikh+Zayed+Road,+Dubai&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

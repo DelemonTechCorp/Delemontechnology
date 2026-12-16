@@ -1,664 +1,227 @@
-<!DOCTYPE html>
-<html lang="en">
-{% extends "base.html" %}
-{% block robots %}index, follow, {% endblock %}
-{% block title %}Digital Marketing Agency in Dubai | Web & Mobile Solution
-{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Delemon Technology stands as the UAE’s No.1 digital marketing agency, trusted by over 100 industries. With a decade of experience, we deliver tailored web, branding, and marketing solutions that drive real business results." name="description">
 
-    <title>about</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://delemontechnology.com/about-digital-technology"/>
-</head>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Digital Marketing Agency in Dubai | Web & Mobile Solution{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://delemontechnology.com/about-digital-technology"/>{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Delemon Technology stands as the UAE’s No.1 digital marketing agency, trusted by over 100 industries. With a decade of experience, we deliver tailored web, branding, and marketing solutions that drive real business results.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="About Delemon Technology | Digital Marketing Agency in Dubai">
+<meta property="og:description" content="Websites, apps and digital marketing under one roof in Dubai, trusted by brands across 100+ industries.">
+<meta property="og:url" content="https://delemontechnology.com/about-digital-technology">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'dt/img/delemon-team-2000.webp' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "name": "About Delemon Technology",
+      "url": "https://delemontechnology.com/about-digital-technology",
+      "about": {
+        "@type": "Organization",
+        "name": "Delemon Technology",
+        "url": "https://www.delemontechnology.com/",
+        "logo": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
+        "founder": { "@type": "Person", "name": "Farshad", "jobTitle": "Founder & CEO" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Office 407, 4th Floor, Al Moosa Tower 1, Sheikh Zayed Road",
+          "addressLocality": "Dubai",
+          "addressCountry": "AE"
+        },
+        "telephone": "+971503482299",
+        "email": "sales@delemontechnology.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "About us", "item": "https://delemontechnology.com/about-digital-technology" }
+      ]
+    }
+  ]
+}
+</script>
 <style>
-.about-us-main{
-    width: 100%;
-    height: 50vh;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-    background-color: #363636;
-}
-.about-us-sub{
-    width: 40%;
-    height: 70%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    flex-direction: column;
-}
-.about-us-sub-2{
-    width: 30%;
-    height: 60%;
-    display: flex;
-    align-items:flex-end;
-    justify-content:center;
-}
-.about-us-sub h1{
-    font-size: 35px;
-    font-weight: 700;
-    color: white;
-}
-.about-us-sub h1 span{
-    color: #FAB206;
-}
-.digital-span{
-    color: white;
-}
-.sub-text{
-    width: 45%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.horizontal-line{
-    height: 2px;
-    width: 30px;
-    background-color: white;
-}
-.about-us-sub-2 p{
-    color: white;
-}
-.about-us-main-2{
-    height: 60vh;
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
-.about-main-2-sub{
-    width: 50%;
-    height: 70%;
-    padding: 5%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    flex-direction: column;
-    background-color: #E5E5E5;
-}
-.about-main-2-sub-2{
-    width: 50%;
-    display: flex;
-    flex-wrap: wrap;
-align-items: center;
-justify-content: center;
-    height: 100%;
-}
-.about-main-2-sub h4{
-    font-size: 22px;
-    font-weight: 700;
-}
-.about-main-2-sub p{
-    font-size: 14px;
-}
-.about-cards-1{
-    width: 50%;
-    height: 55%;
-    background-color: #ffffff;
-    box-shadow: 0 0 3px rgb(211, 211, 211);
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    flex-direction: column;
-    padding: 20px;
-}
-.about-cards-2{
-    height: 55%;
-    width: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #363636;
-
-}
-.about-cards-3{
-    height: 45%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50%;
-    background-color: #FAB206;
-}
-.about-cards-2 img{
-    width: 100%;
-    height: 100%;
-    margin-top: -100px;
-    object-fit: contain;
-}
-.about-cards-3 img{
-    width: 100%;
-    height: 100%;
-    margin-top: -100px;
-    object-fit: contain;
-}
-.about-cards-4{
-    height: 45%;
-    width: 50%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    flex-direction: column;
-    padding: 20px;
-    background-color: #E5E5E5;
-}
-.about-cards-1 h4{
-    font-size: 20px;
-    font-weight: 700;
-
-}
-.about-cards-1 h4 span{
-    color: #FAB206;
-}
-.about-cards-1 p{
-    font-weight: 400;
-    font-size: 14px;
-}
-.about-cards-4 h4{
-    font-size: 20px;
-    font-weight: 700;
-
-}
-.about-cards-4 h4 span{
-    color: #FAB206;
-}
-.about-cards-4 p{
-    font-weight: 400;
-    font-size: 14px;
-}
-.about-main-3{
-    width: 100%;
-    height: 80vh;
-    background-color: black;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: column;
-}
-.about-3-header{
-    width: 40%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-.about-3-header h2{
-    font-size: 30px;
-    text-align: center;
-    font-weight: 800;
-    color: white;
-}
-.about-3-header p{
-    color: white;
-    font-size: 14px;
-    text-align: center;
-    font-weight: 300;
-}
-.about-3-scroll{
-    display: flex;
-    flex-wrap: wrap;
-    height: 250px;
-    align-items:center;
-    width: 55%;
-    justify-content: space-evenly;
-
-}
-.logo-container:hover{
-    transform: translateY(-25%);
-    box-shadow: 0 0 10px white;
-    transition: transform 0.3s ease-in;
-}
-.logo-container{
-    width: 90px;
-    height: 80px;
-    background-color: white;
-    display: flex;
-    cursor: pointer;
-    align-items: center;
-    border-radius: 5px;
-    justify-content: center;
-}
-.logo-container img {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-}
-.expertise-main{
-    height: 90vh;
-    width: 100%;
-    background-color: #FAB206;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-.expertise-header{
-    width: 90%;
-    height: 10%;
-    display: flex;
-    align-items: flex-start;
-}
-.expertise-header h2{
-    -webkit-text-stroke: 1px white;
-        color: transparent;
-        font-size: 70px;
-}
-.expertise-content{
-    width: 90%;
-    height: 80%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.expertise-content-1{
-    width: 20%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.expertise-content-1 p{
-    color: white;
-}
-.expertise-content-2{
-    width: 60%;
-    height: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.expertise-cards{
-    width: 180px;
-    height: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content:space-evenly;
-}
-.expertise-cards span{
-    font-size: 14px;
-    color: rgb(0, 0, 0);
-}
-.expertise-cards img{
-    width: 50px;
-    height: 50px;
-}
-.expertise-cards:hover{
-    cursor: pointer;
-    background-color: #f9c753;
-    transition: transform 0.3s ease-in-out;
-}
-.social-media-section{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    height: auto;
-}
-.social-header{
-    height: auto;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content:center;
-    align-items: center;
-}
-.social-icons{
-    width: 200px;
-    display: flex;
-    height: 50px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.social-icons i{
-    font-size: 20px;
-    color:black;
-}
-.social-header h2{
-    font-size: 30px;
-}
-.social-header h5{
-    letter-spacing: 2px;
-}
-.social-contents{
-    width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-.social-image{
-    height: 220px;
-    width: 220px;
-    position: relative;
-}
-.social-image img{
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-}
-.social-overlay{
-    position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 100%);
-}
-.social-overlay i{
-    color: white;
-    font-size: 25px;
-}
-@media(min-width:320px) and (max-width:480px){
-    .about-us-main{
-        flex-direction: column;
-        height:40vh;
-        padding-top:10px;
-    }
-    .about-us-sub{
-        width: 90%;
-    }
-    .about-us-sub-2{
-        width:90%;
-    }
-    .about-us-sub h1{
-        font-size:22px;
-    }
-    .about-us-sub-2 p{
-        font-size:12px;
-    }
-    .about-us-main-2{
-        flex-direction: column;
-        height: auto;
-    }
-    .about-main-2-sub{
-        width: 90%;
-    }
-    .about-main-2-sub-2{
-        width: 90%;
-    }
-    .about-cards-2 .about-cards-3{
-        height: 50%;
-    }
-    .about-cards-2 img{
-        margin-top: 0;
-        object-fit: cover;
-    }
-    .about-cards-3 img{
-        margin-top: 0;
-        object-fit: cover;
-    }
-    .about-3-header{
-        width: 90%;
-    }
-    .about-3-scroll{
-        width: 90%;
-        height: 400px;
-    }
-    .social-media-section{
-        height:auto;
-        margin-bottom:10px;
-    }
-    .social-contents{
-    width:98%;
-    flex-wrap:wrap;
-    height:auto;
-    gap:10px;
-}
-.social-image{
-    width:48%;
-    height:180px;
-}
-.social-header h5{
-   overflow-y:hidden;
-}
-.social-header h2{
-    overflow-y:hidden;
-}
-.expertise-main{
-    height:auto;
-}
-.expertise-content{
-    flex-direction:column;
-    height:auto;
-}
-.expertise-content-2{
-    width:100%;
-    height:auto;
-}
-.expertise-content-1{
-    width:100%;
-    height:auto;
-
-}
-.expertise-header h2{
-    font-size:35px;
-}
-.social-header{
-    margin-top:10px;
-    height:auto;
-}
-.sub-text{
-    width:70%;
-}
-.about-main-3{
-    height:90vh;
-    padding:10px;
-}
-.about-3-header h2{
-    font-size:16px;
-}
-.logo-container{
-    margin-bottom:5px;
-}
-}
-
+  .dt-team__frame {
+    position: relative; margin: 0; overflow: hidden; background: #17110c;
+    border-radius: clamp(16px, 2.4vw, 32px);
+    box-shadow: 0 40px 80px -24px rgba(23, 17, 12, .45), 0 12px 28px rgba(23, 17, 12, .18);
+  }
+  .dt-team__frame img { display: block; width: 100%; height: auto; }
+  /* shade: light at the top, deep at the bottom so the text reads; faces stay clear */
+  .dt-team__frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(23,17,12,.45) 0%, transparent 22%),
+      linear-gradient(to top, rgba(23,17,12,.94) 0%, rgba(23,17,12,.7) 18%, transparent 45%);
+    box-shadow: inset 0 0 80px rgba(23, 17, 12, .35);
+  }
+  .dt-team__caption {
+    position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;
+    padding: clamp(20px, 3.5vw, 48px); color: #fff;
+  }
+  .dt-team__caption .dt-team__kicker { margin: 0 0 6px; color: #e8c477; font-weight: 600; }
+  .dt-team__caption .dt-team__title { margin: 0; color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.75rem); line-height: 1.15; }
+  .dt-team__caption .dt-team__text { margin: 8px 0 0; color: rgba(255,255,255,.86); }
+  /* small screens: text sits under the photo so nobody is covered */
+  @media (max-width: 767px) {
+    .dt-team__frame::after { display: none; }
+    .dt-team__caption { position: static; }
+  }
 </style>
-<body>
-    <div class="about-us-main">
-        <div class="about-us-sub">
-            <div class="sub-text">
-                <div class="horizontal-line">
-
-                </div>
-                <span class="digital-span">Digital Marketing Agency</span>
-            </div>
-<h1>We Activate <br> Businesses & Brands <br> For The <span>Digital Change</span></h1>
-        </div>
-        <div class="about-us-sub-2">
-<p>Delemon Technology is an accomplished digital transformation company in Dubai with a progressive perspective. We offer scalable web and mobile solutions coupled with digital marketing services under one roof — without silos or handoffs.</p>
-        </div>
-
-    </div>
-<div class="about-us-main-2 mt-3 mb-2">
-    <div class="about-main-2-sub">
-        <h4>We Pilot You to Take on the Digital Landscape</h4>
-<p>At Delemon Technology, we have leading industry professionals and state-of-the-art technology to ensure your business and brands lifts up on the digital front. Our approach is highly strategic and carefully executed to transform your business the way you want, guaranteeing incredible results and maximum profit</p>
-    </div>
-    <div class="about-main-2-sub-2">
-        <div class="about-cards-1">
-<h4>We Are <span>Different</span></h4>
-<p>Our creative expertise and approach take off from where others left for greater outcome</p>
-        </div>
-        <div class="about-cards-2">
-            <img src="{% static  'img/digital-marketing.png' %}" alt="">
-        </div>
-        <div class="about-cards-3">
-            <img src="{% static  'img/mobile-app.png' %}" alt="">
-        </div>
-        <div class="about-cards-4">
-            <h4>Our <span>Inventive</span> Style</h4>
-            <p>We take your business as our own and give it just the makeover you want for the digital world</p>
-        </div>
-    </div>
-</div>
-<div class="about-main-3 pt-4 pb-4">
-    <div class="about-3-header">
-        <h2>Futuristic Technology Unique to All Business Needs</h2>
-<p>We are experts with highly innovative and cutting-edge digital technology, built exclusively around your business vision.</p>
-    </div>
-    <div class="about-3-scroll pb-4">
-            <div class="logo-container"><img src="https://1000logos.net/wp-content/uploads/2020/06/Illustrator-Logo.png" alt=""></div>
-            <div class="logo-container"><img src="https://logos-world.net/wp-content/uploads/2020/11/Adobe-Photoshop-Logo.png" alt=""></div>
-            <div class="logo-container"><img src="https://1000logos.net/wp-content/uploads/2021/05/Google-AdWords-logo.png" alt=""></div>
-            <div class="logo-container"><img src="https://download.logo.wine/logo/MySQL/MySQL-Logo.wine.png" alt=""></div>
-            <div class="logo-container"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1869px-Python-logo-notext.svg.png" alt=""></div>
-            <div class="logo-container"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/2300px-React-icon.svg.png" alt=""></div>
-            <div class="logo-container"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Android_robot.svg/1745px-Android_robot.svg.png" alt=""></div>
-            <div class="logo-container"><img src="https://cdn.freelogovectors.net/wp-content/uploads/2023/07/java_logo_freelogovectors.net_.png" alt=""></div>
-            <div class="logo-container"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/2560px-Amazon_Web_Services_Logo.svg.png" alt=""></div>
-            <div class="logo-container"><img src="https://1000logos.net/wp-content/uploads/2021/10/logo-Meta.png" alt=""></div>
-            <div class="logo-container"><img src="https://static.vecteezy.com/system/resources/previews/023/741/202/original/pinterest-logo-icon-social-media-icon-free-png.png" alt=""></div>
-            <div class="logo-container"><img src="https://www.djangoproject.com/m/img/logos/django-logo-positive.png" alt=""></div>
-            <div class="logo-container"><img src="https://dwglogo.com/wp-content/uploads/2017/11/Shopify_logo_01.png" alt=""></div>
-            <div class="logo-container"><img src="https://cdn.icon-icons.com/icons2/3053/PNG/512/android_studio_alt_macos_bigsur_icon_190395.png" alt=""></div>
-    </div>
-</div>
-
-<div class="expertise-main">
-    <div class="expertise-header">
-        <h2>Expertise</h2>
-    </div>
-    <div class="expertise-content">
-        <div class="expertise-content-1">
-            <p>A steady stream of insights assists you in making informed business decisions. Whether you are an e-commerce business or a corporate firm, a data-savvy tech firm or a blockchain start-up, Digital Gravity’s analytics services and solutions will help your organization grow and stay ahead of the competition.</p>
-        </div>
-        <div class="expertise-content-2">
-            <div class="expertise-cards">
-                <img src="{% static 'img/analysis.png' %}" alt="">
-                <span>Data & Analytics Solutions</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/ad.png' %}" alt="">
-                <span>Digital Marketing</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/web-design-2.png' %}" alt="">
-                <span>Creative Designing</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/development.png' %}" alt="">
-                <span>Web Development</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/online-shop.png' %}" alt="">
-                <span>Digital Commerce</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/cyber-crime.png' %}" alt="">
-                <span>Cyber Security Services</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/app-development.png' %}" alt="">
-                <span>Application Development</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/testing.png' %}" alt="">
-                <span>Quality Testing</span>
-            </div>
-            <div class="expertise-cards">
-                <img src="{% static 'img/data-source.png' %}" alt="">
-                <span>Resource Outsourcing</span>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
- <div class="social-media-section pt-5 pb-5" style="background-color:#E3E3E3" >
-<div class="social-header mb-3">
-    <h5>GET SOCIAL</h5>
-    <h2>Join the conversation</h2>
-
-    <div class="social-icons">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000">
-            <i class="fa-brands fa-facebook"></i>
-        </a>
-
-        <a href="http://wa.me/+971503482299">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-
-        <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a href="mailto:sales@delemontechnology.com">
-            <i class="fa-solid fa-envelope"></i>
-        </a>
-    </div>
-</div>
-
-
-        <div class="social-contents">
-            <div class="social-image">
-                <img src="{% static 'img/fb-5.jpg' %}" alt="">
-                <a href="https://www.facebook.com/photo/?fbid=122124037460161929&set=pcb.122124040514161929" target="_blank">
-                <div class="social-overlay">
-                    <i class="fa-brands fa-facebook"></i>
-                </div>
-            </a>
-                </div>
-    <div class="social-image">
-    <img src="{% static 'img/insta-first.jpg' %}" alt="">
-    <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-    <div class="social-overlay">
-        <i class="fa-brands fa-instagram"></i>
-    </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/insta-second.jpg' %}" alt="">
-        <a href="https://www.instagram.com/p/Cvb_Eprveg6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-instagram"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/fb-2.jpg' %}" alt="">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-facebook"></i>
-        </div>
-    </a>
-    </div>
-    
-    <div class="social-image">
-        <img src="{% static 'img/li-first.jpg' %}" alt="">
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-linkedin"></i>
-        </div>
-    </a>
-    </div>
-        </div>
-    </div>
-
-
-
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
 {% endblock %}
-</body>
-</html>
+
+{% block content %}
+<main class="dt-page dt-page--about">
+
+  <!-- Hero -->
+  <section class="dt-page-hero dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+     
+      <div class="dt-page-hero__grid">
+        <div>
+          <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Digital marketing agency in Dubai</p>
+          <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">We activate businesses &amp; brands for the <em class="dt-accent">digital change</em></h1>
+          <p class="dt-lead" data-reveal style="--d:160ms">Delemon Technology is a digital transformation company in Dubai with a progressive perspective. We offer scalable web and mobile solutions coupled with digital marketing services under one roof, without silos or handoffs.</p>
+          <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+            <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>Start a project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            <a class="dt-btn dt-btn--ghost dt-btn--lg" href="{% url 'projects' %}">See our work</a>
+          </div>
+        </div>
+        <div class="dt-hero-facts" data-reveal="scale" style="--d:200ms">
+          <div class="dt-hero-fact"><strong><span data-dt-count="100">100</span><em>+</em></strong><span>industries trust us with their growth</span></div>
+          <div class="dt-hero-fact"><strong><em class="dt-hero-fact__cur">AED</em><span data-dt-count="100">100</span>M<em>+</em></strong><span>in sales generated for our clients</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="10">10</span><em>+</em></strong><span>years of experience</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="4.8" data-dt-decimals="1">4.8</span><em>/5</em></strong><span>average Google rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section class="dt-section">
+    <div class="dt-container dt-split">
+      <div class="dt-split__copy" data-reveal>
+        <p class="dt-eyebrow">Who we are</p>
+        <h2 class="dt-h2">We pilot you to take on the <em class="dt-accent">digital landscape</em></h2>
+        <p class="dt-lead">Our team brings together leading industry professionals and modern technology to lift your business and brand on the digital front.</p>
+        <p>Every engagement is strategic and carefully executed, built to transform your business the way you want. Strategy, design, development and marketing are planned together, so your website, campaigns and CRM all work towards the same numbers.</p>
+        <ul class="dt-checklist dt-checklist--2">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Websites, apps and marketing under one roof</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Real estate lead generation specialists</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Google Partner &amp; Meta Business Partner</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i>Reporting on leads and sales, not likes</li>
+        </ul>
+        <div class="dt-split__actions">
+          <a class="dt-link-arrow" href="{% url 'services' %}">Explore our services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <figure class="dt-split__media" style="aspect-ratio:4/3.3; --d:120ms" data-reveal="scale">
+        <img src="{% static 'dt/img/consulting.webp' %}" width="1400" height="933" alt="Two consultants reviewing a digital strategy on a tablet" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Differentiators -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split" data-reveal>
+        <div>
+          <p class="dt-eyebrow">Why Delemon</p>
+          <h2 class="dt-h2">Three things that set us <em class="dt-accent">apart</em></h2>
+        </div>
+        <p class="dt-lead">The way we work is simple: understand the business first, build what it actually needs, then keep improving it with real data.</p>
+      </div>
+      <div class="dt-cards">
+        <article class="dt-card" data-reveal>
+          <span class="dt-card__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">We are different</h3>
+          <p class="dt-card__text">Our creative expertise and approach pick up where others leave off, so every project is built for a greater outcome.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:100ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Our inventive style</h3>
+          <p class="dt-card__text">We take your business as our own and give it exactly the makeover it needs for the digital world.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:200ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Technology built around you</h3>
+          <p class="dt-card__text">Innovative, modern technology designed around your business vision and needs, never a one-size-fits-all template.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Capabilities -->
+  <section class="dt-section dt-section--paper2">
+    <div class="dt-container dt-split dt-split--top">
+      <div class="dt-split__copy" data-reveal>
+        <p class="dt-eyebrow">Expertise</p>
+        <h2 class="dt-h2">Capabilities that keep you <em class="dt-accent">ahead</em></h2>
+        <p class="dt-lead">A steady stream of insights helps you make informed business decisions.</p>
+        <p>Whether you are an e-commerce business or a corporate firm, a data-savvy tech company or a blockchain start-up, our analytics, marketing and development services help your organisation grow and stay ahead of the competition.</p>
+      </div>
+      <ul class="dt-pills" data-reveal style="--d:120ms">
+        <li><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><a href="{% url 'research' %}">Data &amp; analytics solutions</a></li>
+        <li><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><a href="{% url 'digital' %}">Digital marketing</a></li>
+        <li><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i><a href="{% url 'digital_design' %}">Creative design</a></li>
+        <li><i class="fa-solid fa-code" aria-hidden="true"></i><a href="{% url 'web' %}">Web development</a></li>
+        <li><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><a href="{% url 'ecommerce' %}">Digital commerce</a></li>
+        <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Cyber security services</li>
+        <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><a href="{% url 'mobile' %}">Application development</a></li>
+        <li><i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i><a href="{% url 'softwaretesting' %}">Quality testing</a></li>
+        <li><i class="fa-solid fa-people-group" aria-hidden="true"></i>Resource outsourcing</li>
+        <li><i class="fa-solid fa-building" aria-hidden="true"></i><a href="{% url 'real_estate_lead_agency' %}">Real estate lead generation</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Recognition + next steps -->
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="dt-badge-row" data-reveal>
+        <img src="{% static 'img/svg.svg' %}" alt="MENA Search Awards" loading="lazy">
+        <img src="{% static 'img/svg2.svg' %}" alt="Google Partner" loading="lazy">
+        <img src="{% static 'img/svg3.svg' %}" alt="Meta Business Partner" loading="lazy">
+        <img src="{% static 'img/svg4.svg' %}" alt="HubSpot Certified Partner" loading="lazy">
+        <img src="{% static 'img/svg5.svg' %}" alt="Semrush Certified" loading="lazy">
+      </div>
+
+      <div class="dt-cards" style="margin-top:clamp(40px,5vw,64px)">
+        <a class="dt-card" href="{% url 'projects' %}" data-reveal>
+          <span class="dt-card__num">01</span>
+          <h2 class="dt-card__title">Our work</h2>
+          <p class="dt-card__text">Websites, apps and real estate campaigns, with the numbers straight from Ads Manager.</p>
+          <span class="dt-card__link">View projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="dt-card" href="{% url 'team' %}" data-reveal style="--d:100ms">
+          <span class="dt-card__num">02</span>
+          <h2 class="dt-card__title">The team</h2>
+          <p class="dt-card__text">Developers, marketers, designers and video editors working from one office in Dubai.</p>
+          <span class="dt-card__link">Meet the team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="dt-card" href="{% url 'careers' %}" data-reveal style="--d:200ms">
+          <span class="dt-card__num">03</span>
+          <h2 class="dt-card__title">Careers</h2>
+          <p class="dt-card__text">We are always looking for curious people who care about results. See the open roles.</p>
+          <span class="dt-card__link">Join us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

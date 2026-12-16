@@ -1,580 +1,335 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Java (Spring Boot) Development Services in Dubai | Delemon Technology{% endblock %}
 {% load static %}
-{% block content %}
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Java Development</title>
-  <meta name="description" content="Delemon Technology delivers secure, scalable Java solutions using Spring Boot, Spring MVC, and Microservices. APIs, enterprise platforms, integrations, and event-driven systems—engineered for performance and growth."/>
-  <link rel="canonical" href="https://www.delemontechnology.com/java-development"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-</head>
-
-<style>
-/* ===== HERO & FORM (reuse site styles) ===== */
-.web-page-bg{
-  width:100%;height:100vh;background-size:cover;display:flex;align-items:center;justify-content:space-evenly;flex-direction:row;background-repeat:no-repeat;
-  background-image:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),url('{% static "img/web-bg-2.jpg" %}');
-}
-.web-page-bg-1{width:50%;height:100%;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;}
-.web-page-bg-2{width:40%;height:90%;display:flex;align-items:center;justify-content:center;}
-.web-page-bg-icons{width:10%;height:45%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;}
-.web-page-bg-1 h1{color:#fff;font-weight:700;font-size:35px;}
-.web-page-bg-1-content p{color:#fff;font-weight:300;font-size:14px;}
-.web-page-bg-1-content{width:100%;display:flex;align-items:flex-start;}
-.icon-container{width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:none;border-radius:50%;}
-.icon-container i{color:#fff;font-size:13px;}
-.icon-container:hover{background:#fff;border:2px solid #FAB206;transition:.3s ease;}
-.icon-container:hover i{color:#000;}
-#web-page-form{background:#fff;width:90%;padding:8%;height:80%;}
-#web-page-form h3{font-size:20px;font-weight:700;}
-#web-page-form label{font-size:12px;}
-.web-page-form-input{border:hidden;outline:none;padding-left:5px;width:100%;font-size:12px;height:30px;background:#F1EFF0;}
-.web-page-form-button{background:#fff;color:#FAB206;outline:none;width:100px;height:30px;font-size:12px;border:2px solid #FAB206;}
-#form-bottom-p{font-size:12px;color:#aaa;text-align:center;}
-#web-page-form p span{color:#FAB206;font-weight:600;}
-.error-message{color:red;font-size:12px;}
-
-/* ===== COUNTERS (reuse) ===== */
-{% comment %} .web-page-container-2{width:100%;padding-top:60px;display:flex;flex-direction:row;align-items:center;justify-content:space-evenly;}
-.web-page-clients{width:40%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
-.web-page-clients-details{width:45%;}
-.web-page-clients h2{font-size:30px;font-weight:600;}
-.web-page-clients p{font-size:14px;}
-.web-page-clients-counts{width:100%;height:180px;display:flex;padding:20px;flex-direction:column;align-items:center;justify-content:space-evenly;background:#F6F6F6;}
-.web-page-clients-counts h5{font-size:18px;font-weight:600;}
-.clients-counts{width:100%;display:flex;align-items:center;justify-content:space-evenly;}
-.counts-row{display:flex;flex-direction:column;align-items:center;height:80px;width:30%;border-right:1px solid #dfdfdf;justify-content:space-between;}
-.counts-row span{font-size:14px;font-weight:300;}
-.counts-row h2{font-size:35px;font-weight:800;color:#FAB206;} {% endcomment %}
-/* ===== COUNTERS (reuse) ===== */
-.web-page-container-2 {
-  width: 100%;
-  padding-top: 60px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-evenly;
-  flex-wrap: wrap; /* important for smaller screens */
-}
-
-.web-page-clients {
-  width: 45%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.web-page-clients-details {
-  width: 45%;
-}
-
-.web-page-clients-counts {
-  width: 100%;
-  min-height: 180px;
-  display: flex;
-  padding: 20px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  background: #F6F6F6;
-  border-radius: 10px;
-}
-
-.clients-counts {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  flex-wrap: wrap; /* allow wrapping */
-}
-
-.counts-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  height: auto;
-  min-height: 80px;
-  width: 30%;
-  border-right: 1px solid #dfdfdf;
-  padding: 10px 0;
-}
-
-.counts-row:last-child {
-  border-right: none;
-}
-
-.counts-row span {
-  font-size: 14px;
-  font-weight: 300;
-}
-
-.counts-row h2 {
-  font-size: 35px;
-  font-weight: 800;
-  color: #FAB206;
-}
-
-/* ===== MOBILE FIX ===== */
-@media(max-width: 992px) {
-  .web-page-container-2 {
-    flex-direction: column;
-    gap: 24px;
-    padding: 40px 0;
-  }
-
-  .web-page-clients,
-  .web-page-clients-details {
-    width: 100%;
-    text-align: center;
-  }
-
-  .clients-counts {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .counts-row {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid #dfdfdf;
-    padding-bottom: 12px;
-  }
-
-  .counts-row:last-child {
-    border-bottom: none;
-  }
-}
-
-/* ===== BRAND TOKENS ===== */
-:root{
-  --brand-yellow:#FAB206;
-  --ink:#111111;
-  --paper:#ffffff;
-  --border:#e5e7eb;
-  --muted:#4b5563;
-}
-
-/* ===== JAVA BODY (white / yellow / black) ===== */
-.java-intro{padding:60px 0;background:#111;color:#fff;}
-.java-intro .lead{font-size:1.05rem;opacity:.96;}
-.java-pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.java-pills .pill{
-  background:transparent;color:#fff;border:1.5px solid var(--brand-yellow);
-  border-radius:999px;padding:9px 14px;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:.18s ease-in-out;
-}
-.java-pills .pill i{color:var(--brand-yellow)}
-.java-pills .pill:hover{background:var(--brand-yellow);color:#111;}
-.java-pills .pill:hover i{color:#111}
-
-/* Productized panels */
-.java-panels{padding:60px 0;background:#fff;}
-.java-panel{border:1px solid #eee;border-radius:14px;padding:24px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.05);height:100%}
-.java-panel h3{font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.java-panel h3 i{color:var(--brand-yellow)}
-.java-panel p{margin-bottom:8px;color:var(--muted)}
-
-/* Capability tiles */
-.java-stack{padding:60px 0;background:#f8fafc;}
-.stack-tile{border:1px dashed #cbd5e1;border-radius:14px;padding:18px;background:#fff;height:100%}
-.stack-tile h4{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.stack-tile h4 i{color:var(--brand-yellow)}
-.stack-tile ul{padding-left:18px;margin:0}
-.stack-tile li{margin:6px 0}
-
-/* Delivery timeline */
-.java-timeline{position:relative;padding:60px 0;background:#fff}
-.java-timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#e5e7eb}
-.step{position:relative;width:50%;padding:20px 30px}
-.step-left{left:0;text-align:right}
-.step-right{left:50%}
-.step .dot{position:absolute;top:24px;width:12px;height:12px;background:var(--brand-yellow);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px #f1f5f9}
-.step-left .dot{right:-6px}
-.step-right .dot{left:-6px}
-.step h5{font-size:18px;margin-bottom:6px}
-.step p{margin:0;color:#475569}
-
-/* ===== FAQ (reuse site) ===== */
-.faq-section{min-height:90vh;width:100%;flex-direction:column;align-items:center;justify-content:space-evenly;display:flex;background:#E3E3E3;}
-.faq-section-header{width:90%;display:flex;align-items:flex-start;justify-content:flex-start;}
-.faq-section-header h3{-webkit-text-stroke:1px #000;color:transparent;font-size:70px;}
-.faq-cards{display:flex;width:90%;justify-content:space-between;flex-direction:row;align-items:center;}
-.faq-card{position:relative;overflow:hidden;width:220px;height:300px;display:flex;cursor:pointer;align-items:flex-start;padding:20px;flex-direction:column;background:#fff;justify-content:space-evenly;}
-.card-overlay{padding:20px;position:absolute;left:0;top:100%;width:100%;height:100%;z-index:1;transition:all 350ms cubic-bezier(0,0,0.2,1);display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-start;background:#000;color:#fff;}
-.faq-card:hover .card-overlay{top:0;}
-.card-overlay.left{left:-100%;top:0;}
-.faq-card:hover .card-overlay.left{left:0;}
-.card-overlay.right{left:100%;top:0;}
-.faq-card:hover .card-overlay.right{left:0;}
-.faq-card:hover .card-overlay.top{left:0;top:-100%;}
-.faq-card:hover .card-overlay.top{left:0;top:0;}
-.faq-card h2{-webkit-text-stroke:1px #FAB206;color:transparent;font-size:50px;font-family:"Manrope",sans-serif;}
-.faq-question{font-size:14px;font-weight:700;font-family:"Manrope",sans-serif;}
-.faq-card i{height:30px;width:30px;border:2px solid #FAB206;background:#fff;color:#FAB206;font-size:12px;justify-content:center;border-radius:50%;display:flex;align-items:center;}
-
-/* ===== MOBILE ===== */
-@media(max-width: 992px){
-  .web-page-bg{flex-direction:column;height:140vh}
-  .web-page-bg-icons{flex-direction:row;width:90%;height:10%}
-  .web-page-bg-1{width:90%;height:30%}
-  #web-page-form{width:90%;height:80%}
-  .web-page-bg-2{width:100%}
-  .web-page-container-2{flex-direction:column;gap:24px;padding:40px 0}
-  .web-page-clients,.web-page-clients-details{width:90%}
-  .clients-counts{flex-direction:column;gap:12px}
-  .counts-row{width:100%;border-right:none;border-bottom:1px solid #dfdfdf;padding-bottom:12px}
-}
-@media(max-width: 768px){
-  .java-timeline:before{left:16px}
-  .step{width:100%;padding-left:44px;text-align:left}
-  .step .dot{left:10px}
-  .step-left,.step-right{left:0}
-}
-@media(min-width:320px) and (max-width:480px){
-  .faq-section{height:auto}
-  .faq-cards{height:340px;overflow-x:auto}
-  .faq-card{min-width:220px;margin-right:10px}
-  .faq-section-header h3{font-size:35px;margin:10px 0}
-}
-</style>
-
-<body>
-  <!-- ===== HERO ===== -->
-  <div class="web-page-bg">
-    <div class="web-page-bg-icons">
-      <div class="icon-container"><a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i class="fa-brands fa-facebook"></i></a></div>
-      <div class="icon-container"><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div>
-      <div class="icon-container"><a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i class="fa-brands fa-instagram"></i></a></div>
-      <div class="icon-container"><a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin-in"></i></a></div>
-      <div class="icon-container"><a href="#"><i class="fa-brands fa-youtube"></i></a></div>
-    </div>
-
-    <div class="web-page-bg-1">
-      <h1>Java Development with Spring Boot<br> Company in Dubai, UAE</h1>
-      <div class="web-page-bg-1-content">
-        <p>We build enterprise-grade platforms and REST APIs with Spring Boot—secure, scalable, and performance-oriented for modern businesses.</p>
-      </div>
-    </div>
-
-    <div class="web-page-bg-2">
-      <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validatecontact(event)">
-        <h3>Have a Java/Spring project?</h3>
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-            <input type="hidden" name="subject" value="Java (Spring Boot): Form Submission from Delemon Website">
-            <label>Your Name</label>
-            <input type="text" placeholder="Enter your name" id="name" name="name" class="web-page-form-input">
-            <p class="error-message" id="name-error"></p>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Email</label>
-            <input type="text" name="email" id="email" placeholder="Enter your email" class="web-page-form-input">
-            <p class="error-message" id="email-error"></p>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Number</label>
-            <input type="text" name="phonenumber" id="phone" placeholder="Enter your number" class="web-page-form-input">
-            <p class="error-message" id="phone-error"></p>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Message</label>
-            <input type="text" name="message" id="message" placeholder="Tell us about your project" class="web-page-form-input">
-          </div>
-        </div>
-        <input type="submit" class="web-page-form-button" value="SUBMIT"/>
-        <p class="mt-4" id="form-bottom-p">
-          If you have any RFP requirement please share with us at <span>@delemontechnology.ae</span>. For careers, please check our Careers section.
-        </p>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===== COUNTS ===== -->
-  <div class="web-page-container-2" style="padding-bottom:0">
-    <div class="web-page-clients">
-      <h2>Java Development Services in Dubai</h2>
-      <p>
-        We build tailor-made Java applications that align with your business objectives and target audience.
-        Our engineers specialize in scalable, performance-oriented platforms using Spring Boot and microservices.
-        Delemon Technology offers comprehensive enterprise development services tailored to your needs.
-      </p>
-      <p>From MVPs to mission-critical systems, we deliver clean architecture, resilient APIs, and secure integrations—ready to scale.</p>
-    </div>
-    <div class="web-page-clients-details">
-      <div class="web-page-clients-counts">
-        <h5>Key Highlights — Our Work in Numbers</h5>
-        <div class="clients-counts">
-          <div class="counts-row">
-            <span>Happy Clients</span>
-            <h2>145+</h2>
-          </div>
-          <div class="counts-row">
-            <span>Java/Spring Projects</span>
-            <h2>140+</h2>
-          </div>
-          <div class="counts-row" style="border-right:none">
-            <span>Years of Experience</span>
-            <h2>15+</h2>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== BODY (Java-focused) ===== -->
-
-  <!-- Black intro with yellow pills -->
-  <section class="java-intro">
-    <div class="container">
-      <h2 class="mb-3">Why Java + Spring Boot with Delemon Technology?</h2>
-      <p class="lead">
-        Proven enterprise stack, rich ecosystem, and first-class tooling—delivered with strong engineering practices for reliability, security, and scale.
-      </p>
-      <div class="java-pills">
-        <span class="pill"><i class="fa-solid fa-diagram-project"></i> Microservices & DDD</span>
-        <span class="pill"><i class="fa-solid fa-shield-halved"></i> Security & SSO</span>
-        <span class="pill"><i class="fa-solid fa-gauge-high"></i> High performance</span>
-        <span class="pill"><i class="fa-solid fa-database"></i> JPA/Hibernate</span>
-        <span class="pill"><i class="fa-solid fa-message"></i> Kafka & events</span>
-        <span class="pill"><i class="fa-solid fa-cloud-arrow-up"></i> CI/CD & Cloud</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Productized service panels -->
-  <section class="java-panels">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-          <div class="java-panel">
-            <h3><i class="fa-solid fa-layer-group"></i> Spring Boot Platforms</h3>
-            <p>Modular enterprise apps with REST controllers, DTOs, and service layers that are easy to evolve.</p>
-            <p class="mb-0"><strong>Stack:</strong> Spring Boot, Spring MVC, JPA/Hibernate, PostgreSQL/MySQL</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="java-panel">
-            <h3><i class="fa-solid fa-plug-circle-bolt"></i> APIs & Integrations</h3>
-            <p>Versioned REST APIs, OpenAPI documentation, and robust integrations with ERP/CRM, payments, and third-party systems.</p>
-            <p class="mb-0"><strong>Toolkit:</strong> Springdoc OpenAPI, Feign, WebClient</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="java-panel">
-            <h3><i class="fa-solid fa-right-left"></i> Microservices & Messaging</h3>
-            <p>Event-driven services with Kafka/RabbitMQ, circuit breakers, retries, and observability baked in.</p>
-            <p class="mb-0"><strong>Patterns:</strong> Spring Cloud, Config, Gateway, Resilience4j</p>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="java-panel">
-            <h3><i class="fa-solid fa-lock"></i> Security & Compliance</h3>
-            <p>SSO, OAuth2/OIDC, JWT, RBAC/ABAC, and audit trails to satisfy enterprise and regulated environments.</p>
-            <p class="mb-0"><strong>Access:</strong> Spring Security, Keycloak/Okta, MFA</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="java-panel">
-            <h3><i class="fa-solid fa-gauge-simple-high"></i> Performance & Scale</h3>
-            <p>Caching, connection pooling, DB indexing, and load testing so your services stay fast under pressure.</p>
-            <p class="mb-0"><strong>Infra:</strong> Redis, HikariCP, JMeter, CDN</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="java-panel">
-            <h3><i class="fa-solid fa-cloud"></i> DevOps & Reliability</h3>
-            <p>Containerized builds, CI/CD pipelines, centralized logging, metrics, and blue-green or canary releases.</p>
-            <p class="mb-0"><strong>Cloud:</strong> Docker, Kubernetes, Helm, GitHub Actions, AWS/Azure/GCP</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Capability tiles -->
-  <section class="java-stack">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="stack-tile">
-            <h4><i class="fa-solid fa-user-shield"></i> Auth & SSO</h4>
-            <ul>
-              <li>OAuth2 / OIDC flows</li>
-              <li>Keycloak / Okta</li>
-              <li>RBAC / ABAC</li>
-              <li>Audit logging</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="stack-tile">
-            <h4><i class="fa-solid fa-credit-card"></i> Payments & Billing</h4>
-            <ul>
-              <li>Stripe/PayTabs/Adyen</li>
-              <li>Subscriptions</li>
-              <li>Invoices & refunds</li>
-              <li>Webhooks</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="stack-tile">
-            <h4><i class="fa-solid fa-chart-line"></i> Data & Analytics</h4>
-            <ul>
-              <li>Kafka streaming</li>
-              <li>Reporting & BI</li>
-              <li>ELK/Opensearch</li>
-              <li>ETL pipelines</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="stack-tile">
-            <h4><i class="fa-solid fa-gears"></i> Ops & Integrations</h4>
-            <ul>
-              <li>SAP/CRM connectors</li>
-              <li>3rd-party APIs</li>
-              <li>Queues & workers</li>
-              <li>Observability</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Delivery timeline -->
-  {% comment %} <section class="java-timeline">
-    <div class="container position-relative">
-      <div class="step step-left">
-        <span class="dot"></span>
-        <h5>1) Discovery & Architecture</h5>
-        <p>Domain modeling, non-functional requirements, and a pragmatic roadmap aligned with your KPIs.</p>
-      </div>
-      <div class="step step-right">
-        <span class="dot"></span>
-        <h5>2) Build in Sprints</h5>
-        <p>Incremental releases, automated testing, and CI checks with stakeholder demos.</p>
-      </div>
-      <div class="step step-left">
-        <span class="dot"></span>
-        <h5>3) Hardening & UAT</h5>
-        <p>Load testing, security reviews, and UAT sign-off before production.</p>
-      </div>
-      <div class="step step-right">
-        <span class="dot"></span>
-        <h5>4) Launch & Support</h5>
-        <p>Blue-green/canary deploys, monitoring, SLAs, and continuous improvement.</p>
-      </div>
-    </div>
-  </section> {% endcomment %}
-
-  <!-- ===== FAQ ===== -->
-  <div class="faq-section">
-    <div class="faq-section-header"><h3>FAQ</h3></div>
-    <div class="faq-cards">
-      <div class="faq-card">
-        <h2>1</h2>
-        <p class="faq-question">Monolith or microservices—what should we choose?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>1</h2>
-          <p>Start modular monolith for speed and clarity; extract services when scale, autonomy, or throughput demands it.</p>
-        </div>
-      </div>
-      <div class="faq-card">
-        <h2>2</h2>
-        <p class="faq-question">How do you secure Java APIs?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay left">
-          <h2>2</h2>
-          <p>Spring Security, OAuth2/OIDC, JWT rotation, input validation, rate limits, and centralized secrets management.</p>
-        </div>
-      </div>
-      <div class="faq-card">
-        <h2>3</h2>
-        <p class="faq-question">What databases do you support?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay right">
-          <h2>3</h2>
-          <p>PostgreSQL/MySQL via JPA/Hibernate, plus Redis for caching and Kafka for streaming; NoSQL when workloads fit.</p>
-        </div>
-      </div>
-      <div class="faq-card">
-        <h2>4</h2>
-        <p class="faq-question">Do you provide maintenance and SLAs?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay top">
-          <h2>4</h2>
-          <p>Yes—tiered SLAs, uptime monitoring, performance tuning, and roadmap-driven feature delivery.</p>
-        </div>
-      </div>
-      <div class="faq-card">
-        <h2>5</h2>
-        <p class="faq-question">Can you integrate with our existing systems?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay left">
-          <h2>5</h2>
-          <p>We connect to ERP/CRM, payment gateways, identity providers, and legacy SOAP/REST services with proper mapping.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== Scripts ===== -->
-  <script>
-    function validatecontact(event){
-      event.preventDefault();
-      var name = document.getElementById("name").value.trim();
-      var email = document.getElementById("email").value.trim();
-      var phone = document.getElementById("phone").value.trim();
-
-      var nameError = document.getElementById("name-error");
-      var emailError = document.getElementById("email-error");
-      var phoneError = document.getElementById("phone-error");
-
-      nameError.textContent = "";
-      emailError.textContent = "";
-      phoneError.textContent = "";
-
-      var isValid = true;
-      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!name){ nameError.textContent = "Please enter your name."; isValid = false; }
-      if (!emailRegex.test(email)){ emailError.textContent = "Enter a valid email address."; isValid = false; }
-      if (!phone){ phoneError.textContent = "Please enter your phone number."; isValid = false; }
-
-      if (isValid){ submitForm(); }
-      return false;
-    }
-
-    function submitForm(){
-      const form = document.getElementById('web-page-form');
-      const formData = new FormData(form);
-      fetch(form.action, { method:'POST', body:formData })
-        .then(res=>{
-          if(res.ok){
-            alert('Thank you! We will get back to you shortly.');
-            form.reset();
-          }else{
-            console.error('Form submission failed:', res.statusText);
-          }
-        })
-        .catch(err=>console.error('Error:', err));
-    }
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Java (Spring Boot) Development Services in Dubai | Delemon Technology{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/java-development-solutions" />
 {% endblock %}
-</body>
-</html>
+
+{% block head_meta %}
+<meta name="description"
+    content="Delemon Technology delivers secure, scalable Java solutions using Spring Boot, Spring MVC, and Microservices. APIs, enterprise platforms, integrations, and event-driven systems—engineered for performance and growth.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Java (Spring Boot) Development Services in Dubai | Delemon Technology">
+<meta property="og:description"
+    content="Delemon Technology delivers secure, scalable Java solutions using Spring Boot, Spring MVC, and Microservices. APIs, enterprise platforms, integrations, and event-driven systems—engineered for performance and growth.">
+<meta property="og:url" content="https://www.delemontechnology.com/java-development-solutions">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Java development", "item": "https://www.delemontechnology.com/java-development-solutions" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Monolith or microservices—what should we choose?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start modular monolith for speed and clarity; extract services when scale, autonomy, or throughput demands it." } },
+        { "@type": "Question", "name": "How do you secure Java APIs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Spring Security, OAuth2/OIDC, JWT rotation, input validation, rate limits, and centralized secrets management." } },
+        { "@type": "Question", "name": "What databases do you support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PostgreSQL/MySQL via JPA/Hibernate, plus Redis for caching and Kafka for streaming; NoSQL when workloads fit." } },
+        { "@type": "Question", "name": "Do you provide maintenance and SLAs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes—tiered SLAs, uptime monitoring, performance tuning, and roadmap-driven feature delivery." } },
+        { "@type": "Question", "name": "Can you integrate with our existing systems?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We connect to ERP/CRM, payment gateways, identity providers, and legacy SOAP/REST services with proper mapping." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+    /* The dark section's cursor glow is 1000px wide: clip it so phones get no sideways scroll */
+    .java-dark { overflow: hidden; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--java">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Java development</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Java Development with Spring Boot <em
+                            class="dt-accent">Company in Dubai, UAE</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">We build enterprise-grade platforms and REST APIs
+                        with Spring Boot—secure, scalable, and performance-oriented for modern businesses.</p>
+                    <div class="dm-social" data-reveal style="--d:240ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065&amp;sfnsn=wiwspwa&amp;mibextid=RUbZ1f"
+                            target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"
+                                aria-hidden="true"></i></a>
+                        <a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz" target="_blank"
+                            rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                {% include "components/enquiry_form.html" with heading="Have a Java/Spring project?" subject="Java (Spring Boot): Form Submission from Delemon Website" message_placeholder="Tell us about your project" %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== OVERVIEW + NUMBERS ============================== -->
+    <section class="dt-section dt-section--tight">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">What we do</p>
+                <h2 class="dt-h2">Java Development Services <em class="dt-accent">in Dubai</em></h2>
+                <p>We build tailor-made Java applications that align with your business objectives and target audience.
+                    Our engineers specialize in scalable, performance-oriented platforms using Spring Boot and
+                    microservices. Delemon Technology offers comprehensive enterprise development services tailored to
+                    your needs.</p>
+                <p>From MVPs to mission-critical systems, we deliver clean architecture, resilient APIs, and secure
+                    integrations—ready to scale.</p>
+            </div>
+            <div class="dm-numbers" data-reveal="scale" style="--d:120ms">
+                <h3>Key Highlights — Our Work in Numbers</h3>
+                <div class="dm-numbers__grid">
+                    <div class="dm-num"><strong><em><span data-dt-count="145">145</span>+</em></strong><span>Happy
+                            Clients</span></div>
+                    <div class="dm-num"><strong><em><span data-dt-count="140">140</span>+</em></strong><span>Java/Spring
+                            Projects</span></div>
+                    <div class="dm-num"><strong><em><span data-dt-count="15">15</span>+</em></strong><span>Years of
+                            Experience</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== WHY JAVA + SPRING BOOT ============================== -->
+    <section class="dt-section dt-dark dt-noise java-dark" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container" style="position:relative">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">Why Delemon</p>
+                <h2 class="dt-h2">Why Java + Spring Boot with <em class="dt-accent">Delemon Technology?</em></h2>
+                <p class="dt-lead">Proven enterprise stack, rich ecosystem, and first-class tooling—delivered with
+                    strong engineering practices for reliability, security, and scale.</p>
+            </div>
+            <ul class="dt-pills" data-reveal style="--d:120ms">
+                <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>Microservices &amp; DDD</li>
+                <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Security &amp; SSO</li>
+                <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>High performance</li>
+                <li><i class="fa-solid fa-database" aria-hidden="true"></i>JPA/Hibernate</li>
+                <li><i class="fa-solid fa-message" aria-hidden="true"></i>Kafka &amp; events</li>
+                <li><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>CI/CD &amp; Cloud</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================== SERVICE PANELS ============================== -->
+    <section class="dt-section dt-section--white" aria-label="Java services">
+        <div class="dt-container">
+            <div class="dt-cards">
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Spring Boot Platforms</h3>
+                    <p class="dt-card__text">Modular enterprise apps with REST controllers, DTOs, and service layers
+                        that are easy to evolve.</p>
+                    <p class="dm-meta"><strong>Stack:</strong> Spring Boot, Spring MVC, JPA/Hibernate, PostgreSQL/MySQL
+                    </p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">APIs &amp; Integrations</h3>
+                    <p class="dt-card__text">Versioned REST APIs, OpenAPI documentation, and robust integrations with
+                        ERP/CRM, payments, and third-party systems.</p>
+                    <p class="dm-meta"><strong>Toolkit:</strong> Springdoc OpenAPI, Feign, WebClient</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-right-left" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Microservices &amp; Messaging</h3>
+                    <p class="dt-card__text">Event-driven services with Kafka/RabbitMQ, circuit breakers, retries, and
+                        observability baked in.</p>
+                    <p class="dm-meta"><strong>Patterns:</strong> Spring Cloud, Config, Gateway, Resilience4j</p>
+                </article>
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Security &amp; Compliance</h3>
+                    <p class="dt-card__text">SSO, OAuth2/OIDC, JWT, RBAC/ABAC, and audit trails to satisfy enterprise
+                        and regulated environments.</p>
+                    <p class="dm-meta"><strong>Access:</strong> Spring Security, Keycloak/Okta, MFA</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-gauge-simple-high" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Performance &amp; Scale</h3>
+                    <p class="dt-card__text">Caching, connection pooling, DB indexing, and load testing so your services
+                        stay fast under pressure.</p>
+                    <p class="dm-meta"><strong>Infra:</strong> Redis, HikariCP, JMeter, CDN</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">DevOps &amp; Reliability</h3>
+                    <p class="dt-card__text">Containerized builds, CI/CD pipelines, centralized logging, metrics, and
+                        blue-green or canary releases.</p>
+                    <p class="dm-meta"><strong>Cloud:</strong> Docker, Kubernetes, Helm, GitHub Actions, AWS/Azure/GCP
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== CAPABILITIES ============================== -->
+    <section class="dt-section dt-section--paper2 dt-section--tight" aria-label="Java capabilities">
+        <div class="dt-container">
+            <div class="dt-cards dt-cards--4 dm-cycle">
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-user-shield"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Auth &amp; SSO</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>OAuth2 / OIDC flows</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Keycloak / Okta</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>RBAC / ABAC</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Audit logging</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-credit-card"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Payments &amp; Billing</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Stripe/PayTabs/Adyen</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Subscriptions</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Invoices &amp; refunds</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Webhooks</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-chart-line"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Data &amp; Analytics</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Kafka streaming</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Reporting &amp; BI</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>ELK/Opensearch</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>ETL pipelines</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:240ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-gears"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Ops &amp; Integrations</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>SAP/CRM connectors</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>3rd-party APIs</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Queues &amp; workers</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Observability</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    {% comment %}
+    ============================== DELIVERY TIMELINE (switched off) ==============================
+    This block sat inside a comment tag on the old page as well, so visitors never saw it; it stays switched off.
+    It is already written with the new components (numbered guide in a dark section): to show it, delete the
+    opening comment tag above, these four lines of note, and the closing tag below the section.
+
+    <section class="dt-section dt-dark dt-noise java-dark" data-dt-spotlight aria-label="Delivery timeline">
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container" style="position:relative">
+            <ol class="dm-guide__list">
+                <li class="dm-step" data-reveal>
+                    <h3>Discovery &amp; Architecture</h3>
+                    <div class="dm-step__body">Domain modeling, non-functional requirements, and a pragmatic roadmap
+                        aligned with your KPIs.</div>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Build in Sprints</h3>
+                    <div class="dm-step__body">Incremental releases, automated testing, and CI checks with stakeholder
+                        demos.</div>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Hardening &amp; UAT</h3>
+                    <div class="dm-step__body">Load testing, security reviews, and UAT sign-off before production.</div>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Launch &amp; Support</h3>
+                    <div class="dm-step__body">Blue-green/canary deploys, monitoring, SLAs, and continuous improvement.
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+    {% endcomment %}
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>Monolith or microservices—what should we choose?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Start modular monolith for speed and clarity; extract services when scale, autonomy, or
+                            throughput demands it.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How do you secure Java APIs?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Spring Security, OAuth2/OIDC, JWT rotation, input validation, rate limits, and centralized
+                            secrets management.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>What databases do you support?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>PostgreSQL/MySQL via JPA/Hibernate, plus Redis for caching and Kafka for streaming; NoSQL
+                            when workloads fit.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Do you provide maintenance and SLAs?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Yes—tiered SLAs, uptime monitoring, performance tuning, and roadmap-driven feature
+                            delivery.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can you integrate with our existing systems?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>We connect to ERP/CRM, payment gateways, identity providers, and legacy SOAP/REST services
+                            with proper mapping.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

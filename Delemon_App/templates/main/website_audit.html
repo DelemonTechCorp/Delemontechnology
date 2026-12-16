@@ -1,0 +1,446 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Free Website Audit Tool: SEO, Speed, Mobile and Tracking Check | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{{ request.path }}">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Free website audit tool. Enter your website address and get a score for SEO basics, speed, mobile setup, security and tracking, with a clear list of what to fix.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Free Website Audit Tool | Delemon Technology">
+<meta property="og:description" content="Check your website’s SEO basics, speed, mobile setup, security and tracking in under a minute.">
+<meta property="og:url" content="https://www.delemontechnology.com{{ request.path }}">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Free Website Audit", "item": "https://www.delemontechnology.com{{ request.path }}"}
+  ]},
+  {"@type": "WebApplication", "name": "Free Website Audit Tool", "url": "https://www.delemontechnology.com{{ request.path }}",
+   "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AED"}},
+  {"@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": "What does the free website audit check?", "acceptedAnswer": {"@type": "Answer", "text": "It checks your page title, meta description, headings, image alt text, mobile setup, HTTPS, response time, sitemap and robots.txt, analytics and Meta Pixel, and social sharing tags."}},
+    {"@type": "Question", "name": "Is the audit tool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Running the tool costs nothing and you do not need to sign up to see your score."}},
+    {"@type": "Question", "name": "Does the tool replace a full audit?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool checks the technical basics of one page. Our team can review the rest by hand, including your ads, landing pages and lead follow-up."}},
+    {"@type": "Question", "name": "Do you store my website address?", "acceptedAnswer": {"@type": "Answer", "text": "The tool only reads your public page to run the checks. We keep your details only if you send us the request form."}}
+  ]}
+ ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+  .dt-page--audit { --wa-glass: rgba(255,255,255,.06); --wa-line: rgba(255,255,255,.14); --wa-pass: #5FAF6D; --wa-warn: #FAB206; --wa-fail: #E5594F; }
+
+  /* Hero */
+  .wa-hero { overflow: hidden; }
+  .wa-hero .dt-page-hero__grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); align-items: center; gap: clamp(24px,4vw,64px); }
+  .wa-hero .dt-page-hero__title { font-size: clamp(38px,4.6vw,66px); line-height: 1.02; }
+  .wa-hero .dt-lead { max-width: 56ch; }
+  .wa-form { margin-top: 30px; display: flex; gap: 8px; padding: 8px; max-width: 620px; border-radius: 999px; border: 1px solid var(--wa-line);
+    background: var(--wa-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color .25s ease, box-shadow .25s ease; }
+  .wa-form:focus-within { border-color: var(--dt-gold); box-shadow: 0 0 0 4px rgba(250,178,6,.16); }
+  .wa-form input { flex: 1; min-width: 0; padding: 0 18px; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 16px; }
+  .wa-form input::placeholder { opacity: .55; }
+  .wa-form input,
+.wa-form input:hover,
+.wa-form input:focus,
+.wa-form input:focus-visible,
+.wa-form input:active {
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+  .wa-form .dt-btn { flex: none; }
+  .wa-status { margin-top: 12px; min-height: 1.5em; font-size: 14px; color: var(--wa-fail); }
+  .wa-note { margin-top: 4px; font-size: 14px; color: var(--dt-text-3); }
+  .wa-note i { margin-right: 6px; color: var(--dt-gold); }
+
+  /* Sample report card (decorative) */
+  .wa-sample { position: relative; justify-self: end; width: 100%; max-width: 470px; padding: clamp(22px,2.6vw,32px); border-radius: 28px; border: 1px solid var(--wa-line);
+    background: radial-gradient(circle at 90% 10%, rgba(185,166,242,.26), transparent 55%), radial-gradient(circle at 5% 100%, rgba(250,178,6,.14), transparent 50%), var(--wa-glass); }
+  .wa-sample__tag { position: absolute; top: -13px; left: 26px; padding: 5px 14px; border-radius: 999px; font-size: 13px; color: #fff; background: rgba(91,69,194,.9); border: 1px solid rgba(255,255,255,.25); }
+  .wa-sample__top { display: flex; align-items: center; gap: 20px; }
+  .wa-sample__top strong { display: block; font-size: 18px; }
+  .wa-sample__top span { font-size: 14px; color: var(--dt-text-2); }
+  .wa-sample ul { list-style: none; margin: 22px 0 0; padding: 0; }
+  .wa-sample li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--wa-line); font-size: 15px; }
+  .wa-sample li em { font-style: normal; font-size: 13px; color: var(--dt-text-3); }
+
+  /* Score ring */
+  .wa-ring { position: relative; width: 132px; height: 132px; flex: none; }
+  .wa-ring--sm { width: 92px; height: 92px; }
+  .wa-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .wa-ring circle { fill: none; stroke-width: 10; }
+  .wa-ring__bg { stroke: var(--wa-line); }
+  .wa-ring__fg { stroke: var(--wa-c, var(--wa-pass)); stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
+  .wa-ring__num { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 700; line-height: 1; }
+  .wa-ring--sm .wa-ring__num { font-size: 24px; }
+  .wa-ring--sm circle { stroke-width: 11; }
+
+  /* Status icons */
+  .wa-i--pass { color: var(--wa-pass); } .wa-i--warn { color: var(--wa-warn); } .wa-i--fail { color: var(--wa-fail); }
+
+  /* Results */
+  .wa-results { scroll-margin-top: 100px; }
+  .wa-results[hidden] { display: none; }
+  .wa-summary { display: flex; align-items: center; gap: clamp(20px,3vw,40px); flex-wrap: wrap; padding: clamp(24px,3vw,40px); border-radius: 28px; border: 1px solid var(--wa-line);
+    background: radial-gradient(circle at 90% 15%, rgba(185,166,242,.22), transparent 55%), var(--wa-glass); }
+  .wa-summary__text { flex: 1; min-width: 240px; }
+  .wa-summary__text h2 { font-size: clamp(24px,2.4vw,34px); line-height: 1.15; }
+  .wa-summary__url { margin-top: 8px; color: var(--dt-text-2); overflow-wrap: anywhere; }
+  .wa-counts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .wa-counts span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 14px; border: 1px solid var(--wa-line); }
+  .wa-summary__cta { flex: none; }
+  .wa-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px,2vw,28px); margin-top: clamp(20px,2.4vw,32px); }
+  .wa-cat { padding: clamp(20px,2.2vw,30px); border-radius: 24px; border: 1px solid var(--dt-line); background: var(--dt-surface, transparent); }
+  .wa-cat__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .wa-cat__head h3 { font-size: 20px; }
+  .wa-check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--dt-line); }
+  .wa-check strong { display: block; font-size: 15px; }
+  .wa-check span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.55; color: var(--dt-text-2); overflow-wrap: anywhere; }
+  .wa-disclaimer { margin-top: 20px; font-size: 14px; color: var(--dt-text-3); }
+
+  /* What we check */
+  .wa-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(28px,3.5vw,44px); border: 1px solid var(--wa-line); border-radius: 24px; overflow: hidden; background: var(--wa-glass); }
+  .wa-cards article { padding: clamp(22px,2.4vw,32px); border-top: 1px solid var(--wa-line); }
+  .wa-cards article:nth-child(-n+3) { border-top: 0; }
+  .wa-cards article:not(:nth-child(3n+1)) { border-left: 1px solid var(--wa-line); }
+  .wa-ico { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px;
+    background: linear-gradient(145deg,#F4F5FA,#B9BCCB); color: #3B2E7A; box-shadow: inset 0 1px 0 #fff, 0 10px 20px -10px rgba(185,166,242,.7); }
+  .wa-cards h3 { font-size: 19px; }
+  .wa-cards p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--dt-text-2); }
+
+  .wa-contact { scroll-margin-top: 120px; }
+  .wa-contact .dt-formcard { border-radius: 26px; }
+
+  @media (max-width: 960px) {
+    .wa-hero .dt-page-hero__grid { grid-template-columns: 1fr; }
+    .wa-sample { justify-self: start; max-width: 520px; }
+    .wa-cats { grid-template-columns: 1fr; }
+    .wa-cards { grid-template-columns: repeat(2, 1fr); }
+    .wa-cards article, .wa-cards article:nth-child(-n+3) { border-top: 1px solid var(--wa-line); border-left: 0; }
+    .wa-cards article:nth-child(-n+2) { border-top: 0; }
+    .wa-cards article:nth-child(even) { border-left: 1px solid var(--wa-line); }
+  }
+  @media (max-width: 640px) {
+    .wa-form { flex-direction: column; border-radius: 24px; }
+    .wa-form input { padding: 14px 16px; }
+    .wa-form .dt-btn { width: 100%; justify-content: center; }
+    .wa-cards { grid-template-columns: 1fr; }
+    .wa-cards article, .wa-cards article:nth-child(-n+3), .wa-cards article:nth-child(even) { border-left: 0; border-top: 1px solid var(--wa-line); }
+    .wa-cards article:first-child { border-top: 0; }
+    .wa-summary__cta { width: 100%; }
+    .wa-summary__cta .dt-btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wa-ring__fg { transition: none; } .wa-form { transition: none; } }
+  html[data-dt-theme="light"] .dt-page--audit { --wa-glass: rgba(255,255,255,.6); --wa-line: rgba(20,24,50,.1); }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--audit">
+
+  <!-- Hero + tool -->
+  <section class="dt-page-hero dt-noise dm-hero wa-hero" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+    
+      <div class="dt-page-hero__grid">
+        <div>
+          <h1 class="dt-page-hero__title" data-reveal>Free Website <em class="dt-accent">Audit</em> Tool</h1>
+          <p class="dt-lead" data-reveal style="--d:80ms">Enter your website address and get a score in under a minute. We check your SEO basics, speed, mobile setup, security and tracking, then show you what to fix first.</p>
+          <form class="wa-form" id="wa-form" data-endpoint="{% url 'website_audit_run' %}" data-reveal style="--d:160ms" novalidate>
+            {% csrf_token %}
+            <label for="wa-url" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Website address</label>
+            <input id="wa-url" name="url" type="text" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false" placeholder="yourwebsite.com" maxlength="300" required>
+            <button type="submit" class="dt-btn dt-btn--gold" id="wa-submit"><span>Run Free Audit</span> <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></button>
+          </form>
+          <p class="wa-status" id="wa-status" role="status" aria-live="polite"></p>
+          <p class="wa-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> No sign-up needed. We only read your public page.</p>
+        </div>
+
+        <div class="wa-sample" aria-hidden="true" data-reveal="fade" style="--d:120ms">
+          <span class="wa-sample__tag">Sample report</span>
+          <div class="wa-sample__top">
+            <div class="wa-ring wa-ring--sm" style="--wa-c:#FAB206">
+              <svg viewBox="0 0 120 120"><circle class="wa-ring__bg" cx="60" cy="60" r="54"/><circle class="wa-ring__fg" cx="60" cy="60" r="54" style="stroke-dashoffset:84.8"/></svg>
+              <div class="wa-ring__num">75</div>
+            </div>
+            <div><strong>Good start, a few fixes</strong><span>What the tool shows you</span></div>
+          </div>
+          <ul>
+            <li><i class="fa-solid fa-circle-check wa-i--pass"></i>HTTPS and mobile setup<em>Passed</em></li>
+            <li><i class="fa-solid fa-triangle-exclamation wa-i--warn"></i>Meta description too short<em>Improve</em></li>
+            <li><i class="fa-solid fa-circle-xmark wa-i--fail"></i>No Meta Pixel found<em>Missing</em></li>
+            <li><i class="fa-solid fa-triangle-exclamation wa-i--warn"></i>Page responds in 2.1 seconds<em>Slow</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results (filled by script) -->
+  <section class="dt-section wa-results" id="wa-results" hidden>
+    <div class="dt-container">
+      <div class="wa-summary">
+        <div class="wa-ring" id="wa-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="wa-ring__bg" cx="60" cy="60" r="54"/><circle class="wa-ring__fg" cx="60" cy="60" r="54"/></svg>
+          <div class="wa-ring__num" id="wa-score">0</div>
+        </div>
+        <div class="wa-summary__text">
+          <h2 id="wa-grade"></h2>
+          <p class="wa-summary__url" id="wa-site"></p>
+          <div class="wa-counts" id="wa-counts"></div>
+        </div>
+        <div class="wa-summary__cta">
+          <a href="#audit-contact" class="dt-btn dt-btn--gold">Get the Full Fix List <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="wa-cats" id="wa-cats"></div>
+      <p class="wa-disclaimer">This is an automated check of one page. It covers the technical basics and does not replace a manual review of your ads, content and lead follow-up.</p>
+    </div>
+  </section>
+
+  <!-- What we check -->
+  <section class="dt-section dt-dark dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-container" style="position:relative">
+      <div class="dt-section-head dt-section-head--center" data-reveal>
+        <p class="dt-eyebrow">What we check</p>
+        <h2 class="dt-h2">Six Areas That Decide Whether Your Site <em class="dt-accent">Brings Leads</em></h2>
+        <p class="dt-lead">The audit runs more than twenty checks across the points below.</p>
+      </div>
+      <div class="wa-cards" data-reveal>
+        <article><span class="wa-ico"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><h3>On-page SEO</h3><p>Title, meta description, headings and image alt text, the basics Google reads first.</p></article>
+        <article><span class="wa-ico"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span><h3>Technical SEO</h3><p>Canonical tag, noindex settings, language, robots.txt and sitemap.</p></article>
+        <article><span class="wa-ico"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span><h3>Speed</h3><p>Server response time, page size and compression.</p></article>
+        <article><span class="wa-ico"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span><h3>Mobile and security</h3><p>Mobile viewport setup, HTTPS and security headers.</p></article>
+        <article><span class="wa-ico"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><h3>Tracking</h3><p>Google Analytics, Tag Manager and Meta Pixel, so your ad results can be measured.</p></article>
+        <article><span class="wa-ico"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></span><h3>Sharing and schema</h3><p>Open Graph tags and structured data for link previews and search results.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-process">
+      <div class="dt-process__sticky" data-reveal="fade">
+        <p class="dt-eyebrow">How it works</p>
+        <h2 class="dt-h2">From Web Address to <em class="dt-accent">Action Plan</em></h2>
+        <p class="dt-lead">Three steps, no sign-up.</p>
+      </div>
+      <div class="dt-process__list" data-dt-progress>
+        <div class="dt-process__line" aria-hidden="true"><span></span></div>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 01</p><h3>Enter your website</h3><p>Type your address and run the audit. It takes under a minute.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 02</p><h3>Read your score</h3><p>Every check is marked pass, improve or fail, with a plain explanation.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 03</p><h3>Fix it with us</h3><p>Send us the request form and we’ll go through the results and the next steps with you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="dt-section">
+    <div class="dt-container dt-faq">
+      <div class="dt-faq__aside" data-reveal="fade">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">Website Audit: <em class="dt-accent">FAQs</em></h2>
+      </div>
+      <div class="dt-acc" data-dt-accordion data-reveal style="--d:100ms">
+        <details open>
+          <summary>What does the free website audit check?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>It checks your page title, meta description, headings, image alt text, mobile setup, HTTPS, response time, sitemap and robots.txt, analytics and Meta Pixel, and social sharing tags.</div></div>
+        </details>
+        <details>
+          <summary>Is the audit tool free?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Yes. Running the tool costs nothing and you do not need to sign up to see your score.</div></div>
+        </details>
+        <details>
+          <summary>Does the tool replace a full audit?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>No. The tool checks the technical basics of one page. Our team can review the rest by hand, including your ads, landing pages and lead follow-up.</div></div>
+        </details>
+        <details>
+          <summary>Do you store my website address?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>The tool only reads your public page to run the checks. We keep your details only if you send us the request form.</div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="dt-section dt-section--white wa-contact" id="audit-contact">
+    <div class="dt-container dt-contact">
+      <div data-reveal>
+        <p class="dt-eyebrow">Get started</p>
+        <h2 class="dt-h2" style="margin-top:18px">Want Help Fixing <em class="dt-accent">What We Found?</em></h2>
+        <p class="dt-lead" style="margin-top:20px">Send us your website and we’ll go through the results with you.</p>
+        <p style="margin-top:28px"><a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a></p>
+      </div>
+      <div class="dt-formcard" data-dt-form-host data-reveal style="--d:100ms">
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="Website audit page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="Website audit">
+            <div class="dt-form__row">
+              <div class="dt-field">
+                <label for="wa-name">Full name</label>
+                <input id="wa-name" name="name" type="text" autocomplete="name" required maxlength="120">
+                <p class="dt-field__error">Please enter your name.</p>
+              </div>
+              <div class="dt-field">
+                <label for="wa-phone">WhatsApp number</label>
+                <input id="wa-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971" maxlength="20" data-dt-phone>
+                <p class="dt-field__error">Please enter a valid phone number.</p>
+              </div>
+            </div>
+            <div class="dt-field">
+              <label for="wa-website">Website address</label>
+              <input id="wa-website" name="message" type="text" maxlength="300" placeholder="yourwebsite.com">
+            </div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Get Free Marketing Audit</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <div class="dt-success__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions">
+            <a class="dt-btn dt-btn--gold" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+            <button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('wa-form');
+  if (!form) return;
+  var input = document.getElementById('wa-url');
+  var btn = document.getElementById('wa-submit');
+  var btnLabel = btn.querySelector('span');
+  var btnIcon = btn.querySelector('i');
+  var statusEl = document.getElementById('wa-status');
+  var results = document.getElementById('wa-results');
+  var ring = document.querySelector('#wa-ring .wa-ring__fg');
+  var ringBox = document.getElementById('wa-ring');
+  var CIRC = 339.292;
+  var ICONS = { pass: 'fa-circle-check', warn: 'fa-triangle-exclamation', fail: 'fa-circle-xmark' };
+  var LABELS = { pass: 'Passed', warn: 'To improve', fail: 'Failed' };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function icon(status) { return el('i', 'fa-solid ' + ICONS[status] + ' wa-i--' + status); }
+  /* same bands as the grade text in views._grade: 85+ strong, 50+ needs fixes, below 50 serious */
+  function scoreColor(n) { return n >= 85 ? '#5FAF6D' : (n >= 50 ? '#FAB206' : '#E5594F'); }
+
+  function setLoading(on) {
+    btn.disabled = on;
+    btnLabel.textContent = on ? 'Analysing…' : 'Run Free Audit';
+    btnIcon.className = on ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-magnifying-glass-chart';
+  }
+
+  function render(d) {
+    document.getElementById('wa-grade').textContent = d.grade;
+    document.getElementById('wa-site').textContent = d.url + ' · fetched in ' + d.load_time + ' s';
+    ringBox.style.setProperty('--wa-c', scoreColor(d.score));
+    ring.style.strokeDashoffset = CIRC;
+
+    var counts = document.getElementById('wa-counts');
+    counts.textContent = '';
+    ['pass', 'warn', 'fail'].forEach(function (k) {
+      var c = el('span');
+      c.appendChild(icon(k));
+      c.appendChild(document.createTextNode(d.counts[k] + ' ' + LABELS[k].toLowerCase()));
+      counts.appendChild(c);
+    });
+
+    var cats = document.getElementById('wa-cats');
+    cats.textContent = '';
+    d.categories.forEach(function (cat) {
+      var box = el('article', 'wa-cat');
+      var head = el('div', 'wa-cat__head');
+      head.appendChild(el('h3', null, cat.name));
+      var mini = el('div', 'wa-ring wa-ring--sm');
+      mini.style.setProperty('--wa-c', scoreColor(cat.score));
+      mini.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="wa-ring__bg" cx="60" cy="60" r="54"/><circle class="wa-ring__fg" cx="60" cy="60" r="54" style="stroke-dashoffset:' + (CIRC * (1 - cat.score / 100)).toFixed(1) + '"/></svg>';
+      mini.appendChild(el('div', 'wa-ring__num', String(cat.score)));
+      head.appendChild(mini);
+      box.appendChild(head);
+      cat.checks.forEach(function (c) {
+        var row = el('div', 'wa-check');
+        row.appendChild(icon(c.status));
+        var t = el('div');
+        t.appendChild(el('strong', null, c.label));
+        t.appendChild(el('span', null, c.detail));
+        row.appendChild(t);
+        box.appendChild(row);
+      });
+      cats.appendChild(box);
+    });
+
+    results.hidden = false;
+    document.getElementById('wa-website').value = d.url;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    results.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+
+    var start = null, target = d.score, numEl = document.getElementById('wa-score');
+    requestAnimationFrame(function () { ring.style.strokeDashoffset = (CIRC * (1 - target / 100)).toFixed(1); });
+    function tick(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / 1000, 1);
+      numEl.textContent = Math.round(target * p);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    if (reduce) { numEl.textContent = target; } else { requestAnimationFrame(tick); }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = input.value.trim();
+    statusEl.textContent = '';
+    if (!url) { statusEl.textContent = 'Please enter your website address.'; input.focus(); return; }
+    var token = form.querySelector('input[name=csrfmiddlewaretoken]').value;
+    setLoading(true);
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRFToken': token, 'X-Requested-With': 'XMLHttpRequest' },
+      body: 'url=' + encodeURIComponent(url),
+      credentials: 'same-origin'
+    })
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        if (!res.ok) { statusEl.textContent = res.data.error || 'We could not audit that website. Please try again.'; return; }
+        render(res.data);
+      })
+      .catch(function () { statusEl.textContent = 'Something went wrong. Please check the address and try again.'; })
+      .then(function () { setLoading(false); });
+  });
+})();
+</script>
+{% endblock %}

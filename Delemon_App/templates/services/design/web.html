@@ -1,1232 +1,458 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Web Development Company in Dubai | Web Design Services UAE{% endblock %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>about</title>
-    <meta content="Delemon Technology is Dubai’s leading web development and design company, providing top notch website solutions for businesses. Build a stunning, high-performance website with the best web development company in the UAE." name="description">
-    <link rel="canonical" href="https://www.delemontechnology.com/web-development-and-design-solutions"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-</head>
-<style>
-.web-page-bg{
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    background-repeat: no-repeat;
-    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url('{% static 'img/web-bg-2.jpg' %}');
-}
-h2{
-    text-align:center;
-    text-transform:capitalize;
-    padding-bottom:20px;
-    font-size: 30px;
-    font-weight: 600;
-}
-.web-page-bg-1{
-    width: 50%;
-    height: 100%;
-    display: flex;
-    align-items:flex-start;
-    justify-content:center;
-    flex-direction: column;
-}
-.web-page-bg-2{
-    width: 40%;
-    height: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.web-page-bg-icons{
-width: 10%;
-height: 45%;
-display: flex;
-align-items: center;
-justify-content: space-evenly;
-flex-direction: column;
-}
-.web-page-bg-1 h1{
-    color: white;
-    font-weight: 700;
-    font-size: 35px;
-}
-.web-page-bg-1-content p{
-    color: white;
-    font-weight: 300;
-    font-size: 14px;
-}
-.web-page-bg-1-content{
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-}
-.icon-container{
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border-radius: 50%;
-}
-.icon-container i{
-    color: white;
-    font-size: 13px;
-}
-.icon-container:hover{
-    background-color: white;
-    border: 2px solid #FAB206;
-    transition: 0.3s ease;
-}
-.icon-container:hover i{
-    color: black;
-}
-.web-page-container-2 img{
-    width:50%;
-}
-#web-page-form{
-    background-color: white;
-    width: 90%;
-    padding: 8%;
-    height: 80%;
-}
-#web-page-form h3{
-    font-size: 20px;
-    font-weight: 700;
-}
-#web-page-form label{
-    font-size: 12px;
-}
-.web-page-form-input{
-    border: hidden;
-    outline: none;
-    padding-left: 5px;
-    width: 100%;
-    font-size: 12px;
-    height: 30px;
-    background-color: #F1EFF0;
-}
-.web-page-form-button{
-    background-color: rgb(255, 255, 255);
-    color:#FAB206;
-    outline: none;
-    width: 100px;
-    height: 30px;
-    font-size: 12px;
-    border:2px solid #FAB206;
-
-}
-#form-bottom-p{
-    font-size: 12px;
-    color: rgb(170, 169, 169);
-    text-align: center;
-}
-#web-page-form p span{
-color: #FAB206;
-font-weight: 600;
-}
-.error-message{
-    color:red;
-    font-size:12px;
-}
-
-.web-page-container-2{
-    display: flex;
-}
-.web-page-clients h2{
-    font-size: 30px;
-    font-weight: 600;
-}
-.web-page-clients p{
-    font-size: 14px;
-}
-.web-page-clients-counts{
-    width: 100%;
-    height: 180px;
-    display: flex;
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: #F6F6F6;
-}
-.web-page-clients-counts h5{
-    font-size: 18px;
-    font-weight: 600;
-}
-.clients-counts{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.counts-row{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 80px;
-    width: 30%;
-    border-right: 1px solid #dfdfdf;
-    justify-content: space-between;
-}
-.counts-row span{
-    font-size: 14px;
-    font-weight: 300;
-}
-.counts-row h1{
-    font-size: 35px;
-    font-weight: 800;
-    color: #FAB206;
-}
-.web-page-cards{
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content:center;
-    padding: 10px;
-    cursor: pointer;
-
-}
-.card-icon-div{
-    width: 60px;
-    height: 60px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #C1C1C1;
-}
-.card-icon-div i{
-    font-size: 20px;
-    color: white;
-
-}
-.web-page-cards h1{
-    font-size: 22px;
-}
-.web-page-cards span i{
-    margin-right: 8px;
-    color: #C1C1C1;
-    font-size: 20px;
-}
-.web-page-cards:hover{
-    background-color: #F6F6F6;
-    border-radius: 10px;
-}
-.web-page-cards:hover .card-icon-div{
-    background-color: #FAB206;
-}
-.web-page-cards:hover span i{
-    color: #FAB206;
-}
-.faq-section{
-    height: 90vh;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    display: flex;
-    background-color: #E3E3E3;
-}
-.faq-section-header{
-    width: 90%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-.faq-section-header h3{
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
-        color: transparent;
-        font-size: 70px;
-}
-.faq-cards{
-    display: flex;
-    width: 90%;
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-}
-.faq-card{
-    position:relative;
-     overflow:hidden;
-     width: 220px;
-      height:300px;
-      display: flex;
-      cursor: pointer;
-      align-items: flex-start;
-      padding: 20px;
-      flex-direction: column;
-      background-color: white;
-      justify-content: space-evenly;
-
-}
-.card-overlay{padding:20px; position:absolute; background:rgba(0,0,0,.5);
-  left:0;
-  top: 100%;
-  width:100%;
-  height:100%;
-  z-index: 1;
-  transition:all 350ms cubic-bezier(0, 0, 0.2, 1);
-  display:flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items:flex-start;
-  background:rgb(0, 0, 0)
-}
-.faq-card:hover .card-overlay{
-  top: 0;
-}
-
-.card-overlay.left{  left:-100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.left {
-  left: 0;
-}
-
-.card-overlay.right{  left:100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.right {
-  left: 0;
-}
-.faq-card:hover .card-overlay.top{  left:0;
-  top: -100%;
-}
-.faq-card:hover .card-overlay.top {
-left: 0;
-  top: 0;
-}
-.faq-card h2{
-    -webkit-text-stroke: 1px #FAB206;
-        color: transparent;
-        font-size: 50px;
-        font-family: "Manrope", sans-serif;
-}
-.faq-question{
-    font-size: 14px;
-    font-weight: 700;
-    font-family: "Manrope", sans-serif;
-}
-.card-overlay p{
-    font-size: 10px;
-    color: white;
-    font-family: "Manrope", sans-serif;
-}
-.faq-card i{
-    height: 30px;
-    width: 30px;
-    border: 2px solid #FAB206;
-    background-color: white;
-    color:#FAB206;
-    font-size: 12px;
-    justify-content: center;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-}
-.mobile-happy{
-    display:none;
-}
-
-:root {
-            --clr-primary: #fff;
-            --clr-secondary: #f39c12;
-        }
-
-        .testimonials {
-            --_trans-speed: 300ms;
-            --_avatar-size: 5rem;
-            --_quote-bg-clr: var(--clr-secondary);
-            --_dots-size: 1.5rem;
-            --_dots-bg-clr: var(--clr-secondary);
-            --_dots-border-clr: var(--clr-secondary);
-
-            /* width: min(calc(100% - 2rem), 900px); */
-            margin-inline: auto;
-            background-color: rgba(0, 0, 0, 0.878);
-            border: 1px solid var(--clr-secondary);
-            padding: 4rem;
-            position: relative;
-            color: var(--clr-primary);
-        }
-
-        .testimonials blockquote {
-            font-size: 1rem;
-            line-height: 1.5;
-        }
-
-        .testimonials .user {
-            display: flex;
-            align-items: center;
-            margin-top: 1rem;
-        }
-
-
-
-        .testimonials .dots {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 8rem;
-
-        }
-
-        .testimonials .dots label {
-            width: var(--_dots-size);
-            height: var(--_dots-size);
-            background-color: var(--_dots-bg-clr);
-            border-radius: 50%;
-            cursor: pointer;
-            border: 2px solid var(--_dots-border-clr);
-            transition: background-color var(--_trans-speed);
-
-        }
-
-        .testimonials .dots label:hover {
-            background-color: var(--clr-primary);
-        }
-
-        .testimonials article {
-            display: none;
-        }
-
-        .testimonials input:checked + article {
-            display: block;
-        }
-   .web-page-container-2{
-    width: 100%;
-     gap:50px;
-   }
-   .web-page-container-2 li{
-    text-align: left;
-    line-height: 2;
-   }
-   .web-page-container-2 p{
-    text-align: left;
-    line-height: 2;
-    font-size: 16px;
-   }
-   .web-page-clients-details{
-    width: 50%;
-    height: 50%;
-   }
-   .web-page-clients-details img {
-    width: 100%;
-   }
-   .web-page-clients{
-        width: 50%;
-   }
-   .web-design-card{
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-    gap: 20px;
-   }
-   .card-class{
-    background-color: #f9f7f7;
-   }
-
-   .web-design-card-section {
-    background-color: #f8f9fa;
-    padding: 50px 0;
-}
-
-.web-design-card {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
-
-.card-class {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    width: calc(50% - 20px);
-    min-width: 280px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card-class:hover {
-    transform: translateY(-5px);
-    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
-}
-
-.card-class h2 {
-    font-size: 22px;
-    color: #333;
-    margin-bottom: 10px;
-    text-align: center;
-    text-transform: uppercase;
-    color: #FAB206;
-    font-weight: 600;
-}
-
-.card-class p {
-    font-size: 16px;
-    color: #555;
-    text-align: justify;
-}
-
-
-.intro {
-    font-size: 1.2rem;
-    color: #b0b0b0;
-    text-align: center;
-    margin-bottom: 40px;
-  }
-
-
-
-  /* Reasons Layout */
-  .reasons {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    margin-bottom: 40px;
-
-  }
-
-  .reason {
-    /* background: linear-gradient(to right, #cceeff, #ffffff); */
-    /* background: linear-gradient(135deg, #a3cfff, #80e099); */
-    background: #ffffff;
-
-
-
-
-
-    /* background-color: white; */
-
-    /* background: linear-gradient(135deg, #2c2c2c, #1e1e1e); */
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    text-align: center;
-  }
-
-
-
-  .reason h3{
-
-
-    text-transform: uppercase;
-    font-weight:600;
-    color: #fab206;
-    font-size: 22px;
-    margin-top:20px;
-  }
-
-  .reason p {
-    color: #252525;
-    font-size: 1rem;
-    line-height: 1.6;
-    text-align: justify;
-  }
-
-
-  /* Center the last .reason item in the grid */
-  .reasons .reason:last-child {
-    grid-column: span 2;
-
-    justify-self: center;
-
-    margin-top: 20px;
-
-  }
-
-  .reason img{
-    width:15%;
-
-  }
-  .reason img {
-  width: 80px; /* Adjust as needed */
-  height: 80px;
-  border-radius: 50%;
-  padding: 15px;
-
-  background: white;
-
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-
-    .logo-img {
-        padding: 25px;
-        display: flex;
-        /* flex-direction: row; */
-        width: 100%;
-        height: 28vh;
-
-
-
-    }
-
-    .logo-img img {
-        width: 20%;
-    }
-
-
-
-@media (max-width: 768px) {
-    .card-class {
-        width: 100%;
-    }
-}
-
-
-@media(min-width:320px) and (max-width:480px){
-    .mobile-happy-none{
-        display:none;
-    }
-    .mobile-happy{
-        display:block;
-    }
-    .web-page-bg{
-        flex-direction: column;
-        height:140vh;
-    }
-    .web-page-bg-icons{
-        flex-direction: row;
-        width: 90%;
-        height: 10%;
-    }
-    .web-page-bg-1{
-        width: 90%;
-        height: 20%;
-    }
-    #web-page-form{
-        width: 90%;
-        height: auto;
-    }
-    .web-page-bg-2{
-        width: 100%;
-    }
-    .web-page-container-2{
-        flex-direction: column;
-        height:140vh;
-    }
-    .web-page-clients{
-        width: 90%;
-
-
-    }
-    .web-page-clients-details{
-        width: 90%;
-    }
-    .counts-row{
-        border: hidden;
-    }
-.faq-section{
-    height:auto;
-}
-.faq-cards{
-    height:340px;
-    overflow-x:auto;
-}
-.faq-card{
-    min-width:220px;
-    margin-right:10px;
-}
-.faq-section-header h3{
-    font-size:35px;
-    overflow-y:hidden;
-    margin-top:10px;
-    margin-bottom:10px;
-}
-.faq-card p{
-    font-size:12px;
-}
-.card-overlay p{
-    font-size:10px;
-}
-.reasons{
-    display:flex;
-    flex-direction:column;
-}
-
-.logo-img{
-
- width:90%;
-  height:20%;
-}
-.web-page-bg-1 {
-    height:100vh;
-}
-}
-.detail-sec h1{
-    font-size: 30px;
-    font-weight: 600;
-}
-.detail-sec h2{
-    font-size: 28px;
-    font-weight: 600;
-}
-.detail-sec h3{
-    font-size: 25px;
-    font-weight: 600;
-}
-.detail-sec h4{
-    font-size: 22px;
-    font-weight: 600;
-}
-</style>
-<body>
-   <div class="web-page-bg">
-    <div class="web-page-bg-icons">
-            <div class="icon-container">
-            <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-        <div class="icon-container">
-            <a href=""><i class="fa-brands fa-x-twitter"></i></a>
-        </div>
-            <div class="icon-container">
-                <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-            <div class="icon-container">
-                <a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin-in"></i></a>
-        </div>
-            <div class="icon-container">
-                <a href=""><i class="fa-brands fa-youtube"></i></a>
-        </div>
-    </div>
-<div class="web-page-bg-1">
-<h1>WEB DESIGN & DEVELOPMENT</h1>
-<div class="web-page-bg-1-content">
-<p>In a rapidly evolving digital landscape, your website is the face of your business. As a leading web development
-    company in dubai, Delemon Technology specializes in crafting innovative, user-friendly, and result-driven websites
-    that empower businesses to thrive online. Whether you're a startup, small business, or large enterprise, our expertise
-    in web design and development ensures your digital presence stands out in today's competitive market. As the No.1
-    Digital Marketing Agency for 100+ UAE Industries, Delemon Technology also offers comprehensive digital marketing
-    services to enhance your online presence, driving growth and ensuring your brand's success.</p>
-</div>
-</div>
-<div class="web-page-bg-2">
-           <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validatecontact(event)">
-                <h3>Have any questions?</h3>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                                <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                                <input type="hidden" name="subject" value="Form Submission From Delemon Website">
-                        <label for="">Your Name</label>
-        <input type="text" placeholder="Enter your name" id="name" name="name" class="web-page-form-input">
-        <p class="error-message" id="name-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Email</label>
-        <input type="text" name="email" id="email" placeholder="Enter your email" class="web-page-form-input">
-        <p class="error-message" id="email-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3" >
-                        <label for="">Your Number</label>
-        <input type="text" name="phonenumber" id="phone" placeholder="Enter your Number" class="web-page-form-input">
-        <p class="error-message" id="phone-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Message</label>
-        <input type="text" name="message" id="message" placeholder="Type here" class="web-page-form-input">
-                    </div>
-                </div>
-                <input type="submit" class="web-page-form-button" value="SUBMIT"/>
-                <p class="mt-4" id="form-bottom-p">if you have any RFP requirement please share with us at <span>@delemontechnology.ae</span> and if you are looking for a career related enquiry please check our Career section</p>
-            </form>
-</div>
-   </div>
-   <section class="why-choose-us mt-5 mb-5">
-    <div class="container">
-
-      <h2>Web Development Company In Dubai, UAE
-        <br>
-        Our Services</h2>
-
-
-
-      <div class="reasons">
-        <div class="reason">
-            <img src="https://static.vecteezy.com/system/resources/thumbnails/000/379/460/small/Business_2__28333_29.jpg">
-          <h3>Custom Web Development</h3>
-          <p>We build tailor-made websites that align with your business objectives and target
-            audience. Our team specializes in developing scalable and performance-oriented
-            websites.Delemon Technology offers comprehensive web development services
-            tailored to business needs.</p>
-        </div>
-        <div class="reason">
-            <img src="https://cmh.com.np/_next/static/media/Vision.2d426f6e.png">
-          <h3>E-Commerce Website Development
-        </h3>
-          <p>As a reliable web design company, we create powerful e-commerce
-            websites that drive sales and provide a seamless shopping experience.
-            </p>
-                <p><i class="fa-solid fa-arrow-right" style="color: #FFD43B;"> </i>Secure payment gateways</p>
-                <p><i class="fa-solid fa-arrow-right" style="color: #FFD43B;"> </i>Mobile-friendly designs</p>
-                 <p><i class="fa-solid fa-arrow-right" style="color: #FFD43B;"> </i>User-friendly product catalogs</p>
-
-        </div>
-        <div class="reason">
-            <img src="https://upload.wikimedia.org/wikipedia/en/b/bb/Google_Privacy_Sandbox_logo.png">
-             <h3> Web Application Development</h3>
-          <p>We design and develop web applications that solve complex
-            business challenges and improve operational efficiency. Our
-            applications are secure, scalable, and user-friendly.</p>
-        </div>
-        <div class="reason">
-            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT8Q9sXvOeVELfhDnjIyILye2RIhiMJIZL2zJVWpwpyebfVPxW7">
-          <h3> Content Management Systems (CMS)</h3>
-          <p>Managing your website should be hassle-free. Our website
-            development agency in Dubai builds websites using CMS platforms
-            like WordPress and Shopify for easy management.</p>
-        </div>
-        <div class="reason">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsWKS1xMc2hWUqlopmyFu_RKMc8_OgB43eNQ&s">
-          <h3> Mobile Application Development</h3>
-          <p>We excel in mobile app development, creating robust mobile solutions
-            that enhance user engagement and accessibility.
-            Whether you need an e-commerce website development solution, a
-            dynamic web application, or a scalable CMS, we've got you covered.</p>
-        </div>
-      </div>
-
-
-
-    </div>
-  </section>
-     <div class="logo container">
-    <h2>Partners</h2>
-   <div class="logo-img mb-5 mb-5">
-     <img src="data:image/png;base64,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"
-        class="https://img.freepik.com/premium-photo/modern-music-studio-with-computer-speakers-keyboard_14117-899989.jpg">
-    <img src="https://www.prosperohub.com/hubfs/diamond-badge-color.png">
-
-    <img src="https://static.vecteezy.com/system/resources/previews/046/861/647/non_2x/google-logo-transparent-background-free-png.png"
-        class="">
-    <img src="https://cdn-icons-png.flaticon.com/128/14777/14777069.png" class="">
-
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdagcBXJzjmh3OdhIVIS_O6I7xQoNGRPAkFQ&s"
-        class="">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzKUYhyGTBETsJENDhzAkwGfBdiOch8Kmud5jvwVRPUVVLqO_1U6qQUCiHBs8HJLRu8w&usqp=CAU">
-
-   </div>
-</div>
-
-   <div class="web-design-card-section mb-5 mt-5">
-       <h2>Web Design Services In Dubai, UAE
-
-</h2>
-
-    <div class="web-design-card container">
-        <p>As a leading web design company in Dubai, we focus on building visually appealing and highly functional websites. Our design approach blends creativity,
-strategy, and technology to deliver exceptional results.</p>
-        <div class="card-class">
-            <h2>
-                Responsive Web Design
-            </h2>
-            <p>Your audience uses multiple devices, and we ensure your website looks perfect on every screen size.</p>
-        </div>
-        <div class="card-class">
-            <h2>UI/UX Design</h2>
-            <p>We design user interfaces that are intuitive and engaging, enhancing customer satisfaction and retention.</p>
-        </div>
-        <div class="card-class">
-            <h2>Website Redesign Services</h2>
-            <p>Is your website outdated or not performing well? Our website redesign services ensure your digital presence stays fresh and relevant.
-                Our web design Dubai services prioritize responsive design, functionality, and aesthetics to ensure your website creates a lasting impression.
-           </p>
-        </div>
-        <div class="card-class">
-            <h2>Graphic Design Services</h2>
-            <p>At Delemon Technology, we understand that a strong visual identity is crucial for establishing a memorable brand. Our comprehensive graphic design services
-                are tailored to elevate your brand's visual appeal and effectively communicate your message. Our team of expert graphic designers is adept at creating
-                stunning visuals that capture the essence of your brand and resonate with your target audience.</p>
-        </div>
-
-    </div>
-   </div>
-
-
-
-
-<div class="web-page-container-2 container">
-    <div class="web-page-clients  mb-5 mt-5">
-     <h2>why choose delemon technology as your web design and development partner in dubai?</h2>
-     <p>
-        When it comes to finding the best web design and development company in Dubai, Delemon Technology consistently rises to the top.
-     Here's why:
-     </p>
-     <ul>
-        <li>
-            Skilled Designers & Developers: Our team excels in creating visually stunning and highly functional websites tailored to your unique
-          requirements.
-        </li>
-        <li>
-            Cutting-Edge Technologies: We leverage the latest tools and technologies to deliver innovative, future-ready solutions.
-        </li>
-        <li>
-            Client-Centric Approach: Every project is aligned with your business objectives and the needs of your target audience.
-        </li>
-        <li>Transparent Communication: We ensure clear and consistent communication at every stage of the project to keep you informed.</li>
-        <li>Proven Track Record: Our diverse portfolio highlights successful projects across a wide range of industries.
-        </li>
-        <p>
-            we don't just build websites we craft engaging digital experiences that drive growth and boost organic traffic. With our comprehensive
-             web development services, we address all your digital needs to ensure your online success.
-        </p>
-     </ul>    </div>
-    <div class="web-page-clients-details">
-      <img src="https://www.uplers.com/wp-content/uploads/2021/12/shutterstock_1918015178-Converted.png">
-    </div>
-</div>
-
-
-
-<style>
-.testimonial-section {
-    padding: 40px ;
-    background-color: #f9f9f9;
-    text-align: center;
-}
-
-.section-title {
-    font-size: 2rem;
-    font-weight: bold;
-
-    margin-bottom: 30px;
-}
-
-.testimonial-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.testimonial-cards-wrapper {
-    display: flex;
-    gap: 30px; /* Space between cards */
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.testimonial-card {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 20px;
-    width: 280px; /* Fixed width for each card */
-    box-sizing: border-box;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    margin: 10px;
-}
-
-.testimonial-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
-}
-
-.testimonial-header {
-    display: flex;
-    align-items: center;/
-    margin-bottom: 15px;
-}
-
-.testimonial-img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    margin-right: 15px;
-}
-.testimonial-header img{
-    position:relative;
-    /right:-30%;/
-}
-
-.testimonial-info {
-    text-align: left;
-    line-height:1;
-}
-
-.testimonial-name {
-    font-weight: bold;
-    color: #333;
-}
-
-.testimonial-rating {
-    display: flex;
-    gap: 5px;
-}
-
-.star {
-    color: gold;
-    font-size: 1.2rem;
-}
-
-.testimonial-text {
-    font-size: 15px;
-    color: #555;
-    line-height: 1.6;
-    text-align: left;
-}
-
-.fa-solid{
-    padding: 10px;
-}
-
-
- </style>
-
-<div class="testimonial-section">
-    <h2 class="section-title">What Our Clients Say</h2>
-    <div class="testimonial-container">
-        <div class="testimonial-cards-wrapper">
-
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="User 1" class="testimonial-img">
-                    <div class="testimonial-info">
-                        <p class="testimonial-name">vision nexus</p>
-                        <div class="testimonial-rating">
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                        </div>
-                    </div>
-
-                </div>
-                <p class="testimonial-text">
-            Partnering with Delemon Technology, the best web
-            development company in Dubai, was the best decision for our
-            business. Their team created a highly functional and visually
-            stunning website tailored to our needs. Unlike other web design
-            companies in Dubai, they understood our vision and delivered a
-            solution that exceeded our expectations. Our traffic and
-            conversions have improved significantly!
-                </p>
-            </div>
-
-
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="User 2" class="testimonial-img">
-                    <div class="testimonial-info">
-                        <p class="testimonial-name"> Positive Properties</p>
-                        <div class="testimonial-rating">
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                        </div>
-                    </div>
-
-                </div>
-                <p class="testimonial-text">
-            We were searching for a reliable web development agency in Dubai
-            to develop our e-commerce platform, and Delemon Technology
-            delivered beyond our expectations. Their expertise as a website
-            development company in Dubai was evident from day one. The site
-            is fast, secure, and user-friendly, helping us achieve
-            record-breaking online sales. We highly recommend them to
-            anyone looking for the best web design company in Dubai!
-
-                    </p>
-            </div>
-
-
-            <div class="testimonial-card">
-                <div class="testimonial-header">
-                    <img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="User 1" class="testimonial-img">
-                    <div class="testimonial-info">
-                        <p class="testimonial-name"> XOPP</p>
-                        <div class="testimonial-rating">
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                            <span class="star">&#9733;</span>
-                        </div>
-                    </div>
-
-                </div>
-                <p class="testimonial-text">
-                  As one of the top Dubai web design companies, Delemon
-            Technology stood out with their professionalism and
-            attention to detail. Their web design Dubai services helped us
-            reimagine our online presence. The website they built not
-            only looks incredible but also performs flawlessly across
-            devices. Delemon truly deserves their reputation as the best
-            website design company in Dubai!
-                    </p>
-
-            </div>
-
-
-
-
-
-
-
-        </div>
-    </div>
-</div>
-
-<div class="faq-section">
-    <div class="faq-section-header">
-        <h3>FAQ</h3>
-    </div>
-    <div class="faq-cards">
-            <div class="faq-card">
-    <h2>1</h2>
-    <p class="faq-question"> Why is this considered the best web development company in Dubai?</p>
-    <i class="fa-solid fa-arrow-right-long"></i>
-    <div class="card-overlay">
-        <h2>1</h2>
-    <p>"This service stands out as the best web development company in Dubai because of its innovative approach, expert team, and
-        commitment to delivering scalable, high-performance websites. It combines creativity and technology to help businesses achieve their
-        digital goals."</p>
-            </div>
-         </div>
-         <div class="faq-card">
-            <h2>2</h2>
-            <p class="faq-question">What makes this a leading web design company in Dubai?</p>
-            <i class="fa-solid fa-arrow-right-long"></i>
-            <div class="card-overlay left">
-                <h2>2</h2>
-            <p>"As a top web design company in Dubai, it specializes in creating visually appealing, user friendly, and functional websites. The designs
-                focus on enhancing user experience and ensuring your digital presence stands out among other Dubai web design companies."</p>
-                    </div>
-                 </div>
-                 <div class="faq-card">
-                    <h2>3</h2>
-                    <p class="faq-question">How does this compare to other web development agencies in Dubai?</p>
-                    <i class="fa-solid fa-arrow-right-long"></i>
-                    <div class="card-overlay right">
-                        <h2>3</h2>
-                    <p>"This service is recognized as a premier web development agency in Dubai because of its tailored solutions, cutting edge
-technologies, and seamless project execution. Unlike other website development companies in Duba, it prioritizes client satisfaction
-and long-term success."</p>
-                            </div>
-                         </div>
-                         <div class="faq-card">
-                            <h2>4</h2>
-                            <p class="faq-question">Can you provide e-commerce solutions as part of your web design services in Dubai?</p>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                            <div class="card-overlay top">
-                                <h2>4</h2>
-                            <p>"Absolutely! As one of the best website design companies in Dubai, it offers comprehensive e-commerce solutions, including
-                                responsive designs, secure payment gateways, and user friendly interfaces. The website development agency ensures your
-                                e-commerce platform drives sales effectively."</p>
-                                    </div>
-                                 </div>
-                                 <div class="faq-card">
-                                    <h2>5</h2>
-                                    <p class="faq-question">Why should I choose this over other Dubai web design companies?</p>
-                                    <i class="fa-solid fa-arrow-right-long"></i>
-                                    <div class="card-overlay left">
-                                        <h2>5</h2>
-                                    <p>"This service offers unmatched expertise in web design Dubai services by combining modern aesthetics with technical excellence.
-                                        Unlike many web design companies in Dubai, it delivers bespoke solutions that align with your business goals and target audience."</p>
-                                            </div>
-                                         </div>
-    </div>
-    </div>
-
-            <script>
-// document.getElementById("contact-form").addEventListener("submit", function(event) {
-//         if (!validatecontact()) {
-//             event.preventDefault();
-//         }
-//          else {
-//         $('#staticBackdrop21').modal('hide');
-//     }
-//     });
-    function validatecontact(event) {
-        event.preventDefault();
-
-        var name = document.getElementById("name").value;
-        var email = document.getElementById("email").value;
-        var phone = document.getElementById("phone").value;
-        var message = document.getElementById("message").value;
-
-        var nameError = document.getElementById("name-error");
-        var emailError = document.getElementById("email-error");
-        var phoneError = document.getElementById("phone-error");
-
-        nameError.textContent = "";
-        emailError.textContent = "";
-        phoneError.textContent = "";
-
-        var isValid = true;
-
-        if (name === "") {
-            nameError.textContent = "This field is required";
-            isValid = false;
-        }
-
-  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            emailError.textContent = "This field is required";
-            isValid = false;
-        }
-
-
-        if (phone === "") {
-            phoneError.textContent = "This field is required";
-            isValid = false;
-        }
-        if (isValid) {
-            submitForm();
-        }
-
-
-        return false;
-    }
-     function submitForm() {
-        // Get form data
-        const form = document.getElementById('web-page-form');
-        const formData = new FormData(form);
-
-        // Send form data asynchronously
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-alert('Thank You for Contacting Us');
-document.getElementById('web-page-form').reset();
-                // Reset form fields
-            } else {
-                // Handle error
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-        event.preventDefault();
-    }
-
-</script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Web Development Company in Dubai | Web Design Services UAE{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/web-development-and-design-solutions" />
 {% endblock %}
-</body>
-</html>
+
+{% block head_meta %}
+<meta name="description"
+    content="Delemon Technology is Dubai’s leading web development and design company, providing top notch website solutions for businesses. Build a stunning, high-performance website with the best web development company in the UAE.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Web Development Company in Dubai | Web Design Services UAE">
+<meta property="og:description"
+    content="Delemon Technology is Dubai’s leading web development and design company, providing top notch website solutions for businesses. Build a stunning, high-performance website with the best web development company in the UAE.">
+<meta property="og:url" content="https://www.delemontechnology.com/web-development-and-design-solutions">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Web design & development", "item": "https://www.delemontechnology.com/web-development-and-design-solutions" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why is this considered the best web development company in Dubai?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This service stands out as the best web development company in Dubai because of its innovative approach, expert team, and commitment to delivering scalable, high-performance websites. It combines creativity and technology to help businesses achieve their digital goals." } },
+        { "@type": "Question", "name": "What makes this a leading web design company in Dubai?",
+          "acceptedAnswer": { "@type": "Answer", "text": "As a top web design company in Dubai, it specializes in creating visually appealing, user friendly, and functional websites. The designs focus on enhancing user experience and ensuring your digital presence stands out among other Dubai web design companies." } },
+        { "@type": "Question", "name": "How does this compare to other web development agencies in Dubai?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This service is recognized as a premier web development agency in Dubai because of its tailored solutions, cutting edge technologies, and seamless project execution. Unlike other website development companies in Duba, it prioritizes client satisfaction and long-term success." } },
+        { "@type": "Question", "name": "Can you provide e-commerce solutions as part of your web design services in Dubai?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely! As one of the best website design companies in Dubai, it offers comprehensive e-commerce solutions, including responsive designs, secure payment gateways, and user friendly interfaces. The website development agency ensures your e-commerce platform drives sales effectively." } },
+        { "@type": "Question", "name": "Why should I choose this over other Dubai web design companies?",
+          "acceptedAnswer": { "@type": "Answer", "text": "This service offers unmatched expertise in web design Dubai services by combining modern aesthetics with technical excellence. Unlike many web design companies in Dubai, it delivers bespoke solutions that align with your business goals and target audience." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+    /* Web design & development page ("wd-") */
+    /* the spotlight glow is 1000px wide: keep it from widening the page on phones */
+    .wd-feature { overflow-x: clip; }
+
+    /* Five service tiles: three on the first row, two wider ones below */
+    .wd-svc { grid-template-columns: repeat(6, 1fr); }
+    .wd-svc > .dm-tile { grid-column: span 2; }
+    .wd-svc > .dm-tile:nth-child(n + 4) { grid-column: span 3; }
+    .wd-svc .dm-list { margin-top: 14px; }
+
+    /* Their pictures are small icons: each sits on a white chip instead of filling the media area */
+    .wd-icon {
+        aspect-ratio: auto; height: 148px; display: grid; place-items: center; border-bottom: 1px solid var(--dt-line);
+        background: radial-gradient(70% 120% at 50% 0%, rgba(250, 178, 6, .14), transparent 70%), var(--dt-paper-2);
+    }
+    .dm-tile__media.wd-icon img {
+        width: 84px; height: 84px; padding: 14px; border-radius: 24px; object-fit: contain; background: #fff;
+        box-shadow: 0 0 0 1px rgba(170, 190, 255, .08), 0 14px 30px -18px rgba(0, 0, 0, .8);
+    }
+
+    /* if one stops loading, the shared placeholder keeps the height of the other tiles */
+    .wd-icon.dt-has-dead-img { min-height: 0; height: 148px; }
+
+    /* Partner logos have opaque white backgrounds: white chips hide the edges (dark text for the alt of a dead logo) */
+    .wd-logos { grid-template-columns: repeat(6, 1fr); }
+    .wd-logos li { height: 104px; background: #fff; color: #05060B; font-size: 13px; font-weight: 600; }
+    .wd-logos img { max-height: 64px; }
+
+    /* "Why choose" heading is a full sentence, written in lower case in the copy */
+    .wd-why .dt-h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; text-transform: capitalize; }
+    .wd-why .dt-checklist + p { margin-top: 26px; }
+    .wd-why .dt-checklist strong { font-weight: 600; }
+    /* its illustration has an opaque white background */
+    .wd-visual { background: #fff; }
+
+    @media (max-width: 1100px) {
+        .wd-logos { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+        .wd-svc { grid-template-columns: 1fr 1fr; }
+        .wd-svc > .dm-tile, .wd-svc > .dm-tile:nth-child(n + 4) { grid-column: auto; }
+        .wd-svc > .dm-tile:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+        .wd-svc { grid-template-columns: 1fr; }
+        .wd-svc > .dm-tile:last-child { grid-column: auto; }
+        .wd-logos { grid-template-columns: 1fr 1fr; }
+        .wd-icon { height: 124px; }
+        .dm-tile__media.wd-icon img { width: 72px; height: 72px; padding: 12px; border-radius: 20px; }
+    }
+
+    html[data-dt-theme="light"] .wd-icon {
+        background: radial-gradient(70% 120% at 50% 0%, rgba(250, 178, 6, .2), transparent 70%), var(--dt-paper-2);
+    }
+    html[data-dt-theme="light"] .dm-tile__media.wd-icon img {
+        border: 1px solid var(--dt-line); box-shadow: 0 10px 24px -18px rgba(20, 30, 60, .3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--web-design">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Web development</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">WEB DESIGN <em
+                            class="dt-accent">&amp;&nbsp;DEVELOPMENT</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">In a rapidly evolving digital landscape, your
+                        website is the face of your business. As a leading web development company in dubai, Delemon
+                        Technology specializes in crafting innovative, user-friendly, and result-driven websites that
+                        empower businesses to thrive online. Whether you're a startup, small business, or large
+                        enterprise, our expertise in web design and development ensures your digital presence stands out
+                        in today's competitive market. As the No.1 Digital Marketing Agency for 100+ UAE Industries,
+                        Delemon Technology also offers comprehensive digital marketing services to enhance your online
+                        presence, driving growth and ensuring your brand's success.</p>
+                    <div class="dm-social" data-reveal style="--d:240ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065&amp;sfnsn=wiwspwa&amp;mibextid=RUbZ1f"
+                            target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"
+                                aria-hidden="true"></i></a>
+                        <a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz" target="_blank"
+                            rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                {% include "components/enquiry_form.html" %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== SERVICES ============================== -->
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">What we do</p>
+                <h2 class="dt-h2">Web Development Company In Dubai, UAE <em class="dt-accent">Our Services</em></h2>
+            </div>
+            <div class="dm-tiles wd-svc">
+                <article class="dm-tile" data-reveal>
+                    <div class="dm-tile__media wd-icon">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/000/379/460/small/Business_2__28333_29.jpg"
+                            alt="Custom Web Development" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Custom Web Development</h3>
+                        <p>We build tailor-made websites that align with your business objectives and target audience.
+                            Our team specializes in developing scalable and performance-oriented websites.Delemon
+                            Technology offers comprehensive web development services tailored to business needs.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:80ms">
+                    <div class="dm-tile__media wd-icon">
+                        <img src="https://cmh.com.np/_next/static/media/Vision.2d426f6e.png"
+                            alt="E-Commerce Website Development" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>E-Commerce Website Development</h3>
+                        <p>As a reliable web design company, we create powerful e-commerce websites that drive sales and
+                            provide a seamless shopping experience.</p>
+                        <ul class="dm-list">
+                            <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Secure payment gateways</li>
+                            <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Mobile-friendly designs</li>
+                            <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>User-friendly product catalogs
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:160ms">
+                    <div class="dm-tile__media wd-icon">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/b/bb/Google_Privacy_Sandbox_logo.png"
+                            alt="Web Application Development" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Web Application Development</h3>
+                        <p>We design and develop web applications that solve complex business challenges and improve
+                            operational efficiency. Our applications are secure, scalable, and user-friendly.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal>
+                    <div class="dm-tile__media wd-icon">
+                        <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT8Q9sXvOeVELfhDnjIyILye2RIhiMJIZL2zJVWpwpyebfVPxW7"
+                            alt="Content Management Systems (CMS)" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Content Management Systems (CMS)</h3>
+                        <p>Managing your website should be hassle-free. Our website development agency in Dubai builds
+                            websites using CMS platforms like WordPress and Shopify for easy management.</p>
+                    </div>
+                </article>
+                <article class="dm-tile" data-reveal style="--d:80ms">
+                    <div class="dm-tile__media wd-icon">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsWKS1xMc2hWUqlopmyFu_RKMc8_OgB43eNQ&amp;s"
+                            alt="Mobile Application Development" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dm-tile__body">
+                        <h3>Mobile Application Development</h3>
+                        <p>We excel in mobile app development, creating robust mobile solutions that enhance user
+                            engagement and accessibility. Whether you need an e-commerce website development solution, a
+                            dynamic web application, or a scalable CMS, we've got you covered.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== PARTNERS ============================== -->
+    <section class="dt-section dt-section--white dt-section--tight">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Our network</p>
+                <h2 class="dt-h2"><em class="dt-accent">Partners</em></h2>
+            </div>
+            <ul class="dm-logos wd-logos" data-reveal style="--d:80ms">
+                <li><img src="data:image/png;base64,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" alt="Semrush" loading="lazy" decoding="async"></li>
+                <li><img src="https://www.prosperohub.com/hubfs/diamond-badge-color.png"
+                        alt="HubSpot Diamond Solutions Partner" loading="lazy" decoding="async"></li>
+                <li><img src="https://static.vecteezy.com/system/resources/previews/046/861/647/non_2x/google-logo-transparent-background-free-png.png"
+                        alt="Google" loading="lazy" decoding="async"></li>
+                <li><img src="https://cdn-icons-png.flaticon.com/128/14777/14777069.png" alt="Snapchat" loading="lazy"
+                        decoding="async"></li>
+                <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdagcBXJzjmh3OdhIVIS_O6I7xQoNGRPAkFQ&amp;s"
+                        alt="Meta Business Partners" loading="lazy" decoding="async"></li>
+                <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzKUYhyGTBETsJENDhzAkwGfBdiOch8Kmud5jvwVRPUVVLqO_1U6qQUCiHBs8HJLRu8w&amp;usqp=CAU"
+                        alt="TikTok Marketing Partners" loading="lazy" decoding="async"></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================== WEB DESIGN SERVICES ============================== -->
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Web design</p>
+                <h2 class="dt-h2">Web Design Services <em class="dt-accent">In Dubai, UAE</em></h2>
+                <p class="dt-lead">As a leading web design company in Dubai, we focus on building visually appealing and
+                    highly functional websites. Our design approach blends creativity, strategy, and technology to
+                    deliver exceptional results.</p>
+            </div>
+            <div class="dt-cards dt-cards--2">
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-mobile-screen-button"
+                            aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Responsive Web Design</h3>
+                    <p class="dt-card__text">Your audience uses multiple devices, and we ensure your website looks
+                        perfect on every screen size.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-object-group" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">UI/UX Design</h3>
+                    <p class="dt-card__text">We design user interfaces that are intuitive and engaging, enhancing
+                        customer satisfaction and retention.</p>
+                </article>
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Website Redesign Services</h3>
+                    <p class="dt-card__text">Is your website outdated or not performing well? Our website redesign
+                        services ensure your digital presence stays fresh and relevant. Our web design Dubai services
+                        prioritize responsive design, functionality, and aesthetics to ensure your website creates a
+                        lasting impression.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Graphic Design Services</h3>
+                    <p class="dt-card__text">At Delemon Technology, we understand that a strong visual identity is
+                        crucial for establishing a memorable brand. Our comprehensive graphic design services are
+                        tailored to elevate your brand's visual appeal and effectively communicate your message. Our
+                        team of expert graphic designers is adept at creating stunning visuals that capture the essence
+                        of your brand and resonate with your target audience.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== WHY DELEMON ============================== -->
+    <section class="dt-section dt-dark dt-noise wd-feature wd-why" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container dt-split" style="position:relative">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">Why Delemon</p>
+                <h2 class="dt-h2">why choose delemon technology as your web design and development <em
+                        class="dt-accent">partner in dubai?</em></h2>
+                <p>When it comes to finding the best web design and development company in Dubai, Delemon Technology
+                    consistently rises to the top. Here's why:</p>
+                <ul class="dt-checklist">
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Skilled Designers &amp;
+                                Developers:</strong> Our team excels in creating visually stunning and highly functional
+                            websites tailored to your unique requirements.</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Cutting-Edge
+                                Technologies:</strong> We leverage the latest tools and technologies to deliver
+                            innovative, future-ready solutions.</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Client-Centric
+                                Approach:</strong> Every project is aligned with your business objectives and the needs
+                            of your target audience.</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Transparent
+                                Communication:</strong> We ensure clear and consistent communication at every stage of
+                            the project to keep you informed.</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Proven Track Record:</strong>
+                            Our diverse portfolio highlights successful projects across a wide range of
+                            industries.</span></li>
+                </ul>
+                <p>we don't just build websites we craft engaging digital experiences that drive growth and boost
+                    organic traffic. With our comprehensive web development services, we address all your digital needs
+                    to ensure your online success.</p>
+            </div>
+            <figure class="dm-visual dm-visual--tall dm-visual--contain wd-visual" data-reveal="scale"
+                style="--d:120ms">
+                <img src="https://www.uplers.com/wp-content/uploads/2021/12/shutterstock_1918015178-Converted.png"
+                    alt="Web design and development team illustration" loading="lazy" decoding="async">
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============================== TESTIMONIALS ============================== -->
+    <section class="dt-section dt-section--paper2">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Testimonials</p>
+                <h2 class="dt-h2">What Our <em class="dt-accent">Clients Say</em></h2>
+            </div>
+            <div class="dm-quotes">
+                <figure class="dt-tst__card" data-reveal>
+                    <div>
+                        <div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote class="dt-tst__quote">“Partnering with Delemon Technology, the best web development
+                            company in Dubai, was the best decision for our business. Their team created a highly
+                            functional and visually stunning website tailored to our needs. Unlike other web design
+                            companies in Dubai, they understood our vision and delivered a solution that exceeded our
+                            expectations. Our traffic and conversions have improved significantly!”</blockquote>
+                    </div>
+                    <figcaption class="dt-tst__person"><img
+                            src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="User 1" loading="lazy"
+                            decoding="async" width="50" height="50"><span><strong>vision nexus</strong></span>
+                    </figcaption>
+                </figure>
+                <figure class="dt-tst__card" data-reveal style="--d:80ms">
+                    <div>
+                        <div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote class="dt-tst__quote">“We were searching for a reliable web development agency in
+                            Dubai to develop our e-commerce platform, and Delemon Technology delivered beyond our
+                            expectations. Their expertise as a website development company in Dubai was evident from day
+                            one. The site is fast, secure, and user-friendly, helping us achieve record-breaking online
+                            sales. We highly recommend them to anyone looking for the best web design company in
+                            Dubai!”</blockquote>
+                    </div>
+                    <figcaption class="dt-tst__person"><img
+                            src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="User 2" loading="lazy"
+                            decoding="async" width="50" height="50"><span><strong>Positive Properties</strong></span>
+                    </figcaption>
+                </figure>
+                <figure class="dt-tst__card" data-reveal style="--d:160ms">
+                    <div>
+                        <div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <blockquote class="dt-tst__quote">“As one of the top Dubai web design companies, Delemon
+                            Technology stood out with their professionalism and attention to detail. Their web design
+                            Dubai services helped us reimagine our online presence. The website they built not only
+                            looks incredible but also performs flawlessly across devices. Delemon truly deserves their
+                            reputation as the best website design company in Dubai!”</blockquote>
+                    </div>
+                    <figcaption class="dt-tst__person"><img
+                            src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="User 1" loading="lazy"
+                            decoding="async" width="50" height="50"><span><strong>XOPP</strong></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>Why is this considered the best web development company in Dubai?<span
+                            class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>This service stands out as the best web development company in Dubai because of its
+                            innovative approach, expert team, and commitment to delivering scalable, high-performance
+                            websites. It combines creativity and technology to help businesses achieve their digital
+                            goals.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>What makes this a leading web design company in Dubai?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>As a top web design company in Dubai, it specializes in creating visually appealing, user
+                            friendly, and functional websites. The designs focus on enhancing user experience and
+                            ensuring your digital presence stands out among other Dubai web design companies.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How does this compare to other web development agencies in Dubai?<span
+                            class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>This service is recognized as a premier web development agency in Dubai because of its
+                            tailored solutions, cutting edge technologies, and seamless project execution. Unlike other
+                            website development companies in Duba, it prioritizes client satisfaction and long-term
+                            success.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can you provide e-commerce solutions as part of your web design services in Dubai?<span
+                            class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Absolutely! As one of the best website design companies in Dubai, it offers comprehensive
+                            e-commerce solutions, including responsive designs, secure payment gateways, and user
+                            friendly interfaces. The website development agency ensures your e-commerce platform drives
+                            sales effectively.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Why should I choose this over other Dubai web design companies?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>This service offers unmatched expertise in web design Dubai services by combining modern
+                            aesthetics with technical excellence. Unlike many web design companies in Dubai, it delivers
+                            bespoke solutions that align with your business goals and target audience.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

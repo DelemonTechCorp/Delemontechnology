@@ -1,450 +1,321 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Product Design Services in Dubai | UX/UI & Prototyping{% endblock %}
 {% load static %}
-{% block content %}
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Product Design</title>
-  <meta name="description" content="End-to-end product design: research, UX/UI, industrial design, CAD, rapid prototyping, and design-for-manufacture. Launch products that users love with Delemon Technology."/>
-  <link rel="canonical" href="https://www.delemontechnology.com/product-design"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-</head>
-
-<style>
-:root{ --accent:#FAB206; --ink:#111; --muted:#C1C1C1; --bg:#F6F6F6; }
-*{box-sizing:border-box}
-
-/* HERO */
-.hero{
-  width:100%; height:100vh; display:flex; align-items:center; justify-content:space-evenly;
-  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url('{% static "img/web-bg-2.jpg" %}') center/cover no-repeat;
-}
-.hero-col{display:flex; flex-direction:column; justify-content:center;}
-.hero-left{width:50%; height:100%}
-.hero-right{width:40%; height:auto; display:flex; align-items:center; justify-content:center}
-.hero h1{color:#fff; font-weight:800; font-size:36px; margin-bottom:10px}
-.hero h1 span{color:var(--accent)}
-.hero p{color:#fff; font-weight:300; font-size:14px; max-width:720px}
-.hero-badges{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
-.badge-chip{border:1px solid rgba(255,255,255,.25); color:#fff; font-size:12px; padding:6px 10px; border-radius:999px}
-.social-rail{width:10%; height:45%; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly}
-.icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25)}
-.icon i{color:#fff; font-size:13px}
-.icon:hover{background:#fff; border:2px solid var(--accent)} .icon:hover i{color:#000}
-
-/* FORM */
-.form-card{background:#fff; width:90%; padding:8%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.form-card h3{font-size:20px; font-weight:800; margin-bottom:12px}
-label{font-size:12px; margin-bottom:6px}
-.input{width:100%; height:38px; background:#F1EFF0; border:none; outline:none; border-radius:8px; font-size:12px; padding:0 10px}
-.submit-btn{background:#fff; color:var(--accent); border:2px solid var(--accent); border-radius:8px; height:36px; width:140px; font-size:12px; font-weight:700}
-.submit-btn:hover{background:var(--accent); color:#000}
-{% comment %} .small-muted{font-size:12px; color:#aaa; text-align:center}
-.small-muted span{color:var(--accent); font-weight:700} {% endcomment %}
-
-.form-card .small-muted { color: #555 !important; }
-.small-muted{ font-size:12px; color:#555; text-align:center }
-.small-muted span{ color:var(--accent); font-weight:700 }
-.error{color:#d20000; font-size:12px; margin-top:4px}
-
-/* INTRO / NUMBERS */
-.section{padding:60px 0}
-.kpis{background:var(--bg); border:1px solid #eee; border-radius:12px; padding:22px}
-.kpi-grid{display:flex; gap:20px; justify-content:space-between}
-.kpi{flex:1; text-align:center; border-right:1px solid #e6e6e6}
-.kpi:last-child{border-right:none}
-.kpi h3{color:var(--accent); font-weight:900; margin:0}
-.kpi span{display:block; font-size:13px; color:#666}
-
-/* PROCESS CARDS */
-.card-step{border:1px solid transparent; border-radius:12px; padding:16px; transition:.25s; cursor:pointer}
-.card-step:hover{background:#fff; border-color:#eee; box-shadow:0 10px 18px rgba(0,0,0,.06)}
-.card-icon{width:60px;height:60px;border-radius:12px;background:var(--muted);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.card-icon i{color:#fff; font-size:20px}
-.card-step:hover .card-icon{background:var(--accent)}
-.card-step h5{font-size:18px; margin:6px 0}
-.card-step li{font-size:13px; margin:4px 0}
-
-/* FEATURE GRID */
-.feature{display:flex; gap:14px; padding:14px; border-radius:12px; border:1px solid #eee; background:#fff}
-.feature i{color:var(--accent); font-size:18px; margin-top:3px}
-.feature h6{margin:0; font-weight:700}
-.feature p{margin:4px 0 0; font-size:13px; color:#444}
-
-/* INDUSTRIES */
-.pill{display:inline-block; padding:8px 12px; border:1px solid #e6e6e6; border-radius:999px; margin:6px; background:#fff; font-size:13px}
-
-/* FAQ — hover card style (matches your .NET page) */
-.faq-section{min-height:90vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:#E3E3E3}
-.faq-section-header{width:90%;display:flex;align-items:flex-start;justify-content:flex-start}
-.faq-section-header h3{-webkit-text-stroke:1px #000;color:transparent;font-size:70px;margin:0}
-.faq-cards{display:flex;width:90%;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.faq-card{position:relative;overflow:hidden;width:220px;height:300px;display:flex;cursor:pointer;align-items:flex-start;padding:20px;flex-direction:column;background:#fff;justify-content:space-evenly;border-radius:14px}
-.card-overlay{padding:20px;position:absolute;left:0;top:100%;width:100%;height:100%;z-index:1;transition:all 350ms cubic-bezier(0,0,0.2,1);display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-start;background:#000;color:#fff}
-.faq-card:hover .card-overlay{top:0}
-.card-overlay.left{left:-100%;top:0}
-.faq-card:hover .card-overlay.left{left:0}
-.card-overlay.right{left:100%;top:0}
-.faq-card:hover .card-overlay.right{left:0}
-.faq-card:hover .card-overlay.top{left:0;top:-100%}
-.faq-card:hover .card-overlay.top{left:0;top:0}
-.faq-card h2{-webkit-text-stroke:1px var(--accent);color:transparent;font-size:50px;font-family:"Manrope",sans-serif;margin:0}
-.faq-question{font-size:14px;font-weight:700;font-family:"Manrope",sans-serif;color:#111}
-.faq-card i{height:30px;width:30px;border:2px solid var(--accent);background:#fff;color:var(--accent);font-size:12px;justify-content:center;border-radius:50%;display:flex;align-items:center}
-
-/* RESPONSIVE */
-@media (max-width: 992px){
-  .hero{height:auto; padding:40px 0; flex-direction:column}
-  .social-rail{flex-direction:row; width:90%; height:auto; gap:10px; margin-bottom:12px}
-  .hero-left,.hero-right{width:90%}
-  .kpi-grid{flex-direction:column}
-  .kpi{border-right:none; border-bottom:1px solid #e6e6e6; padding:12px 0}
-  .kpi:last-child{border-bottom:none}
-  .faq-section{min-height:auto;padding:40px 0}
-  .faq-section-header h3{font-size:40px}
-}
-@media (max-width: 480px){
-  .faq-cards{width:92%;overflow-x:auto}
-  .faq-card{min-width:220px}
-}
-</style>
-
-<body>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="social-rail">
-      <a class="icon" href="https://www.facebook.com/profile.php?id=61554857870065" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-      <a class="icon" href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a class="icon" href="https://www.instagram.com/delemon_technology" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a class="icon" href="https://www.linkedin.com/company/delemon-technology/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a class="icon" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-    </div>
-
-    <div class="hero-col hero-left">
-      <h1>Product <span>Design</span> Services in Dubai</h1>
-      <p>
-        From insight to launch—Delemon Technology delivers research-driven product design that blends
-        desirability, feasibility, and viability. We cover user research, UX/UI, industrial design,
-        CAD, rapid prototyping, and design-for-manufacture so you can ship faster with confidence.
-      </p>
-      <div class="hero-badges">
-        <span class="badge-chip">UX & UI for Web/Mobile</span>
-        <span class="badge-chip">Industrial & CAD</span>
-        <span class="badge-chip">Rapid Prototyping</span>
-        <span class="badge-chip">Design Systems</span>
-        <span class="badge-chip">DFM & Handover</span>
-      </div>
-    </div>
-
-    <div class="hero-col hero-right">
-      <form id="lead-form" class="form-card" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validateLead(event)">
-        <h3>Start your project</h3>
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-            <input type="hidden" name="subject" value="Product Design Enquiry – Delemon Technology">
-            <input type="hidden" name="service" value="Product Design">
-            <label>Your Name</label>
-            <input class="input" type="text" id="name" name="name" placeholder="Enter your name"/>
-            <div class="error" id="err-name"></div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Email</label>
-            <input class="input" type="text" id="email" name="email" placeholder="Enter your email"/>
-            <div class="error" id="err-email"></div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Number</label>
-            <input class="input" type="text" id="phone" name="phonenumber" placeholder="Enter your number"/>
-            <div class="error" id="err-phone"></div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Project Brief</label>
-            <input class="input" type="text" id="message" name="message" placeholder="e.g., MVP app + hardware prototype"/>
-          </div>
-        </div>
-        <button class="submit-btn" type="submit">SUBMIT</button>
-        <p class="small-muted mt-3">
-          For RFPs, write to <span>@delemontechnology.ae</span>. For careers, see our Careers page.
-        </p>
-      </form>
-    </div>
-  </section>
-
-  <!-- INTRO / KPIs -->
-  <section class="section">
-    <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-6">
-          <h2 class="fw-bold">Design products users love—without guesswork</h2>
-          <p class="mb-2">
-            We de-risk product builds through insight-led discovery, iterative prototyping, and
-            pragmatic engineering collaboration. Whether you’re validating an MVP or scaling a
-            production run, our team keeps you moving with clarity and creative rigor.
-          </p>
-          <p class="mb-0">
-            Deliverables can include research reports, journey maps, wireframes, high-fidelity UI,
-            3D models, renderings, prototype specs, and a manufacturer-ready package.
-          </p>
-        </div>
-        <div class="col-lg-6">
-          <div class="kpis">
-            <h6 class="fw-bold mb-3">Our work in numbers</h6>
-            <div class="kpi-grid">
-              <div class="kpi">
-                <h3>120+</h3>
-                <span>Products & MVPs</span>
-              </div>
-              <div class="kpi">
-                <h3>35+</h3>
-                <span>Industries</span>
-              </div>
-              <div class="kpi">
-                <h3>6–12w</h3>
-                <span>Typical Cycle</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section">
-    <div class="container">
-      <h3 class="fw-bold mb-4">Our Product Design Process</h3>
-      <div class="row g-3">
-        <div class="col-md-4">
-          <div class="card-step">
-            <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
-            <h5>Discovery & Research</h5>
-            <ul class="ps-3 mb-0">
-              <li>Stakeholder interviews</li>
-              <li>User jobs & pains</li>
-              <li>Competitive mapping</li>
-              <li>Requirements & KPIs</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card-step">
-            <div class="card-icon"><i class="fa-solid fa-sitemap"></i></div>
-            <h5>UX Architecture</h5>
-            <ul class="ps-3 mb-0">
-              <li>User flows & IA</li>
-              <li>Wireframes</li>
-              <li>Interaction models</li>
-              <li>Usability heuristics</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card-step">
-            <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
-            <h5>UI & Design System</h5>
-            <ul class="ps-3 mb-0">
-              <li>Visual explorations</li>
-              <li>Components & tokens</li>
-              <li>Responsive patterns</li>
-              <li>Design specs</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="card-step">
-            <div class="card-icon"><i class="fa-solid fa-cube"></i></div>
-            <h5>Industrial Design</h5>
-            <ul class="ps-3 mb-0">
-              <li>Form & ergonomics</li>
-              <li>CAD & assemblies</li>
-              <li>CMF strategy</li>
-              <li>DFM collaboration</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card-step">
-            <div class="card-icon"><i class="fa-solid fa-vial"></i></div>
-            <h5>Prototyping</h5>
-            <ul class="ps-3 mb-0">
-              <li>Lo-fi to hi-fi prototypes</li>
-              <li>3D prints & soft tooling</li>
-              <li>Interactive click-thrus</li>
-              <li>Usability testing</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card-step">
-            <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
-            <h5>Handover & Launch</h5>
-            <ul class="ps-3 mb-0">
-              <li>Spec packs & BOMs</li>
-              <li>Dev & vendor support</li>
-              <li>QA & pilot feedback</li>
-              <li>Post-launch iterations</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="section" style="background:#fafafa">
-    <div class="container">
-      <h3 class="fw-bold mb-4">Why Delemon for Product Design?</h3>
-      <div class="row g-3">
-        <div class="col-md-6">
-          <div class="feature">
-            <i class="fa-solid fa-layer-group"></i>
-            <div>
-              <h6>End-to-End Capability</h6>
-              <p>One team across UX, UI, industrial design, and prototyping—no handoff gaps, faster momentum.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="feature">
-            <i class="fa-solid fa-magnifying-glass-chart"></i>
-            <div>
-              <h6>Evidence-Backed Decisions</h6>
-              <p>We use research, tests, and analytics to cut bias and build what users actually want.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="feature">
-            <i class="fa-solid fa-screwdriver-wrench"></i>
-            <div>
-              <h6>Manufacture-Ready</h6>
-              <p>DFM early on: materials, tolerances, and cost drivers aligned with vendor reality.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="feature">
-            <i class="fa-solid fa-clock"></i>
-            <div>
-              <h6>Speed with Quality</h6>
-              <p>Parallel tracks & crisp reviews keep quality high without slowing your roadmap.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <h5 class="fw-bold mt-4 mb-2">Industries we serve</h5>
-      <div>
-        <span class="pill">Real Estate Tech</span>
-        <span class="pill">Healthtech</span>
-        <span class="pill">IoT & Smart Home</span>
-        <span class="pill">E-commerce</span>
-        <span class="pill">Hospitality</span>
-        <span class="pill">Fintech</span>
-        <span class="pill">EdTech</span>
-        <span class="pill">Automotive Accessories</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ — Hover Card (same as your .NET page) -->
-  <section class="faq-section">
-    <div class="faq-section-header"><h3>FAQ</h3></div>
-    <div class="faq-cards">
-      <div class="faq-card">
-        <h2>1</h2>
-        <p class="faq-question">What does a typical engagement include?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>1</h2>
-          <p>Research, UX/UI or industrial design (or both), prototyping, and a handover pack with specs. We tailor scope for MVPs, redesigns, or production-ready builds.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>2</h2>
-        <p class="faq-question">How quickly can we get a prototype?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay left">
-          <h2>2</h2>
-          <p>Clickable UI prototypes can be ready in 1–2 weeks. Physical proofs vary by complexity—3D prints often within days, functional rigs in 2–4 weeks.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>3</h2>
-        <p class="faq-question">Will you work with our engineers or vendor?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay right">
-          <h2>3</h2>
-          <p>Yes—early and often. We collaborate with devs, EE/ME, and manufacturing partners to align constraints, timelines, and costs.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>4</h2>
-        <p class="faq-question">Do we own the source files?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay top">
-          <h2>4</h2>
-          <p>Upon final payment, you receive usable assets: design files, vectors, CAD (as agreed), exports, and documentation for internal or vendor use.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>5</h2>
-        <p class="faq-question">Can you handle hardware and software together?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay left">
-          <h2>5</h2>
-          <p>Absolutely. Our team spans UX/UI, industrial design, and prototyping, so we deliver cohesive experiences across physical and digital touchpoints.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    function validateLead(e){
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const errName = document.getElementById('err-name');
-      const errEmail = document.getElementById('err-email');
-      const errPhone = document.getElementById('err-phone');
-      errName.textContent = ""; errEmail.textContent=""; errPhone.textContent="";
-
-      let ok = true;
-      const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!name){ errName.textContent="This field is required"; ok=false; }
-      if (!re.test(email)){ errEmail.textContent="Enter a valid email"; ok=false; }
-      if (!phone){ errPhone.textContent="This field is required"; ok=false; }
-
-      if (ok){ submitLead(); }
-      return false;
-    }
-
-    function submitLead(){
-      const form = document.getElementById('lead-form');
-      const formData = new FormData(form);
-      fetch(form.action,{ method:'POST', body:formData })
-        .then(r=>{
-          if(r.ok){ alert('Thank you! We will get back to you shortly.'); form.reset(); }
-          else { alert('Submission failed. Please try again.'); }
-        })
-        .catch(()=> alert('Network error. Please try again.'));
-    }
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Product Design Services in Dubai | UX/UI & Prototyping{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/product-design" />
 {% endblock %}
-</body>
-</html>
+
+{% block head_meta %}
+<meta name="description"
+    content="End-to-end product design: research, UX/UI, industrial design, CAD, rapid prototyping, and design-for-manufacture. Launch products that users love with Delemon Technology.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Product Design Services in Dubai | UX/UI &amp; Prototyping">
+<meta property="og:description"
+    content="End-to-end product design: research, UX/UI, industrial design, CAD, rapid prototyping, and design-for-manufacture. Launch products that users love with Delemon Technology.">
+<meta property="og:url" content="https://www.delemontechnology.com/product-design">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Product design", "item": "https://www.delemontechnology.com/product-design" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What does a typical engagement include?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Research, UX/UI or industrial design (or both), prototyping, and a handover pack with specs. We tailor scope for MVPs, redesigns, or production-ready builds." } },
+        { "@type": "Question", "name": "How quickly can we get a prototype?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Clickable UI prototypes can be ready in 1–2 weeks. Physical proofs vary by complexity—3D prints often within days, functional rigs in 2–4 weeks." } },
+        { "@type": "Question", "name": "Will you work with our engineers or vendor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes—early and often. We collaborate with devs, EE/ME, and manufacturing partners to align constraints, timelines, and costs." } },
+        { "@type": "Question", "name": "Do we own the source files?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Upon final payment, you receive usable assets: design files, vectors, CAD (as agreed), exports, and documentation for internal or vendor use." } },
+        { "@type": "Question", "name": "Can you handle hardware and software together?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. Our team spans UX/UI, industrial design, and prototyping, so we deliver cohesive experiences across physical and digital touchpoints." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+    /* Design service pages ("dsg-"): graphic, product and print design share these few rules */
+    .dsg-badges { margin-top: 28px; gap: 8px; }
+    .dsg-badges li { gap: 8px; padding: 9px 15px; font-size: 13.5px; }
+    /* longer figures ("1,200+", "6–12w") must stay on one line inside the three-column panel */
+    .dsg-numbers .dm-num strong { white-space: nowrap; }
+    @media (min-width: 961px) { .dsg-numbers .dm-num strong { font-size: clamp(26px, 2.7vw, 40px); } }
+    /* the spotlight glow is 1000px wide: keep it from widening the page on phones */
+    .dsg-feature { overflow-x: clip; }
+    /* sub-heading with a row of pills under a card grid */
+    .dsg-sub { margin-top: clamp(40px, 5vw, 64px); }
+    .dsg-sub .dt-pills { margin-top: 20px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--product-design">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Product design</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Product <em
+                            class="dt-accent">Design</em> Services in Dubai</h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">From insight to launch—Delemon Technology delivers
+                        research-driven product design that blends desirability, feasibility, and viability. We cover
+                        user research, UX/UI, industrial design, CAD, rapid prototyping, and design-for-manufacture so
+                        you can ship faster with confidence.</p>
+                    <ul class="dt-pills dsg-badges" data-reveal style="--d:240ms">
+                        <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>UX &amp; UI for
+                            Web/Mobile</li>
+                        <li><i class="fa-solid fa-cube" aria-hidden="true"></i>Industrial &amp; CAD</li>
+                        <li><i class="fa-solid fa-vial" aria-hidden="true"></i>Rapid Prototyping</li>
+                        <li><i class="fa-solid fa-swatchbook" aria-hidden="true"></i>Design Systems</li>
+                        <li><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>DFM &amp; Handover</li>
+                    </ul>
+                    <div class="dm-social" data-reveal style="--d:320ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener"
+                            aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener"
+                            aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                {% include "components/enquiry_form.html" with form_id="lead-form" service="Product Design" heading="Start your project" subject="Product Design Enquiry – Delemon Technology" message_label="Project Brief" message_placeholder="e.g., MVP app + hardware prototype" %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== INTRO + NUMBERS ============================== -->
+    <section class="dt-section dt-section--tight">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">What we do</p>
+                <h2 class="dt-h2">Design products users love—<em class="dt-accent">without guesswork</em></h2>
+                <p class="dt-lead">We de-risk product builds through insight-led discovery, iterative prototyping, and
+                    pragmatic engineering collaboration. Whether you’re validating an MVP or scaling a production run,
+                    our team keeps you moving with clarity and creative rigor.</p>
+                <p>Deliverables can include research reports, journey maps, wireframes, high-fidelity UI, 3D models,
+                    renderings, prototype specs, and a manufacturer-ready package.</p>
+            </div>
+            <div class="dm-numbers dsg-numbers" data-reveal="scale" style="--d:120ms">
+                <h3>Our work in numbers</h3>
+                <div class="dm-numbers__grid">
+                    <div class="dm-num"><strong><em><span data-dt-count="120">120</span>+</em></strong><span>Products
+                            &amp; MVPs</span></div>
+                    <div class="dm-num"><strong><em><span
+                                    data-dt-count="35">35</span>+</em></strong><span>Industries</span></div>
+                    <div class="dm-num"><strong><em>6–12w</em></strong><span>Typical Cycle</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== PROCESS ============================== -->
+    <section class="dt-section dt-dark dt-noise dsg-feature" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container" style="position:relative">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">Our process</p>
+                <h2 class="dt-h2">Our Product Design <em class="dt-accent">Process</em></h2>
+            </div>
+            <div class="dt-cards dm-cycle">
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-compass"
+                                aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Discovery &amp; Research</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Stakeholder interviews</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>User jobs &amp; pains</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Competitive mapping</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Requirements &amp; KPIs</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-sitemap"
+                                aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">UX Architecture</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>User flows &amp; IA</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Wireframes</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Interaction models</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Usability heuristics</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-palette"
+                                aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">UI &amp; Design System</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Visual explorations</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Components &amp; tokens</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Responsive patterns</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Design specs</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-cube"
+                                aria-hidden="true"></i></span><span class="dt-card__num">04</span></div>
+                    <h3 class="dt-card__title">Industrial Design</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Form &amp; ergonomics</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>CAD &amp; assemblies</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>CMF strategy</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>DFM collaboration</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-vial"
+                                aria-hidden="true"></i></span><span class="dt-card__num">05</span></div>
+                    <h3 class="dt-card__title">Prototyping</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Lo-fi to hi-fi prototypes</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>3D prints &amp; soft tooling</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Interactive click-thrus</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Usability testing</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-rocket"
+                                aria-hidden="true"></i></span><span class="dt-card__num">06</span></div>
+                    <h3 class="dt-card__title">Handover &amp; Launch</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Spec packs &amp; BOMs</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Dev &amp; vendor support</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>QA &amp; pilot feedback</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Post-launch iterations</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== WHY DELEMON + INDUSTRIES ============================== -->
+    <section class="dt-section dt-section--white">
+        <div class="dt-container">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">Why Delemon</p>
+                <h2 class="dt-h2">Why Delemon for <em class="dt-accent">Product Design?</em></h2>
+            </div>
+            <div class="dt-cards dt-cards--2">
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">End-to-End Capability</h3>
+                    <p class="dt-card__text">One team across UX, UI, industrial design, and prototyping—no handoff gaps,
+                        faster momentum.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-magnifying-glass-chart"
+                            aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Evidence-Backed Decisions</h3>
+                    <p class="dt-card__text">We use research, tests, and analytics to cut bias and build what users
+                        actually want.</p>
+                </article>
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Manufacture-Ready</h3>
+                    <p class="dt-card__text">DFM early on: materials, tolerances, and cost drivers aligned with vendor
+                        reality.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Speed with Quality</h3>
+                    <p class="dt-card__text">Parallel tracks &amp; crisp reviews keep quality high without slowing your
+                        roadmap.</p>
+                </article>
+            </div>
+
+            <div class="dsg-sub" data-reveal>
+                <h3 class="dt-h3">Industries we serve</h3>
+                <ul class="dt-pills">
+                    <li><i class="fa-solid fa-building" aria-hidden="true"></i>Real Estate Tech</li>
+                    <li><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>Healthtech</li>
+                    <li><i class="fa-solid fa-house-signal" aria-hidden="true"></i>IoT &amp; Smart Home</li>
+                    <li><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>E-commerce</li>
+                    <li><i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>Hospitality</li>
+                    <li><i class="fa-solid fa-coins" aria-hidden="true"></i>Fintech</li>
+                    <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>EdTech</li>
+                    <li><i class="fa-solid fa-car" aria-hidden="true"></i>Automotive Accessories</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>What does a typical engagement include?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Research, UX/UI or industrial design (or both), prototyping, and a handover pack with
+                            specs. We tailor scope for MVPs, redesigns, or production-ready builds.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How quickly can we get a prototype?<span class="dt-acc__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="dt-acc__body">
+                        <div>Clickable UI prototypes can be ready in 1–2 weeks. Physical proofs vary by complexity—3D
+                            prints often within days, functional rigs in 2–4 weeks.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Will you work with our engineers or vendor?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Yes—early and often. We collaborate with devs, EE/ME, and manufacturing partners to align
+                            constraints, timelines, and costs.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Do we own the source files?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Upon final payment, you receive usable assets: design files, vectors, CAD (as agreed),
+                            exports, and documentation for internal or vendor use.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can you handle hardware and software together?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Absolutely. Our team spans UX/UI, industrial design, and prototyping, so we deliver
+                            cohesive experiences across physical and digital touchpoints.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

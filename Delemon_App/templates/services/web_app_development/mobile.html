@@ -1,676 +1,183 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Best App Development Company in Dubai | Mobile App Experts
-{% endblock %}
 {% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Best App Development Company in Dubai | Mobile App Experts{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/mobile-app-development-services" />
+{% endblock %}
+
+{% block head_meta %}
+<meta name="description"
+    content="Delemon Technology is the best app development company in Dubai, specializing in custom mobile app solutions for iOS and Android. Build high performance apps for your business today.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Best App Development Company in Dubai | Mobile App Experts">
+<meta property="og:description"
+    content="Delemon Technology is the best app development company in Dubai, specializing in custom mobile app solutions for iOS and Android. Build high performance apps for your business today.">
+<meta property="og:url" content="https://www.delemontechnology.com/mobile-app-development-services">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Mobile app development", "item": "https://www.delemontechnology.com/mobile-app-development-services" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "We need a mobile app for our business. How can your mobile app development services cater to our specific requirements?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Our mobile app development services are tailored to meet your business needs. We conduct a thorough analysis of your requirements, ensuring a customized solution that aligns with your goals. Explore our diverse mobile app portfolio." } },
+        { "@type": "Question", "name": "Can you develop apps for both iOS and Android platforms to reach a broader audience?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Certainly! We specialize in cross-platform mobile app development, ensuring your app reaches both iOS and Android users. Our development process focuses on maintaining consistency and functionality across platforms. Check out our cross-platform app projects." } },
+        { "@type": "Question", "name": "How do you ensure the security of user data within the mobile apps you develop?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Security is a top priority. We implement robust encryption, secure authentication methods, and comply with industry standards to safeguard user data. Our mobile apps undergo thorough security testing to ensure a secure user experience. Explore our secure mobile app solutions." } },
+        { "@type": "Question", "name": "Can you integrate third-party APIs and services into our mobile app for enhanced functionality?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely! Our mobile app development includes seamless integration of third-party APIs and services to enhance functionality. Whether it's payment gateways, social media, or other tools, we ensure a smooth and efficient integration process. View our integrated mobile app solutions." } },
+        { "@type": "Question", "name": "How do you approach the user interface (UI) and user experience (UX) design to create engaging and user-friendly mobile apps?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Our UI/UX design process focuses on creating engaging and user-friendly mobile apps. We conduct user research, implement intuitive navigation, and optimize the design for various devices. Check our user-centric mobile app designs for examples." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+{% endblock %}
+
 {% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>about</title>
-        <meta content="Delemon Technology is the best app development company in Dubai, specializing in custom mobile app solutions for iOS and Android. Build high performance apps for your business today.
-" name="description">
+<main class="dt-page dt-page--mobile">
 
-    <link rel="canonical" href="https://www.delemontechnology.com/mobile-app-development-services"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-</head>
-<style>
-.web-page-bg{
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    background-repeat: no-repeat;
-    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url('{% static 'img/web-bg-2.jpg' %}');
-}
-.web-page-bg-1{
-    width: 50%;
-    height: 100%;
-    display: flex;
-    align-items:flex-start;
-    justify-content:center;
-    flex-direction: column;
-}
-.web-page-bg-2{
-    width: 40%;
-    height: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.web-page-bg-icons{
-width: 10%;
-height: 45%;
-display: flex;
-align-items: center;
-justify-content: space-evenly;
-flex-direction: column;
-}
-.web-page-bg-1 h1{
-    color: white;
-    font-weight: 700;
-    font-size: 35px;
-}
-.web-page-bg-1-content p{
-    color: white;
-    font-weight: 300;
-    font-size: 14px;
-}
-.web-page-bg-1-content{
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-}
-.icon-container{
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border-radius: 50%;
-}
-.icon-container i{
-    color: white;
-    font-size: 13px;
-}
-.icon-container:hover{
-    background-color: white;
-    border: 2px solid #FAB206;
-    transition: 0.3s ease;
-}
-.icon-container:hover i{
-    color: black;
-}
-#web-page-form{
-    background-color: white;
-    width: 90%;
-    padding: 8%;
-    height: 80%;
-}
-#web-page-form h3{
-    font-size: 20px;
-    font-weight: 700;
-}
-#web-page-form label{
-    font-size: 12px;
-}
-.web-page-form-input{
-    border: hidden;
-    outline: none;
-    padding-left: 5px;
-    width: 100%;
-    font-size: 12px;
-    height: 30px;
-    background-color: #F1EFF0;
-}
-.web-page-form-button{
-    background-color: rgb(255, 255, 255);
-    color:#FAB206;
-    outline: none;
-    width: 100px;
-    height: 30px;
-    font-size: 12px;
-    border:2px solid #FAB206;
-
-}
-#form-bottom-p{
-    font-size: 12px;
-    color: rgb(170, 169, 169);
-    text-align: center;
-}
-#web-page-form p span{
-color: #FAB206;
-font-weight: 600;
-}
-.error-message{
-    color:red;
-    font-size:12px;
-}
-.web-page-container-2{
-    width: 100%;
-    /*height: 80vh;*/
-    padding-top:60px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.web-page-clients{
-    height: 70%;
-    width: 40%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-}
-.web-page-clients-details{
-    width: 45%;
-}
-.web-page-clients h2{
-    font-size: 30px;
-    font-weight: 600;
-    text-transform:capitalize;
-    margin-bottom:30px;
-
-}
-
-.web-page-clients p{
-    font-size: 14px;
-}
-.web-page-clients-counts{
-    width: 100%;
-    height: 180px;
-    display: flex;
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: #F6F6F6;
-}
-.web-page-clients-counts h5{
-    font-size: 18px;
-    font-weight: 600;
-}
-.clients-counts{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.counts-row{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 80px;
-    width: 30%;
-    border-right: 1px solid #dfdfdf;
-    justify-content: space-between;
-}
-.counts-row span{
-    font-size: 14px;
-    font-weight: 300;
-}
-.counts-row h1{
-    font-size: 35px;
-    font-weight: 800;
-    color: #FAB206;
-}
-.web-page-cards{
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content:center;
-    padding: 10px;
-    cursor: pointer;
-
-}
-.card-icon-div{
-    width: 60px;
-    height: 60px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #C1C1C1;
-}
-.card-icon-div i{
-    font-size: 20px;
-    color: white;
-
-}
-.web-page-cards h3{
-    font-size: 22px;
-}
-.web-page-cards span i{
-    margin-right: 8px;
-    color: #C1C1C1;
-    font-size: 20px;
-}
-.web-page-cards:hover{
-    background-color: #F6F6F6;
-    border-radius: 10px;
-}
-.web-page-cards:hover .card-icon-div{
-    background-color: #FAB206;
-}
-.web-page-cards:hover span i{
-    color: #FAB206;
-}
-.faq-section{
-    height: 90vh;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    display: flex;
-    background-color: #E3E3E3;
-}
-.faq-section-header{
-    width: 90%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-.faq-section-header h3{
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
-        color: transparent;
-        font-size: 70px;
-}
-.faq-cards{
-    display: flex;
-    width: 90%;
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-}
-.faq-card{
-    position:relative;
-     overflow:hidden;
-     width: 220px;
-      height:300px;
-      display: flex;
-      cursor: pointer;
-      align-items: flex-start;
-      padding: 20px;
-      flex-direction: column;
-      background-color: white;
-      justify-content: space-evenly;
-
-}
-.card-overlay{padding:20px; position:absolute; background:rgba(0,0,0,.5);
-  left:0;
-  top: 100%;
-  width:100%;
-  height:100%;
-  z-index: 1;
-  transition:all 350ms cubic-bezier(0, 0, 0.2, 1);
-  display:flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items:flex-start;
-  background:rgb(0, 0, 0)
-}
-.faq-card:hover .card-overlay{
-  top: 0;
-}
-
-.card-overlay.left{  left:-100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.left {
-  left: 0;
-}
-
-.card-overlay.right{  left:100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.right {
-  left: 0;
-}
-.faq-card:hover .card-overlay.top{  left:0;
-  top: -100%;
-}
-.faq-card:hover .card-overlay.top {
-left: 0;
-  top: 0;
-}
-.faq-card h2{
-    -webkit-text-stroke: 1px #FAB206;
-        color: transparent;
-        font-size: 50px;
-        font-family: "Manrope", sans-serif;
-}
-.faq-question{
-    font-size: 14px;
-    font-weight: 700;
-    font-family: "Manrope", sans-serif;
-}
-.card-overlay p{
-    font-size: 10px;
-    color: white;
-    font-family: "Manrope", sans-serif;
-}
-.faq-card i{
-    height: 30px;
-    width: 30px;
-    border: 2px solid #FAB206;
-    background-color: white;
-    color:#FAB206;
-    font-size: 12px;
-    justify-content: center;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-}
-.clients-counts{
-    width: 50%;
-}
-.clients-counts img{
-    width: 100%;
-}
-.web-page-clients  p{
-    text-align: justify;
-}
-@media(min-width:320px) and (max-width:480px){
-    .web-page-bg{
-        flex-direction: column;
-        height:130vh;
-    }
-    .web-page-bg-icons{
-        flex-direction: row;
-        width: 90%;
-        height: 10%;
-    }
-    .web-page-bg-1{
-        width: 90%;
-        height: 30%;
-    }
-    .web-page-bg-1 h1{
-        font-size:20px;
-    }
-      .web-page-clients h2{
-        font-size:20px;
-    }
-    #web-page-form{
-        width: 90%;
-        height: auto;
-    }
-    .web-page-bg-2{
-        width: 100%;
-    }
-    .web-page-container-2{
-        flex-direction: column;
-        height:100vh;
-    }
-    .web-page-clients{
-        width: 90%;
-        height: 40%;
-    }
-    .web-page-clients-details{
-        width: 90%;
-    }
-    .counts-row{
-        border: hidden;
-    }
-    .faq-section{
-    height:auto;
-}
-.faq-cards{
-    height:340px;
-    overflow-x:auto;
-}
-.faq-card{
-    min-width:220px;
-    margin-right:10px;
-}
-.faq-section-header h3{
-    font-size:35px;
-    overflow-y:hidden;
-    margin-top:10px;
-    margin-bottom:10px;
-}
-.faq-card p{
-    font-size:12px;
-}
-.card-overlay p{
-    font-size:10px;
-}
-.web-page-clients {
-    height:150vh;
-}
-}
-.detail-sec h1{
-    font-size: 30px;
-    font-weight: 600;
-}
-.detail-sec h2{
-    font-size: 28px;
-    font-weight: 600;
-}
-.detail-sec h3{
-    font-size: 25px;
-    font-weight: 600;
-}
-.detail-sec h4{
-    font-size: 22px;
-    font-weight: 600;
-}
-
-
-</style>
-<body>
-   <div class="web-page-bg">
-    <div class="web-page-bg-icons">
-            <div class="icon-container">
-            <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i class="fa-brands fa-facebook"></i></a>
-        </div>
-        <div class="icon-container">
-            <a href=""><i class="fa-brands fa-x-twitter"></i></a>
-        </div>
-            <div class="icon-container">
-                <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-            <div class="icon-container">
-                <a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin-in"></i></a>
-        </div>
-            <div class="icon-container">
-                <a href=""><i class="fa-brands fa-youtube"></i></a>
-        </div>
-    </div>
-<div class="web-page-bg-1">
-<h1>Mobile App Development <br> Leaders In UAE</h1>
-<div class="web-page-bg-1-content">
-<p>Custom mobile app development in Dubai that engages your audience,<br> helps you acquire more customers and turns your business into a<br> recognizable brand.</p>
-</div>
-</div>
-<div class="web-page-bg-2">
-           <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validatecontact(event)">
-                <h3>Have any questions?</h3>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                                <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                                <input type="hidden" name="subject" value="Form Submission From Delemon Website">
-                                <label for="">Your Name</label>
-        <input type="text" placeholder="Enter your name" id="name" name="name" class="web-page-form-input">
-        <p class="error-message" id="name-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Email</label>
-        <input type="text" name="email" id="email" placeholder="Enter your email" class="web-page-form-input">
-        <p class="error-message" id="email-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3" >
-                        <label for="">Your Number</label>
-        <input type="text" name="phonenumber" id="phone" placeholder="Enter your Number" class="web-page-form-input">
-        <p class="error-message" id="phone-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Message</label>
-        <input type="text" name="message" id="message" placeholder="Type here" class="web-page-form-input">
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Mobile app development</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Mobile App Development <em
+                            class="dt-accent">Leaders In UAE</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">Custom mobile app development in Dubai that
+                        engages your audience, helps you acquire more customers and turns your business into a
+                        recognizable brand.</p>
+                    <div class="dm-social" data-reveal style="--d:240ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065&amp;sfnsn=wiwspwa&amp;mibextid=RUbZ1f"
+                            target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"
+                                aria-hidden="true"></i></a>
+                        <a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz" target="_blank"
+                            rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
                     </div>
                 </div>
-                <input type="submit" class="web-page-form-button" value="SUBMIT"/>
-                <p class="mt-4" id="form-bottom-p">if you have any RFP requirement please share with us at <span>@delemontechnology.ae</span> and if you are looking for a career related enquiry please check our Career section</p>
-            </form>
-</div>
-   </div>
 
-<div class="web-page-container-2  container mt-5 mb-5">
-    <div class="web-page-clients ">
-<h2>App Development Company In Dubai</h2>
-<p>In today's fast moving digital world, having a strong mobile app can make your business stand out. At Delemon Technology,
-    recognized as the No.1 Digital Marketing Agency for 100+ UAE Industries, we create innovative mobile app development
-    Dubai solutions tailored to your unique needs. As one of the top app developers in Dubai, we focus on delivering apps that
-    help you achieve your business goals.</p>
-    <p>
-        A great app isn't just a tool; it's a digital extension of your brand. Our expert developers offer complete support, from the
-        initial idea to final deployment, ensuring every detail is handled with care. Whether it's Android, iOS, Flutter, or React Native,
-        we design apps that work seamlessly across all devices.
-
-    </p>
-    <p>
-        By choosing Delemon Technology, you're partnering with a trusted mobile app development Dubai company that prioritizes
-        user friendly designs, advanced features, scalability, and secure integration. We specialize in apps for industries like
-        e-commerce, healthcare, fintech, and education. Let us bring your ideas to life with solutions that engage users, drive
-        growth, and strengthen your brand in the digital marketplace.
-    </p>
-    </div>
-
-
-<div class="clients-counts">
-<img src="https://5.imimg.com/data5/JF/YD/MY-45794770/erp-mobile-app.jpg">
-</div>
-</div>
-
-
-
-
-
-
-
-<div class="faq-section">
-    <div class="faq-section-header">
-        <h3>FAQ</h3>
-    </div>
-    <div class="faq-cards">
-            <div class="faq-card">
-    <h2>1</h2>
-    <p class="faq-question"> We need a mobile app for our business. How can your mobile app development services cater to our specific requirements?</p>
-    <i class="fa-solid fa-arrow-right-long"></i>
-    <div class="card-overlay">
-        <h2>1</h2>
-    <p>" Our mobile app development services are tailored to meet your business needs. We conduct a thorough analysis of your requirements, ensuring a customized solution that aligns with your goals. Explore our diverse mobile app portfolio."</p>
+                {% include "components/enquiry_form.html" %}
             </div>
-         </div>
-         <div class="faq-card">
-            <h2>2</h2>
-            <p class="faq-question">Can you develop apps for both iOS and Android platforms to reach a broader audience?</p>
-            <i class="fa-solid fa-arrow-right-long"></i>
-            <div class="card-overlay left">
-                <h2>2</h2>
-            <p>"Certainly! We specialize in cross-platform mobile app development, ensuring your app reaches both iOS and Android users. Our development process focuses on maintaining consistency and functionality across platforms. Check out our cross-platform app projects."</p>
+        </div>
+    </section>
+
+    <!-- ============================== OVERVIEW ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">What we do</p>
+                <h2 class="dt-h2">App Development <em class="dt-accent">Company In Dubai</em></h2>
+                <p>In today's fast moving digital world, having a strong mobile app can make your business stand out.
+                    At Delemon Technology, recognized as the No.1 Digital Marketing Agency for 100+ UAE Industries, we
+                    create innovative mobile app development Dubai solutions tailored to your unique needs. As one of
+                    the top app developers in Dubai, we focus on delivering apps that help you achieve your business
+                    goals.</p>
+                <p>A great app isn't just a tool; it's a digital extension of your brand. Our expert developers offer
+                    complete support, from the initial idea to final deployment, ensuring every detail is handled with
+                    care. Whether it's Android, iOS, Flutter, or React Native, we design apps that work seamlessly
+                    across all devices.</p>
+                <p>By choosing Delemon Technology, you're partnering with a trusted mobile app development Dubai
+                    company that prioritizes user friendly designs, advanced features, scalability, and secure
+                    integration. We specialize in apps for industries like e-commerce, healthcare, fintech, and
+                    education. Let us bring your ideas to life with solutions that engage users, drive growth, and
+                    strengthen your brand in the digital marketplace.</p>
+            </div>
+            <figure class="dm-visual dm-visual--tall" data-reveal="scale" style="--d:120ms">
+                <img src="https://5.imimg.com/data5/JF/YD/MY-45794770/erp-mobile-app.jpg"
+                    alt="Mobile app development illustration" loading="lazy" decoding="async">
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>We need a mobile app for our business. How can your mobile app development services cater
+                        to our specific requirements?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Our mobile app development services are tailored to meet your business needs. We conduct a
+                            thorough analysis of your requirements, ensuring a customized solution that aligns with
+                            your goals. Explore our diverse mobile app portfolio.</div>
                     </div>
-                 </div>
-                 <div class="faq-card">
-                    <h2>3</h2>
-                    <p class="faq-question">How do you ensure the security of user data within the mobile apps you develop?</p>
-                    <i class="fa-solid fa-arrow-right-long"></i>
-                    <div class="card-overlay right">
-                        <h2>3</h2>
-                    <p>"Security is a top priority. We implement robust encryption, secure authentication methods, and comply with industry standards to safeguard user data. Our mobile apps undergo thorough security testing to ensure a secure user experience. Explore our secure mobile app solutions."</p>
-                            </div>
-                         </div>
-                         <div class="faq-card">
-                            <h2>4</h2>
-                            <p class="faq-question">Can you integrate third-party APIs and services into our mobile app for enhanced functionality?</p>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                            <div class="card-overlay top">
-                                <h2>4</h2>
-                            <p>"Absolutely! Our mobile app development includes seamless integration of third-party APIs and services to enhance functionality. Whether it's payment gateways, social media, or other tools, we ensure a smooth and efficient integration process. View our integrated mobile app solutions."</p>
-                                    </div>
-                                 </div>
-                                 <div class="faq-card">
-                                    <h2>5</h2>
-                                    <p class="faq-question">How do you approach the user interface (UI) and user experience (UX) design to create engaging and user-friendly mobile apps?</p>
-                                    <i class="fa-solid fa-arrow-right-long"></i>
-                                    <div class="card-overlay left">
-                                        <h2>5</h2>
-                                    <p>"Our UI/UX design process focuses on creating engaging and user-friendly mobile apps. We conduct user research, implement intuitive navigation, and optimize the design for various devices. Check our user-centric mobile app designs for examples."</p>
-                                            </div>
-                                         </div>
-    </div>
-    </div>
-
-            <script>
-// document.getElementById("contact-form").addEventListener("submit", function(event) {
-//         if (!validatecontact()) {
-//             event.preventDefault();
-//         }
-//          else {
-//         $('#staticBackdrop21').modal('hide');
-//     }
-//     });
-    function validatecontact(event) {
-        event.preventDefault();
-
-        var name = document.getElementById("name").value;
-        var email = document.getElementById("email").value;
-        var phone = document.getElementById("phone").value;
-        var message = document.getElementById("message").value;
-
-        var nameError = document.getElementById("name-error");
-        var emailError = document.getElementById("email-error");
-        var phoneError = document.getElementById("phone-error");
-
-        nameError.textContent = "";
-        emailError.textContent = "";
-        phoneError.textContent = "";
-
-        var isValid = true;
-
-        if (name === "") {
-            nameError.textContent = "This field is required";
-            isValid = false;
-        }
-
-  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            emailError.textContent = "This field is required";
-            isValid = false;
-        }
-
-
-        if (phone === "") {
-            phoneError.textContent = "This field is required";
-            isValid = false;
-        }
-        if (isValid) {
-            submitForm();
-        }
-
-
-        return false;
-    }
-     function submitForm() {
-        // Get form data
-        const form = document.getElementById('web-page-form');
-        const formData = new FormData(form);
-
-        // Send form data asynchronously
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-alert('Thank You for Contacting Us');
-document.getElementById('web-page-form').reset();
-                // Reset form fields
-            } else {
-                // Handle error
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-        event.preventDefault();
-    }
-
-</script>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+                </details>
+                <details>
+                    <summary>Can you develop apps for both iOS and Android platforms to reach a broader audience?<span
+                            class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Certainly! We specialize in cross-platform mobile app development, ensuring your app
+                            reaches both iOS and Android users. Our development process focuses on maintaining
+                            consistency and functionality across platforms. Check out our cross-platform app projects.
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How do you ensure the security of user data within the mobile apps you develop?<span
+                            class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Security is a top priority. We implement robust encryption, secure authentication methods,
+                            and comply with industry standards to safeguard user data. Our mobile apps undergo thorough
+                            security testing to ensure a secure user experience. Explore our secure mobile app
+                            solutions.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can you integrate third-party APIs and services into our mobile app for enhanced
+                        functionality?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Absolutely! Our mobile app development includes seamless integration of third-party APIs
+                            and services to enhance functionality. Whether it's payment gateways, social media, or
+                            other tools, we ensure a smooth and efficient integration process. View our integrated
+                            mobile app solutions.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How do you approach the user interface (UI) and user experience (UX) design to create
+                        engaging and user-friendly mobile apps?<span class="dt-acc__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="dt-acc__body">
+                        <div>Our UI/UX design process focuses on creating engaging and user-friendly mobile apps. We
+                            conduct user research, implement intuitive navigation, and optimize the design for various
+                            devices. Check our user-centric mobile app designs for examples.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
 {% endblock %}
-</body>
-</html>

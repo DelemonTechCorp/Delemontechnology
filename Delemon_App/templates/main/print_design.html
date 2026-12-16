@@ -1,454 +1,342 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Print Design Company in Dubai | Brochures, Flyers & OOH{% endblock %}
 {% load static %}
-{% block content %}
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Print Design</title>
-  <meta name="description" content="Delemon Technology delivers premium print design in Dubai—brochures, flyers, catalogs, stationery, packaging, signage & OOH. CMYK-ready files with bleed and vendor coordination." />
-  <link rel="canonical" href="https://www.delemontechnology.com/print-design" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
-</head>
-
-<style>
-:root{ --accent:#FAB206; --ink:#111; --muted:#C1C1C1; --bg:#F6F6F6; }
-*{box-sizing:border-box}
-
-/* HERO */
-.hero{
-  width:100%; min-height:100vh; display:flex; align-items:center; justify-content:space-evenly;
-  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url('{% static "img/print-bg.jpg" %}') center/cover no-repeat;
-}
-.hero-col{display:flex; flex-direction:column; justify-content:center}
-.hero-left{width:50%; min-height:480px}
-.hero-right{width:40%; display:flex; align-items:center; justify-content:center}
-.hero h1{color:#fff; font-weight:900; font-size:36px; margin-bottom:10px}
-.hero h1 span{color:var(--accent)}
-.hero p{color:#fff; font-weight:300; font-size:14px; max-width:760px}
-.hero-badges{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
-.badge-chip{border:1px solid rgba(255,255,255,.25); color:#fff; font-size:12px; padding:6px 10px; border-radius:999px}
-.social-rail{width:10%; height:45%; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly}
-.icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25)}
-.icon i{color:#fff; font-size:13px}
-.icon:hover{background:#fff; border:2px solid var(--accent)} .icon:hover i{color:#000}
-
-/* FORM */
-.form-card{background:#fff; width:90%; padding:8%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.form-card h3{font-size:20px; font-weight:800; margin-bottom:12px}
-label{font-size:12px; margin-bottom:6px}
-.input{width:100%; height:38px; background:#F1EFF0; border:none; outline:none; border-radius:8px; font-size:12px; padding:0 10px}
-.submit-btn{background:#fff; color:var(--accent); border:2px solid var(--accent); border-radius:8px; height:36px; width:160px; font-size:12px; font-weight:700}
-.submit-btn:hover{background:var(--accent); color:#000}
-.small-muted{font-size:12px; color:#aaa; text-align:center}
-.small-muted span{color:var(--accent); font-weight:700}
-.error{color:#d20000; font-size:12px; margin-top:4px}
-
-/* COMMON SECTIONS */
-.section{padding:60px 0}
-
-/* KPI */
-.kpis{background:var(--bg); border:1px solid #eee; border-radius:12px; padding:22px}
-.kpi-grid{display:flex; gap:20px; justify-content:space-between}
-.kpi{flex:1; text-align:center; border-right:1px solid #e6e6e6}
-.kpi:last-child{border-right:none}
-.kpi h3{color:var(--accent); font-weight:900; margin:0}
-.kpi span{display:block; font-size:13px; color:#666}
-
-/* SERVICES GRID */
-.gd-card{border:1px solid #eee; border-radius:14px; padding:16px; background:#fff; height:100%; transition:.25s}
-.gd-card:hover{box-shadow:0 10px 18px rgba(0,0,0,.06)}
-.gd-icon{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:10px;transition:.3s}
-.gd-icon i{color:#000; font-size:20px}
-.gd-card h6{font-weight:800; margin:4px 0 8px}
-.gd-card p{font-size:13px; color:#444; margin:0}
-.gd-card:hover .gd-icon{transform:scale(1.05)}
-
-/* SPECS BOXES */
-.spec-box{border:1px solid #eee; background:#fff; border-radius:12px; padding:16px; height:100%}
-.spec-box h6{font-weight:800; margin-bottom:6px}
-.spec-list{margin:0; padding-left:18px}
-.spec-list li{font-size:13px; margin:4px 0}
-
-/* PAPER & FINISHES */
-.finish-tag{display:inline-block; padding:8px 12px; border:1px solid #e6e6e6; border-radius:999px; margin:6px; background:#fff; font-size:13px}
-
-/* PROCESS */
-.step-card{border:1px solid transparent; border-radius:12px; padding:16px; cursor:pointer; transition:.25s; background:#fff}
-.step-card:hover{border-color:#eee; box-shadow:0 10px 18px rgba(0,0,0,.06)}
-.step-icon{width:60px;height:60px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:10px;transition:.3s}
-.step-icon i{color:#000; font-size:20px}
-.step-card:hover .step-icon{transform:translateY(-2px)}
-.step-card h5{font-size:18px; margin:6px 0}
-.step-card li{font-size:13px; margin:4px 0}
-
-/* FAQ — Hover Card */
-.faq-section{min-height:90vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;background:#E3E3E3}
-.faq-section-header{width:90%;display:flex;align-items:flex-start;justify-content:flex-start}
-.faq-section-header h3{-webkit-text-stroke:1px #000;color:transparent;font-size:70px;margin:0}
-.faq-cards{display:flex;width:90%;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.faq-card{position:relative;overflow:hidden;width:220px;height:300px;display:flex;cursor:pointer;align-items:flex-start;padding:20px;flex-direction:column;background:#fff;justify-content:space-evenly;border-radius:14px}
-.card-overlay{padding:20px;position:absolute;left:0;top:100%;width:100%;height:100%;z-index:1;transition:all 350ms cubic-bezier(0,0,0.2,1);display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-start;background:#000;color:#fff}
-.faq-card:hover .card-overlay{top:0}
-.card-overlay.left{left:-100%;top:0}
-.faq-card:hover .card-overlay.left{left:0}
-.card-overlay.right{left:100%;top:0}
-.faq-card:hover .card-overlay.right{left:0}
-.faq-card:hover .card-overlay.top{left:0;top:-100%}
-.faq-card:hover .card-overlay.top{left:0;top:0}
-.faq-card h2{-webkit-text-stroke:1px var(--accent);color:transparent;font-size:50px;font-family:"Manrope",sans-serif;margin:0}
-.faq-question{font-size:14px;font-weight:700;font-family:"Manrope",sans-serif;color:#111}
-.faq-card i{height:30px;width:30px;border:2px solid var(--accent);background:#fff;color:var(--accent);font-size:12px;justify-content:center;border-radius:50%;display:flex;align-items:center}
-
-/* RESPONSIVE */
-@media (max-width: 992px){
-  .hero{min-height:auto; padding:40px 0; flex-direction:column}
-  .social-rail{flex-direction:row; width:90%; height:auto; gap:10px; margin-bottom:12px}
-  .hero-left,.hero-right{width:90%}
-  .kpi-grid{flex-direction:column}
-  .kpi{border-right:none; border-bottom:1px solid #e6e6e6; padding:12px 0}
-  .kpi:last-child{border-bottom:none}
-  .faq-section{min-height:auto;padding:40px 0}
-  .faq-section-header h3{font-size:40px}
-}
-@media (max-width: 480px){
-  .faq-cards{width:92%;overflow-x:auto}
-  .faq-card{min-width:220px}
-}
-</style>
-
-<body>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="social-rail">
-      <a class="icon" href="https://www.facebook.com/profile.php?id=61554857870065" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-      <a class="icon" href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a class="icon" href="https://www.instagram.com/delemon_technology" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a class="icon" href="https://www.linkedin.com/company/delemon-technology/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a class="icon" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-    </div>
-
-    <div class="hero-col hero-left">
-      <h1>Premium <span>Print Design</span> in Dubai</h1>
-      <p>
-        Brochures, flyers, catalogs, stationery, packaging, signage & OOH—built with precise grids,
-        clean typography and production-ready files. We handle specs, finishes and vendor hand-offs,
-        so your print looks as good as it should.
-      </p>
-      <div class="hero-badges">
-        <span class="badge-chip">CMYK + Pantone</span>
-        <span class="badge-chip">Bleed & Dielines</span>
-        <span class="badge-chip">Foil & Emboss</span>
-        <span class="badge-chip">Large-Format OOH</span>
-      </div>
-    </div>
-
-    <div class="hero-col hero-right">
-      <form id="lead-form" class="form-card" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validateLead(event)">
-        <h3>Request a print quote</h3>
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52" />
-            <input type="hidden" name="subject" value="Print Design Enquiry – Delemon Technology" />
-            <input type="hidden" name="service" value="Print Design" />
-            <label>Your Name</label>
-            <input class="input" type="text" id="name" name="name" placeholder="Enter your name" />
-            <div class="error" id="err-name"></div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Email</label>
-            <input class="input" type="text" id="email" name="email" placeholder="Enter your email" />
-            <div class="error" id="err-email"></div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>Your Number</label>
-            <input class="input" type="text" id="phone" name="phonenumber" placeholder="Enter your number" />
-            <div class="error" id="err-phone"></div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label>What do you need?</label>
-            <input class="input" type="text" id="message" name="message" placeholder="e.g., 8pp brochure + 2 roll-ups" />
-          </div>
-        </div>
-        <button class="submit-btn" type="submit">GET ESTIMATE</button>
-        <p class="small-muted mt-3">For RFPs, write to <span>sales@delemontechnology.com/span>. For careers, see our Careers page.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- INTRO / KPIs -->
-  <section class="section">
-    <div class="container">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-6">
-          <h2 class="fw-bold">Sharp on paper. Flawless in production.</h2>
-          <p class="mb-2">
-            We design for press: exact trims, safe areas, bleeds, color management and finishing notes included.
-            Your vendors get clean, layered files and clear specs—no guesswork.
-          </p>
-          <p class="mb-0">
-            We collaborate with UAE printers for paper stocks, coatings and mockups, or hand off to your preferred vendor.
-          </p>
-        </div>
-        <div class="col-lg-6">
-          <div class="kpis">
-            <h6 class="fw-bold mb-3">Our work in numbers</h6>
-            <div class="kpi-grid">
-              <div class="kpi"><h3>1,200+</h3><span>Print Assets Delivered</span></div>
-              <div class="kpi"><h3>150+</h3><span>Brands Served</span></div>
-              <div class="kpi"><h3>10+</h3><span>Years in Production</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRINT DESIGN SERVICES -->
-  <section class="section" style="background:#fafafa">
-    <div class="container">
-      <h3 class="fw-bold mb-4">Print Design Services</h3>
-      <div class="row g-3">
-        <div class="col-md-6 col-lg-4">
-          <div class="gd-card">
-            <div class="gd-icon"><i class="fa-solid fa-file-lines"></i></div>
-            <h6>Brochures & Catalogs</h6>
-            <p>Multi-page layouts with strong hierarchy, grids and press-ready exports (with bleed and crop marks).</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="gd-card">
-            <div class="gd-icon"><i class="fa-solid fa-bullhorn"></i></div>
-            <h6>Flyers, Leaflets & Posters</h6>
-            <p>Clarity from a distance. Formats optimized for handouts, in-store and street placements.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="gd-card">
-            <div class="gd-icon"><i class="fa-solid fa-id-card"></i></div>
-            <h6>Stationery & Corporate</h6>
-            <p>Business cards, letterheads, envelopes and presentation folders using brand-consistent templates.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="gd-card">
-            <div class="gd-icon"><i class="fa-solid fa-box"></i></div>
-            <h6>Packaging & Labels</h6>
-            <p>Dielines, panels and barcodes with color-accurate files for cartons, sleeves, bottles and more.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="gd-card">
-            <div class="gd-icon"><i class="fa-solid fa-image"></i></div>
-            <h6>Signage & OOH</h6>
-            <p>Roll-ups, billboards, mall lightboxes and vehicle wraps—scaled correctly for large-format output.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="gd-card">
-            <div class="gd-icon"><i class="fa-solid fa-award"></i></div>
-            <h6>Event Collateral</h6>
-            <p>Badges, lanyards, invites, agendas and booth graphics designed as a cohesive visual system.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIZES & SPECS -->
-  <section class="section">
-    <div class="container">
-      <h3 class="fw-bold mb-4">Popular Sizes & Specs</h3>
-      <div class="row g-3">
-        <div class="col-md-4">
-          <div class="spec-box">
-            <h6>Standard Sizes</h6>
-            <ul class="spec-list">
-              <li>A6 (105×148mm), A5 (148×210mm), A4 (210×297mm)</li>
-              <li>DL (99×210mm) for tri-fold leaflets</li>
-              <li>Roll-up: 85×200cm, 100×200cm</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="spec-box">
-            <h6>Production Notes</h6>
-            <ul class="spec-list">
-              <li>Bleed: 3–5mm (as required)</li>
-              <li>Safe margins: 5–8mm</li>
-              <li>Color: CMYK or Pantone; 300dpi images</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="spec-box">
-            <h6>Deliverables</h6>
-            <ul class="spec-list">
-              <li>Press-ready PDFs with bleed & crops</li>
-              <li>Editable sources (AI/INDD/PSD)</li>
-              <li>Mockups & usage guidelines</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <h5 class="fw-bold mt-4 mb-2">Paper & Finishes</h5>
-      <div>
-        <span class="finish-tag">Matte / Gloss Lamination</span>
-        <span class="finish-tag">Spot UV</span>
-        <span class="finish-tag">Foil (Gold / Silver / Holographic)</span>
-        <span class="finish-tag">Emboss / Deboss</span>
-        <span class="finish-tag">Soft-Touch</span>
-        <span class="finish-tag">Textured & Recycled Stocks</span>
-        <span class="finish-tag">Perfect / Saddle Stitch / Wire-O</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section" style="background:#fafafa">
-    <div class="container">
-      <h3 class="fw-bold mb-4">How we work</h3>
-      <div class="row g-3">
-        <div class="col-md-3">
-          <div class="step-card">
-            <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
-            <h5>Discovery</h5>
-            <ul class="ps-3 mb-0">
-              <li>Goals & audience</li>
-              <li>Formats & quantities</li>
-              <li>Timeline & budget</li>
-              <li>Creative direction</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="step-card">
-            <div class="step-icon"><i class="fa-solid fa-layer-group"></i></div>
-            <h5>Design</h5>
-            <ul class="ps-3 mb-0">
-              <li>Layouts & typography</li>
-              <li>Imagery & grids</li>
-              <li>Proofs & revisions</li>
-              <li>Pre-press checks</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="step-card">
-            <div class="step-icon"><i class="fa-solid fa-industry"></i></div>
-            <h5>Production</h5>
-            <ul class="ps-3 mb-0">
-              <li>Bleed & dielines</li>
-              <li>Color management</li>
-              <li>Finishes & mockups</li>
-              <li>Vendor liaison</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="step-card">
-            <div class="step-icon"><i class="fa-solid fa-rocket"></i></div>
-            <h5>Delivery</h5>
-            <ul class="ps-3 mb-0">
-              <li>Press-ready files</li>
-              <li>Source packages</li>
-              <li>Guidelines PDF</li>
-              <li>Post-launch support</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq-section">
-    <div class="faq-section-header"><h3>FAQ</h3></div>
-    <div class="faq-cards">
-      <div class="faq-card">
-        <h2>1</h2>
-        <p class="faq-question">Do you manage printing?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay">
-          <h2>1</h2>
-          <p>Yes—paper selection, finishes and proofs with trusted UAE printers. Or we’ll deliver perfect files to your vendor.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>2</h2>
-        <p class="faq-question">What files will we receive?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay left">
-          <h2>2</h2>
-          <p>Press-ready PDFs (bleed & crops), editable sources (AI/INDD/PSD), and exports as needed (JPG/PNG/SVG).</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>3</h2>
-        <p class="faq-question">How fast is the turnaround?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay right">
-          <h2>3</h2>
-          <p>Simple flyers: 2–3 days. Brochures: 5–10 days. Catalogs & packaging vary by pages and approvals. Rush options available.</p>
-        </div>
-      </div>
-
-      <div class="faq-card">
-        <h2>4</h2>
-        <p class="faq-question">Can you match our brand colors?</p>
-        <i class="fa-solid fa-arrow-right-long"></i>
-        <div class="card-overlay top">
-          <h2>4</h2>
-          <p>Absolutely. We work with Pantone libraries and calibrated CMYK profiles to keep color consistent across runs.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    function validateLead(e){
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const errName = document.getElementById('err-name');
-      const errEmail = document.getElementById('err-email');
-      const errPhone = document.getElementById('err-phone');
-      if(errName) errName.textContent = "";
-      if(errEmail) errEmail.textContent = "";
-      if(errPhone) errPhone.textContent = "";
-
-      let ok = true;
-      const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!name){ if(errName) errName.textContent="This field is required"; ok=false; }
-      if (!re.test(email)){ if(errEmail) errEmail.textContent="Enter a valid email"; ok=false; }
-      if (!phone){ if(errPhone) errPhone.textContent="This field is required"; ok=false; }
-
-      if (ok){ submitLead(); }
-      return false;
-    }
-
-    function submitLead(){
-      const form = document.getElementById('lead-form');
-      const formData = new FormData(form);
-      fetch(form.action,{ method:'POST', body:formData })
-        .then(r=>{
-          if(r.ok){ alert('Thank you! We will get back to you shortly.'); form.reset(); }
-          else { alert('Submission failed. Please try again.'); }
-        })
-        .catch(()=> alert('Network error. Please try again.'));
-    }
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
-</body>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Print Design Company in Dubai | Brochures, Flyers & OOH{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/print-design" />
 {% endblock %}
-</html>
+
+{% block head_meta %}
+<meta name="description"
+    content="Delemon Technology delivers premium print design in Dubai—brochures, flyers, catalogs, stationery, packaging, signage &amp; OOH. CMYK-ready files with bleed and vendor coordination.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Print Design Company in Dubai | Brochures, Flyers &amp; OOH">
+<meta property="og:description"
+    content="Delemon Technology delivers premium print design in Dubai—brochures, flyers, catalogs, stationery, packaging, signage &amp; OOH. CMYK-ready files with bleed and vendor coordination.">
+<meta property="og:url" content="https://www.delemontechnology.com/print-design">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Print design", "item": "https://www.delemontechnology.com/print-design" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Do you manage printing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes—paper selection, finishes and proofs with trusted UAE printers. Or we’ll deliver perfect files to your vendor." } },
+        { "@type": "Question", "name": "What files will we receive?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Press-ready PDFs (bleed & crops), editable sources (AI/INDD/PSD), and exports as needed (JPG/PNG/SVG)." } },
+        { "@type": "Question", "name": "How fast is the turnaround?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Simple flyers: 2–3 days. Brochures: 5–10 days. Catalogs & packaging vary by pages and approvals. Rush options available." } },
+        { "@type": "Question", "name": "Can you match our brand colors?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We work with Pantone libraries and calibrated CMYK profiles to keep color consistent across runs." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+    /* Design service pages ("dsg-"): graphic, product and print design share these few rules */
+    .dsg-badges { margin-top: 28px; gap: 8px; }
+    .dsg-badges li { gap: 8px; padding: 9px 15px; font-size: 13.5px; }
+    /* longer figures ("1,200+", "6–12w") must stay on one line inside the three-column panel */
+    .dsg-numbers .dm-num strong { white-space: nowrap; }
+    @media (min-width: 961px) { .dsg-numbers .dm-num strong { font-size: clamp(26px, 2.7vw, 40px); } }
+    /* the spotlight glow is 1000px wide: keep it from widening the page on phones */
+    .dsg-feature { overflow-x: clip; }
+    /* sub-heading with a row of pills under a card grid */
+    .dsg-sub { margin-top: clamp(40px, 5vw, 64px); }
+    .dsg-sub .dt-pills { margin-top: 20px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--print-design">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Print design</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Premium <em class="dt-accent">Print
+                            Design</em> in Dubai</h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">Brochures, flyers, catalogs, stationery, packaging,
+                        signage &amp; OOH—built with precise grids, clean typography and production-ready files. We
+                        handle specs, finishes and vendor hand-offs, so your print looks as good as it should.</p>
+                    <ul class="dt-pills dsg-badges" data-reveal style="--d:240ms">
+                        <li><i class="fa-solid fa-droplet" aria-hidden="true"></i>CMYK + Pantone</li>
+                        <li><i class="fa-solid fa-crop-simple" aria-hidden="true"></i>Bleed &amp; Dielines</li>
+                        <li><i class="fa-solid fa-stamp" aria-hidden="true"></i>Foil &amp; Emboss</li>
+                        <li><i class="fa-solid fa-sign-hanging" aria-hidden="true"></i>Large-Format OOH</li>
+                    </ul>
+                    <div class="dm-social" data-reveal style="--d:320ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener"
+                            aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener"
+                            aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                {% include "components/enquiry_form.html" with form_id="lead-form" service="Print Design" rfp_contact="sales@delemontechnology.com" heading="Request a print quote" subject="Print Design Enquiry – Delemon Technology" message_label="What do you need?" message_placeholder="e.g., 8pp brochure + 2 roll-ups" button="GET ESTIMATE" %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== INTRO + NUMBERS ============================== -->
+    <section class="dt-section dt-section--tight">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">What we do</p>
+                <h2 class="dt-h2">Sharp on paper. <em class="dt-accent">Flawless in production.</em></h2>
+                <p class="dt-lead">We design for press: exact trims, safe areas, bleeds, color management and finishing
+                    notes included. Your vendors get clean, layered files and clear specs—no guesswork.</p>
+                <p>We collaborate with UAE printers for paper stocks, coatings and mockups, or hand off to your
+                    preferred vendor.</p>
+            </div>
+            <div class="dm-numbers dsg-numbers" data-reveal="scale" style="--d:120ms">
+                <h3>Our work in numbers</h3>
+                <div class="dm-numbers__grid">
+                    <div class="dm-num"><strong><em><span data-dt-count="1200">1,200</span>+</em></strong><span>Print
+                            Assets Delivered</span></div>
+                    <div class="dm-num"><strong><em><span data-dt-count="150">150</span>+</em></strong><span>Brands
+                            Served</span></div>
+                    <div class="dm-num"><strong><em><span data-dt-count="10">10</span>+</em></strong><span>Years in
+                            Production</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== SERVICES ============================== -->
+    <section class="dt-section dt-section--white">
+        <div class="dt-container">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">Services</p>
+                <h2 class="dt-h2">Print Design <em class="dt-accent">Services</em></h2>
+            </div>
+            <div class="dt-cards">
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Brochures &amp; Catalogs</h3>
+                    <p class="dt-card__text">Multi-page layouts with strong hierarchy, grids and press-ready exports
+                        (with bleed and crop marks).</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Flyers, Leaflets &amp; Posters</h3>
+                    <p class="dt-card__text">Clarity from a distance. Formats optimized for handouts, in-store and
+                        street placements.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Stationery &amp; Corporate</h3>
+                    <p class="dt-card__text">Business cards, letterheads, envelopes and presentation folders using
+                        brand-consistent templates.</p>
+                </article>
+                <article class="dt-card" data-reveal>
+                    <span class="dt-card__icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Packaging &amp; Labels</h3>
+                    <p class="dt-card__text">Dielines, panels and barcodes with color-accurate files for cartons,
+                        sleeves, bottles and more.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-image" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Signage &amp; OOH</h3>
+                    <p class="dt-card__text">Roll-ups, billboards, mall lightboxes and vehicle wraps—scaled correctly
+                        for large-format output.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Event Collateral</h3>
+                    <p class="dt-card__text">Badges, lanyards, invites, agendas and booth graphics designed as a
+                        cohesive visual system.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== SIZES, SPECS, FINISHES ============================== -->
+    <section class="dt-section dt-section--paper2">
+        <div class="dt-container">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">Print specs</p>
+                <h2 class="dt-h2">Popular Sizes <em class="dt-accent">&amp; Specs</em></h2>
+            </div>
+            <div class="dt-cards dm-cycle">
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-ruler-combined"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Standard Sizes</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>A6 (105×148mm), A5 (148×210mm), A4
+                            (210×297mm)</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>DL (99×210mm) for tri-fold
+                            leaflets</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Roll-up: 85×200cm, 100×200cm</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-crop-simple"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Production Notes</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Bleed: 3–5mm (as required)</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Safe margins: 5–8mm</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Color: CMYK or Pantone; 300dpi
+                            images</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-file-pdf"
+                                aria-hidden="true"></i></span></div>
+                    <h3 class="dt-card__title">Deliverables</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Press-ready PDFs with bleed &amp;
+                            crops</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Editable sources (AI/INDD/PSD)
+                        </li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Mockups &amp; usage guidelines
+                        </li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="dsg-sub" data-reveal>
+                <h3 class="dt-h3">Paper &amp; Finishes</h3>
+                <ul class="dt-pills">
+                    <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Matte / Gloss Lamination</li>
+                    <li><i class="fa-solid fa-sun" aria-hidden="true"></i>Spot UV</li>
+                    <li><i class="fa-solid fa-star" aria-hidden="true"></i>Foil (Gold / Silver / Holographic)</li>
+                    <li><i class="fa-solid fa-stamp" aria-hidden="true"></i>Emboss / Deboss</li>
+                    <li><i class="fa-solid fa-hand" aria-hidden="true"></i>Soft-Touch</li>
+                    <li><i class="fa-solid fa-recycle" aria-hidden="true"></i>Textured &amp; Recycled Stocks</li>
+                    <li><i class="fa-solid fa-book-open" aria-hidden="true"></i>Perfect / Saddle Stitch / Wire-O</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== PROCESS ============================== -->
+    <section class="dt-section dt-dark dt-noise dsg-feature" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container" style="position:relative">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">Our process</p>
+                <h2 class="dt-h2">How we <em class="dt-accent">work</em></h2>
+            </div>
+            <div class="dt-cards dt-cards--4 dm-cycle">
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-comments"
+                                aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Discovery</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Goals &amp; audience</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Formats &amp; quantities</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Timeline &amp; budget</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Creative direction</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-layer-group"
+                                aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">Design</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Layouts &amp; typography</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Imagery &amp; grids</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Proofs &amp; revisions</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Pre-press checks</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-industry"
+                                aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">Production</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Bleed &amp; dielines</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Color management</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Finishes &amp; mockups</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Vendor liaison</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:240ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-rocket"
+                                aria-hidden="true"></i></span><span class="dt-card__num">04</span></div>
+                    <h3 class="dt-card__title">Delivery</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Press-ready files</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Source packages</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Guidelines PDF</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Post-launch support</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>Do you manage printing?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Yes—paper selection, finishes and proofs with trusted UAE printers. Or we’ll deliver
+                            perfect files to your vendor.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>What files will we receive?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Press-ready PDFs (bleed &amp; crops), editable sources (AI/INDD/PSD), and exports as needed
+                            (JPG/PNG/SVG).</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How fast is the turnaround?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Simple flyers: 2–3 days. Brochures: 5–10 days. Catalogs &amp; packaging vary by pages and
+                            approvals. Rush options available.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can you match our brand colors?<span class="dt-acc__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="dt-acc__body">
+                        <div>Absolutely. We work with Pantone libraries and calibrated CMYK profiles to keep color
+                            consistent across runs.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

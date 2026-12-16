@@ -1,400 +1,230 @@
-<!DOCTYPE html>
-<html lang="en">
-    {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Digital Marketing Agency in Dubai |Careers - Delemon Technology{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Careers</title>
-    <meta content="We're looking for passionate professionals to join Delemon Technology on our mission to deliver top-tier IT services and digital marketing solutions. We value flat hierarchies, transparent communication, and full ownership. Grow your career in website development, SEO, social media marketing, and software solutions." name="description">
-        <link rel="shortcut icon" href="{% static 'img/delemon-logo.png' %}" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.3.5/css/intlTelInput.css" integrity="sha512-VXxcTT278CJV0mFYrCVNcWp8BckqU31nWRqrvRYtw8OB82j3mZb6WkmrCanFeO5xRlyw0lGV+U3Kym4+kMvmSg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.3.5/js/intlTelInput.min.js" integrity="sha512-KcjcQ2KL6oVcezrL/m6NO1PW13QMnEN5BM4/u1JV9Pu0kBQgn/TmK1W6diupb4vMuGtFnO6Ojg3nzWutkow9Uw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="canonical" href="https://delemontechnology.com/digital-career-opportunities"/>
-</head>
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
-    *{
-        font-family: "Lato", sans-serif;
-    }
-    .bg-banner{
-        background-image: linear-gradient(to right, #009263, #4da14d, #83ac31, #bcb30e, #fab206);
-        width: 100%;
-        height: 60vh;
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        justify-content: space-evenly;
-    }
-    .banner-content{
-        width: 50%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-    }
-    .banner-content h1{
-        font-size: 40px;
-        font-weight: 600;
-        color: #fff;
-    }
-    .banner-content p{
-        color: #fff;
-    }
-    .banner-anim{
-        width: 40%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .banner-anim img{
-        width: 80%;
-        height: 100%;
-        object-fit: contain;
-        transform: rotate(-5deg);
-    }
-    .banner-content button{
-        background:none;
-        color: #fff;
-        width: auto;
-        height: 45px;
-        padding-left: 15px;
-        padding-right: 15px;
-        margin-right: 10px;
-        border: none;
-        border: 2px solid #fff;
-        border-radius: 25px;
-        font-weight: 500;
-    }
-    .banner-content a{
-        text-decoration: none;
-    }
-    .about-content h1{
-        font-size: 35px;
-        font-weight: 600;
-        color: #009263;
-    }
-    .about-image{
-        width: 100%;
-        height: 100%;
-    }
-    .about-image img{
-        width: 100%;
-        height: 100%;
-        border-radius: 10px;
-        object-fit: cover;
-    }
-    .section-3 h1{
-        font-size: 35px;
-        font-weight: 600;
-        color: #fff;
-    }
-    .section-3 p{
-        font-size: 18px;
-    }
-    .about-card{
-        width: 100%;
-        height: 150px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
-    }
-    .about-card img{
-        width: 60px;
-        height: 60px;
-    }
-    .about-card h3{
-        font-size: 18px;
-        font-weight: 600;
-        color: #000;
-    }
-    .section-3 h3{
-        color: #fab206;
-        font-size: 25px;
-        font-weight: 600;
-    }
-    .open-position{
-        width: 100%;
-        height: auto;
-        padding: 30px;
-        display: flex;
-        flex-direction: column;
-        border-radius: 10px;
-        align-items: flex-start;
-    }
-    .section-explore{
-        width: 100%;
-        height: auto;
-        background-color: #000;
-    }
-    .open-position p{
-        color: #ffffff;
-        list-style-type: circle;
-    }
-    .open-position p i{
-        color: #ffffff;
-        margin-right: 10px;
-    }
-    .open-position span{
-       color: #fff;
-       font-weight: 500;
-    }
-    .open-position span a{
-        font-weight: bold;
-        text-decoration: none;
-        color: #fab206;
-    }
-    .open-position span i{
-        margin-right: 10px;
-    }
-    .open-position button{
-        background:none;
-        width: 180px;
-        height: 40px;
-        border: none;
-        color: #fff;
-        border: 2px solid #fff;
-    }
-    .form-application button{
-        background-color: #000;
-        color: #fff;
-        border: hidden;
-        width: 100%;
-        height: 40px;
-    }
-    .form-application{
-        width: 100%;
-        height: auto;
-        display: grid;
-        grid-template-columns: auto auto;
-        gap: 20px;
 
-    }
-    .collapse{
-        width: 100%;
-    }
-    .form-application input{
-        width: 100%;
-    }
-    @media(min-width:320px) and (max-width:480px){
-        .form-application{
-            grid-template-columns: auto;
-        }
-        .bg-banner{
-            flex-direction: column;
-            height: auto;
-        }
-        .banner-content{
-            width: 90%;
-            height: 40vh;
-            margin: auto;
-        }
-        .banner-anim{
-            height: 30vh;
-            width: 90%;
-            margin: auto;
-        }
-        .banner-content button{
-            margin-bottom:10px;
-        }
-    }
-</style>
-<body>
-    <div class="bg-banner">
-        <div class="banner-content">
-            <h1>Join Our Team of Innovators!</h1>
-            <p class="mb-3">Empowering Digital Transformation with Passion, Creativity, and Expertise.</p>
-            <div class="two-buttons">
-                <a href="#openpositions"><button>Explore Open Positions</button></a>
-                <a href="#whydelemon"><button>Why Delemon?</button></a>
-            </div>
-        </div>
-        <div class="banner-anim">
-            <img src="{% static 'img/rag-doll-blue-word-career.png' %}" alt="">
-        </div>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Digital Marketing Agency in Dubai |Careers - Delemon Technology{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://delemontechnology.com/digital-career-opportunities"/>{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="We're looking for passionate professionals to join Delemon Technology on our mission to deliver top-tier IT services and digital marketing solutions. We value flat hierarchies, transparent communication, and full ownership. Grow your career with us in Dubai.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Careers at Delemon Technology, Dubai">
+<meta property="og:description" content="Open roles for a Front-End Developer and a Digital Marketing Specialist in our Dubai office.">
+<meta property="og:url" content="https://delemontechnology.com/digital-career-opportunities">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://delemontechnology.com/digital-career-opportunities" }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--careers">
+
+  <section class="dt-page-hero dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Careers</span>
+      </nav>
+      <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Careers</p>
+      <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Join our team of <em class="dt-accent">innovators</em></h1>
+      <p class="dt-lead" data-reveal style="--d:160ms">Empowering digital transformation with passion, creativity and expertise. Help brands across the UAE grow, in a team where developers, marketers and designers work side by side.</p>
+      <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+        <a class="dt-btn dt-btn--gold dt-btn--lg" href="#roles">Explore open positions <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        <a class="dt-btn dt-btn--ghost dt-btn--lg" href="{% url 'team' %}">Meet the team</a>
+      </div>
+      <div class="dt-page-hero__meta" data-reveal style="--d:300ms">
+        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Dubai office, Sheikh Zayed Road</span>
+        <span><i class="fa-solid fa-briefcase" aria-hidden="true"></i>2 open positions</span>
+      </div>
     </div>
-    <div class="container about-content pt-4 pb-5" id="whydelemon">
-        <div class="row gx-3 gy-3">
-            <div class="col-md-7">
-                <h1 class="mb-3">Why Work with Us?</h1>
-              <div class="row gy-3">
-                <div class="col-md-6">
-                    <div class="about-card">
-                        <img src="{% static 'img/work-environment.png' %}" alt="">
-                        <h3 class="mt-3">Dynamic Work Environment</h3>
-                    </div>
+  </section>
+
+  <!-- Perks -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split" data-reveal>
+        <div>
+          <p class="dt-eyebrow">Why Delemon?</p>
+          <h2 class="dt-h2">Why work <em class="dt-accent">with us</em></h2>
+        </div>
+        <p class="dt-lead">We value flat hierarchies, transparent communication and full ownership. You will see your work go live and see the results it brings.</p>
+      </div>
+      <div class="dt-cards dt-cards--4">
+        <article class="dt-card" data-reveal>
+          <span class="dt-card__icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Dynamic work environment</h3>
+          <p class="dt-card__text">Projects across real estate, e-commerce, healthcare and more, so no two months look the same.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:80ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Career growth</h3>
+          <p class="dt-card__text">Learn from experienced developers and marketers and take on more ownership as you grow.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:160ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Competitive benefits</h3>
+          <p class="dt-card__text">A competitive package that reflects your skills and the value you bring to clients.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:240ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Inclusive culture</h3>
+          <p class="dt-card__text">Flat hierarchies and transparent communication, where good ideas matter more than titles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles + application -->
+  <section class="dt-section" id="roles">
+    <div class="dt-container dt-split dt-split--top dt-split--wide">
+      <div>
+        <div class="dt-section-head" data-reveal>
+          <p class="dt-eyebrow">Open positions</p>
+          <h2 class="dt-h2">Find your <em class="dt-accent">role</em></h2>
+        </div>
+        <div class="dt-roles" data-dt-accordion>
+          <details class="dt-role" data-reveal open>
+            <summary>
+              <span class="dt-role__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <span class="dt-role__main">
+                <span class="dt-role__title">Front-End Developer</span>
+                <span class="dt-role__meta"><span>Development</span><span>0–1 years</span><span>Dubai</span></span>
+              </span>
+              <span class="dt-acc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="dt-acc__body"><div>
+              <h4>Qualifications</h4>
+              <ul>
+                <li>Bachelor's degree in Computer Science, Web Development or a related field.</li>
+                <li>Relevant certifications in front-end development (optional but a plus).</li>
+              </ul>
+              <h4>Skills</h4>
+              <ul>
+                <li><strong>HTML, CSS, Bootstrap and JavaScript:</strong> strong understanding of web markup and scripting.</li>
+                <li><strong>Front-end frameworks:</strong> experience with React, Angular or Vue.js.</li>
+                <li><strong>Responsive design:</strong> experience creating responsive and adaptive designs.</li>
+                <li><strong>Version control:</strong> proficiency with Git and GitHub.</li>
+                <li><strong>Cross-browser compatibility:</strong> a consistent look and feel across browsers.</li>
+                <li><strong>CSS preprocessors:</strong> experience with Sass or Less.</li>
+              </ul>
+              <h4>Experience</h4>
+              <ul><li>0–1 years of experience in front-end development.</li></ul>
+              <div class="dt-role__apply">
+                <button type="button" class="dt-btn dt-btn--gold" data-dt-apply="Front-End Developer">Apply for this role <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div></div>
+          </details>
+
+          <details class="dt-role" data-reveal style="--d:100ms">
+            <summary>
+              <span class="dt-role__icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+              <span class="dt-role__main">
+                <span class="dt-role__title">Digital Marketing Specialist</span>
+                <span class="dt-role__meta"><span>Marketing</span><span>1–2 years</span><span>Dubai</span></span>
+              </span>
+              <span class="dt-acc__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="dt-acc__body"><div>
+              <h4>Qualifications</h4>
+              <ul>
+                <li>Bachelor's degree in Marketing, Business, Communications or a related field.</li>
+                <li>Certifications in Digital Marketing, Google Analytics, Google Ads or social media marketing (optional but a plus).</li>
+              </ul>
+              <h4>Skills</h4>
+              <ul>
+                <li><strong>SEO/SEM:</strong> strong understanding of search engine optimisation and search engine marketing.</li>
+                <li><strong>Content marketing:</strong> creating and distributing valuable content to attract and engage an audience.</li>
+                <li><strong>Social media management:</strong> managing platforms such as Facebook, Instagram, X and LinkedIn.</li>
+                <li><strong>Email marketing:</strong> experience with platforms such as Mailchimp or HubSpot.</li>
+                <li><strong>Analytics:</strong> Google Analytics, Google Search Console and other tools to measure campaign success.</li>
+              </ul>
+              <h4>Experience</h4>
+              <ul><li>1–2 years of experience in digital marketing.</li></ul>
+              <div class="dt-role__apply">
+                <button type="button" class="dt-btn dt-btn--gold" data-dt-apply="Digital Marketing Specialist">Apply for this role <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div></div>
+          </details>
+        </div>
+        <p class="dt-muted" style="margin-top:20px; font-size:15px" data-reveal>Don't see your role? Send an open application with the form and tell us what you would bring.</p>
+      </div>
+
+      <div class="dt-apply" id="apply">
+        <div class="dt-formcard" data-dt-form-host data-reveal style="--d:120ms">
+          <div data-dt-form-wrap>
+            <div class="dt-formcard__head">
+              <h2>Apply now</h2>
+              <p>Share your details and a link to your CV. Our HR team reviews every application.</p>
+            </div>
+            <form class="dt-form" style="margin-top:24px" action="https://api.web3forms.com/submit" method="post" novalidate data-dt-lead-form data-dt-json data-dt-event="job_application" data-dt-apply-form>
+              <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
+              <input type="hidden" name="subject" value="Job application: Front-End Developer">
+              <input type="hidden" name="from_name" value="Delemon careers page">
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+              <div class="dt-field">
+                <label for="a-role">Position</label>
+                <select id="a-role" name="role">
+                  <option>Front-End Developer</option>
+                  <option>Digital Marketing Specialist</option>
+                  <option>Open application</option>
+                </select>
+              </div>
+              <div class="dt-field">
+                <label for="a-name">Full name</label>
+                <input id="a-name" name="name" type="text" autocomplete="name" required maxlength="120">
+                <p class="dt-field__error">Please enter your name.</p>
+              </div>
+              <div class="dt-form__row">
+                <div class="dt-field">
+                  <label for="a-email">Email</label>
+                  <input id="a-email" name="email" type="email" autocomplete="email" required maxlength="160">
+                  <p class="dt-field__error">Please enter a valid email address.</p>
                 </div>
-                <div class="col-md-6">
-                    <div class="about-card">
-                        <img src="{% static 'img/target.png' %}" alt="">
-                        <h3 class="mt-3">Career Growth</h3>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="about-card">
-                        <img src="{% static 'img/value.png' %}" alt="">
-                        <h3 class="mt-3">Competitive Benefits</h3>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="about-card">
-                        <img src="{% static 'img/united.png' %}" alt="">
-                        <h3 class="mt-3">Inclusive Culture</h3>
-                    </div>
+                <div class="dt-field">
+                  <label for="a-phone">Phone</label>
+                  <input id="a-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971" maxlength="20" data-dt-phone>
+                  <p class="dt-field__error">Please enter a valid phone number.</p>
                 </div>
               </div>
-            </div>
-            <div class="col-md-5">
-                <div class="about-image">
-                <img src="{% static 'img/business.jpg' %}" alt="">
-            </div>
-            </div>
-        </div>
-    </div>
-    <div class="section-explore mb-5" id="openpositions">
-    <div class="container section-3 pt-4 pb-3">
-        <h1 class="mb-3 text-center">Open Positions</h1>
-        <div class="open-position">
-        <h3 class="mb-3">Front-End Developer</h3>
-        <p><i class="fa-solid fa-circle"></i>Bachelor's degree in Computer Science, Web Development, or a related field.</p>
-        <p><i class="fa-solid fa-circle"></i>Relevant certifications in front-end development (optional but a plus).</p>
-        <p><i class="fa-solid fa-circle"></i>Proficiency in HTML, CSS, Bootstrap and JavaScript: Strong understanding of web markup and scripting.</p>
-        <p><i class="fa-solid fa-circle"></i>Experience with front-end frameworks/libraries: Such as React or Angular or Vue.js.</p>
-        <p><i class="fa-solid fa-circle"></i>Responsive Design: Experience in creating responsive and adaptive designs.</p>
-        <p><i class="fa-solid fa-circle"></i>Version Control Systems: Proficiency with Git and GitHub.</p>
-         <p><i class="fa-solid fa-circle"></i>Cross-Browser Compatibility: Ability to ensure consistent look and feel across different browsers.</p>
-          <p><i class="fa-solid fa-circle"></i>CSS Preprocessors: Experience with Sass or Less.</p>
-          <p><i class="fa-solid fa-circle"></i>0-1 years of experience in front-end development.</p>
-          <button class="mt-3" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">APPLY NOW</button>
-          <div class="collapse mt-3" id="collapseExample">
-            <div class="card card-body">
-                <form action="https://api.web3forms.com/submit" method="POST" class="form-application">
-                <!-- <form action="https://api.web3forms.com/submit" id="myForm" class="form-application"> -->
-                    <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-
-                    <input type="text" id="name" class="form-control" name="name" placeholder="Full Name" required />
-                    <input type="text" id="phone" class="form-control phone-input" name="phone" placeholder="Phone Number" required />
-                    <input type="hidden" name="countrycode" id="countrycode" class="countrycode">
-                    <input type="email" id="email" class="form-control" name="email" placeholder="Email" required />
-                    <input type="text" class="form-control" name="file" id="file" required placeholder="Paste Google Drive URL of Resume"/>
-                    <button type="submit">SUBMIT APPLICATION</button>
-                </form>
+              <div class="dt-field">
+                <label for="a-file">Link to your CV</label>
+                <input id="a-file" name="file" type="url" required placeholder="Google Drive or Dropbox link" maxlength="500">
+                <p class="dt-field__error">Please paste a link to your CV, starting with https://</p>
+              </div>
+              <div class="dt-field">
+                <label for="a-message">Why you? <span>(optional)</span></label>
+                <textarea id="a-message" name="message" rows="3" maxlength="1500" placeholder="A few lines about you and your best work"></textarea>
+              </div>
+              <button class="dt-btn dt-btn--gold dt-btn--block dt-btn--lg dt-form__submit" type="submit"><span>Submit application</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+              <p class="dt-form__status" role="status" aria-live="polite"></p>
+              <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Make sure your CV link is shared so anyone with the link can view it.</p>
+            </form>
+          </div>
+          <div class="dt-success" data-dt-success hidden tabindex="-1">
+            <div class="dt-success__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+            <h2 class="dt-drawer__title">Application sent</h2>
+            <p class="dt-drawer__lead">Thank you for your interest in Delemon Technology. If your profile matches the role, our team will contact you.</p>
+            <div class="dt-success__actions">
+              <button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another application</button>
             </div>
           </div>
-    </div>
-    <div class="open-position mb-2">
-        <h3 class="mb-3">Digital Marketing Specialist</h3>
-        <p><i class="fa-solid fa-circle"></i>Bachelor's degree in Marketing, Business, Communications, or a related field.</p>
-        <p><i class="fa-solid fa-circle"></i>Certifications in Digital Marketing, Google Analytics, Google Ads, or social media marketing (optional but a plus).</p>
-        <p><i class="fa-solid fa-circle"></i>SEO/SEM: Strong understanding of search engine optimization and search engine marketing.</p>
-        <p><i class="fa-solid fa-circle"></i>Content Marketing: Experience in creating and distributing valuable content to attract and engage a target audience.</p>
-        <p><i class="fa-solid fa-circle"></i>Social Media Management: Proficiency in managing social media platforms (e.g., Facebook, Instagram, Twitter, LinkedIn).</p>
-        <p><i class="fa-solid fa-circle"></i>Email Marketing: Experience with email marketing platforms (e.g., Mailchimp, HubSpot).</p>
-        <p><i class="fa-solid fa-circle"></i>Analytics Tools: Proficiency in using Google Analytics, Google Search Console, and other analytics tools to measure campaign success.</p>
-        <p><i class="fa-solid fa-circle"></i>1-2 years of experience in digital marketing.</p>
-        <button class="mt-3" data-bs-toggle="collapse" data-bs-target="#collapseExample2" aria-expanded="false" aria-controls="collapseExample">APPLY NOW</button>
-        <div class="collapse mt-3" id="collapseExample2">
-          <div class="card card-body">
-                <form action="https://api.web3forms.com/submit" method="POST" class="form-application">
-
-              <!-- <form action="https://api.web3forms.com/submit" id="myForm2" class="form-application"> -->
-                <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-
-                  <input type="text" id="name2" class="form-control" name="name" placeholder="Full Name" required />
-                  <input type="text" id="phone2" class="form-control phone-input" name="phone" placeholder="Phone Number" required />
-                  <input type="hidden" name="countrycode" id="countrycode2" class="countrycode">
-                  <input type="email" id="email2" class="form-control" name="email" placeholder="Email" required />
-                  <input type="text" class="form-control" name="file" id="file2" required placeholder="Paste Google Drive URL of Resume"/>
-                  <button type="submit">SUBMIT APPLICATION</button>
-              </form>
-          </div>
         </div>
+      </div>
     </div>
-    </div>
-</div>
-
-<script type="text/javascript"
-  src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<script type="text/javascript">
-  emailjs.init('clfk8jMi_U3E3zCCQ')
-</script>
-<script>
-    document.getElementById('myForm').addEventListener('submit', function(event) {
-    event.preventDefault();
-
-
-
-    var formData = new FormData();
-    formData.append('name', document.getElementById('name').value);
-    formData.append('phone', document.getElementById('phone').value);
-    formData.append('email', document.getElementById('email').value);
-    formData.append('file', document.getElementById('file').value);
-    formData.append('countrycode', document.getElementById('countrycode').value);
-
-    emailjs.sendForm('service_s04s9j8', 'template_ci93cei', '#myForm', 'clfk8jMi_U3E3zCCQ')
-    .then(function(response) {
-        console.log('SUCCESS!', response.status, response.text);
-        alert('Your application has been sent successfully. We will get back to you soon.');
-        document.getElementById('myForm').reset();
-    }, function(error) {
-        console.log('FAILED...', error);
-        alert('Failed to send email.');
-    });
-});
-
-</script>
-<script>
-    document.getElementById('myForm2').addEventListener('submit', function(event) {
-    event.preventDefault();
-
-
-
-    var formData = new FormData();
-    formData.append('name', document.getElementById('name2').value);
-    formData.append('phone', document.getElementById('phone2').value);
-    formData.append('email', document.getElementById('email2').value);
-    formData.append('file', document.getElementById('file2').value);
-    formData.append('countrycode', document.getElementById('countrycode2').value);
-
-    emailjs.sendForm('service_s04s9j8', 'template_ci93cei', '#myForm2', 'clfk8jMi_U3E3zCCQ')
-    .then(function(response) {
-        console.log('SUCCESS!', response.status, response.text);
-        alert('Your application has been sent successfully. We will get back to you soon.');
-        document.getElementById('myForm2').reset();
-    }, function(error) {
-        console.log('FAILED...', error);
-        alert('Failed to send email.');
-    });
-});
-
-</script>
-<script>
-    document.querySelectorAll('.phone-input').forEach(function(input) {
-    const iti = window.intlTelInput(input, {
-        separateDialCode: true,
-        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.3.5/js/utils.js",
-        initialCountry: "ae"
-    });
-
-    input.addEventListener('input', function () {
-        const countryCodeInput = input.closest('form').querySelector('.countrycode');
-        const selectedCountryData = iti.getSelectedCountryData();
-        countryCodeInput.value = '+' + selectedCountryData.dialCode;
-    });
-});
-
-</script>
-
-{%  endblock %}
-</body>
-</html>
+  </section>
+</main>
+{% endblock %}

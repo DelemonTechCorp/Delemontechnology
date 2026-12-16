@@ -1,1032 +1,486 @@
-<!DOCTYPE html>
-<html>
-{% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Delemon Technology – Web, Mobile, E-commerce & Digital Marketing{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8" />
-    <title>Servics</title>
-    <link href="style1.css" rel="stylesheet">
-    <meta content="Full-service digital agency in Dubai offering web development, mobile apps, e-commerce solutions, UI/UX design, video animation, and digital marketing." name="description">
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://www.delemontechnology.com/full-digital-services"/>
-</head>
-<style>
-.web-page-bg{
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    background-repeat: no-repeat;
-    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url("{% static 'img/web-bg-2.jpg' %}");
-}
-.web-page-bg-1{
-    width: 40%;
-    height: 100%;
-    display: flex;
-    align-items:flex-start;
-    justify-content:center;
-    flex-direction: column;
-}
-.web-page-bg-2{
-    width: 40%;
-    height: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.web-page-bg-icons{
-width: 10%;
-height: 45%;
-display: flex;
-align-items: center;
-justify-content: space-evenly;
-flex-direction: column;
-}
-.web-page-bg-1 h1{
-    color: white;
-    font-weight: 700;
-    font-size: 35px;
-}
-.web-page-bg-1-content p{
-    color: white;
-    font-weight: 300;
-    font-size: 14px;
-}
-.web-page-bg-1-content{
-    width: 100%;
-    display: flex;
-    align-items: flex-start;
-}
-.icon-container{
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border-radius: 50%;
-}
-.icon-container i{
-    color: white;
-    font-size: 13px;
-}
-.icon-container:hover{
-    background-color: white;
-    border: 2px solid #FAB206;
-    transition: 0.3s ease;
-}
-.icon-container:hover i{
-    color: black;
-}
-#web-page-form{
-    background-color: white;
-    width: 90%;
-    padding: 8%;
-    height: 80%;
-}
-.web-page-form-input{
-    border: hidden;
-    outline: none;
-    padding-left: 5px;
-    width: 100%;
-    font-size: 12px;
-    height: 30px;
-    background-color: #F1EFF0;
-}
-#web-page-form h3{
-    font-size: 20px;
-    font-weight: 700;
-}
-#web-page-form label{
-    font-size: 12px;
-}
-.web-page-form-button{
-    background-color: rgb(255, 255, 255);
-    color:#FAB206;
-    outline: none;
-    width: 100px;
-    height: 30px;
-    font-size: 12px;
-    border:2px solid #FAB206;
+{% block robots %}index, follow{% endblock %}
+{% block title %}Delemon Technology – Web, Mobile, E-commerce & Digital Marketing{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/full-digital-services"/>{% endblock %}
 
-}
-#form-bottom-p{
-    font-size: 12px;
-    color: rgb(170, 169, 169);
-    text-align: center;
-}
-#web-page-form p span{
-color: #FAB206;
-font-weight: 600;
-}
-/* .web-page-container-2{
-    width: 100%;
-    height: 80vh;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.web-page-clients{
-    height: 70%;
-    width: 30%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-}
-.web-page-clients-details{
-    width: 45%;
-}
-.web-page-clients h1{
-    font-size: 30px;
-    font-weight: 600;
-}
-.web-page-clients p{
-    font-size: 14px;
-}
-.web-page-clients-counts{
-    width: 100%;
-    height: 180px;
-    display: flex;
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    background-color: #F6F6F6;
-}
-.web-page-clients-counts h5{
-    font-size: 18px;
-    font-weight: 600;
-}
-.clients-counts{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-}
-.counts-row{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 80px;
-    width: 30%;
-    border-right: 1px solid #dfdfdf;
-    justify-content: space-between;
-}
-.counts-row span{
-    font-size: 14px;
-    font-weight: 300;
-}
-.counts-row h1{
-    font-size: 35px;
-    font-weight: 800;
-    color: #FAB206;
-}
-.web-page-cards{
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content:center;
-    padding: 10px;
-    cursor: pointer;
-
-}
-.card-icon-div{
-    width: 60px;
-    height: 60px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #C1C1C1;
-}
-.card-icon-div i{
-    font-size: 20px;
-    color: white;
-
-}
-.web-page-cards h1{
-    font-size: 22px;
-}
-.web-page-cards span i{
-    margin-right: 8px;
-    color: #C1C1C1;
-    font-size: 20px;
-}
-.web-page-cards:hover{
-    background-color: #F6F6F6;
-    border-radius: 10px;
-}
-.web-page-cards:hover .card-icon-div{
-    background-color: #FAB206;
-}
-.web-page-cards:hover span i{
-    color: #FAB206;
-}
-.social-media-stack{
-    width: 100%;
-    height: 60vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    background-image: linear-gradient(to bottom, #dddde3, #e6e5ea, #eeeef1, #f7f6f8, #ffffff);
-
-}
-.stack-header{
-width: 50%;
-display: flex;
-align-items: center;
-justify-content: space-evenly;
-flex-direction: column;
-}
-.stack-header h1{
-    font-size: 30px;
-}
-.stack-header p{
-    font-size: 14px;
-    font-weight: 300;
-}
-.stack-scroll{
-    width: 100%;
-    display: flex;
-    align-items: center;
-} */
-/* @keyframes slide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-.logos {
-  overflow: hidden;
-  padding: 60px 0;
-  white-space: nowrap;
-  position: relative;
-}
-
-.logos:before,
-.logos:after {
-  position: absolute;
-  top: 0;
-  width: 250px;
-  height: 100%;
-  content: "";
-  z-index: 2;
-}
-
-.logos:before {
-  left: 0;
-}
-
-.logos:after {
-  right: 0;
-}
-
-.logos:hover .logos-slide {
-  animation-play-state: paused;
-}
-
-.logos-slide {
-  display: inline-block;
-  animation: 35s slide infinite linear;
-}
-
-.logos-slide img {
-  height: 50px;
-  margin: 0 40px;
-} */
-
-.faq-section{
-    height: 90vh;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    display: flex;
-    background-color: #E3E3E3;
-}
-.faq-section-header{
-    width: 90%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-.faq-section-header h1{
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
-        color: transparent;
-        font-size: 70px;
-}
-.faq-cards{
-    display: flex;
-    width: 90%;
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-}
-.faq-card{
-    position:relative;
-     overflow:hidden;
-     width: 220px;
-      height:300px;
-      display: flex;
-      cursor: pointer;
-      align-items: flex-start;
-      padding: 20px;
-      flex-direction: column;
-      background-color: white;
-      justify-content: space-evenly;
-
-}
-.card-overlay{padding:20px; position:absolute; background:rgba(0,0,0,.5);
-  left:0;
-  top: 100%;
-  width:100%;
-  height:100%;
-  z-index: 1;
-  transition:all 350ms cubic-bezier(0, 0, 0.2, 1);
-  display:flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items:flex-start;
-  background:rgb(0, 0, 0)
-}
-.faq-card:hover .card-overlay{
-  top: 0;
-}
-
-.card-overlay.left{  left:-100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.left {
-  left: 0;
-}
-
-.card-overlay.right{  left:100%;
-  top: 0;
-}
-.faq-card:hover .card-overlay.right {
-  left: 0;
-}
-.faq-card:hover .card-overlay.top{  left:0;
-  top: -100%;
-}
-.faq-card:hover .card-overlay.top {
-left: 0;
-  top: 0;
-}
-.faq-card h1{
-    -webkit-text-stroke: 1px #FAB206;
-        color: transparent;
-        font-size: 50px;
-        font-family: "Manrope", sans-serif;
-}
-.faq-question{
-    font-size: 14px;
-    font-weight: 700;
-    font-family: "Manrope", sans-serif;
-}
-.card-overlay p{
-    font-size: 10px;
-    color: white;
-    font-family: "Manrope", sans-serif;
-}
-.faq-card i{
-    height: 30px;
-    width: 30px;
-    border: 2px solid #FAB206;
-    background-color: white;
-    color:#FAB206;
-    font-size: 12px;
-    justify-content: center;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-}
-/* body{
-    margin:0;
-}
-.section-one{
-    height:750px;display:flex;
-}
-.section-one .form-section{
-    background-color:white;
-    height:600px;
-    position:relative;
-    width:500px;margin-left: 300px;
-    padding:50px;margin-top:80px;
-
-}
-.section-one .form-section form{
-   position:absolute;
-   padding:20px;
-}
-.section-one .form-section form button{
-    border-radius:100%;
-    margin-left:10px;background-color:#FAB206;
-    border:none;
-    height:40px;
-    width:40px;
-}
-
-.section-one .form-section form input{
-    border-style: none;
-    border-bottom:2px solid black;
-    margin-bottom:20px;outline:none;
-}
-.section-one .heading{
-    margin-left:50px;
-    margin-top:300px;
-    color:white;
-    width:550px;padding-left:40px;
-} */
-
-#first-head{
-    color: black;
-}
-#second-head{
-    color: #FAB206;
-}
-.cardicon img{
-    height:50px;
-    width:50px;
-}
-/*a{*/
-/*text-decoration: none;*/
-/*}*/
-/*.cards{*/
-/*    height:300px;*/
-/*    width:100%;*/
-/*}*/
-/*.cardicon{*/
-/*    border-radius:100%;*/
-/*    width:50px;*/
-/*    height:50px;background-color: white;*/
-
-/*}*/
-/*.cardicon img{*/
-/*    width:35px;*/
-/*    height:35px;*/
-/*    overflow:hidden;*/
-/*    margin:9px 9px;*/
-/*}*/
-.cards:hover{
-    box-shadow:0 4px 8px 0 rgba(0,0,0,0.2);
-}
-.cards a{
-    text-decoration:none;
-    color:black;
-}
-.cards h3{
-    font-size:20px;
-}
-/*.detailbox{*/
-/*    color:black;*/
-/*    text-decoration: none;*/
-/*    padding-top:20px;*/
-/*}*/
-/*.slideanim {visibility:hidden;}*/
-/*.slide {*/
-/*  animation-name: slide;*/
-/*  -webkit-animation-name: slide;*/
-/*  animation-duration: 1s;*/
-/*  -webkit-animation-duration: 1s;*/
-/*  visibility: visible;*/
-/*}*/
-@keyframes slide {
-  0% {
-    opacity: 0;
-    transform: translateY(70%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0%);
-  }
-}
-
-.social-media-section{
-    width: 100%;
-    height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    height: 80vh;
-}
-.social-header{
-    height: 10vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content:center;
-    align-items: center;
-}
-.social-icons{
-    width: 200px;
-    display: flex;
-    height: 50px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.social-icons i{
-    font-size: 20px;
-    color:black;
-}
-.social-header h1{
-    font-size: 30px;
-}
-.social-header h5{
-    letter-spacing: 2px;
-}
-.social-contents{
-    width: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-.social-image{
-    height: 220px;
-    width: 220px;
-    position: relative;
-}
-.social-image img{
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-}
-.social-overlay{
-    position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 100%);
-}
-.social-overlay i{
-    color: white;
-    font-size: 25px;
-}
-.error-message{
-    font-size:10px;
-    color:red;
-}
-@media(min-width:320px) and (max-width:480px){
-    .web-page-bg{
-        flex-direction: column;
-        height:120vh;
+{% block head_meta %}
+<meta name="description" content="Full-service digital agency in Dubai offering web development, mobile apps, e-commerce solutions, UI/UX design, video animation, and digital marketing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Digital Services in Dubai | Delemon Technology">
+<meta property="og:description" content="51 specialist services across digital marketing, real estate growth, web and app development, software and design.">
+<meta property="og:url" content="https://www.delemontechnology.com/full-digital-services">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'dt/img/luxuryacres.webp' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      "name": "Digital services by Delemon Technology",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Digital marketing", "url": "https://www.delemontechnology.com{% url 'digital' %}" },
+        { "@type": "ListItem", "position": 2, "name": "SEO services", "url": "https://www.delemontechnology.com{% url 'seo' %}" },
+        { "@type": "ListItem", "position": 3, "name": "PPC advertising", "url": "https://www.delemontechnology.com{% url 'ppc' %}" },
+        { "@type": "ListItem", "position": 4, "name": "Search engine marketing", "url": "https://www.delemontechnology.com{% url 'sem' %}" },
+        { "@type": "ListItem", "position": 5, "name": "Social media marketing", "url": "https://www.delemontechnology.com{% url 'social' %}" },
+        { "@type": "ListItem", "position": 6, "name": "Social media agency Dubai", "url": "https://www.delemontechnology.com{% url 'social_media_marketing_agency_dubai' %}" },
+        { "@type": "ListItem", "position": 7, "name": "Content marketing", "url": "https://www.delemontechnology.com{% url 'content' %}" },
+        { "@type": "ListItem", "position": 8, "name": "Email marketing", "url": "https://www.delemontechnology.com{% url 'email' %}" },
+        { "@type": "ListItem", "position": 9, "name": "Influencer marketing", "url": "https://www.delemontechnology.com{% url 'influencer' %}" },
+        { "@type": "ListItem", "position": 10, "name": "Branding & identity", "url": "https://www.delemontechnology.com{% url 'branding' %}" },
+        { "@type": "ListItem", "position": 11, "name": "Advertising & media buying", "url": "https://www.delemontechnology.com{% url 'advertising' %}" },
+        { "@type": "ListItem", "position": 12, "name": "Market research", "url": "https://www.delemontechnology.com{% url 'research' %}" },
+        { "@type": "ListItem", "position": 13, "name": "Podcast production", "url": "https://www.delemontechnology.com{% url 'pps' %}" },
+        { "@type": "ListItem", "position": 14, "name": "Real estate lead generation", "url": "https://www.delemontechnology.com{% url 'real_estate_lead_agency' %}" },
+        { "@type": "ListItem", "position": 15, "name": "Dubai real estate marketing", "url": "https://www.delemontechnology.com{% url 'marketing' %}" },
+        { "@type": "ListItem", "position": 16, "name": "Google Ads for real estate", "url": "https://www.delemontechnology.com{% url 'googleads' %}" },
+        { "@type": "ListItem", "position": 17, "name": "Google Ads agency for real estate", "url": "https://www.delemontechnology.com{% url 'google_ads_agency_real_estate' %}" },
+        { "@type": "ListItem", "position": 18, "name": "Real estate SEO", "url": "https://www.delemontechnology.com{% url 'real-estate-seo-service-uae' %}" },
+        { "@type": "ListItem", "position": 19, "name": "Real estate social media", "url": "https://www.delemontechnology.com{% url 'real-estate-social-media-marketing-uae' %}" },
+        { "@type": "ListItem", "position": 20, "name": "ChatGPT ads for real estate", "url": "https://www.delemontechnology.com{% url 'chatgpt' %}" },
+        { "@type": "ListItem", "position": 21, "name": "Real estate marketing Abu Dhabi", "url": "https://www.delemontechnology.com{% url 'real_estate_agency_abudhabi' %}" },
+        { "@type": "ListItem", "position": 22, "name": "Real estate digital listings", "url": "https://www.delemontechnology.com{% url 'realestate' %}" },
+        { "@type": "ListItem", "position": 23, "name": "Web development", "url": "https://www.delemontechnology.com{% url 'web' %}" },
+        { "@type": "ListItem", "position": 24, "name": "Mobile app development", "url": "https://www.delemontechnology.com{% url 'mobile' %}" },
+        { "@type": "ListItem", "position": 25, "name": "iOS app development", "url": "https://www.delemontechnology.com{% url 'ios' %}" },
+        { "@type": "ListItem", "position": 26, "name": "Android app development", "url": "https://www.delemontechnology.com{% url 'android' %}" },
+        { "@type": "ListItem", "position": 27, "name": "Flutter app development", "url": "https://www.delemontechnology.com{% url 'flutter' %}" },
+        { "@type": "ListItem", "position": 28, "name": "E-commerce development", "url": "https://www.delemontechnology.com{% url 'ecommerce' %}" },
+        { "@type": "ListItem", "position": 29, "name": "E-commerce websites Dubai", "url": "https://www.delemontechnology.com{% url 'ecommerce-website-development-dubai' %}" },
+        { "@type": "ListItem", "position": 30, "name": "Shopify development", "url": "https://www.delemontechnology.com{% url 'shopify' %}" },
+        { "@type": "ListItem", "position": 31, "name": "WooCommerce development", "url": "https://www.delemontechnology.com{% url 'woocommerce' %}" },
+        { "@type": "ListItem", "position": 32, "name": "Magento development", "url": "https://www.delemontechnology.com{% url 'magento' %}" },
+        { "@type": "ListItem", "position": 33, "name": "WordPress development", "url": "https://www.delemontechnology.com{% url 'wordpress' %}" },
+        { "@type": "ListItem", "position": 34, "name": "Custom software development", "url": "https://www.delemontechnology.com{% url 'customeweb' %}" },
+        { "@type": "ListItem", "position": 35, "name": "Python development", "url": "https://www.delemontechnology.com{% url 'python' %}" },
+        { "@type": "ListItem", "position": 36, "name": "React development", "url": "https://www.delemontechnology.com{% url 'react' %}" },
+        { "@type": "ListItem", "position": 37, "name": "Node.js development", "url": "https://www.delemontechnology.com{% url 'nodejs' %}" },
+        { "@type": "ListItem", "position": 38, "name": "Angular development", "url": "https://www.delemontechnology.com{% url 'angular' %}" },
+        { "@type": "ListItem", "position": 39, "name": "Java development", "url": "https://www.delemontechnology.com{% url 'java' %}" },
+        { "@type": "ListItem", "position": 40, "name": "PHP development", "url": "https://www.delemontechnology.com{% url 'php' %}" },
+        { "@type": "ListItem", "position": 41, "name": ".NET development", "url": "https://www.delemontechnology.com{% url 'dotnet' %}" },
+        { "@type": "ListItem", "position": 42, "name": "Blockchain development", "url": "https://www.delemontechnology.com{% url 'blockchain' %}" },
+        { "@type": "ListItem", "position": 43, "name": "Software testing & QA", "url": "https://www.delemontechnology.com{% url 'softwaretesting' %}" },
+        { "@type": "ListItem", "position": 44, "name": "Clinical costing software", "url": "https://www.delemontechnology.com{% url 'clinical' %}" },
+        { "@type": "ListItem", "position": 45, "name": "UI/UX design", "url": "https://www.delemontechnology.com{% url 'uiux' %}" },
+        { "@type": "ListItem", "position": 46, "name": "Digital design", "url": "https://www.delemontechnology.com{% url 'digital_design' %}" },
+        { "@type": "ListItem", "position": 47, "name": "Logo design", "url": "https://www.delemontechnology.com{% url 'logo_design' %}" },
+        { "@type": "ListItem", "position": 48, "name": "Graphic design", "url": "https://www.delemontechnology.com{% url 'graphic' %}" },
+        { "@type": "ListItem", "position": 49, "name": "Product design", "url": "https://www.delemontechnology.com{% url 'product_design' %}" },
+        { "@type": "ListItem", "position": 50, "name": "Print design", "url": "https://www.delemontechnology.com{% url 'print_design' %}" },
+        { "@type": "ListItem", "position": 51, "name": "Animation & motion", "url": "https://www.delemontechnology.com{% url 'animation' %}" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com/full-digital-services" }
+      ]
     }
-    .web-page-bg-icons{
-        flex-direction: row;
-        width: 90%;
-        height: 10%;
-    }
-    .web-page-bg-1{
-        width: 90%;
-        height: 10%;
-    }
-    .web-page-bg-1 h1{
-        font-size:22px;
-    }
-    #web-page-form{
-        width: 90%;
-        height: auto;
-    }
-    .web-page-bg-2{
-        width: 100%;
-    }
-    .faq-section{
-    height:auto;
+  ]
 }
-.faq-cards{
-    height:340px;
-    overflow-x:auto;
-}
-.faq-card{
-    min-width:220px;
-    margin-right:10px;
-}
-.faq-card p{
-    font-size:12px;
-}
-.faq-section-header h1{
-    font-size:35px;
-    overflow-y:hidden;
-}
- .social-media-section{
-        height:auto;
-        margin-bottom:10px;
-    }
-    .social-contents{
-    width:98%;
-    flex-wrap:wrap;
-    height:auto;
-    gap:10px;
-}
-.social-image{
-    width:48%;
-    height:180px;
-}
-.social-header h5{
-   overflow-y:hidden;
-}
-.social-header h1{
-    overflow-y:hidden;
-}
-.social-header{
-    height:auto;
-    margin-top:10px;
-}
-.section-two{
-    padding:0;
-    display:flex;
-    flex-direction:column;
-}
-.section-two-heading{
-    width:100%;
-}
-}
-</style>
-<body>
-    <!-- <div class="section-one" style="background-color: #FAB206;">
-        <div class="heading">
-        <h1>Our Digital Services Create
-            Lovely Projects & Deliver
-            Memorable Experiences</h1>
-        </div>
-        <div class="form-section">
-            <div>
-            <h3><strong>Speak to an Expert</strong></h3>
-            <p>if you have any RFP requirement please share with us at
-                 discover@digitalgravity.ae and if you are looking for a
-                  career related enquiry please check our Career section.</p>
-                </div>
-            <div>
-            <form>
-               <label for="name"> Your Name*</label><br>  <input type="text" name="name"><br>
-              <label for="email">Your Email*</label><br> <input type="email" name="email"><br>
-              <label for="number">Phone Number*</label><br> <input type="number" name="number"><br>
-             <label for="message">Your Message </label><br> <input type="text" name="message"><br>
-
-            <label for="send"><b>Send</b></label> <button type="submit" name="send"><span><i class="fa-solid fa-arrow-right" style="color:white"></i></span></button>
-            </form>
-            </div>
-            </div>
-        </div> -->
-        <div class="web-page-bg">
-            <div class="web-page-bg-icons">
-                    <div class="icon-container">
-                    <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i class="fa-brands fa-facebook"></i></a>
-                </div>
-                <div class="icon-container">
-                    <a href=""><i class="fa-brands fa-x-twitter"></i></a>
-                </div>
-                    <div class="icon-container">
-                        <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-                    <div class="icon-container">
-                        <a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
-                    <div class="icon-container">
-                        <a href=""><i class="fa-brands fa-youtube"></i></a>
-                </div>
-            </div>
-        <div class="web-page-bg-1">
-        <h1>Our Digital Services Create Lovely Projects & Deliver Memorable Experiences</h1>
-        </div>
-        <div class="web-page-bg-2">
-            <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validatecontact(event)">
-                <h3>Have any questions?</h3>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                                <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                                <input type="hidden" name="subject" value="Form Submission From Delemon Website">
-                                <label for="">Your Name</label>
-        <input type="text" placeholder="Enter your name" id="name" name="name" class="web-page-form-input">
-        <p class="error-message" id="name-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Email</label>
-        <input type="text" name="email" id="email" placeholder="Enter your email" class="web-page-form-input">
-        <p class="error-message" id="email-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3" >
-                        <label for="">Your Number</label>
-        <input type="text" name="phonenumber" id="phone" placeholder="Enter your Number" class="web-page-form-input">
-        <p class="error-message" id="phone-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Message</label>
-        <input type="text" name="message" id="message" placeholder="Type here" class="web-page-form-input">
-                    </div>
-                </div>
-                <input type="submit" class="web-page-form-button" value="SUBMIT"/>
-                <p class="mt-4" id="form-bottom-p">if you have any RFP requirement please share with us at <span>@delemontechnology.ae</span> and if you are looking for a career related enquiry please check our Career section</p>
-            </form>
-        </div>
-           </div>
-
-            <div class="container mt-5 mb-5">
-                <div class="row gx-4 gy-4 p-2">
-                    <div class="col-md-3">
-                     <h1 id="first-head">A Full-Service</h1>
-                      <h1 id="second-head">Creative Digital Agency</h1>
-                      </div>
-                <div class="col-md-9">
-                    <div class="row">
-                    <div class="col-md-4 mb-3 p-3 cards">
-                        <a href="{% url 'web' %}">
-                        <div class="cardicon mb-3">
-                            <img src="{% static 'img/web.png' %}">
-                        </div>
-                        <div class="detailbox slide">
-                            <h3>Web development</h3>
-                            <p>Desktop & Mobile websites done right by professional web development experts</p>
-                        </div></a>
-                    </div>
-                    <div class="col-md-4 mb-3 p-3 cards">
-                        <a href="{% url 'mobile' %}">
-                        <div class="cardicon mb-3">
-                            <img src="{% static 'img/app.png' %}">
-                        </div>
-                        <div class="detailbox slide">
-                            <h3>Mobile Applications</h3>
-                            <p>High performance mobile apps for your business.</p>
-                        </div></a>
-                    </div>
-
-                    <div class="col-md-4 mb-3 p-3 cards">
-                        <a href="{% url 'digital' %}">
-                        <div class="cardicon mb-3">
-                            <img src="{% static 'img/digital.png' %}">
-                        </div>
-                        <div class="detailbox slide">
-                            <h3>Digital Marketing</h3>
-                            <p>Strategies to boost your conversions & ROI done by gurus.</p>
-                        </div></a>
-                    </div>
-
-                    <div class="col-md-4 mb-3 p-3 cards">
-                        <a href="{% url 'uiux' %}">
-                        <div class="cardicon mb-3">
-                            <img src="{% static 'img/design.png' %}">
-                        </div>
-                        <div class="detailbox slide">
-                            <h3>UI/UX Design</h3>
-                            <p>Great user experience, with responsive web design.</p>
-                        </div></a>
-                    </div>
-
-                    <div class="col-md-4 mb-3 p-3 cards">
-                        <a href="{% url 'ecommerce' %}">
-                        <div class="cardicon mb-3">
-                            <img src="{% static 'img/ecommerce.png' %}">
-                        </div>
-                        <div class="detailbox slide">
-                            <h3>E-Commerce Solution</h3>
-                            <p>Ecommerce: We create awesome online stores for simple, better and convenient shopping. Greater ecommerce experience, every time!</p>
-                        </div></a>
-                    </div>
-
-                    <div class="col-md-4 mb-3 p-3 cards">
-                        <a href="{% url 'animation' %}">
-                        <div class="cardicon mb-3">
-                            <img src="{% static 'img/animation.png' %}">
-                        </div>
-                        <div class="detailbox slide">
-                            <h3>Video Animation</h3>
-                            <p>Video Animation: Giving Your World a Better, More Inspirational Look. Tell Amazing Stories with Our Video Animation.</p>
-                        </div></a>
-                    </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-
-
-<div class="faq-section">
-    <div class="faq-section-header">
-        <h1>FAQ</h1>
-    </div>
-    <div class="faq-cards">
-            <div class="faq-card">
-    <h1>1</h1>
-    <p class="faq-question">I need to boost my online presence. How can your digital marketing services help?</p>
-    <i class="fa-solid fa-arrow-right-long"></i>
-    <div class="card-overlay">
-        <h1>1</h1>
-    <p>Our strategic digital marketing approach enhances visibility, engages your target audience, and boosts conversions. Check our case studies for proven success.</p>
-            </div>
-         </div>
-         <div class="faq-card">
-            <h1>2</h1>
-            <p class="faq-question">Can you revamp my e-commerce platform for better user experience and increased sales?</p>
-            <i class="fa-solid fa-arrow-right-long"></i>
-            <div class="card-overlay left">
-                <h1>2</h1>
-            <p>Absolutely! Our tailored e-commerce solutions improve user experience and drive higher conversions. Explore our e-commerce portfolio for results.</p>
-                    </div>
-                 </div>
-                 <div class="faq-card">
-                    <h1>3</h1>
-                    <p class="faq-question">Our website is outdated and not mobile-friendly. How can your web development services help?</p>
-                    <i class="fa-solid fa-arrow-right-long"></i>
-                    <div class="card-overlay right">
-                        <h1>3</h1>
-                    <p>We specialize in modern web development, creating visually appealing, responsive websites. View our projects for examples of successful transformations.</p>
-                            </div>
-                         </div>
-                         <div class="faq-card">
-                            <h1>4</h1>
-                            <p class="faq-question">Interested in targeted advertising campaigns. How can your strategies help create and manage effective online ads?</p>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                            <div class="card-overlay top">
-                                <h1>4</h1>
-                            <p>Our team excels in crafting and managing targeted ad campaigns, maximizing ROI. Check our success stories for proven results.</p>
-                                    </div>
-                                 </div>
-                                 <div class="faq-card">
-                                    <h1>5</h1>
-                                    <p class="faq-question">We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?</p>
-                                    <i class="fa-solid fa-arrow-right-long"></i>
-                                    <div class="card-overlay left">
-                                        <h1>5</h1>
-                                    <p>Absolutely! From website design to comprehensive digital marketing, we support startups with end-to-end solutions. Explore our startup success stories for insights.</p>
-                                            </div>
-                                         </div>
-    </div>
-    </div>
-
-
- <div class="social-media-section" style="background-color:#E3E3E3" >
- <div class="social-header mb-3">
-    <h5>GET SOCIAL</h5>
-    <h2>Join the conversation</h2>
-
-    <div class="social-icons">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000">
-            <i class="fa-brands fa-facebook"></i>
-        </a>
-
-        <a href="http://wa.me/+971503482299">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
-
-        <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop">
-            <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a href="mailto:sales@delemontechnology.com">
-            <i class="fa-solid fa-envelope"></i>
-        </a>
-    </div>
-</div>
-        <div class="social-contents">
-            <div class="social-image">
-                <img src="{% static 'img/fb-5.jpg' %}" alt="">
-                <a href="https://www.facebook.com/photo/?fbid=122124037460161929&set=pcb.122124040514161929" target="_blank">
-                <div class="social-overlay">
-                    <i class="fa-brands fa-facebook"></i>
-                </div>
-            </a>
-                </div>
-    <div class="social-image">
-    <img src="{% static 'img/insta-first.jpg' %}" alt="">
-    <a href="https://www.instagram.com/p/C4u9Hv1SdXf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-    <div class="social-overlay">
-        <i class="fa-brands fa-instagram"></i>
-    </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/insta-second.jpg' %}" alt="">
-        <a href="https://www.instagram.com/p/Cvb_Eprveg6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-instagram"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/fb-2.jpg' %}" alt="">
-        <a href="https://www.facebook.com/photo?fbid=122121145868161929&set=pb.61554857870065.-2207520000" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-facebook"></i>
-        </div>
-    </a>
-    </div>
-    <div class="social-image">
-        <img src="{% static 'img/li-first.jpg' %}" alt="">
-        <a href="https://www.linkedin.com/posts/delemon-technology_delemon-technology-activity-7080178092853346305-tMYO?utm_source=share&utm_medium=member_desktop" target="_blank">
-        <div class="social-overlay">
-            <i class="fa-brands fa-linkedin"></i>
-        </div>
-    </a>
-    </div>
-        </div>
-    </div>
-
-
-            <script>
-// document.getElementById("contact-form").addEventListener("submit", function(event) {
-//         if (!validatecontact()) {
-//             event.preventDefault();
-//         }
-//          else {
-//         $('#staticBackdrop21').modal('hide');
-//     }
-//     });
-    function validatecontact(event) {
-        event.preventDefault();
-
-        var name = document.getElementById("name").value;
-        var email = document.getElementById("email").value;
-        var phone = document.getElementById("phone").value;
-        var message = document.getElementById("message").value;
-
-        var nameError = document.getElementById("name-error");
-        var emailError = document.getElementById("email-error");
-        var phoneError = document.getElementById("phone-error");
-
-        nameError.textContent = "";
-        emailError.textContent = "";
-        phoneError.textContent = "";
-
-        var isValid = true;
-
-        if (name === "") {
-            nameError.textContent = "This field is required";
-            isValid = false;
-        }
-
-  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            emailError.textContent = "This field is required";
-            isValid = false;
-        }
-
-
-        if (phone === "") {
-            phoneError.textContent = "This field is required";
-            isValid = false;
-        }
-        if (isValid) {
-            submitForm();
-        }
-
-
-        return false;
-    }
-     function submitForm() {
-        // Get form data
-        const form = document.getElementById('web-page-form');
-        const formData = new FormData(form);
-
-        // Send form data asynchronously
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-alert('Thank You for Contacting Us');
-document.getElementById('web-page-form').reset();
-                // Reset form fields
-            } else {
-                // Handle error
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-        event.preventDefault();
-    }
-
 </script>
-
 {% endblock %}
-</body>
-</html>
+
+{% block content %}
+<main class="dt-page dt-page--services">
+
+  <section class="dt-page-hero dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span>
+      </nav>
+      <div class="dt-page-hero__grid">
+        <div>
+          <p class="dt-eyebrow" style="margin-top:28px" data-reveal>A full-service creative digital agency</p>
+          <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Our digital services create lovely projects &amp; deliver <em class="dt-accent">memorable experiences</em></h1>
+          <p class="dt-lead" data-reveal style="--d:160ms">Web development, mobile apps, e-commerce, UI/UX design, video animation and digital marketing, plus a dedicated real estate growth practice. Find the service you need below, or tell us the goal and we will plan the mix.</p>
+          <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+            <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>Get a free proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            <a class="dt-btn dt-btn--ghost dt-btn--lg" href="#directory">Browse services</a>
+          </div>
+        </div>
+        <div class="dt-hero-facts" data-reveal="scale" style="--d:200ms">
+          <div class="dt-hero-fact"><strong><span data-dt-count="51">51</span></strong><span>specialist services</span></div>
+          <div class="dt-hero-fact"><strong>5</strong><span>practice areas, one team</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="100">100</span><em>+</em></strong><span>industries served across the UAE</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="4.8" data-dt-decimals="1">4.8</span><em>/5</em></strong><span>from 450+ Google reviews</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--tight" id="directory" data-dt-filter data-dt-filter-hash>
+    <div class="dt-container">
+      <div class="dt-toolbar" role="search">
+        <label class="dt-toolbar__search">
+          <span class="dt-sr">Search services</span>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" placeholder="Search services, e.g. SEO, Shopify, Meta Ads" data-dt-filter-search autocomplete="off">
+        </label>
+        <div class="dt-toolbar__chips" role="group" aria-label="Filter by category">
+          <button type="button" class="dt-chip" data-dt-filter-btn="all" aria-pressed="true">All <span class="dt-chip__count">51</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="marketing" aria-pressed="false">Digital marketing <span class="dt-chip__count">13</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="realestate" aria-pressed="false">Real estate growth <span class="dt-chip__count">9</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="web" aria-pressed="false">Web, e-commerce &amp; apps <span class="dt-chip__count">11</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="software" aria-pressed="false">Software development <span class="dt-chip__count">11</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="design" aria-pressed="false">Design &amp; creative <span class="dt-chip__count">7</span></button>
+        </div>
+        <p class="dt-toolbar__count" aria-live="polite"><strong data-dt-filter-count>51</strong> services</p>
+      </div>
+
+      <section class="dt-dir__group" data-dt-filter-group id="marketing-services" aria-labelledby="marketing-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="marketing-title"><span>01</span>Digital marketing</h2>
+          <p>Get found, get chosen: search, social and paid media planned around cost per lead.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'digital' %}" data-dt-filter-item data-cat="marketing" data-text="digital marketing full-funnel strategy across search, social and paid media. online marketing strategy agency digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Digital marketing</span><span class="dt-svc__desc">Full-funnel strategy across search, social and paid media.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'seo' %}" data-dt-filter-item data-cat="marketing" data-text="seo services technical, on-page and local seo to rank for the searches that sell. search engine optimisation optimization google ranking organic digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">SEO services</span><span class="dt-svc__desc">Technical, on-page and local SEO to rank for the searches that sell.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'ppc' %}" data-dt-filter-item data-cat="marketing" data-text="ppc advertising google and bing campaigns managed for cost per lead and roas. pay per click google ads bing ads paid search digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">PPC advertising</span><span class="dt-svc__desc">Google and Bing campaigns managed for cost per lead and ROAS.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'sem' %}" data-dt-filter-item data-cat="marketing" data-text="search engine marketing paid and organic search planned together for full visibility. sem search marketing digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Search engine marketing</span><span class="dt-svc__desc">Paid and organic search planned together for full visibility.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'social' %}" data-dt-filter-item data-cat="marketing" data-text="social media marketing content calendars, reels and community management that grow audiences. smm instagram facebook tiktok linkedin digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Social media marketing</span><span class="dt-svc__desc">Content calendars, reels and community management that grow audiences.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'social_media_marketing_agency_dubai' %}" data-dt-filter-item data-cat="marketing" data-text="social media agency dubai a dubai team for instagram, tiktok, linkedin and meta ads. smm meta ads dubai agency digital marketing">
+            <span class="dt-svc__icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Social media agency Dubai</span><span class="dt-svc__desc">A Dubai team for Instagram, TikTok, LinkedIn and Meta Ads.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'content' %}" data-dt-filter-item data-cat="marketing" data-text="content marketing articles, landing pages and video scripts written to rank and convert. copywriting blog writing digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Content marketing</span><span class="dt-svc__desc">Articles, landing pages and video scripts written to rank and convert.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'email' %}" data-dt-filter-item data-cat="marketing" data-text="email marketing automated journeys and newsletters that bring buyers back. newsletter automation mailchimp hubspot digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Email marketing</span><span class="dt-svc__desc">Automated journeys and newsletters that bring buyers back.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'influencer' %}" data-dt-filter-item data-cat="marketing" data-text="influencer marketing uae creators matched to your audience, briefed and measured. creators ugc digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Influencer marketing</span><span class="dt-svc__desc">UAE creators matched to your audience, briefed and measured.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'branding' %}" data-dt-filter-item data-cat="marketing" data-text="branding &amp; identity names, logos and brand systems that make you recognisable. brand strategy identity digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Branding &amp; identity</span><span class="dt-svc__desc">Names, logos and brand systems that make you recognisable.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'advertising' %}" data-dt-filter-item data-cat="marketing" data-text="advertising &amp; media buying campaign planning and media buying across digital channels. media buying ads digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Advertising &amp; media buying</span><span class="dt-svc__desc">Campaign planning and media buying across digital channels.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'research' %}" data-dt-filter-item data-cat="marketing" data-text="market research audience, competitor and market insight before you spend. data analytics insights digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Market research</span><span class="dt-svc__desc">Audience, competitor and market insight before you spend.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'pps' %}" data-dt-filter-item data-cat="marketing" data-text="podcast production recording, editing and publishing podcasts end to end. audio video production digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Podcast production</span><span class="dt-svc__desc">Recording, editing and publishing podcasts end to end.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="dt-dir__group" data-dt-filter-group id="realestate-services" aria-labelledby="realestate-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="realestate-title"><span>02</span>Real estate growth</h2>
+          <p>Our core practice: leads, websites and campaigns for UAE brokerages and developers.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc dt-svc--hot" href="{% url 'real_estate_lead_agency' %}" data-dt-filter-item data-cat="realestate" data-text="real estate lead generation qualified buyer and investor leads for brokerages and developers. property leads off-plan brokers developers real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate lead generation</span><span class="dt-svc__desc">Qualified buyer and investor leads for brokerages and developers.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i><span class="dt-svc__tag">Core</span>
+          </a>
+          <a class="dt-svc" href="{% url 'marketing' %}" data-dt-filter-item data-cat="realestate" data-text="dubai real estate marketing full-funnel property marketing from launch page to signed deal. property marketing agency dubai real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Dubai real estate marketing</span><span class="dt-svc__desc">Full-funnel property marketing from launch page to signed deal.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'googleads' %}" data-dt-filter-item data-cat="realestate" data-text="google ads for real estate capture high-intent searches for projects, areas and developers. ppc property search ads real estate growth">
+            <span class="dt-svc__icon"><i class="fa-brands fa-google" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Google Ads for real estate</span><span class="dt-svc__desc">Capture high-intent searches for projects, areas and developers.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'google_ads_agency_real_estate' %}" data-dt-filter-item data-cat="realestate" data-text="google ads agency for real estate managed search and performance max campaigns for property. ppc agency property performance max real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Google Ads agency for real estate</span><span class="dt-svc__desc">Managed search and Performance Max campaigns for property.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'real-estate-seo-service-uae' %}" data-dt-filter-item data-cat="realestate" data-text="real estate seo rank property pages for projects, communities and developers. property seo uae organic real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate SEO</span><span class="dt-svc__desc">Rank property pages for projects, communities and developers.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'real-estate-social-media-marketing-uae' %}" data-dt-filter-item data-cat="realestate" data-text="real estate social media content, meta ads and targeting built for property buyers. property instagram meta ads real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-photo-film" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate social media</span><span class="dt-svc__desc">Content, Meta Ads and targeting built for property buyers.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'chatgpt' %}" data-dt-filter-item data-cat="realestate" data-text="chatgpt ads for real estate get your projects recommended in ai answers and chatgpt ads. ai chatgpt llm answers real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">ChatGPT ads for real estate</span><span class="dt-svc__desc">Get your projects recommended in AI answers and ChatGPT ads.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'real_estate_agency_abudhabi' %}" data-dt-filter-item data-cat="realestate" data-text="real estate marketing abu dhabi campaigns tuned for abu dhabi buyers and investors. abu dhabi property real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate marketing Abu Dhabi</span><span class="dt-svc__desc">Campaigns tuned for Abu Dhabi buyers and investors.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'realestate' %}" data-dt-filter-item data-cat="realestate" data-text="real estate digital listings listing pages and portals that present every unit well. property listings portal real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate digital listings</span><span class="dt-svc__desc">Listing pages and portals that present every unit well.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="dt-dir__group" data-dt-filter-group id="web-services" aria-labelledby="web-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="web-title"><span>03</span>Web, e-commerce &amp; apps</h2>
+          <p>Fast websites, online stores and mobile apps that are easy to run and built to convert.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'web' %}" data-dt-filter-item data-cat="web" data-text="web development fast, responsive websites built for search engines and conversions. website design development web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Web development</span><span class="dt-svc__desc">Fast, responsive websites built for search engines and conversions.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'mobile' %}" data-dt-filter-item data-cat="web" data-text="mobile app development ios, android and cross-platform apps from idea to store. app development web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Mobile app development</span><span class="dt-svc__desc">iOS, Android and cross-platform apps from idea to store.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'ios' %}" data-dt-filter-item data-cat="web" data-text="ios app development native iphone and ipad apps built in swift. iphone ipad swift app web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-brands fa-apple" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">iOS app development</span><span class="dt-svc__desc">Native iPhone and iPad apps built in Swift.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'android' %}" data-dt-filter-item data-cat="web" data-text="android app development native android apps in kotlin for every screen size. kotlin app google play web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-brands fa-android" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Android app development</span><span class="dt-svc__desc">Native Android apps in Kotlin for every screen size.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'flutter' %}" data-dt-filter-item data-cat="web" data-text="flutter app development one codebase for ios and android without losing quality. cross platform dart app web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Flutter app development</span><span class="dt-svc__desc">One codebase for iOS and Android without losing quality.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'ecommerce' %}" data-dt-filter-item data-cat="web" data-text="e-commerce development online stores that are easy to manage and quick to check out. online store shop web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">E-commerce development</span><span class="dt-svc__desc">Online stores that are easy to manage and quick to check out.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'ecommerce-website-development-dubai' %}" data-dt-filter-item data-cat="web" data-text="e-commerce websites dubai stores built for uae customers, payments and delivery. online store dubai uae web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">E-commerce websites Dubai</span><span class="dt-svc__desc">Stores built for UAE customers, payments and delivery.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'shopify' %}" data-dt-filter-item data-cat="web" data-text="shopify development themes, apps and migrations for shopify stores. ecommerce store web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-brands fa-shopify" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Shopify development</span><span class="dt-svc__desc">Themes, apps and migrations for Shopify stores.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'woocommerce' %}" data-dt-filter-item data-cat="web" data-text="woocommerce development flexible wordpress stores powered by woocommerce. wordpress ecommerce web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">WooCommerce development</span><span class="dt-svc__desc">Flexible WordPress stores powered by WooCommerce.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'magento' %}" data-dt-filter-item data-cat="web" data-text="magento development scalable magento stores for large catalogues. adobe commerce ecommerce web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-brands fa-magento" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Magento development</span><span class="dt-svc__desc">Scalable Magento stores for large catalogues.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'wordpress' %}" data-dt-filter-item data-cat="web" data-text="wordpress development custom wordpress sites your team can update with ease. cms website web, e-commerce &amp; apps">
+            <span class="dt-svc__icon"><i class="fa-brands fa-wordpress" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">WordPress development</span><span class="dt-svc__desc">Custom WordPress sites your team can update with ease.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="dt-dir__group" data-dt-filter-group id="software-services" aria-labelledby="software-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="software-title"><span>04</span>Software development</h2>
+          <p>Custom platforms, APIs and quality assurance by engineers who ship.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'customeweb' %}" data-dt-filter-item data-cat="software" data-text="custom software development web platforms and internal tools built around your process. bespoke software web app software development">
+            <span class="dt-svc__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Custom software development</span><span class="dt-svc__desc">Web platforms and internal tools built around your process.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'python' %}" data-dt-filter-item data-cat="software" data-text="python development django back ends, apis, data pipelines and automation. django api automation software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-python" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Python development</span><span class="dt-svc__desc">Django back ends, APIs, data pipelines and automation.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'react' %}" data-dt-filter-item data-cat="software" data-text="react development fast, interactive front ends in react and next.js. javascript nextjs frontend software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-react" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">React development</span><span class="dt-svc__desc">Fast, interactive front ends in React and Next.js.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'nodejs' %}" data-dt-filter-item data-cat="software" data-text="node.js development real-time apis and services on node.js. javascript backend api software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-node-js" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Node.js development</span><span class="dt-svc__desc">Real-time APIs and services on Node.js.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'angular' %}" data-dt-filter-item data-cat="software" data-text="angular development enterprise web applications built with angular. typescript frontend software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-angular" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Angular development</span><span class="dt-svc__desc">Enterprise web applications built with Angular.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'java' %}" data-dt-filter-item data-cat="software" data-text="java development robust back-end systems in java and spring. spring enterprise backend software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-java" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Java development</span><span class="dt-svc__desc">Robust back-end systems in Java and Spring.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'php' %}" data-dt-filter-item data-cat="software" data-text="php development laravel and custom php applications. laravel backend software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-php" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">PHP development</span><span class="dt-svc__desc">Laravel and custom PHP applications.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'dotnet' %}" data-dt-filter-item data-cat="software" data-text=".net development business applications on microsoft .net. dotnet c# asp software development">
+            <span class="dt-svc__icon"><i class="fa-brands fa-microsoft" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">.NET development</span><span class="dt-svc__desc">Business applications on Microsoft .NET.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'blockchain' %}" data-dt-filter-item data-cat="software" data-text="blockchain development smart contracts, tokens and web3 integrations. web3 crypto smart contract software development">
+            <span class="dt-svc__icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Blockchain development</span><span class="dt-svc__desc">Smart contracts, tokens and Web3 integrations.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'softwaretesting' %}" data-dt-filter-item data-cat="software" data-text="software testing &amp; qa manual and automated testing before every release. quality assurance qa testing software development">
+            <span class="dt-svc__icon"><i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Software testing &amp; QA</span><span class="dt-svc__desc">Manual and automated testing before every release.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'clinical' %}" data-dt-filter-item data-cat="software" data-text="clinical costing software doh clinical costing software for abu dhabi healthcare. healthcare doh abu dhabi costing software development">
+            <span class="dt-svc__icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Clinical costing software</span><span class="dt-svc__desc">DOH clinical costing software for Abu Dhabi healthcare.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="dt-dir__group" data-dt-filter-group id="design-services" aria-labelledby="design-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="design-title"><span>05</span>Design &amp; creative</h2>
+          <p>Brand, interface and motion design that makes every touchpoint look the part.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'uiux' %}" data-dt-filter-item data-cat="design" data-text="ui/ux design research, wireframes and interfaces people enjoy using. user experience interface figma design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-object-group" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">UI/UX design</span><span class="dt-svc__desc">Research, wireframes and interfaces people enjoy using.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'digital_design' %}" data-dt-filter-item data-cat="design" data-text="digital design social, web and ad creatives in your brand style. creatives social posts banners design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Digital design</span><span class="dt-svc__desc">Social, web and ad creatives in your brand style.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'logo_design' %}" data-dt-filter-item data-cat="design" data-text="logo design distinctive logos delivered with a full set of brand files. brand mark identity design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Logo design</span><span class="dt-svc__desc">Distinctive logos delivered with a full set of brand files.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'graphic' %}" data-dt-filter-item data-cat="design" data-text="graphic design brochures, presentations and campaign visuals. brochure presentation design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-swatchbook" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Graphic design</span><span class="dt-svc__desc">Brochures, presentations and campaign visuals.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'product_design' %}" data-dt-filter-item data-cat="design" data-text="product design from concept to prototype for digital products. prototype concept design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Product design</span><span class="dt-svc__desc">From concept to prototype for digital products.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'print_design' %}" data-dt-filter-item data-cat="design" data-text="print design print-ready brochures, flyers, signage and stationery. flyers signage stationery design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-print" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Print design</span><span class="dt-svc__desc">Print-ready brochures, flyers, signage and stationery.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'animation' %}" data-dt-filter-item data-cat="design" data-text="animation &amp; motion explainer videos, motion graphics and 3d animation. video motion graphics 3d explainer design &amp; creative">
+            <span class="dt-svc__icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Animation &amp; motion</span><span class="dt-svc__desc">Explainer videos, motion graphics and 3D animation.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <div class="dt-empty" data-dt-filter-empty hidden>
+        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+        <strong>No service matches that search</strong>
+        <p>We probably still do it. Tell us what you need and we will point you to the right team.</p>
+        <button type="button" class="dt-btn dt-btn--outline" data-dt-filter-reset>Clear the search</button>
+        <button type="button" class="dt-btn dt-btn--dark" data-dt-quote="Other">Ask our team</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How engagements work -->
+  <section class="dt-section dt-dark dt-noise">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split" data-reveal>
+        <div>
+          <p class="dt-eyebrow">How we work together</p>
+          <h2 class="dt-h2">From first call to <em class="dt-accent">first results</em></h2>
+        </div>
+        <p class="dt-lead">Clear steps, one point of contact and reporting you can actually read. No long lock-in before you see what we can do.</p>
+      </div>
+      <div class="dt-cards">
+        <article class="dt-card" data-reveal>
+          <span class="dt-card__num">STEP 01</span>
+          <h3 class="dt-card__title">Free consultation</h3>
+          <p class="dt-card__text">We learn your goals, market and current numbers, then tell you honestly which services will move them.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:100ms">
+          <span class="dt-card__num">STEP 02</span>
+          <h3 class="dt-card__title">Proposal &amp; plan</h3>
+          <p class="dt-card__text">A written plan with scope, timeline, budget and the targets we will report on, such as cost per lead and sales.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:200ms">
+          <span class="dt-card__num">STEP 03</span>
+          <h3 class="dt-card__title">Launch &amp; optimise</h3>
+          <p class="dt-card__text">We build, launch and keep improving with regular reporting, testing and budget moved to what works.</p>
+        </article>
+      </div>
+      <div class="dt-section-head__actions" style="margin-top:36px" data-reveal>
+        <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote>Book a free consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <a class="dt-btn dt-btn--ghost dt-btn--lg" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

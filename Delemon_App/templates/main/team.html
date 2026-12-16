@@ -1,337 +1,162 @@
-{% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Team | SEO Agency In Dubai,uae |  SEO expert{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
+
+{% block robots %}index, follow{% endblock %}
+{% block title %}Team | SEO Agency In Dubai,uae | SEO expert{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/our-expert-digital-team"/>{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Meet Delemon Technology's expert digital marketing team in Dubai. Specializing in SEO, web development, and branding to drive your business success.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Our Team | Delemon Technology, Dubai">
+<meta property="og:description" content="The developers, marketers, designers and creators behind Delemon Technology.">
+<meta property="og:url" content="https://www.delemontechnology.com/our-expert-digital-team">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'dt/img/farshad.webp' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Our team", "item": "https://www.delemontechnology.com/our-expert-digital-team" }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team</title>
-        <link rel="shortcut icon" href="{% static 'img/delemon-logo.png' %}" type="image/x-icon">
-        <meta content="Meet Delemon Technology's expert digital marketing team in Dubai. Specializing in SEO, web development, and branding to drive your business success." name="description">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://www.delemontechnology.com/our-expert-digital-team"/>
-    <style>
-.about-us-main{
-    width: 100%;
-    height: 50vh;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-    background-color: #363636;
-}
-.horizontal-line{
-    height: 2px;
-    width: 30px;
-    background-color: white;
-}
-.digital-span{
-    color: #fff;
-    margin-left: 10px;
-}
-.about-us-sub{
-    width: 40%;
-    height: 70%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    flex-direction: column;
-}
-.about-us-sub-2{
-    width: 30%;
-    height: 60%;
-    display: flex;
-    align-items:flex-end;
-    justify-content:center;
-}
-.about-us-sub h1{
-    font-size: 35px;
-    font-weight: 700;
-    color: white;
-}
-.about-us-sub h1 span{
-    color: #FAB206;
-}
-.about-us-sub-2 p{
-    color: #fff;
-}
-.sub-text{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-}
-.section-team{
-    width: 100%;
-    height: auto;
-}
-/* From Uiverse.io by aadium */
-.card-team {
-  width: 100%;
-  height: auto;
-  border-radius: 2em;
-  padding: 10px;
-  background-color: #191919;
-  box-shadow: 5px 5px 30px rgb(4, 4, 4),
-                   -5px -5px 30px rgb(57, 57, 57);
-}
+<main class="dt-page dt-page--team">
 
-.profileimage {
-  background-color: transparent;
-  border: 2px solid #fff;
-  margin-top: 20px;
-  border-radius: 6em;
-  width: 120px;
-  height: 120px;
-  overflow: hidden;
-}
-.profileimage img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.pfp {
-  border-radius: 35em;
-  fill: white;
-}
-
-.Name {
-  color: white;
-  padding: 10px;
-  margin-top: 10px;
-}
-.Name span{
-    font-size: 15px;
-    color: #FAB206;
-}
-.Name h3{
-    font-size: 17px;
-    text-transform: uppercase;
-}
-.socialbar {
-  background-color: #191919;
-  border-radius: 3em;
-  width: 90%;
-  padding: 14px;
-  margin-top: -10px;
-  color: white;
-  box-shadow: 3px 3px 15px rgb(0, 0, 0),
-                   -3px -3px 15px rgb(58, 58, 58);
-}
-.contact-link{
-    background-color: #f2f2f2;
-    height: 40px;
-    width:50%;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-        border-radius: 3em;
-    box-shadow: 3px 3px 15px rgb(0, 0, 0),
-                   -3px -3px 15px rgb(58, 58, 58);
-}
-.contact-link a {
-    text-decoration: none;
-}
-.contact-link a i{
-    color: #000;
-    font-size: 18px;
-}
-.card-team a {
-  transition: 0.4s;
-  color: white
-}
-
-#github:hover {
-  color: #c9510c;
-}
-
-#instagram:hover {
-  color: #d62976;
-}
-
-#facebook:hover {
-  color: #3b5998;
-}
-
-#twitter:hover {
-  color: #00acee;
-}
-@media(min-width:320px) and (max-width:480px){
-    .about-us-main{
-        flex-direction: column;
-        height:40vh;
-        padding-top:10px;
-    }
-    .about-us-sub{
-        width: 90%;
-    }
-    .about-us-sub-2{
-        width:90%;
-    }
-    .about-us-sub h1{
-        font-size:22px;
-    }
-    .about-us-sub-2 p{
-        font-size:12px;
-    }
-}
-.founder{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin:auto;
-}
-.specialization {
-  color: white;
-  /*padding: 5px;*/
-  /*margin-top: 5px;*/
-}
-.specialization span{
-    font-size: 12px;
-    color: #FAB206;
-}
-.specialization p{
-    font-size: 12px;
-    text-transform: uppercase;
-}
-.note {
-  color: white;
-  /*padding: 5px;*/
-  /*margin-top: 5px;*/
-}
-.note span{
-    font-size: 10px;
-    color: #FAB206;
-}
-.note p{
-    font-size: 10px;
-    /*text-transform: uppercase;*/
-}
-    </style>
-
-</head>
-<body>
-
-    <div class="about-us-main">
-        <div class="about-us-sub">
-            <div class="sub-text">
-                <div class="horizontal-line">
-
-                </div>
-                <span class="digital-span">Our Visionary Team</span>
-            </div>
-<h1>Driving Digital Change <br> for Your <br> <span>Business & Brand</span></h1>
-        </div>
-        <div class="about-us-sub-2">
-<p>At Delemon Technology, our team is the driving force behind our innovative digital solutions. Based in Dubai, we are a forward-thinking digital transformation company, committed to helping businesses and brands navigate the complexities of the digital age.</p>
-        </div>
-
+  <section class="dt-page-hero dt-page-hero--compact dt-article-hero--cover dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+    
+      <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Our team</p>
+      <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Driving digital change for your <em class="dt-accent">business &amp; brand</em></h1>
+      <p class="dt-lead" data-reveal style="--d:160ms">Meet the developers, marketers, designers and creators behind Delemon Technology, working together from one office in Dubai.</p>
+      <div class="dt-page-hero__meta" data-reveal style="--d:240ms">
+        <span><i class="fa-solid fa-users" aria-hidden="true"></i>Founder + {{ teams|length }} specialists</span>
+        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Al Moosa Tower 1, Dubai</span>
+      </div>
     </div>
-    <div class="founder mt-5">
-          <div class="card-team" style="width:400px;">
-                    <center>
+  </section>
 
-                        <div class="profileimage" style="width: 180px; height: 180px;">
-                            <img src="{% static 'img/farshad.jpg' %}">
-                        </div>
+  <!-- Group photo: the team cut out (transparent WebP) standing on the site's own glow, grid and gold floor, drawn in CSS.
+       Overlaps the hero like the article cover; opens full size in the lightbox. -->
+  <div class="dt-container dt-article-cover dt-team-photo" data-reveal="scale">
+    <figure>
+      <button type="button" class="dt-team-photo__open" data-dt-lightbox="{% static 'dt/img/team-full-2400.webp' %}" data-caption="The Delemon Technology team" aria-label="View the full-size team photo">
+        <img src="{% static 'dt/img/team-full-1600.webp' %}"
+             srcset="{% static 'dt/img/team-full-1600.webp' %} 960w, {% static 'dt/img/team-full-1600.webp' %} 1600w, {% static 'dt/img/team-full-1600.webp' %} 2400w"
+             sizes="(max-width: 1320px) calc(100vw - 8vw), 1240px"
+             width="2400" height="1200"
+             alt="The Delemon Technology team standing together"
+             decoding="async" fetchpriority="high">
+      </button>
+      <figcaption>The Delemon Technology team</figcaption>
+    </figure>
+  </div>
 
-                        <div class="Name">
-                            <h3>FARSHAD</h3>
-                            <span class="text-center">Founder & CEO</span>
-                        </div>
-                        <div class="specialization">
-                            <p>Software engineer with having 8+ years of experience in area of development, digital marketing.</p>
-                        </div>
-                        <!-- <div class="note">-->
-                        <!--    <blockquote>-->
-                        <!--        <p>Software engineer with having 8+ years of experience in area of development, digital marketing.</p>-->
-                        <!--    </blockquote>-->
-                        <!--</div>-->
-                         <!--Contact Links-->
-                        <div class="contact-link">
-                            <a href="#"><i class="fa-solid fa-phone"></i></a>
-                            <a href="#">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </a>
-
-                            <a href="#">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                            <a href="#">
-                                <i class="fa-brands fa-linkedin"></i>
-                            </a>
-
-                            <a href="#">
-                                <i class="fa-solid fa-envelope"></i>
-                            </a>
-                        </div>
-                    </center>
-                </div>
-    </div>
-       <div class="section-team pt-4 pb-4">
-    <div class="container mt-4 mb-4">
-        <div class="row gx-4 gy-3">
-            {% for member in teams %}
-            <div class="col-md-4">
-                <div class="card-team">
-                    <center>
-                        <!-- Profile Image -->
-                        <div class="profileimage">
-                            <img src="{{ member.profileimage.url }}" alt="{{ member.name }}">
-                        </div>
-                        <!-- Name and Designation -->
-                        <div class="Name">
-                            <h3>{{ member.name }}</h3>
-                            <span class="text-center">{{ member.post|default:member.designation }}</span>
-                        </div>
-                        {% if member.specalization %}
-                        <div class="specialization">
-                            <p>{{ member.specalization }}</p>
-                        </div>
-                        {% endif %}
-                        <!-- Notes as Quote -->
-                        {% if member.notes %}
-                        <div class="note">
-                            <blockquote>
-                                <p>{{ member.notes }}</p>
-                            </blockquote>
-                        </div>
-                        {% endif %}
-                        <!-- Contact Links -->
-                        <div class="contact-link">
-                            <a href="tel:{{ member.phone|default:'1234567890' }}">
-                                <i class="fa-solid fa-phone"></i>
-                            </a>
-                            <a href="https://wa.me/{{ member.whatsapp|default:'1234567890' }}" target="_blank">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </a>
-                            <a href="https://instagram.com/{{ member.instagram|default:'company_instagram' }}" target="_blank">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                            <a href="{{ member.linkdln|default:'https://www.linkedin.com/company/delemon-technology' }}" target="_blank">
-                                <i class="fa-brands fa-linkedin"></i>
-                            </a>
-                            <a href="mailto:{{ member.mail|default:'info@company.com' }}">
-                                <i class="fa-solid fa-envelope"></i>
-                            </a>
-                        </div>
-                    </center>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12">
-                <p class="text-center">No team members found.</p>
-            </div>
-            {% endfor %}
+  <!-- Founder -->
+  <section class="dt-section dt-section--tight">
+    <div class="dt-container">
+      <div class="dt-founder dt-dark" style="padding:clamp(20px,3vw,40px); border-radius:32px" data-reveal>
+        <figure class="dt-founder__photo">
+          <img src="{% static 'dt/img/farshad.webp' %}" width="900" height="1200" alt="Farshad, Founder and CEO of Delemon Technology" loading="lazy" decoding="async">
+        </figure>
+        <div>
+          <p class="dt-eyebrow">Founder &amp; CEO</p>
+          <h2 class="dt-founder__quote" style="font-size:clamp(32px,3.6vw,52px); letter-spacing:-.04em; font-weight:600">Farshad</h2>
+          <p class="dt-founder__text">Software engineer with 8+ years of experience in development and digital marketing. Farshad leads the agency's strategy and makes sure every website, app and campaign is built around measurable results.</p>
+          <div class="dt-founder__sign">
+            <a class="dt-btn dt-btn--gold" href="https://www.linkedin.com/company/delemon-technology" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Delemon on LinkedIn</a>
+            <a class="dt-btn dt-btn--ghost" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          </div>
         </div>
+      </div>
     </div>
-</div>
+  </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
-</body>
+  <!-- Team -->
+  <section class="dt-section dt-section--tight" style="padding-top:0" data-dt-filter data-dt-filter-hash>
+    <div class="dt-container">
+      <div class="dt-section-head" data-reveal>
+        <p class="dt-eyebrow">The people</p>
+        <h2 class="dt-h2">The team behind <em class="dt-accent">the results</em></h2>
+      </div>
+
+      {% if teams %}
+      <div class="dt-toolbar">
+        <div class="dt-toolbar__chips" role="group" aria-label="Filter by department">
+          <button type="button" class="dt-chip" data-dt-filter-btn="all" aria-pressed="true">Everyone <span class="dt-chip__count">{{ teams|length }}</span></button>
+          {% if devop %}<button type="button" class="dt-chip" data-dt-filter-btn="developer" aria-pressed="false">Developers <span class="dt-chip__count">{{ devop|length }}</span></button>{% endif %}
+          {% if digital %}<button type="button" class="dt-chip" data-dt-filter-btn="digital-marketing" aria-pressed="false">Digital marketing <span class="dt-chip__count">{{ digital|length }}</span></button>{% endif %}
+          {% if graphic %}<button type="button" class="dt-chip" data-dt-filter-btn="graphic-designer" aria-pressed="false">Design <span class="dt-chip__count">{{ graphic|length }}</span></button>{% endif %}
+          {% if video %}<button type="button" class="dt-chip" data-dt-filter-btn="video-editer" aria-pressed="false">Video <span class="dt-chip__count">{{ video|length }}</span></button>{% endif %}
+          {% if content %}<button type="button" class="dt-chip" data-dt-filter-btn="content-writer" aria-pressed="false">Content <span class="dt-chip__count">{{ content|length }}</span></button>{% endif %}
+          {% if managers or hr or admin or sales %}<button type="button" class="dt-chip" data-dt-filter-btn="ops" aria-pressed="false">Management &amp; operations <span class="dt-chip__count">{{ ops_count }}</span></button>{% endif %}
+        </div>
+        <p class="dt-toolbar__count" aria-live="polite"><strong data-dt-filter-count>{{ teams|length }}</strong> people</p>
+      </div>
+
+      <div class="dt-team-grid">
+        {% for member in teams %}
+        <article class="dt-member" data-dt-filter-item data-cat="{{ member.designation|slugify }}{% if member.designation == 'Manager' or member.designation == 'Human Resources' or member.designation == 'Admin' or member.designation == 'Sales Executive' %} ops{% endif %}" data-reveal>
+          <div class="dt-member__photo">
+            {% if member.profileimage %}
+            <img src="{{ member.profileimage.url }}" alt="{{ member.name }}" loading="lazy" decoding="async">
+            {% else %}
+            <span class="dt-member__initials" aria-hidden="true">{{ member.name|slice:":1"|upper }}</span>
+            {% endif %}
+            <div class="dt-member__links">
+              <a href="tel:{{ member.phone|cut:' ' }}" aria-label="Call"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+              <a href="https://wa.me/{{ member.whatsapp|cut:'+'|cut:' ' }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+              <a href="{% if 'http' in member.instagram %}{{ member.instagram }}{% else %}https://instagram.com/{{ member.instagram }}{% endif %}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+              <a href="{{ member.linkdln }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+              <a href="mailto:{{ member.mail }}" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div class="dt-member__body">
+            <h3 class="dt-member__name">{{ member.name }}</h3>
+            <span class="dt-member__role">{% if member.post %}{{ member.post }}{% elif member.designation == 'Video Editer' %}Video Editor{% else %}{{ member.designation }}{% endif %}</span>
+           </p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="dt-empty" data-dt-filter-empty hidden>
+        <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+        <strong>No one in this team yet</strong>
+        <button type="button" class="dt-btn dt-btn--outline" data-dt-filter-reset>Show everyone</button>
+      </div>
+      {% else %}
+      <div class="dt-empty">
+        <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+        <strong>Team profiles are coming soon</strong>
+        <p>In the meantime, say hello on WhatsApp or visit us in Dubai.</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="dt-section dt-section--tight dt-section--paper2">
+    <div class="dt-container dt-split">
+      <div class="dt-split__copy" data-reveal>
+        <p class="dt-eyebrow">Careers</p>
+        <h2 class="dt-h2">Want to work <em class="dt-accent">with this team?</em></h2>
+        <p class="dt-lead">We are hiring curious people who care about results. See the open roles and apply in a couple of minutes.</p>
+      </div>
+      <div class="dt-split__actions" style="justify-content:flex-end; --d:100ms" data-reveal>
+        <a class="dt-btn dt-btn--dark dt-btn--lg" href="{% url 'careers' %}">See open positions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
 {% endblock %}

@@ -1,287 +1,104 @@
-<!DOCTYPE html>
-{% extends "base.html" %}
-{% block title %}Digital Marketing News & Updates | Delemon Dubai{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
+
+{% block robots %}index, follow{% endblock %}
+{% block title %}Digital Marketing News & Updates | Delemon Dubai{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{% url 'news_list' %}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}"/>{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Get the latest digital marketing news, SEO trends, app development updates, and web development insights from Delemon Technology Dubai’s trusted tech agency.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="News & Updates | Delemon Technology">
+<meta property="og:description" content="Digital marketing, SEO, app and web development news from Delemon Technology in Dubai.">
+<meta property="og:url" content="https://www.delemontechnology.com{% url 'news_list' %}">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary">
+{% if page_obj.has_previous %}<link rel="prev" href="https://www.delemontechnology.com{% url 'news_list' %}{% if page_obj.previous_page_number > 1 %}?page={{ page_obj.previous_page_number }}{% endif %}">{% endif %}
+{% if page_obj.has_next %}<link rel="next" href="https://www.delemontechnology.com{% url 'news_list' %}?page={{ page_obj.next_page_number }}">{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+    { "@type": "ListItem", "position": 2, "name": "News", "item": "https://www.delemontechnology.com{% url 'news_list' %}" }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blogs</title>
-    <meta content="Get the latest digital marketing news, SEO trends, app development updates, and web development insights from Delemon Technology Dubai’s trusted tech agency." name="description">
-    <link rel="canonical" href="https://www.delemontechnology.com/news/"/>
-    <style>
-        /* Hero Section */
-        .hero-section {
-            background: url('hero-image.jpg') no-repeat center center/cover;
-            color: white;
-            padding: 100px 20px;
-            text-align: center;
-            background-color: rgb(7, 7, 7);
-        }
+<main class="dt-page dt-page--news">
 
-        .hero-section h1 {
-            font-size: 40px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
+  <section class="dt-page-hero dt-page-hero--compact dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">News</span>
+      </nav>
+      <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Newsroom</p>
+      <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Latest news &amp; <em class="dt-accent">updates</em></h1>
+      <p class="dt-lead" data-reveal style="--d:160ms">Digital marketing news, SEO trends, app development updates and web development insights from our team in Dubai.</p>
+      <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+        <a class="dt-btn dt-btn--ghost" href="{% url 'blog' %}">Read the blog <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
 
-        .hero-section p {
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        .cta-button a {
-            background-color: #FAB206;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            text-transform: uppercase;
-            padding: 10px 20px;
-            border-radius: 50px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .cta-button a:hover {
-            background-color: #b98304;
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
-            transform: scale(1.05);
-        }
-
-        .blogs-section {
-        margin: 40px auto;
-        padding: 0 5px; /* Added padding for proper alignment */
-        max-width: 1200px; /* Restrict the maximum width */
-    }
-
-    .blogs-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr); /* 3 blogs per row */
-        gap: 30px; /* Space between cards */
-        margin-top: 20px;
-    }
-
-    .blog-card {
-        background-color: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: all 0.3s ease;
-        height: 100%; /* Adjust dynamically */
-    }
-
-    .blog-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .blog-image {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .blog-content {
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-    }
-
-    .blog-title {
-        font-size: 20px;
-        font-weight: bold;
-        color: #333;
-        margin-bottom: 15px;
-        text-align: left; /* Align to left */
-    }
-
-    .blog-description {
-        font-size: 15px;
-        color: #555;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        flex-grow: 1; /* Allows content to fill space */
-    }
-
-    .read-more {
-        align-self: flex-start; /* Align to the left */
-        font-size: 14px;
-        font-weight: bold;
-        color: #FAB206;
-        text-decoration: none;
-        padding: 8px 16px;
-        border: 2px solid #FAB206;
-        border-radius: 25px;
-        transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .read-more:hover {
-        background-color: #FAB206;
-        color: #fff;
-    }
-
-        /* Responsive Styling */
-        @media (max-width: 768px) {
-            .hero-section h1 {
-                font-size: 32px;
-            }
-
-            .blogs-grid {
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .blogs-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .pagination-container {
-            text-align: center;
-            margin: 20px 0;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-        }
-
-        .pagination {
-            display: inline-flex;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .pagination li {
-            margin: 0 5px;
-        }
-
-        .pagination a,
-        .pagination span {
-            display: block;
-            padding: 10px 15px;
-            color: #555;
-            text-decoration: none;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .pagination a:hover {
-            background-color: #f0f0f0;
-            color: #333;
-        }
-
-        .pagination .active span {
-            background-color: #FAB206;
-            color: white;
-            border-color: #FAB206;
-        }
-
-        .pagination .disabled span {
-            color: #bbb;
-            cursor: not-allowed;
-            border-color: #ddd;
-        }
-
-        /* Result Info Styling */
-        .result-info {
-            margin-bottom: 10px;
-            font-size: 14px;
-            color: #555;
-        }
-    </style>
-</head>
-<body>
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <h1>Latest News</h1>
-        <p>Stay updated with the latest trends in digital marketing, SEO, and technology.</p>
-        <div class="cta-button">
-            <a href="#">Know More?</a>
-        </div>
-    </section>
-
-    <!-- Blogs Section -->
-    <div class="blogs-section">
-        <div class="blogs-grid">
-            {% for news in page_obj %}
-            <div class="blog-card">
-            <img src="{{ news.image.url }}"  class="blog-image" alt="{{ news.title }}">
-
-                <div class="blog-content">
-                    <!-- <h6>{{ blog.created_at|date:"F j, Y" }}</h6> -->
-                    <h3 class="blog-title">{{ news.title }}</h3>
-                    <p class="blog-description">{{ news.content|truncatewords:20 }}</p>
-                    {% if news.slug %}
-                    <a href="{% url 'news_detail' news.slug %}" class="read-more">Read More</a>
-                    {% else %}
-                    <span>Details Unavailable</span>
-                    {% endif %}
-                </div>
+  <section class="dt-section dt-section--tight">
+    <div class="dt-container">
+      {% if page_obj %}
+      <div class="dt-post-grid">
+        {% for item in page_obj %}
+        <a class="dt-post" href="{% url 'news_detail' item.slug %}" data-reveal style="--d:{% cycle '0ms' '80ms' '160ms' %}">
+          <div class="dt-post__media">
+            {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy" decoding="async">{% else %}<span class="dt-post__ph" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></span>{% endif %}
+          </div>
+          <div class="dt-post__body">
+            <div class="dt-post__meta">
+              <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ item.published_date|date:"M j, Y" }}</span>
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio item.content|striptags|wordcount|add:100 200 1 %} min read</span>
             </div>
-            {% empty %}
-            <p>No blogs available at the moment.</p>
-            {% endfor %}
-        </div>
-    </div>
-    <!-- Pagination -->
-    <div class="pagination-container text-center mt-4">
-        {% if page_obj.has_other_pages %}
-        <ul class="pagination justify-content-center">
-            <!-- Previous Page -->
-            {% if page_obj.has_previous %}
-            <li class="page-item">
-                <a class="page-link" href="?page=1">&laquo; First</a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">‹ Prev</a>
-            </li>
-            {% else %}
-            <li class="page-item disabled">
-                <span class="page-link">&laquo; First</span>
-            </li>
-            <li class="page-item disabled">
-                <span class="page-link">‹ Prev</span>
-            </li>
-            {% endif %}
+            <h2 class="dt-post__title">{{ item.title }}</h2>
+            <p class="dt-post__excerpt">{{ item.content|striptags|cut:"#"|truncatewords:24 }}</p>
+            <span class="dt-post__more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
 
-            <!-- Page Numbers -->
-            {% for num in page_obj.paginator.page_range %}
-                {% if page_obj.number == num %}
-                    <li class="page-item active">
-                        <span class="page-link">{{ num }}</span>
-                    </li>
-                {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-                    </li>
-                {% endif %}
-            {% endfor %}
-
-            <!-- Next Page -->
-            {% if page_obj.has_next %}
-            <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next ›</a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
-            </li>
-            {% else %}
-            <li class="page-item disabled">
-                <span class="page-link">Next ›</span>
-            </li>
-            <li class="page-item disabled">
-                <span class="page-link">Last &raquo;</span>
-            </li>
-            {% endif %}
-        </ul>
+      {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="dt-pagination" aria-label="News pages">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" rel="prev"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="dt-sr">Previous page</span></a>
         {% endif %}
+        {% for n in page_range %}
+          {% if n == page_obj.paginator.ELLIPSIS %}
+          <span class="is-gap" aria-hidden="true">…</span>
+          {% elif n == page_obj.number %}
+          <span aria-current="page">{{ n }}</span>
+          {% else %}
+          <a href="?page={{ n }}">{{ n }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" rel="next"><span class="dt-sr">Next page</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        {% endif %}
+      </nav>
+      {% endif %}
+      {% else %}
+      <div class="dt-empty">
+        <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
+        <strong>No news yet</strong>
+        <p>Check back soon for updates from our team.</p>
+      </div>
+      {% endif %}
     </div>
-</div>
-
-</body>
+  </section>
+</main>
 {% endblock %}

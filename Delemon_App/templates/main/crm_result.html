@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}CRM & Lead Response for Real Estate | X-OPP CRM | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{{ request.path }}">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="X-OPP CRM and lead response workflows for real estate businesses: capture, assign, follow up and measure property enquiries from one place.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="CRM & Lead Response | Delemon Technology">
+<meta property="og:description" content="Connect property marketing with sales using X-OPP CRM.">
+<meta property="og:url" content="https://www.delemontechnology.com{{ request.path }}">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://www.delemontechnology.com/"},
+  {"@type":"ListItem","position":2,"name":"Property Marketing","item":"https://www.delemontechnology.com/dubai-real-estate-digital-marketing-agency/"},
+  {"@type":"ListItem","position":3,"name":"CRM & Lead Response","item":"https://www.delemontechnology.com{{ request.path }}"}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What is X-OPP CRM?","acceptedAnswer":{"@type":"Answer","text":"X-OPP CRM is our customer relationship management solution designed to help businesses organise leads, manage customer information and structure sales activities."}}]}
+]}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
+<style>
+  .dt-page--crm { --cr-glass: rgba(255,255,255,.05); --cr-line: rgba(255,255,255,.13); --cr-violet: #b9a6f2; --cr-shadow: 0 30px 70px -30px rgba(0,0,0,.6); }
+  html[data-dt-theme="light"] .dt-page--crm { --cr-glass: rgba(255,255,255,.7); --cr-line: rgba(20,24,50,.1); --cr-shadow: 0 30px 70px -35px rgba(40,30,90,.28); }
+
+  /* Hero */
+  .cr-hero { position: relative; overflow: hidden; }
+  .cr-hero::before { content: ""; position: absolute; inset: -20%; pointer-events: none;
+    background: radial-gradient(38% 42% at 78% 30%, rgba(185,166,242,.3), transparent 70%), radial-gradient(32% 36% at 12% 82%, rgba(250,178,6,.18), transparent 70%);
+    animation: crDrift 16s ease-in-out infinite alternate; }
+  @keyframes crDrift { to { transform: translate3d(-4%,3%,0) scale(1.08); } }
+  .cr-hero > .dt-container { position: relative; }
+  .cr-hero .dt-page-hero__grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: center; gap: clamp(24px,4vw,64px); }
+  .cr-hero .dt-page-hero__title { font-size: clamp(40px,5.2vw,78px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+  .cr-hero .dt-accent { background: linear-gradient(100deg, var(--dt-gold), var(--cr-violet)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+
+  /* Hero: an enquiry moving through the pipeline */
+  .cr-pipe { position: relative; list-style: none; margin: 0; padding: 18px; border-radius: 32px; border: 1px solid var(--cr-line); background: var(--cr-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--cr-shadow); counter-reset: s; }
+  .cr-pipe::before { content: ""; position: absolute; left: 50px; top: 46px; bottom: 46px; width: 2px; background: linear-gradient(var(--dt-gold), var(--cr-violet), transparent); opacity: .45; }
+  .cr-pipe li { position: relative; counter-increment: s; display: flex; align-items: center; gap: 16px; padding: 13px 16px; border-radius: 18px; border: 1px solid transparent; font-weight: 600; animation: crStep 9s var(--t) infinite; }
+  .cr-pipe li::before { content: counter(s); position: relative; width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--cr-line); background: #17132b; color: var(--dt-gold); font-weight: 700; }
+  html[data-dt-theme="light"] .cr-pipe li::before { background: #fff; color: #8a6200; }
+  @keyframes crStep { 0%,15% { border-color: var(--dt-gold); background: linear-gradient(90deg, rgba(250,178,6,.16), rgba(185,166,242,.08)); transform: translateX(8px); } 21%,100% { border-color: transparent; background: transparent; transform: none; } }
+
+  /* Solutions: bento layout with cursor spotlight */
+  .cr-grid { display: grid; grid-template-columns: repeat(12,1fr); gap: clamp(14px,1.6vw,22px); margin-top: clamp(28px,3.5vw,44px); }
+  .cr-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; grid-column: span 5; display: flex; flex-direction: column; padding: clamp(24px,2.6vw,38px); border-radius: 28px; border: 1px solid var(--dt-line); background: var(--cr-glass); transition: transform .35s, border-color .35s, box-shadow .35s; }
+  .cr-card:nth-child(1), .cr-card:nth-child(4) { grid-column: span 7; }
+  .cr-card:nth-child(n+5) { grid-column: span 6; }
+  .cr-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(185,166,242,.2), transparent 60%); opacity: 0; transition: opacity .35s; }
+  .cr-card:hover, .cr-card:focus-within { transform: translateY(-5px); border-color: var(--dt-gold); box-shadow: var(--cr-shadow); }
+  .cr-card:hover::before, .cr-card:focus-within::before { opacity: 1; }
+  .cr-card:nth-child(2) { background: linear-gradient(145deg, rgba(185,166,242,.22), rgba(250,178,6,.1)), var(--cr-glass); }
+  .cr-card > i { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 18px; font-size: 22px; color: #17132b; background: linear-gradient(135deg, var(--dt-gold), var(--cr-violet)); margin-bottom: 22px; }
+  .cr-card h3 { font-size: clamp(21px,1.8vw,27px); letter-spacing: -.02em; }
+  .cr-card p { margin-top: 12px; max-width: 56ch; line-height: 1.65; color: var(--dt-text-2); }
+  .cr-card strong { margin-top: auto; padding-top: 22px; font-size: 14px; }
+  .cr-card .dt-link-arrow { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--cr-line); }
+
+  /* Why */
+  .cr-why { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; margin-top: clamp(28px,3.5vw,44px); }
+  .cr-why article { position: relative; overflow: hidden; padding: clamp(22px,2vw,28px); border-radius: 24px; border: 1px solid var(--cr-line); background: var(--cr-glass); transition: background .35s, transform .35s; }
+  .cr-why article::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--dt-gold), var(--cr-violet)); transform: scaleX(0); transform-origin: left; transition: transform .45s; }
+  .cr-why article:hover { transform: translateY(-4px); background: rgba(185,166,242,.12); }
+  .cr-why article:hover::after { transform: scaleX(1); }
+  .cr-why i { font-size: 26px; color: var(--dt-gold); margin-bottom: 36px; }
+  .cr-why h3 { font-size: 18px; }
+  .cr-why p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--dt-text-2); }
+
+  /* Process */
+  .dt-page--crm .dt-process__card { border-radius: 24px; transition: transform .35s, box-shadow .35s; }
+  .dt-page--crm .dt-process__card:hover { transform: translateX(8px); box-shadow: var(--cr-shadow); }
+
+  /* CTA band with moving border */
+  @property --cr-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .cr-band { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(30px,4.5vw,68px); border-radius: 36px; border: 1px solid var(--cr-line); box-shadow: var(--cr-shadow);
+    background: radial-gradient(circle at 85% 20%, rgba(185,166,242,.32), transparent 55%), radial-gradient(circle at 10% 90%, rgba(250,178,6,.2), transparent 50%), var(--cr-glass); }
+  .cr-band::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+    background: conic-gradient(from var(--cr-a), transparent 0 65%, var(--dt-gold), var(--cr-violet), transparent 95%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: crSpin 6s linear infinite; }
+  @keyframes crSpin { to { --cr-a: 360deg; } }
+  .cr-band > div { max-width: 62ch; }
+
+  /* FAQ */
+  .dt-page--crm .dt-acc details { border: 1px solid var(--dt-line); border-radius: 18px; margin-bottom: 12px; padding-inline: 20px; transition: border-color .3s, box-shadow .3s; }
+  .dt-page--crm .dt-acc details[open] { border-color: var(--dt-gold); box-shadow: var(--cr-shadow); }
+
+  /* Contact form */
+  .dt-page--crm .dt-formcard { border-radius: 32px; border: 1px solid var(--cr-line); box-shadow: var(--cr-shadow); }
+  .dt-page--crm .dt-field :is(input,select) { border-radius: 14px; transition: box-shadow .25s, border-color .25s; }
+  .dt-page--crm .dt-field :is(input,select):focus { border-color: var(--dt-gold); box-shadow: 0 0 0 4px rgba(250,178,6,.18); }
+
+  .dt-page--crm a:focus-visible, .dt-page--crm summary:focus-visible { outline: 2px solid var(--dt-gold); outline-offset: 3px; }
+  #crm-solutions, #crm-contact { scroll-margin-top: 110px; }
+
+  @media (max-width: 1080px) { .cr-why { grid-template-columns: repeat(2,1fr); } .cr-why article:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 960px) { .cr-hero .dt-page-hero__grid { grid-template-columns: 1fr; } .cr-grid .cr-card:nth-child(n) { grid-column: span 6; } }
+  @media (max-width: 640px) { .cr-why { grid-template-columns: 1fr; } .cr-grid .cr-card:nth-child(n) { grid-column: 1 / -1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cr-hero::before, .cr-pipe li, .cr-band::before { animation: none; }
+    .cr-card, .cr-card:hover, .cr-why article, .cr-why article:hover, .dt-page--crm .dt-process__card:hover { transition: none; transform: none; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--crm">
+
+  <section class="dt-page-hero dt-noise dm-hero cr-hero" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+     
+      <div class="dt-page-hero__grid">
+        <div>
+          <h1 class="dt-page-hero__title" data-reveal><em class="dt-accent">CRM</em> &amp; Lead Response</h1>
+          <p class="dt-lead" data-reveal>Getting property leads is only the first step. What matters is how quickly your team responds, qualifies buyers and follows up. With Delemon Technology and our X-OPP CRM, we help real estate businesses connect marketing with sales and create a clearer journey from enquiry to conversion.</p>
+          <div class="dt-page-hero__actions" data-reveal>
+            <a href="#crm-contact" class="dt-btn dt-btn--gold">Book a Free CRM Demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
+          </div>
+        </div>
+        <ol class="cr-pipe" aria-label="Lead journey in X-OPP CRM" data-reveal="fade">
+          <li style="--t:0s">Capture the enquiry</li>
+          <li style="--t:1.5s">Organise buyer details</li>
+          <li style="--t:3s">Respond promptly</li>
+          <li style="--t:4.5s">Assign to an agent</li>
+          <li style="--t:6s">Nurture and follow up</li>
+          <li style="--t:7.5s">Measure performance</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section" id="crm-solutions">
+    <div class="dt-container">
+      <div class="dt-section-head" data-reveal>
+        <p class="dt-eyebrow">Our Solutions</p>
+        <h2 class="dt-h2">Manage Every Lead with <em class="dt-accent">X-OPP CRM</em></h2>
+        <p class="dt-lead">Build a connected lead management process around your property campaigns, customer enquiries and sales team. Our approach combines X-OPP CRM with workflows tailored to your business.</p>
+      </div>
+      <div class="cr-grid">
+        <article class="cr-card" data-reveal>
+          <i class="fa-solid fa-inbox" aria-hidden="true"></i><h3>Lead Capture</h3>
+          <p>Bring enquiries from property landing pages, advertising campaigns and other connected sources into an organised lead management workflow.</p>
+          <strong>One place for enquiries</strong>
+          <a class="dt-link-arrow" href="#crm-contact">Discuss your requirements <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="cr-card" data-reveal>
+          <i class="fa-solid fa-address-book" aria-hidden="true"></i><h3>X-OPP CRM</h3>
+          <p>Manage buyer information, sales conversations, property interests and opportunities through our CRM solution.</p>
+          <strong>Centralised customer management</strong>
+          <a class="dt-link-arrow" href="#crm-contact">Discuss your requirements <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="cr-card" data-reveal>
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i><h3>Lead Response &amp; Automation</h3>
+          <p>Set up response workflows and notifications to help your team acknowledge enquiries and take the next action promptly.</p>
+          <strong>Timely customer communication</strong>
+          <a class="dt-link-arrow" href="#crm-contact">Discuss your requirements <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="cr-card" data-reveal>
+          <i class="fa-solid fa-user-check" aria-hidden="true"></i><h3>Lead Assignment</h3>
+          <p>Create clear ownership of incoming enquiries by assigning opportunities to the appropriate agent or sales team.</p>
+          <strong>Clear lead ownership</strong>
+          <a class="dt-link-arrow" href="#crm-contact">Discuss your requirements <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="cr-card" data-reveal>
+          <i class="fa-solid fa-filter" aria-hidden="true"></i><h3>Follow-Up &amp; Sales Pipeline</h3>
+          <p>Structure follow-ups, buyer qualification, meetings, property viewings and sales stages so opportunities remain visible.</p>
+          <strong>Organised sales journey</strong>
+          <a class="dt-link-arrow" href="#crm-contact">Discuss your requirements <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="cr-card" data-reveal>
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i><h3>Reporting &amp; Integration</h3>
+          <p>Connect compatible marketing sources and define reporting workflows to understand lead quality, response times and conversion performance.</p>
+          <strong>Better sales visibility</strong>
+          <a class="dt-link-arrow" href="#crm-contact">Discuss your requirements <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-dark dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-container" style="position:relative">
+      <div class="dt-section-head dt-section-head--center" data-reveal>
+        <p class="dt-eyebrow">Approach</p>
+        <h2 class="dt-h2">Why CRM and <em class="dt-accent">Lead Response</em> Matter</h2>
+        <p class="dt-lead">A strong marketing campaign needs an equally strong sales process. We focus on five areas that help property businesses get more value from their enquiries.</p>
+      </div>
+      <div class="cr-why" data-reveal>
+        <article><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><h3>Faster response</h3><p>Reduce unnecessary delays between an incoming enquiry and the first contact from your sales team.</p></article>
+        <article><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><h3>Lead qualification</h3><p>Understand buyer budgets, preferred locations, property types and purchase timelines.</p></article>
+        <article><i class="fa-solid fa-rotate" aria-hidden="true"></i><h3>Consistent follow-ups</h3><p>Plan the next action for each opportunity, including callbacks, meetings and property viewings.</p></article>
+        <article><i class="fa-solid fa-users" aria-hidden="true"></i><h3>Team accountability</h3><p>Give sales managers visibility into lead ownership, activities and pipeline progress.</p></article>
+        <article><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><h3>Marketing insights</h3><p>Use sales feedback and lead quality insights to refine your marketing campaigns.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-process">
+      <div class="dt-process__sticky" data-reveal="fade">
+        <p class="dt-eyebrow">Process</p>
+        <h2 class="dt-h2">How Our CRM &amp; Lead Response <em class="dt-accent">Process Works</em></h2>
+        <p class="dt-lead">A four-step approach to connecting your property marketing campaigns with a structured sales workflow.</p>
+      </div>
+      <div class="dt-process__list" data-dt-progress>
+        <div class="dt-process__line" aria-hidden="true"><span></span></div>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 01</p><h3>Review your existing process</h3><p>We review your lead sources, response times, sales team structure and current follow-up practices.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 02</p><h3>Configure X-OPP CRM</h3><p>We plan your lead stages, customer information, assignment rules and required integrations according to your business needs.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 03</p><h3>Connect marketing and sales</h3><p>We configure compatible lead sources, response workflows and team responsibilities to support a smoother enquiry journey.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 04</p><h3>Monitor and improve</h3><p>We review lead handling, follow-up performance and sales feedback to identify areas for improvement.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="cr-band" data-reveal>
+        <div>
+          <h2 class="dt-h2">Generating Leads but <em class="dt-accent">Missing Opportunities?</em></h2>
+          <p class="dt-lead">Discover how X-OPP CRM can help your real estate business organise enquiries, strengthen follow-ups and connect your marketing investment with your sales process.</p>
+        </div>
+        <a href="#crm-contact" class="dt-btn dt-btn--gold">Book a Free Strategy Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-faq">
+      <div class="dt-faq__aside" data-reveal="fade">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">CRM &amp; Lead Response: <em class="dt-accent">FAQs</em></h2>
+      </div>
+      <div class="dt-acc" data-dt-accordion data-reveal>
+        <details open><summary>What is X-OPP CRM?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>X-OPP CRM is our customer relationship management solution designed to help businesses organise leads, manage customer information and structure sales activities.</div></div></details>
+        <!-- TODO: confirm the four draft answers below, then add them to the FAQPage schema -->
+        <details><summary>Can I connect Meta Ads and Google Ads leads to my CRM?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Compatible lead sources can be connected. We review your ad accounts and forms first and confirm what can be integrated.</div></div></details>
+        <details><summary>Can I set up automated WhatsApp lead responses?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>This depends on your WhatsApp Business setup and the integration required. We will confirm the options during the demo.</div></div></details>
+        <details><summary>Is X-OPP CRM suitable for real estate agencies and developers?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Yes. Lead stages, assignment rules and follow-ups can be planned around how your agency or developer sales team works.</div></div></details>
+        <details><summary>How can CRM improve lead conversion?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>A CRM helps your team respond sooner, qualify buyers and follow up consistently. Results also depend on lead quality and your sales process.</div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section" id="crm-contact">
+    <div class="dt-container dt-contact">
+      <div data-reveal>
+        <p class="dt-eyebrow">Get started</p>
+        <h2 class="dt-h2">Make Every <em class="dt-accent">Lead Count.</em></h2>
+        <p class="dt-lead">Tell us about your business and discover how Delemon Technology and X-OPP CRM can help you build a more organised and responsive sales process.</p>
+        <p style="margin-top:28px"><a href="#crm-solutions" class="dt-btn dt-btn--ghost">Explore X-OPP CRM</a></p>
+      </div>
+      <div class="dt-formcard" data-dt-form-host data-reveal>
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="CRM and lead response page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="CRM & Lead Response">
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="cr-name">Full name</label><input id="cr-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="dt-field__error">Please enter your name.</p></div>
+              <div class="dt-field"><label for="cr-phone">WhatsApp number</label><input id="cr-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971 50 000 0000" maxlength="20" data-dt-phone><p class="dt-field__error">Please enter a valid phone number.</p></div>
+            </div>
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="cr-company">Company name</label><input id="cr-company" name="company" type="text" autocomplete="organization" maxlength="150"></div>
+              <div class="dt-field"><label for="cr-type">Business type</label><select id="cr-type" name="business_type" style="width:100%"><option>Real estate agency</option><option>Property developer</option><option>Other</option></select></div>
+            </div>
+            <div class="dt-field"><label for="cr-message">Your requirement</label><input id="cr-message" name="message" type="text" maxlength="300"></div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Request CRM Demo</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p style="margin-top:12px"><a class="dt-link-arrow" id="cr-wa" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request CRM Demo via WhatsApp</a></p>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions"><button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Cursor spotlight on the solution cards */
+document.querySelectorAll('.cr-card').forEach(function (card) {
+  card.addEventListener('pointermove', function (e) {
+    var box = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - box.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - box.top) + 'px');
+  });
+});
+
+/* Pre-fill the WhatsApp message with whatever the visitor has typed */
+(function () {
+  var link = document.getElementById('cr-wa');
+  if (!link) return;
+  link.addEventListener('click', function () {
+    var lines = ['Hi, I would like a CRM demo.'];
+    [['Name', 'cr-name'], ['Company', 'cr-company'], ['Business type', 'cr-type'], ['Requirement', 'cr-message']].forEach(function (f) {
+      var value = document.getElementById(f[1]).value.trim();
+      if (value) lines.push(f[0] + ': ' + value);
+    });
+    link.href = 'https://wa.me/971503482299?text=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+{% endblock %}

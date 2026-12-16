@@ -1,476 +1,382 @@
-<!DOCTYPE html>
-<html lang="en">
-    {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Our Portfolio | Digital Marketing & Web Projects Dubai{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delemon</title>
-    <meta content="Browse our digital marketing project portfolio in Dubai. See real results from branding, SEO, social media, and web design handled by Delemon Technology." name="description">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://www.delemontechnology.com/digital-project-portfolio"/>
-</head>
-<style>
-   .web-page-bg{
-    width: 100%;
-    height: 100vh;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-direction: row;
-    background-repeat: no-repeat;
-    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url('https://static.vecteezy.com/system/resources/previews/011/996/217/original/web-page-on-a-laptop-screen-a-mobile-phone-is-lying-a-cloud-a-cloud-service-or-an-application-modern-technological-background-isometry-conceptual-banner-of-web-technologies-vector.jpg');
-}
-.web-page-bg-1{
-    width: 50%;
-    height: 100%;
-    display: flex;
-    align-items:flex-start;
-    justify-content:center;
-    flex-direction: column;
-}
-.web-page-bg-2{
-    width: 40%;
-    height: 90%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.web-page-bg-icons{
-width: 10%;
-height: 45%;
-display: flex;
-align-items: center;
-justify-content: space-evenly;
-flex-direction: column;
-}
-.web-page-bg-1 h1{
-    color: white;
-    font-weight: 700;
-    font-size: 35px;
-}
-.web-page-bg-1-content p{
-    color: white;
-    font-weight: 300;
-    font-size: 14px;
-}
-.web-page-bg-1-content{
-    width: 60%;
-    display: flex;
-    align-items: flex-start;
-}
-.icon-container{
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border-radius: 50%;
-}
-.icon-container i{
-    color: white;
-    font-size: 13px;
-}
-.icon-container:hover{
-    background-color: white;
-    border: 2px solid #FAB206;
-    transition: 0.3s ease;
-}
-.icon-container:hover i{
-    color: black;
-}
-#web-page-form{
-    background-color: white;
-    width: 90%;
-    padding: 8%;
-    height: 80%;
-}
-#web-page-form h3{
-    font-size: 20px;
-    font-weight: 700;
-}
-#web-page-form label{
-    font-size: 12px;
-}
-.web-page-form-input{
-    border: hidden;
-    outline: none;
-    padding-left: 5px;
-    width: 100%;
-    font-size: 12px;
-    height: 30px;
-    background-color: #F1EFF0;
-}
-.web-page-form-button{
-    background-color: rgb(255, 255, 255);
-    color:#FAB206;
-    outline: none;
-    width: 100px;
-    height: 30px;
-    font-size: 12px;
-    border:2px solid #FAB206;
 
+{% block robots %}index, follow{% endblock %}
+{% block title %}Our Portfolio | Digital Marketing & Web Projects Dubai | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/digital-project-portfolio"/>{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Browse our digital marketing project portfolio in Dubai. See real results from branding, SEO, social media, and web design handled by Delemon Technology.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Our Work | Websites, Apps & Real Estate Campaigns | Delemon Technology">
+<meta property="og:description" content="Case studies and real campaign results: 1,087 leads from six Meta campaigns at a blended AED 34.3 per lead.">
+<meta property="og:url" content="https://www.delemontechnology.com/digital-project-portfolio">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'dt/img/luxuryacres.webp' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Delemon Technology portfolio",
+      "url": "https://www.delemontechnology.com/digital-project-portfolio",
+      "hasPart": [
+        { "@type": "CreativeWork", "name": "Luxury Acres website", "url": "https://www.delemontechnology.com{% url 'luxuryacres' %}" },
+        { "@type": "CreativeWork", "name": "Chrono Corp website and app", "url": "https://www.delemontechnology.com{% url 'chronocorp' %}" },
+        { "@type": "CreativeWork", "name": "X-OPP clinical costing software", "url": "https://www.delemontechnology.com{% url 'clinical' %}" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Our work", "item": "https://www.delemontechnology.com/digital-project-portfolio" }
+      ]
+    }
+  ]
 }
-#form-bottom-p{
-    font-size: 12px;
-    color: rgb(170, 169, 169);
-    text-align: center;
-}
-#web-page-form p span{
-color: #FAB206;
-font-weight: 600;
-}
-.error-message{
-    color:red;
-    font-size:12px;
-}
-    .filter-buttons{
-        width: 65%;
-        height: 100px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-direction: row;
-    }
-    .filter-buttons button{
-        border: hidden;
-        outline: none;
-        height: 35px;
-        width: 100px;
-        border-radius: 20px;
-        background-color: #F2F2F2;
-        color: black;
-        font-size: 11px;
-        text-transform: uppercase;
-        font-weight: 500;
-    }
-    .filter-buttons button:hover{
-        background-color: #FAB206;
-        color: white;
-        transition: all 0.5s ease;
-    }
-    .filter-buttons button:focus{
-        background-color: #FAB206;
-        color: white;
-    }
-    .projects-container{
-        height: auto;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-evenly;
-        width: 90%;
-        margin: auto;
-    }
-    .project-card{
-        height: 90vh;
-        width: 45%;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-    .project-img{
-        height: 85%;
-        width: 100%;
-    }
-    .project-img img{
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    .project-name{
-        height: 15%;
-        display: flex;
-        align-items: center;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    .project-cat{
-        height: 80%;
-        display: flex;
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: space-evenly;
-    }
-    .view-icon{
-        width: 35%;
-        display: flex;
-        align-items: center;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    .view-icon i{
-        height: 40px;
-        width: 40px;
-        border-radius: 50%;
-        background-color: #FAB206;
-        color: white;
-        font-size: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .pr-name{
-        font-weight: 600;
-
-    }
-    .pr-category{
-        font-size: 14px;
-
-    }
-    .view-icon span{
-        font-weight: 600;
-    }
-    @media(min-width:320px) and (max-width:480px){
-            .web-page-bg{
-        flex-direction: column;
-        height:120vh;
-    }
-    .web-page-bg-icons{
-        flex-direction: row;
-        width: 90%;
-        height: 10%;
-    }
-    .web-page-bg-1{
-        width: 90%;
-        height: 30%;
-    }
-    .web-page-bg-1 h1{
-        font-size:25px;
-    }
-    #web-page-form{
-        width: 90%;
-        height: auto;
-    }
-    .web-page-bg-2{
-        width: 100%;
-    }
-    .web-page-bg-1-content{
-        width:90%;
-    }
-        .filter-buttons{
-            width: 90%;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-        .project-card{
-            width: 100%;
-            height: 500px;
-        }
-    }
-</style>
-<body>
- <div class="web-page-bg">
-        <div class="web-page-bg-icons">
-                <div class="icon-container">
-                <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i class="fa-brands fa-facebook"></i></a>
-            </div>
-            <div class="icon-container">
-                <a href=""><i class="fa-brands fa-x-twitter"></i></a>
-            </div>
-                <div class="icon-container">
-                    <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i class="fa-brands fa-instagram"></i></a>
-            </div>
-                <div class="icon-container">
-                    <a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin-in"></i></a>
-            </div>
-                <div class="icon-container">
-                    <a href=""><i class="fa-brands fa-youtube"></i></a>
-            </div>
-        </div>
-    <div class="web-page-bg-1">
-    <h1>Our Projects</h1>
-    <div class="web-page-bg-1-content">
-    <p>Dive into our portfolio of captivating projects at Delemon Technology. As a premier digital marketing agency in the UAE, we pride ourselves on delivering tailored, multi-channel digital marketing solutions to a diverse array of big and small businesses across different sectors. Explore our past successes and envision how we can elevate your brand to new heights.</p>
-    </div>
-    </div>
-    <div class="web-page-bg-2">
-           <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST" onsubmit="return validatecontact(event)">
-                <h3>Have any questions?</h3>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                                <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                                <input type="hidden" name="subject" value="Form Submission From Delemon Website">
-                                <label for="">Your Name</label>
-        <input type="text" placeholder="Enter your name" id="name" name="name" class="web-page-form-input">
-        <p class="error-message" id="name-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Email</label>
-        <input type="text" name="email" id="email" placeholder="Enter your email" class="web-page-form-input">
-        <p class="error-message" id="email-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3" >
-                        <label for="">Your Number</label>
-        <input type="text" name="phonenumber" id="phone" placeholder="Enter your Number" class="web-page-form-input">
-        <p class="error-message" id="phone-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Message</label>
-        <input type="text" name="message" id="message" placeholder="Type here" class="web-page-form-input">
-                    </div>
-                </div>
-                <button type="submit" class="web-page-form-button" value="">SUBMIT</button>
-                <p class="mt-4" id="form-bottom-p">if you have any RFP requirement please share with us at <span>@delemontechnology.ae</span> and if you are looking for a career related enquiry please check our Career section</p>
-            </form>
-    </div>
-       </div>
-<div class="filter-buttons mt-5 mb-5">
-    <button>All</button>
-    <button>Web</button>
-    <button>Mobile app</button>
-    <button>seo</button>
-    <button>ppc</button>
-    <button>smm</button>
-    <button>print</button>
-</div>
-
-<div class="projects-container mb-5">
-    <div class="project-card">
-        <a href="{% url 'luxuryacres' %}">
-<div class="project-img">
-    <img src="{% static 'img/luxuryacres.jpg' %}" alt="">
-</div>
-</a>
-<div class="project-name">
-<div class="project-cat">
-<span class="pr-name">Luxury Acres</span>
-<span class="pr-category">Website | Branding</span>
-</div>
-<div class="view-icon">
-<span>View Case Study</span>
-<i class="fa-solid fa-arrow-right"></i>
-</div>
-</div>
-    </div>
-    <div class="project-card">
-        <a href="{% url 'chronocorp' %}">
-        <div class="project-img">
-            <img src="{% static 'img/chronocorp.jpg' %}" alt="">
-        </div>
-        </a>
-        <div class="project-name">
-        <div class="project-cat">
-        <span class="pr-name">Chrono corp</span>
-        <span class="pr-category">Website | Branding</span>
-        </div>
-        <div class="view-icon">
-        <span>View Case Study</span>
-        <i class="fa-solid fa-arrow-right"></i>
-        </div>
-        </div>
-    </div>
-    <!--<div class="project-card">-->
-    <!--    <div class="project-img">-->
-    <!--        <img src="https://www.digitalgravity.ae/assets/images/case-sttudies/highlight6.webp" alt="">-->
-    <!--    </div>-->
-    <!--    <div class="project-name">-->
-    <!--    <div class="project-cat">-->
-    <!--    <span class="pr-name">Luxury Acres</span>-->
-    <!--    <span class="pr-category">SEO | Branding</span>-->
-    <!--    </div>-->
-    <!--    <div class="view-icon">-->
-    <!--    <span>View Case Study</span>-->
-    <!--    <i class="fa-solid fa-arrow-right"></i>-->
-    <!--    </div>-->
-    <!--    </div>-->
-    <!--</div>-->
-    <!--<div class="project-card mb-5">-->
-    <!--    <div class="project-img">-->
-    <!--        <img src="https://www.digitalgravity.ae/assets/images/case-sttudies/highlight4.webp" alt="">-->
-    <!--    </div>-->
-    <!--    <div class="project-name">-->
-    <!--    <div class="project-cat">-->
-    <!--    <span class="pr-name">Luxury Acres</span>-->
-    <!--    <span class="pr-category">Website | Branding</span>-->
-    <!--    </div>-->
-    <!--    <div class="view-icon">-->
-    <!--    <span>View Case Study</span>-->
-    <!--    <i class="fa-solid fa-arrow-right"></i>-->
-    <!--    </div>-->
-    <!--    </div>-->
-    <!--</div>-->
-</div>
-
-            <script>
-    function validatecontact(event) {
-        event.preventDefault();
-
-        var name = document.getElementById("name").value;
-        var email = document.getElementById("email").value;
-        var phone = document.getElementById("phone").value;
-        var message = document.getElementById("message").value;
-
-        var nameError = document.getElementById("name-error");
-        var emailError = document.getElementById("email-error");
-        var phoneError = document.getElementById("phone-error");
-
-        nameError.textContent = "";
-        emailError.textContent = "";
-        phoneError.textContent = "";
-
-        var isValid = true;
-
-        if (name === "") {
-            nameError.textContent = "This field is required";
-            isValid = false;
-        }
-
-  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            emailError.textContent = "This field is required";
-            isValid = false;
-        }
-
-
-        if (phone === "") {
-            phoneError.textContent = "This field is required";
-            isValid = false;
-        }
-        if (isValid) {
-            submitForm();
-        }
-
-
-        return false;
-    }
-     function submitForm() {
-        // Get form data
-        const form = document.getElementById('web-page-form');
-        const formData = new FormData(form);
-
-        // Send form data asynchronously
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-alert('Thank You for Contacting Us');
-document.getElementById('web-page-form').reset();
-                // Reset form fields
-            } else {
-                // Handle error
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-        event.preventDefault();
-    }
-
 </script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
 {% endblock %}
-</body>
-</html>
+
+{% block content %}
+<main class="dt-page dt-page--work">
+
+  <section class="dt-page-hero dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span>
+      </nav>
+      <div class="dt-page-hero__grid">
+        <div>
+          <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Portfolio</p>
+          <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Websites, apps and campaigns that <em class="dt-accent">perform</em></h1>
+          <p class="dt-lead" data-reveal style="--d:160ms">Dive into our portfolio. As a digital marketing agency in the UAE, we deliver tailored, multi-channel solutions to businesses big and small across different sectors, and we show the numbers, not just the pictures.</p>
+        </div>
+        <div class="dt-hero-facts" data-reveal="scale" style="--d:200ms">
+          <div class="dt-hero-fact"><strong><span data-dt-count="1087">1,087</span></strong><span>leads from six Meta campaigns</span></div>
+          <div class="dt-hero-fact"><strong><em class="dt-hero-fact__cur">AED</em><span data-dt-count="34.3" data-dt-decimals="1">34.3</span></strong><span>blended cost per lead</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="1.06" data-dt-decimals="2">1.06</span>M</strong><span>Google impressions for a real estate site</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="100">100</span><em>+</em></strong><span>happy clients across the UAE</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--tight" data-dt-filter data-dt-filter-hash>
+    <div class="dt-container">
+      <div class="dt-toolbar">
+        <div class="dt-toolbar__chips" role="group" aria-label="Filter projects">
+          <button type="button" class="dt-chip" data-dt-filter-btn="all" aria-pressed="true">All work <span class="dt-chip__count">15</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="web" aria-pressed="false">Websites, apps &amp; software <span class="dt-chip__count">6</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="campaigns" aria-pressed="false">Lead campaigns <span class="dt-chip__count">6</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="seo" aria-pressed="false">SEO <span class="dt-chip__count">3</span></button>
+        </div>
+        <p class="dt-toolbar__count" aria-live="polite"><strong data-dt-filter-count>15</strong> projects</p>
+      </div>
+
+      <!-- Case studies -->
+            <!-- Case studies -->
+      <section class="dt-dir__group" data-dt-filter-group aria-labelledby="work-cases">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="work-cases"><span>01</span>Case studies</h2>
+          <p>Digital products designed and built from scratch around clear user journeys.</p>
+        </div>
+        <div class="dt-work-grid dt-work-grid--3">
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="just off plan justoffplan ai website uae" data-reveal>
+            <div class="dt-case__media"><img src="{% static 'img/justoffplan.jpeg' %}" width="1600" height="1200" alt="Just Off Plan website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Just Off Plan</h3>
+                <p class="dt-case__desc">AI-powered off-plan property platform for discovering new launches across Dubai and the UAE.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="positive properties positivepropertiesuae website uae" data-reveal style="--d:100ms">
+            <div class="dt-case__media"><img src="{% static 'img/positive-properties.jpeg' %}" width="1600" height="1200" alt="Positive Properties website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Positive Properties</h3>
+                <p class="dt-case__desc">Real estate company website presenting UAE property listings with simple navigation and quick enquiries.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="buy off plan buyoffplanuae website uae" data-reveal style="--d:200ms">
+            <div class="dt-case__media"><img src="{% static 'img/buyoffplan.jpeg' %}" width="1600" height="1200" alt="Buy Off Plan UAE website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Buy Off Plan UAE</h3>
+                <p class="dt-case__desc">Off-plan property website helping buyers explore new developments across the UAE and send enquiries.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="leaders fort leadersfort website uae" data-reveal>
+            <div class="dt-case__media"><img src="{% static 'img/leaders.jpeg' %}" width="1600" height="1200" alt="Leaders Fort Real Estate website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Leaders Fort Real Estate</h3>
+                <p class="dt-case__desc">Real estate brokerage website showcasing Dubai properties with clear listings and quick enquiries.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="luxury off plan luxuryoffplan ai website uae" data-reveal style="--d:100ms">
+            <div class="dt-case__media"><img src="{% static 'img/luxuryoffplan.jpeg' %}" width="1600" height="1200" alt="Luxury Off Plan website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Luxury Off Plan</h3>
+                <p class="dt-case__desc">AI-driven platform for exploring luxury off-plan properties and new developments in Dubai.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="gold vault goldvaultproperties website uae" data-reveal style="--d:200ms">
+            <div class="dt-case__media"><img src="{% static 'img/sansav.jpeg' %}" width="1600" height="1200" alt="Gold Vault Properties website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Gold Vault Properties</h3>
+                <p class="dt-case__desc">Real estate website presenting Dubai properties with a premium look and easy enquiries.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="noor ishraq noorishraquae website uae" data-reveal>
+            <div class="dt-case__media"><img src="{% static 'img/noorishraq.jpeg' %}" width="1600" height="1200" alt="Noor Ishraq website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Noor Ishraq</h3>
+                <p class="dt-case__desc">Business website for a UAE company, presenting its services with clear contact options.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="hayat luxury properties website uae" data-reveal style="--d:100ms">
+            <div class="dt-case__media"><img src="{% static 'img/hayat.jpeg' %}" width="1600" height="1200" alt="Hayat Luxury Properties website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Hayat Luxury Properties</h3>
+                <p class="dt-case__desc">Luxury real estate website showcasing UAE properties with quick enquiries.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="ktop website uae" data-reveal style="--d:200ms">
+            <div class="dt-case__media"><img src="{% static 'img/ktop.jpeg' %}" width="1600" height="1200" alt="KTOP website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">KTOP</h3>
+                <p class="dt-case__desc">Corporate website for a UAE business with a clean layout and easy-to-find service information.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="orange spaces orangespaces interior website uae" data-reveal>
+            <div class="dt-case__media"><img src="{% static 'img/orangespace.jpeg' %}" width="1600" height="1200" alt="Orange Spaces website" loading="lazy" decoding="async"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Orange Spaces</h3>
+                <p class="dt-case__desc">Website for a UAE interior and workspace brand, presenting projects and services in a modern layout.</p>
+              </div>
+            </div>
+          </article>
+                    <article class="dt-case" data-dt-filter-item data-cat="web" data-text="property app mobile app ios android off plan real estate dubai" data-reveal style="--d:100ms">
+            <div class="dt-case__media" style="background:#e7e7ea"><img src="{% static 'img/kaysan-app.jpeg' %}" width="1024" height="1536" alt="Dubai property app screens showing listings, search and login" loading="lazy" decoding="async" style="object-fit:contain"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">Dubai Property App</h3>
+                <p class="dt-case__desc">Mobile app for exploring off-plan and ready properties by area, project and developer.</p>
+              </div>
+            </div>
+          </article>
+          <article class="dt-case" data-dt-filter-item data-cat="web" data-text="x-opp xopp crm app mobile app software tasks projects" data-reveal style="--d:100ms">
+            <div class="dt-case__media" style="background:#CECCCB"><img src="{% static 'img/xopp-app.jpeg' %}"  alt="X-OPP CRM app sign-in and workspace dashboard screens" loading="lazy" decoding="async" style="object-fit:contain"></div>
+            <div class="dt-case__body">
+              <div>
+                <h3 class="dt-case__title">X-OPP CRM App</h3>
+                <p class="dt-case__desc">Mobile CRM workspace for tracking projects, tasks and pipeline in one place.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Campaigns -->
+      <section class="dt-dir__group" data-dt-filter-group aria-labelledby="work-campaigns">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="work-campaigns"><span>02</span>Real estate lead campaigns</h2>
+          <p>Meta lead form campaigns for brokerages and developers. Open any card to see the original Ads Manager screenshot.</p>
+        </div>
+        <div class="dt-camp-grid">
+          <article class="dt-camp" data-dt-filter-item data-cat="campaigns" data-text="luxe haven realty ads manager overview india ayushman imtiaz damac collection uae gcc priceshock vidya meta ads lead campaign real estate" data-reveal style="--d:0ms">
+            <button type="button" class="dt-camp__shot" data-dt-lightbox="{% static 'img/smm-r1.jpeg' %}" data-dt-group="work" data-caption="Ads Manager overview: India Ayushman Imtiaz, Damac Collection and UAE GCC PriceShock campaigns" aria-label="View the Ads Manager screenshot for the account overview">
+              <img src="{% static 'img/smm-r1-thumb.jpeg' %}" width="589" height="442" alt="" loading="lazy" decoding="async">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Ads Manager overview</h3>
+              <p class="dt-camp__type">10 active lead campaigns</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Leads</dt><dd>692</dd></div>
+                <div><dt>Best CPL</dt><dd>AED 11.57</dd></div>
+                <div><dt>Spend</dt><dd>AED 22.6K</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="campaigns" data-text="al mamzar · malayalam ad language-targeted meta ads lead campaign real estate" data-reveal style="--d:80ms">
+            <button type="button" class="dt-camp__shot" data-dt-lightbox="{% static 'img/smm-r2.jpeg' %}" data-dt-group="work" data-caption="Al Mamzar · Malayalam ad: 98 leads at AED 61.71 per lead" aria-label="View the Ads Manager screenshot for Al Mamzar · Malayalam ad">
+              <img src="{% static 'img/smm-r2-thumb.jpeg' %}" width="1174" height="880" alt="" loading="lazy" decoding="async">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Al Mamzar · Malayalam ad</h3>
+              <p class="dt-camp__type">Language-targeted</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Leads</dt><dd>98</dd></div>
+                <div><dt>Cost per lead</dt><dd>AED 61.71</dd></div>
+                <div><dt>Spend</dt><dd>AED 6.0K</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="campaigns" data-text="imtiaz raw static image ad meta ads lead campaign real estate" data-reveal style="--d:160ms">
+            <button type="button" class="dt-camp__shot" data-dt-lightbox="{% static 'img/smm-r3.jpeg' %}" data-dt-group="work" data-caption="Imtiaz Raw: 338 leads at AED 11.57 per lead" aria-label="View the Ads Manager screenshot for Imtiaz Raw">
+              <img src="{% static 'img/smm-r3-thumb.jpeg' %}" width="1122" height="842" alt="" loading="lazy" decoding="async">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Imtiaz Raw</h3>
+              <p class="dt-camp__type">Off-plan launch</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Leads</dt><dd>338</dd></div>
+                <div><dt>Cost per lead</dt><dd>AED 11.57</dd></div>
+                <div><dt>Spend</dt><dd>AED 3.9K</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="campaigns" data-text="us 1% offer · tahseen overseas investors meta ads lead campaign real estate" data-reveal style="--d:0ms">
+            <button type="button" class="dt-camp__shot" data-dt-lightbox="{% static 'img/smm-r4.jpeg' %}" data-dt-group="work" data-caption="US 1% Offer · Tahseen: 268 leads at AED 23.85 per lead" aria-label="View the Ads Manager screenshot for US 1% Offer · Tahseen">
+              <img src="{% static 'img/smm-r4-thumb.jpeg' %}" width="1160" height="870" alt="" loading="lazy" decoding="async">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">US 1% Offer · Tahseen</h3>
+              <p class="dt-camp__type">Overseas investors · high performing</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Leads</dt><dd>268</dd></div>
+                <div><dt>Cost per lead</dt><dd>AED 23.85</dd></div>
+                <div><dt>Spend</dt><dd>AED 6.4K</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="campaigns" data-text="imtiaz raw damac collection developer launch meta ads lead campaign real estate" data-reveal style="--d:80ms">
+            <button type="button" class="dt-camp__shot" data-dt-lightbox="{% static 'img/smm-r5.jpeg' %}" data-dt-group="work" data-caption="Imtiaz Raw and Damac Collection: 593 leads combined" aria-label="View the Ads Manager screenshot for Imtiaz Raw and Damac Collection">
+              <img src="{% static 'img/smm-r5-thumb.jpeg' %}" width="1200" height="900" alt="" loading="lazy" decoding="async">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Imtiaz Raw &amp; Damac Collection</h3>
+              <p class="dt-camp__type">Developer launches</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Leads</dt><dd>593</dd></div>
+                <div><dt>Damac CPL</dt><dd>AED 61.86</dd></div>
+                <div><dt>Spend</dt><dd>AED 19.7K</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="campaigns" data-text="uae 30% offer · vidya us 1% offer tahseen meta ads lead campaign real estate" data-reveal style="--d:160ms">
+            <button type="button" class="dt-camp__shot" data-dt-lightbox="{% static 'img/smm-r6.jpeg' %}" data-dt-group="work" data-caption="US 1% Offer · Tahseen and UAE 30% Offer · Vidya: 297 leads combined" aria-label="View the Ads Manager screenshot for UAE 30% Offer · Vidya">
+              <img src="{% static 'img/smm-r6-thumb.jpeg' %}" width="1200" height="900" alt="" loading="lazy" decoding="async">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">UAE 30% Offer · Vidya</h3>
+              <p class="dt-camp__type">Local buyers offer</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Leads</dt><dd>29</dd></div>
+                <div><dt>Cost per lead</dt><dd>AED 74.97</dd></div>
+                <div><dt>Spend</dt><dd>AED 2.2K</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEO -->
+      <section class="dt-dir__group" data-dt-filter-group aria-labelledby="work-seo">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="work-seo"><span>03</span>SEO results</h2>
+          <p>Organic visibility built page by page, measured in Google Search Console.</p>
+        </div>
+        <div class="dt-camp-grid">
+          <article class="dt-camp" data-dt-filter-item data-cat="seo" data-text="seo google search console real estate organic impressions clicks performance" data-reveal style="--d:0ms">
+            <button type="button" class="dt-camp__shot" style="aspect-ratio:16 / 9; background:#fff" data-dt-lightbox="{% static 'img/realestateseo.jpeg' %}" data-dt-group="seo" data-caption="Real estate SEO: 1.06M impressions and 2.15K clicks in Google Search Console" aria-label="View the Google Search Console screenshot: 1.06M impressions, 2.15K clicks">
+              <img src="{% static 'img/realestateseo.jpeg' %}" width="1397" height="442" alt="" loading="lazy" decoding="async" style="object-position:left top">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Real estate SEO</h3>
+              <p class="dt-camp__type">Google Search Console · organic search</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Impressions</dt><dd>1.06M</dd></div>
+                <div><dt>Clicks</dt><dd>2.15K</dd></div>
+                <div><dt>Avg. position</dt><dd>20.1</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="seo" data-text="seo google search console organic impressions clicks performance" data-reveal style="--d:80ms">
+            <button type="button" class="dt-camp__shot" style="aspect-ratio:16 / 9; background:#fff" data-dt-lightbox="{% static 'img/seo-search-console-1.webp' %}" data-dt-group="seo" data-caption="Organic search traffic: 552K impressions and 1.3K clicks in Google Search Console" aria-label="View the Google Search Console screenshot: 552K impressions, 1.3K clicks">
+              <img src="{% static 'img/seo-search-console-1.webp' %}" width="1918" height="602" alt="" loading="lazy" decoding="async" style="object-position:left top">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Organic search traffic</h3>
+              <p class="dt-camp__type">Google Search Console · May to Aug 2026</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Impressions</dt><dd>552K</dd></div>
+                <div><dt>Clicks</dt><dd>1.3K</dd></div>
+                <div><dt>Avg. position</dt><dd>19.6</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="dt-camp" data-dt-filter-item data-cat="seo" data-text="seo google search console organic impressions clicks performance" data-reveal style="--d:160ms">
+            <button type="button" class="dt-camp__shot" style="aspect-ratio:16 / 9; background:#fff" data-dt-lightbox="{% static 'img/seo-search-console-2.webp' %}" data-dt-group="seo" data-caption="Organic search visibility: 325K impressions and 673 clicks in Google Search Console" aria-label="View the Google Search Console screenshot: 325K impressions, 673 clicks">
+              <img src="{% static 'img/seo-search-console-2.webp' %}" width="1918" height="524" alt="" loading="lazy" decoding="async" style="object-position:left top">
+            </button>
+            <div class="dt-camp__body">
+              <h3 class="dt-camp__title">Organic search visibility</h3>
+              <p class="dt-camp__type">Google Search Console · organic search</p>
+              <dl class="dt-camp__stats">
+                <div><dt>Impressions</dt><dd>325K</dd></div>
+                <div><dt>Clicks</dt><dd>673</dd></div>
+                <div><dt>Avg. position</dt><dd>25.3</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+        <a class="dt-link-arrow" style="margin-top:24px" href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </section>
+
+      <div class="dt-empty" data-dt-filter-empty hidden>
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        <strong>Nothing in this filter yet</strong>
+        <button type="button" class="dt-btn dt-btn--outline" data-dt-filter-reset>Show all work</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section class="dt-logos" aria-label="Clients" style="border-top:1px solid var(--dt-line)">
+    <p class="dt-logos__label"><strong>Trusted by 100+ brands</strong> across the UAE</p>
+    <div class="dt-marquee" data-dt-marquee style="--dt-marquee-s:80s">
+      <div class="dt-marquee__track">
+        <ul class="dt-marquee__list">
+          <li class="dt-marquee__item"><img src="{% static 'img/client_discovery.webp' %}" alt="Discovery Homes" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_hanland1.webp' %}" alt="Hanland Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_kaysan.png' %}" alt="Kaysan Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_royal1.webp' %}" alt="Royal Ideal Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_spacesmith.webp' %}" alt="Spacesmith Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_positive1.webp' %}" alt="Positive Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_kif_consultancy1.webp' %}" alt="KIF Consultancy" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_zamindaar.png' %}" alt="Zamindaar Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_rose_island1.webp' %}" alt="Rose Island Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_offplan_market1.webp' %}" alt="Offplan Market" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_leadersfort1.webp' %}" alt="Leaders Fort Real Estate" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_xopp1.webp' %}" alt="X-OPP" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_bkb.png' %}" alt="BKB Signature Properties" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/client_goldvault.png' %}" alt="Gold Vault" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

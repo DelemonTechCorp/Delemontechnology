@@ -1,0 +1,636 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Off-Plan Property Marketing Campaigns in Dubai | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/off-plan-campaigns-dubai/">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Off-plan property marketing in Dubai: Meta Ads, Google Ads, landing pages, reels and CRM lead follow-up planned together for developers, brokerages and agents.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Off-Plan Property Marketing Campaigns in Dubai | Delemon">
+<meta property="og:description" content="Off-plan property marketing in Dubai: Meta Ads, Google Ads, landing pages, reels and CRM lead follow-up planned together for developers, brokerages and agents.">
+<meta property="og:url" content="https://www.delemontechnology.com/off-plan-campaigns-dubai/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Property Marketing", "item": "https://www.delemontechnology.com/dubai-real-estate-digital-marketing-agency/"},
+    {"@type": "ListItem", "position": 3, "name": "Off-Plan Campaigns", "item": "https://www.delemontechnology.com/off-plan-campaigns-dubai/"}
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {"@type": "Question", "name": "How much does it cost to market an off-plan project?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It depends on the project, the price range and how many leads you need. The budget covers ad spend, creatives, the landing page and campaign management. Share your project details and we will send you a clear plan and quote."}},
+    {"@type": "Question", "name": "How soon will I get leads?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Paid campaigns can start generating enquiries soon after launch. The first weeks are used to test audiences and creatives, then we shift budget to what brings the best leads."}},
+    {"@type": "Question", "name": "Do I need my own CRM?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. If you already use a CRM, we can connect your campaigns to it. If you don’t, enquiries can be sent straight to your team on WhatsApp."}},
+    {"@type": "Question", "name": "Can you market projects outside Dubai?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. We also plan campaigns for projects in Abu Dhabi, Sharjah and the other emirates."}},
+    {"@type": "Question", "name": "Will you share the ad account and data with me?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. You get regular reports on leads, cost per lead and meetings, and we can agree on ad account access before the campaign starts."}}
+   ]
+  }
+ ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+  /* ---------- Off-plan page tokens ---------- */
+  .dt-page--offplan {
+    --ofp-ink: #0E1120;
+    --ofp-ink-2: #161A2E;
+    --ofp-silver: #E6E8F0;
+    --ofp-lilac: #B9A6F2;
+    --ofp-glass: rgba(255, 255, 255, .06);
+    --ofp-glass-line: rgba(255, 255, 255, .14);
+  }
+
+  /* ---------- Hero ---------- */
+  .ofp-hero { overflow: hidden; }
+  .ofp-hero .dt-page-hero__grid {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    align-items: center; gap: clamp(24px, 4vw, 64px);
+  }
+  .ofp-hero .dt-page-hero__title { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.04; }
+  .ofp-hero .dt-lead { max-width: 54ch; }
+  .ofp-hero__art { position: relative; aspect-ratio: 560 / 520; width: 100%; max-width: 600px; justify-self: end; }
+  .ofp-hero__art::before {
+    content: ""; position: absolute; inset: 8% 6% 4%; border-radius: 36px;
+    background: radial-gradient(circle at 60% 40%, rgba(185, 166, 242, .28), transparent 62%),
+                radial-gradient(circle at 30% 80%, rgba(250, 178, 6, .18), transparent 55%);
+    filter: blur(10px);
+  }
+  .ofp-hero__art svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+  .ofp-float { animation: ofpFloat 6s ease-in-out infinite; transform-box: fill-box; }
+  .ofp-float--2 { animation-delay: -2s; }
+  .ofp-float--3 { animation-delay: -4s; }
+  .ofp-dash { stroke-dasharray: 5 7; animation: ofpDash 2.4s linear infinite; }
+  @keyframes ofpFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes ofpDash { to { stroke-dashoffset: -24; } }
+
+  /* Facts strip as a glass ribbon */
+  .ofp-facts {
+    grid-template-columns: repeat(3, 1fr); margin-top: clamp(36px, 5vw, 60px);
+    border: 1px solid var(--ofp-glass-line); border-radius: 22px; overflow: hidden;
+    background: var(--ofp-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .ofp-facts .dt-hero-fact { padding: clamp(18px, 2.4vw, 28px); }
+  .ofp-facts .dt-hero-fact + .dt-hero-fact { border-left: 1px solid var(--ofp-glass-line); }
+
+  /* ---------- Portfolio cards ---------- */
+  .ofp-toolbar { margin-bottom: 24px; }
+  .ofp-grid { grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 28px); }
+  .ofp-card { border-radius: 24px; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease; }
+  .ofp-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(80, 60, 160, .55); }
+  .ofp-media {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    background: linear-gradient(160deg, #1B1F36 0%, var(--ofp-ink) 70%);
+  }
+  .ofp-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 17, 32, .55), transparent 45%); pointer-events: none; }
+  .ofp-media__art { position: absolute; inset: 6% 10% 0; width: 80%; height: 94%; }
+  .ofp-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .ofp-media__area {
+    position: absolute; left: 16px; bottom: 14px; z-index: 2;
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #fff;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .ofp-media__area i { color: var(--dt-gold); margin-right: 6px; }
+  .ofp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .ofp-tags li { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--dt-line); font-size: 12.5px; color: var(--dt-text-2); }
+  .ofp-pending { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--dt-line); font-size: 14px; color: var(--dt-text-3); }
+  .ofp-card .dt-link-arrow { margin-top: 18px; }
+
+  /* ---------- Process illustration ---------- */
+  .ofp-funnel { margin-top: clamp(24px, 3vw, 36px); width: 100%; max-width: 340px; }
+  .ofp-funnel svg { width: 100%; height: auto; display: block; }
+
+  /* ---------- Scope cards ---------- */
+  .ofp-scope .dt-card {
+    border-radius: 22px; background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+    border: 1px solid var(--ofp-glass-line);
+  }
+  .ofp-scope .dt-card__icon {
+    width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+    background: linear-gradient(145deg, #F4F5FA, #B9BCCB); color: #3B2E7A;
+    box-shadow: inset 0 1px 0 #fff, 0 10px 20px -10px rgba(185, 166, 242, .7);
+  }
+
+  /* ---------- Audience + why ---------- */
+  .ofp-two { align-items: stretch; gap: clamp(16px, 2vw, 24px); }
+  .ofp-two .dt-card { padding: clamp(28px, 3.4vw, 48px); border-radius: 24px; }
+  .ofp-two .dt-h2 { margin-top: 18px; font-size: clamp(28px, 3vw, 42px); }
+  .ofp-two .dt-checklist { margin-top: 24px; }
+  .ofp-badges { margin-top: clamp(16px, 2vw, 24px); }
+
+  /* ---------- Contact ---------- */
+  .ofp-contact { scroll-margin-top: 120px; }
+  .ofp-contact__art { margin-top: 28px; width: 100%; max-width: 300px; }
+  .ofp-contact__art svg { width: 100%; height: auto; display: block; }
+  .ofp-contact .dt-formcard { border-radius: 26px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .ofp-hero .dt-page-hero__grid { grid-template-columns: 1fr; }
+    .ofp-hero__art { justify-self: center; max-width: 480px; order: -1; }
+  }
+  @media (max-width: 760px) {
+    .ofp-grid, .ofp-facts { grid-template-columns: 1fr; }
+    .ofp-facts .dt-hero-fact + .dt-hero-fact { border-left: 0; border-top: 1px solid var(--ofp-glass-line); }
+    .ofp-contact__art { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ofp-float, .ofp-dash { animation: none; }
+    .ofp-card, .ofp-card:hover { transition: none; transform: none; }
+  }
+
+  /* ---------- Light theme ---------- */
+  html[data-dt-theme="light"] .dt-page--offplan { --ofp-glass: rgba(255, 255, 255, .6); --ofp-glass-line: rgba(20, 24, 50, .1); }
+  html[data-dt-theme="light"] .ofp-media { background: linear-gradient(160deg, #F3F1FB 0%, #E3E5EF 70%); }
+  html[data-dt-theme="light"] .ofp-media::after { background: linear-gradient(to top, rgba(20, 24, 50, .25), transparent 45%); }
+  html[data-dt-theme="light"] .ofp-scope .dt-card { background: rgba(255, 255, 255, .05); }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--offplan">
+
+  <!-- Shared SVG gradients and symbols (used by the illustrations below) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ofpPlatTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F7FB"/><stop offset=".6" stop-color="#D9DAE6"/><stop offset="1" stop-color="#C7B9F3"/></linearGradient>
+      <linearGradient id="ofpPlatL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B84AE"/><stop offset="1" stop-color="#5A5480"/></linearGradient>
+      <linearGradient id="ofpPlatR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E679A"/><stop offset="1" stop-color="#433E66"/></linearGradient>
+      <linearGradient id="ofpTwL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F2F8"/><stop offset="1" stop-color="#B7B9C9"/></linearGradient>
+      <linearGradient id="ofpTwR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC6F2"/><stop offset="1" stop-color="#8576C9"/></linearGradient>
+      <linearGradient id="ofpTwT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E1F5"/></linearGradient>
+      <linearGradient id="ofpGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD25E"/><stop offset="1" stop-color="#E09A00"/></linearGradient>
+      <linearGradient id="ofpGoldDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99300"/><stop offset="1" stop-color="#A86F00"/></linearGradient>
+      <linearGradient id="ofpGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset="1" stop-color="#B9A6F2" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="ofpBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A08BEF"/><stop offset="1" stop-color="#5B45C2"/></linearGradient>
+      <radialGradient id="ofpGlow"><stop offset="0" stop-color="#B9A6F2" stop-opacity=".75"/><stop offset="1" stop-color="#B9A6F2" stop-opacity="0"/></radialGradient>
+    </defs>
+
+    <!-- Card illustration: off-plan tower under construction + live ad campaign + incoming leads -->
+    <symbol id="ofp-city" viewBox="0 0 320 180">
+      <!-- project plot -->
+      <ellipse cx="150" cy="150" rx="110" ry="40" fill="url(#ofpGlow)"/>
+      <polygon points="150,104 246,152 150,200 54,152" fill="url(#ofpPlatTop)"/>
+      <polygon points="150,120 214,152 150,184 86,152" fill="none" stroke="#9D8BE6" stroke-width="1.2" stroke-dasharray="4 4" opacity=".8"/>
+
+      <!-- tower: finished lower floors -->
+      <polygon points="130,77 156,90 130,103 104,90" fill="#FFE08A"/>
+      <polygon points="104,90 130,103 130,163 104,150" fill="url(#ofpTwL)"/>
+      <polygon points="130,103 156,90 156,150 130,163" fill="url(#ofpTwR)"/>
+      <g stroke="#8F86BE" stroke-width="1.3" opacity=".55">
+        <line x1="104" y1="105" x2="130" y2="118"/><line x1="104" y1="120" x2="130" y2="133"/><line x1="104" y1="135" x2="130" y2="148"/>
+      </g>
+      <g stroke="#FFFFFF" stroke-width="1.3" opacity=".45">
+        <line x1="130" y1="118" x2="156" y2="105"/><line x1="130" y1="133" x2="156" y2="120"/><line x1="130" y1="148" x2="156" y2="135"/>
+      </g>
+      <!-- tower: upper floors still being built (wireframe) -->
+      <g fill="none" stroke="#C9C2EE" stroke-width="1.4">
+        <polygon points="130,27 156,40 130,53 104,40" stroke-dasharray="3 3"/>
+        <line x1="104" y1="40" x2="104" y2="90"/><line x1="130" y1="53" x2="130" y2="103"/><line x1="156" y1="40" x2="156" y2="90"/>
+        <polyline points="104,65 130,78 156,65" stroke-dasharray="3 3"/>
+      </g>
+
+      <!-- tower crane -->
+      <line x1="182" y1="160" x2="182" y2="22" stroke="#D4D6E2" stroke-width="3"/>
+      <line x1="160" y1="22" x2="222" y2="22" stroke="#D4D6E2" stroke-width="3"/>
+      <rect x="158" y="20" width="8" height="8" fill="#8F86BE"/>
+      <line x1="208" y1="22" x2="208" y2="44" stroke="#FAB206" stroke-width="1.5"/>
+      <rect x="201" y="44" width="14" height="9" rx="1.5" fill="url(#ofpGold)"/>
+
+      <!-- phone with the live project ad -->
+      <g class="ofp-float">
+        <rect x="228" y="52" width="64" height="108" rx="11" fill="#1B1F36" stroke="rgba(255,255,255,.65)" stroke-width="2.5"/>
+        <rect x="236" y="62" width="48" height="8" rx="2" fill="#5B45C2"/>
+        <rect x="236" y="74" width="48" height="34" rx="5" fill="url(#ofpTwR)"/>
+        <polygon points="248,108 248,86 256,82 256,108" fill="#FFFFFF" opacity=".85"/>
+        <polygon points="260,108 260,92 268,88 268,108" fill="#FFFFFF" opacity=".6"/>
+        <rect x="236" y="114" width="40" height="5" rx="2.5" fill="#E6E8F0"/>
+        <rect x="236" y="124" width="28" height="4" rx="2" fill="#8F86BE"/>
+        <rect x="236" y="138" width="48" height="12" rx="4" fill="url(#ofpGold)"/>
+      </g>
+
+      <!-- incoming lead notifications -->
+      <g class="ofp-float ofp-float--2" font-family="Arial, Helvetica, sans-serif">
+        <rect x="14" y="34" width="82" height="26" rx="13" fill="rgba(255,255,255,.92)"/>
+        <circle cx="28" cy="47" r="7" fill="#25D366"/>
+        <path d="M24.5 47.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <text x="40" y="51" font-size="10.5" font-weight="700" fill="#2A2350">New lead</text>
+      </g>
+      <g class="ofp-float ofp-float--3" font-family="Arial, Helvetica, sans-serif">
+        <rect x="24" y="68" width="74" height="24" rx="12" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.4)"/>
+        <circle cx="37" cy="80" r="6" fill="#FAB206"/>
+        <text x="47" y="84" font-size="10" font-weight="700" fill="#FFFFFF">Meeting</text>
+      </g>
+      <path class="ofp-dash" d="M228 100 Q 170 70 98 52" fill="none" stroke="#B9A6F2" stroke-width="1.5"/>
+    </symbol>
+  </svg>
+
+  <!-- Hero -->
+  <section class="dt-page-hero dt-noise dm-hero ofp-hero" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+     
+      <div class="dt-page-hero__grid">
+        <div>
+          <h1 class="dt-page-hero__title" data-reveal><em class="dt-accent">Off-Plan Campaigns</em> We’ve Run in Dubai</h1>
+          <p class="dt-lead" data-reveal style="--d:80ms">Launching an off-plan project takes more than a few ads. We plan the audience, creatives, landing page and lead follow-up together, so every enquiry reaches your team while the buyer is still interested.</p>
+          <div class="dt-page-hero__actions" data-reveal style="--d:160ms">
+            <a href="#offplan-contact" class="dt-btn dt-btn--gold">Get Free Marketing Audit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
+          </div>
+        </div>
+
+        <!-- 3D isometric illustration: project towers + ads + landing page + leads chart -->
+        <div class="ofp-hero__art" data-reveal="fade" style="--d:120ms">
+          <svg viewBox="0 0 560 520" role="img" aria-label="Illustration of an off-plan launch: project towers on a platform, connected to Meta and Google ads, a mobile landing page and a rising leads chart">
+            <!-- glass panel behind -->
+            <polygon points="110,130 290,40 290,250 110,340" fill="url(#ofpGlass)" stroke="rgba(255,255,255,.35)"/>
+            <polygon points="300,60 470,145 470,330 300,245" fill="url(#ofpGlass)" stroke="rgba(255,255,255,.25)" opacity=".7"/>
+
+            <!-- lower platform -->
+            <polygon points="280,290 510,405 280,520 50,405" fill="#3A355C" opacity=".55"/>
+            <!-- main platform -->
+            <polygon points="280,270 480,370 280,470 80,370" fill="url(#ofpPlatTop)"/>
+            <polygon points="80,370 280,470 280,490 80,390" fill="url(#ofpPlatL)"/>
+            <polygon points="280,470 480,370 480,390 280,490" fill="url(#ofpPlatR)"/>
+            <polygon points="280,300 420,370 280,440 140,370" fill="none" stroke="#9D8BE6" stroke-width="1.5" opacity=".6"/>
+            <ellipse cx="280" cy="370" rx="120" ry="44" fill="url(#ofpGlow)"/>
+
+            <!-- tall tower -->
+            <polygon points="230,160 270,180 230,200 190,180" fill="url(#ofpTwT)"/>
+            <polygon points="190,180 230,200 230,350 190,330" fill="url(#ofpTwL)"/>
+            <polygon points="230,200 270,180 270,330 230,350" fill="url(#ofpTwR)"/>
+            <g stroke="#8F86BE" stroke-width="1.6" opacity=".5">
+              <line x1="190" y1="205" x2="230" y2="225"/><line x1="190" y1="230" x2="230" y2="250"/><line x1="190" y1="255" x2="230" y2="275"/><line x1="190" y1="280" x2="230" y2="300"/><line x1="190" y1="305" x2="230" y2="325"/>
+            </g>
+            <g stroke="#FFFFFF" stroke-width="1.6" opacity=".45">
+              <line x1="230" y1="225" x2="270" y2="205"/><line x1="230" y1="250" x2="270" y2="230"/><line x1="230" y1="275" x2="270" y2="255"/><line x1="230" y1="300" x2="270" y2="280"/><line x1="230" y1="325" x2="270" y2="305"/>
+            </g>
+            <line x1="230" y1="160" x2="230" y2="132" stroke="#FAB206" stroke-width="2"/>
+            <circle cx="230" cy="130" r="4" fill="#FAB206"/>
+
+            <!-- second tower -->
+            <polygon points="310,253 344,270 310,287 276,270" fill="url(#ofpTwT)"/>
+            <polygon points="276,270 310,287 310,377 276,360" fill="url(#ofpTwL)"/>
+            <polygon points="310,287 344,270 344,360 310,377" fill="url(#ofpTwR)"/>
+            <g stroke="#8F86BE" stroke-width="1.4" opacity=".5">
+              <line x1="276" y1="295" x2="310" y2="312"/><line x1="276" y1="318" x2="310" y2="335"/><line x1="276" y1="341" x2="310" y2="358"/>
+            </g>
+
+            <!-- leads chart bars (gold) -->
+            <polygon points="350,388.5 363,395 350,401.5 337,395" fill="#FFE08A"/>
+            <polygon points="337,395 350,401.5 350,426.5 337,420" fill="url(#ofpGold)"/>
+            <polygon points="350,401.5 363,395 363,420 350,426.5" fill="url(#ofpGoldDk)"/>
+            <polygon points="380,353.5 393,360 380,366.5 367,360" fill="#FFE08A"/>
+            <polygon points="367,360 380,366.5 380,411.5 367,405" fill="url(#ofpGold)"/>
+            <polygon points="380,366.5 393,360 393,405 380,411.5" fill="url(#ofpGoldDk)"/>
+            <polygon points="410,313.5 423,320 410,326.5 397,320" fill="#FFE08A"/>
+            <polygon points="397,320 410,326.5 410,396.5 397,390" fill="url(#ofpGold)"/>
+            <polygon points="410,326.5 423,320 423,390 410,396.5" fill="url(#ofpGoldDk)"/>
+
+            <!-- connector lines -->
+            <path class="ofp-dash" d="M150 190 Q 170 260 200 300" fill="none" stroke="#B9A6F2" stroke-width="2"/>
+            <path class="ofp-dash" d="M430 290 Q 420 320 410 312" fill="none" stroke="#FAB206" stroke-width="2"/>
+            <path class="ofp-dash" d="M340 150 Q 300 160 270 182" fill="none" stroke="#B9A6F2" stroke-width="2"/>
+
+            <!-- Meta badge -->
+            <g class="ofp-float">
+              <circle cx="140" cy="170" r="34" fill="url(#ofpBadge)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+              <path d="M124 170 C124 158 134 158 140 170 C146 182 156 182 156 170 C156 158 146 158 140 170 C134 182 124 182 124 170 Z" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+            </g>
+            <!-- Google badge -->
+            <g class="ofp-float ofp-float--2">
+              <rect x="318" y="108" width="84" height="56" rx="16" fill="url(#ofpBadge)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+              <text x="360" y="146" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30" fill="#FFFFFF">Ads</text>
+              <polygon points="340,164 352,164 344,176" fill="#5B45C2"/>
+            </g>
+            <!-- phone landing page -->
+            <g class="ofp-float ofp-float--3">
+              <rect x="420" y="160" width="92" height="150" rx="16" fill="#1B1F36" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+              <rect x="430" y="174" width="72" height="44" rx="8" fill="url(#ofpTwR)"/>
+              <polygon points="444,214 458,196 470,208 480,200 492,214" fill="#FFFFFF" opacity=".7"/>
+              <rect x="430" y="226" width="56" height="6" rx="3" fill="#E6E8F0"/>
+              <rect x="430" y="238" width="40" height="5" rx="2.5" fill="#8F86BE"/>
+              <rect x="430" y="252" width="72" height="12" rx="4" fill="none" stroke="#8F86BE"/>
+              <rect x="430" y="270" width="72" height="12" rx="4" fill="none" stroke="#8F86BE"/>
+              <rect x="430" y="288" width="72" height="14" rx="5" fill="url(#ofpGold)"/>
+            </g>
+
+            <!-- label on platform edge -->
+            <text transform="translate(306 468) rotate(-26.57)" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="#E6E8F0" opacity=".85">Off-Plan Launch System</text>
+          </svg>
+        </div>
+      </div>
+      <div class="dt-hero-facts ofp-facts" data-reveal style="--d:240ms">
+        <div class="dt-hero-fact"><strong>AED 100M<em>+</em></strong><span>sales generated</span></div>
+        <div class="dt-hero-fact"><strong>4.8<em>★</em></strong><span>on 100+ Google reviews</span></div>
+        <div class="dt-hero-fact"><strong>100<em>+</em></strong><span>clients served</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio: cards come from OFFPLAN_CAMPAIGNS in views.py -->
+    <!-- Portfolio: cards come from OFFPLAN_CAMPAIGNS in views.py -->
+  <section class="dt-section" data-dt-filter>
+    <div class="dt-container">
+      <div class="dt-section-head" data-reveal>
+        <p class="dt-eyebrow">Portfolio</p>
+        <h2 class="dt-h2">Our <em class="dt-accent">Off-Plan Campaigns</em></h2>
+        <p class="dt-lead">A selection of recent launches.</p>
+      </div>
+      <div class="dt-toolbar ofp-toolbar">
+        <div class="dt-toolbar__chips" role="group" aria-label="Filter campaigns by area">
+          <button type="button" class="dt-chip" data-dt-filter-btn="all" aria-pressed="true">All</button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="marina" aria-pressed="false">Dubai Marina</button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="business-bay" aria-pressed="false">Business Bay</button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="downtown" aria-pressed="false">Downtown</button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="jvc" aria-pressed="false">JVC</button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="abu-dhabi" aria-pressed="false">Abu Dhabi</button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="sharjah" aria-pressed="false">Sharjah</button>
+        </div>
+      </div>
+      <div class="dt-camp-grid ofp-grid">
+        {% for c in campaigns %}
+        <article class="dt-camp ofp-card" data-dt-filter-item data-cat="{{ c.area_key }}" data-reveal>
+          <div class="ofp-media">
+            {% if c.image %}
+                <img src="{% static c.image %}" alt="{{ c.name|default:'Off-plan' }} campaign in {{ c.area }}" width="1280" height="720" loading="lazy" decoding="async">
+              {% else %}
+                {% with area_img='img/areas/'|add:c.area_key|add:'-offplan.webp' %}
+                  <img src="{% static area_img %}" alt="Off-plan campaign in {{ c.area }}" width="1280" height="720" loading="lazy" decoding="async">
+                {% endwith %}
+              {% endif %}
+            <span class="ofp-media__area"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ c.area }}</span>
+          </div>
+          <div class="dt-camp__body">
+            <h3 class="dt-camp__title">{% if c.name %}{{ c.name }}{% else %}Off-plan launch{% endif %}</h3>
+            <p class="dt-camp__type">{% if c.developer %}{{ c.developer }} · {% endif %}{{ c.area }}</p>
+            <ul class="ofp-tags"><li>Meta Ads</li><li>Google Ads</li><li>Landing page</li></ul>
+            {% if c.leads and c.cpl and c.meetings %}
+            <dl class="dt-camp__stats">
+              <div><dt>Leads</dt><dd>{{ c.leads }}</dd></div>
+              <div><dt>Cost per lead</dt><dd>AED {{ c.cpl }}</dd></div>
+              <div><dt>Meetings</dt><dd>{{ c.meetings }}</dd></div>
+            </dl>
+            {% else %}
+            <p class="ofp-pending">Project details and results coming soon</p>
+            {% endif %}
+            {% if c.url %}<a class="dt-link-arrow" href="{{ c.url }}">View case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="dt-empty" data-dt-filter-empty hidden>
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        <strong>Campaigns in this area coming soon</strong>
+        <button type="button" class="dt-btn dt-btn--outline" data-dt-filter-reset>Show all campaigns</button>
+      </div>
+    </div>
+  </section>
+  <!-- Process -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-process">
+      <div class="dt-process__sticky" data-reveal="fade">
+        <p class="dt-eyebrow">Process</p>
+        <h2 class="dt-h2">How We Run an <em class="dt-accent">Off-Plan Launch</em></h2>
+        <p class="dt-lead">A five-step process built around lead quality, not clicks.</p>
+
+        <!-- Isometric funnel: reach > leads > meetings -->
+        <div class="ofp-funnel">
+          <svg viewBox="0 0 340 250" role="img" aria-label="Funnel illustration: reach narrows to leads, then to meetings">
+            <ellipse cx="140" cy="226" rx="70" ry="16" fill="url(#ofpGlow)"/>
+            <polygon points="140,28 250,83 140,138 30,83" fill="url(#ofpPlatTop)"/>
+            <polygon points="30,83 140,138 140,152 30,97" fill="url(#ofpPlatL)"/>
+            <polygon points="140,138 250,83 250,97 140,152" fill="url(#ofpPlatR)"/>
+            <polygon points="140,110 215,147.5 140,185 65,147.5" fill="url(#ofpTwR)"/>
+            <polygon points="65,147.5 140,185 140,197 65,159.5" fill="url(#ofpPlatL)"/>
+            <polygon points="140,185 215,147.5 215,159.5 140,197" fill="url(#ofpPlatR)"/>
+            <polygon points="140,172 182,193 140,214 98,193" fill="#FFE08A"/>
+            <polygon points="98,193 140,214 140,224 98,203" fill="url(#ofpGold)"/>
+            <polygon points="140,214 182,193 182,203 140,224" fill="url(#ofpGoldDk)"/>
+            <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="currentColor">
+              <line x1="252" y1="83" x2="270" y2="83" stroke="currentColor" opacity=".35"/><text x="276" y="88">Reach</text>
+              <line x1="217" y1="150" x2="270" y2="150" stroke="currentColor" opacity=".35"/><text x="276" y="155">Leads</text>
+              <line x1="184" y1="198" x2="270" y2="198" stroke="currentColor" opacity=".35"/><text x="276" y="203">Meetings</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="dt-process__list" data-dt-progress>
+        <div class="dt-process__line" aria-hidden="true"><span></span></div>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">Step 01</p>
+          <h3>Audit and planning</h3>
+          <p>We study the project, price range, buyer type and competitors before spending any budget.</p>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">Step 02</p>
+          <h3>Creatives and landing page</h3>
+          <p>Property reels, carousels and a fast mobile landing page with brochure download and floor plans.</p>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">Step 03</p>
+          <h3>Campaign launch</h3>
+          <p>Meta Ads for reach and leads, Google Ads for people already searching.</p>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">Step 04</p>
+          <h3>Lead handling</h3>
+          <p>Every enquiry goes to your CRM and WhatsApp immediately, with the source attached.</p>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">Step 05</p>
+          <h3>Weekly optimisation</h3>
+          <p>We review cost per lead, lead quality and meetings booked, then shift budget to what works.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope -->
+  <section class="dt-section dt-dark dt-noise ofp-scope" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-container" style="position:relative">
+      <div class="dt-section-head dt-section-head--center" data-reveal>
+        <p class="dt-eyebrow">Scope</p>
+        <h2 class="dt-h2">What’s <em class="dt-accent">Included</em></h2>
+        <p class="dt-lead">Everything needed to take a project from launch to booked meetings.</p>
+      </div>
+      <div class="dt-cards">
+        <article class="dt-card" data-reveal style="--d:0ms">
+          <span class="dt-card__icon"><i class="fa-brands fa-meta" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Meta Ads</h3>
+          <p class="dt-card__text">Facebook and Instagram lead-gen and WhatsApp campaigns, video and carousel ads, retargeting.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:80ms">
+          <span class="dt-card__icon"><i class="fa-brands fa-google" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Google Ads</h3>
+          <p class="dt-card__text">Search campaigns for keywords like “off-plan apartments Dubai”, plus remarketing.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:160ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-desktop" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Landing pages</h3>
+          <p class="dt-card__text">Built for one project, with a clear form and fast loading.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:0ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Reels and creatives</h3>
+          <p class="dt-card__text">Property video content for ads and organic posts.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:80ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">CRM integration</h3>
+          <p class="dt-card__text">Bitrix24, HubSpot, Zoho, Salesforce and WhatsApp alerts.</p>
+        </article>
+        <article class="dt-card" data-reveal style="--d:160ms">
+          <span class="dt-card__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Reporting</h3>
+          <p class="dt-card__text">Weekly or monthly report with leads, cost per lead and meetings.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audience + why us -->
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="dt-split ofp-two">
+        <div class="dt-card" data-reveal>
+          <p class="dt-eyebrow">Audience</p>
+          <h2 class="dt-h2">Who This <em class="dt-accent">Is For</em></h2>
+          <ul class="dt-checklist">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Developers launching a new project or a new phase.</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Brokerages and agencies selling off-plan inventory for developers.</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Individual agents who want their own lead pipeline instead of buying portal leads.</span></li>
+          </ul>
+        </div>
+        <div class="dt-card" data-reveal style="--d:100ms">
+          <p class="dt-eyebrow">Why us</p>
+          <h2 class="dt-h2">Why <em class="dt-accent">Delemon</em></h2>
+          <ul class="dt-checklist">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Dubai real estate is our main focus, not a side service.</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>One team handles ads, landing pages, SEO and lead follow-up.</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Clear reports on leads and meetings, not just clicks and impressions.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dt-badge-row ofp-badges" data-reveal>
+        <img src="{% static 'img/svg2.svg' %}" alt="Google Partner" loading="lazy">
+        <img src="{% static 'img/svg3.svg' %}" alt="Meta Business Partner" loading="lazy">
+        <img src="{% static 'img/svg4.svg' %}" alt="HubSpot Certified Partner" loading="lazy">
+        <img src="{% static 'img/svg5.svg' %}" alt="Semrush Certified" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-faq">
+      <div class="dt-faq__aside" data-reveal="fade">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">Off-Plan Marketing: <em class="dt-accent">FAQs</em></h2>
+      </div>
+      <div class="dt-acc" data-dt-accordion data-reveal style="--d:100ms">
+        <details open>
+          <summary>How much does it cost to market an off-plan project?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>It depends on the project, the price range and how many leads you need. The budget covers ad spend, creatives, the landing page and campaign management. Share your project details and we will send you a clear plan and quote.</div></div>
+        </details>
+        <details>
+          <summary>How soon will I get leads?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Paid campaigns can start generating enquiries soon after launch. The first weeks are used to test audiences and creatives, then we shift budget to what brings the best leads.</div></div>
+        </details>
+        <details>
+          <summary>Do I need my own CRM?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>No. If you already use a CRM, we can connect your campaigns to it. If you don’t, enquiries can be sent straight to your team on WhatsApp.</div></div>
+        </details>
+        <details>
+          <summary>Can you market projects outside Dubai?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Yes. We also plan campaigns for projects in Abu Dhabi, Sharjah and the other emirates.</div></div>
+        </details>
+        <details>
+          <summary>Will you share the ad account and data with me?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Yes. You get regular reports on leads, cost per lead and meetings, and we can agree on ad account access before the campaign starts.</div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="dt-section ofp-contact" id="offplan-contact">
+    <div class="dt-container dt-contact">
+      <div data-reveal>
+        <p class="dt-eyebrow">Get started</p>
+        <h2 class="dt-h2" style="margin-top:18px">Planning a Launch? <em class="dt-accent">Let’s Talk.</em></h2>
+        <p class="dt-lead" style="margin-top:20px">Tell us about your project and we’ll show you how we’d market it.</p>
+        <p style="margin-top:28px"><a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a></p>
+
+      
+      </div>
+      <div class="dt-formcard" data-dt-form-host data-reveal style="--d:100ms">
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="Off-plan campaigns page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="Off-plan project marketing">
+            <div class="dt-form__row">
+              <div class="dt-field">
+                <label for="op-name">Full name</label>
+                <input id="op-name" name="name" type="text" autocomplete="name" required maxlength="120">
+                <p class="dt-field__error">Please enter your name.</p>
+              </div>
+              <div class="dt-field">
+                <label for="op-phone">WhatsApp number</label>
+                <input id="op-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971" maxlength="20" data-dt-phone>
+                <p class="dt-field__error">Please enter a valid phone number.</p>
+              </div>
+            </div>
+            <div class="dt-field">
+              <label for="op-project">Project and area</label>
+              <input id="op-project" name="message" type="text" maxlength="300">
+            </div>
+            <div class="dt-field">
+              <label for="op-budget">Monthly ad budget</label>
+              <input id="op-budget" name="budget" type="text" maxlength="100" placeholder="AED">
+            </div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Get Free Marketing Audit</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <div class="dt-success__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions">
+            <a class="dt-btn dt-btn--gold" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+            <button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

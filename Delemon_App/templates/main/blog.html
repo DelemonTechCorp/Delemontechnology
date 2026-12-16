@@ -1,270 +1,150 @@
-<!DOCTYPE html>
-{% extends "base.html" %}
-{% block title %}Social Media Marketing Angency in Dubai,uae{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
+
+{% block robots %}{% if query %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
+{% block title %}Social Media Marketing Agency in Dubai,uae{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{% url 'blog' %}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}"/>{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Explore insights from a leading digital marketing agency in Dubai. Learn SEO, social media, web development, and branding tips to grow your online presence.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Insights | Delemon Technology Blog">
+<meta property="og:description" content="Practical ideas on SEO, paid media, social and technology for businesses in the UAE.">
+<meta property="og:url" content="https://www.delemontechnology.com{% url 'blog' %}">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary">
+{% if page_obj.has_previous %}<link rel="prev" href="https://www.delemontechnology.com{% url 'blog' %}{% if page_obj.previous_page_number > 1 %}?page={{ page_obj.previous_page_number }}{% endif %}">{% endif %}
+{% if page_obj.has_next %}<link rel="next" href="https://www.delemontechnology.com{% url 'blog' %}?page={{ page_obj.next_page_number }}">{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "name": "Delemon Technology Insights",
+      "url": "https://www.delemontechnology.com{% url 'blog' %}",
+      "blogPost": [{% for post in page_obj %}
+        { "@type": "BlogPosting", "headline": "{{ post.title|escapejs }}", "url": "https://www.delemontechnology.com{% url 'blog_detail' post.slug %}", "datePublished": "{{ post.created_at|date:'c' }}" }{% if not forloop.last %},{% endif %}{% endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://www.delemontechnology.com{% url 'blog' %}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Explore insights from a leading digital marketing agency in Dubai. Learn SEO, social media, web development, and branding tips to grow your online presence." name="description">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-      <link rel="canonical" href="https://www.delemontechnology.com/blog/"/>
-      <title>Blogs</title>
-    <style>
+<main class="dt-page dt-page--blog">
 
-        /* Hero Section */
-        .hero-section {
-            background: url('hero-image.jpg') no-repeat center center/cover;
-            color: white;
-            padding: 100px 20px;
-            text-align: center;
-            background-color: rgb(7, 7, 7);
-        }
-
-        .hero-section h1 {
-            font-size: 40px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .hero-section p {
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        .cta-button a {
-            background-color: #FAB206;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            text-transform: uppercase;
-            padding: 10px 20px;
-            border-radius: 50px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .cta-button a:hover {
-            background-color: #b98304;
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
-            transform: scale(1.05);
-        }
-
-        .blogs-section {
-        margin: 40px auto;
-        padding: 0 5px; /* Added padding for proper alignment */
-        max-width: 1200px; /* Restrict the maximum width */
-    }
-
-    .blogs-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr); /* 3 blogs per row */
-        gap: 30px; /* Space between cards */
-        margin-top: 20px;
-    }
-
-    .blog-card {
-        background-color: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: all 0.3s ease;
-        height: 100%; /* Adjust dynamically */
-    }
-
-    .blog-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .blog-image {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .blog-content {
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-    }
-
-    .blog-title {
-        font-size: 20px;
-        font-weight: bold;
-        color: #333;
-        margin-bottom: 15px;
-        text-align: left; /* Align to left */
-    }
-
-    .blog-description {
-        font-size: 15px;
-        color: #555;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        flex-grow: 1; /* Allows content to fill space */
-    }
-
-    .read-more {
-        align-self: flex-start; /* Align to the left */
-        font-size: 14px;
-        font-weight: bold;
-        color: #FAB206;
-        text-decoration: none;
-        padding: 8px 16px;
-        border: 2px solid #FAB206;
-        border-radius: 25px;
-        transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .read-more:hover {
-        background-color: #FAB206;
-        color: #fff;
-    }
-
-        /* Responsive Styling */
-        @media (max-width: 768px) {
-            .hero-section h1 {
-                font-size: 32px;
-            }
-
-            .blogs-grid {
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .blogs-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .pagination-container {
-            text-align: center;
-            margin: 20px 0;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-        }
-
-        .pagination {
-            display: inline-flex;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .pagination li {
-            margin: 0 5px;
-        }
-
-        .pagination a,
-        .pagination span {
-            display: block;
-            padding: 10px 15px;
-            color: #555;
-            text-decoration: none;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .pagination a:hover {
-            background-color: #f0f0f0;
-            color: #333;
-        }
-
-        .pagination .active span {
-            background-color: #FAB206;
-            color: white;
-            border-color: #FAB206;
-        }
-
-        .pagination .disabled span {
-            color: #bbb;
-            cursor: not-allowed;
-            border-color: #ddd;
-        }
-
-        /* Result Info Styling */
-        .result-info {
-            margin-bottom: 10px;
-            font-size: 14px;
-            color: #555;
-        }
-    </style>
-</head>
-<body>
-
-    
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <h1>BLOGS</h1>
-        <p>From mastering social media to nailing SEO, our blog is your key to unlocking the digital marketing universe.</p>
-        <div class="cta-button">
-            <a href="#">Know More?</a>
-        </div>
-    </section>
-
-    <!-- Blogs Section -->
-    <div class="blogs-section">
-        <div class="blogs-grid">
-            {% for blog in page_obj %}
-            <div class="blog-card">
-                <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="blog-image">
-                <div class="blog-content">
-                    <h6>{{ blog.created_at|date:"F j, Y" }}</h6>
-                    <h3 class="blog-title">{{ blog.title }}</h3>
-                    
-                    <p class="blog-description">{{ blog.content|striptags|safe|truncatewords:20 }}</p>
-                    {% if blog.slug %}
-                    <a href="{% url 'blog_detail' blog.slug %}" class="read-more">Read More</a>
-                    {% else %}
-                    <span>Details Unavailable</span>
-                    {% endif %}
-                </div>
-            </div>
-            {% empty %}
-            <p>No blogs available at the moment.</p>
-            {% endfor %}
-        </div>
+  <section class="dt-page-hero dt-page-hero--compact dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Insights</span>
+      </nav>
+      <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Blog</p>
+      <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Insights for brands growing <em class="dt-accent">online</em></h1>
+      <p class="dt-lead" data-reveal style="--d:160ms">SEO, social media, paid ads, web development and branding tips from a digital marketing agency in Dubai.</p>
+      <form class="dt-hero-search" action="{% url 'blog' %}" method="get" role="search" data-reveal style="--d:240ms">
+        <label class="dt-sr" for="blog-q">Search articles</label>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="blog-q" type="search" name="q" value="{{ query }}" placeholder="Search articles, e.g. SEO, Meta Ads, real estate" maxlength="100">
+      </form>
     </div>
+  </section>
 
-        <div class="pagination-container">
-            <div class="result-info">
-                Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} results
+  <section class="dt-section dt-section--tight">
+    <div class="dt-container">
+      {% if query %}
+      <div class="dt-dir__head" style="border-bottom:0; margin-bottom:28px">
+        <h2 style="font-size:clamp(22px,2.2vw,30px)">{{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }} for “{{ query }}”</h2>
+        <a class="dt-link-arrow" href="{% url 'blog' %}">Clear search <i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+      </div>
+      {% endif %}
+
+      {% if page_obj %}
+      <div class="dt-post-grid">
+        {% for post in page_obj %}
+        {% if forloop.first and page_obj.number == 1 and not query %}
+        <a class="dt-post dt-post--feature" href="{% url 'blog_detail' post.slug %}" data-reveal>
+          <div class="dt-post__media">
+            {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" decoding="async">{% endif %}
+            <span class="dt-post__badge">Latest</span>
+          </div>
+          <div class="dt-post__body">
+            <div class="dt-post__meta">
+              <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ post.created_at|date:"M j, Y" }}</span>
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio post.content|striptags|wordcount|add:100 200 1 %} min read</span>
             </div>
-            <ul class="pagination">
-                <!-- Previous Button -->
-                {% if page_obj.has_previous %}
-                <li><a href="?page=1">«</a></li>
-                <li><a href="?page={{ page_obj.previous_page_number }}">‹</a></li>
-                {% else %}
-                <li class="disabled"><span>«</span></li>
-                <li class="disabled"><span>‹</span></li>
-                {% endif %}
+            <h2 class="dt-post__title">{{ post.title }}</h2>
+            <p class="dt-post__excerpt">{{ post.content|striptags|cut:"#"|truncatewords:40 }}</p>
+            <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        {% else %}
+        <a class="dt-post" href="{% url 'blog_detail' post.slug %}" data-reveal style="--d:{% cycle '0ms' '80ms' '160ms' %}">
+          <div class="dt-post__media">
+            {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy" decoding="async">{% endif %}
+          </div>
+          <div class="dt-post__body">
+            <div class="dt-post__meta">
+              <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ post.created_at|date:"M j, Y" }}</span>
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio post.content|striptags|wordcount|add:100 200 1 %} min read</span>
+            </div>
+            <h2 class="dt-post__title">{{ post.title }}</h2>
+            <p class="dt-post__excerpt">{{ post.content|striptags|cut:"#"|truncatewords:24 }}</p>
+            <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        {% endif %}
+        {% endfor %}
+      </div>
 
-                <!-- Page Numbers -->
-                {% for num in page_obj.paginator.page_range %}
-                {% if page_obj.number == num %}
-                <li class="active"><span>{{ num }}</span></li>
-                {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
-                <li><a href="?page={{ num }}">{{ num }}</a></li>
-                {% endif %}
-                {% endfor %}
+      {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="dt-pagination" aria-label="Blog pages">
+        {% if page_obj.has_previous %}
+        <a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" rel="prev"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="dt-sr">Previous page</span></a>
+        {% endif %}
+        {% for n in page_range %}
+          {% if n == page_obj.paginator.ELLIPSIS %}
+          <span class="is-gap" aria-hidden="true">…</span>
+          {% elif n == page_obj.number %}
+          <span aria-current="page">{{ n }}</span>
+          {% else %}
+          <a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ n }}">{{ n }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <a href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}" rel="next"><span class="dt-sr">Next page</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        {% endif %}
+      </nav>
+      {% endif %}
 
-                <!-- Next Button -->
-                {% if page_obj.has_next %}
-                <li><a href="?page={{ page_obj.next_page_number }}">›</a></li>
-                <li><a href="?page={{ page_obj.paginator.num_pages }}">»</a></li>
-                {% else %}
-                <li class="disabled"><span>›</span></li>
-                <li class="disabled"><span>»</span></li>
-                {% endif %}
-            </ul>
-        </div>
-</body>
+      {% else %}
+      <div class="dt-empty">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        {% if query %}
+        <strong>No articles match “{{ query }}”</strong>
+        <p>Try a shorter search, or browse all articles.</p>
+        <a class="dt-btn dt-btn--outline" href="{% url 'blog' %}">Show all articles</a>
+        {% else %}
+        <strong>New articles are on the way</strong>
+        <p>Check back soon for insights from our team.</p>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
 {% endblock %}

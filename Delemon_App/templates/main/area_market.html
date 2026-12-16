@@ -1,0 +1,610 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Areas We Market: Dubai, Abu Dhabi and Sharjah Property Campaigns | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{{ request.path }}">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Area-specific property marketing for Business Bay, Dubai Marina, Downtown Dubai, JVC, Abu Dhabi and Sharjah: audiences, creatives and landing pages built around each area.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Areas We Market | Delemon Technology">
+<meta property="og:description" content="Area-specific property marketing for Business Bay, Dubai Marina, Downtown Dubai, JVC, Abu Dhabi and Sharjah.">
+<meta property="og:url" content="https://www.delemontechnology.com{{ request.path }}">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Property Marketing", "item": "https://www.delemontechnology.com/dubai-real-estate-digital-marketing-agency/"},
+    {"@type": "ListItem", "position": 3, "name": "Areas We Market", "item": "https://www.delemontechnology.com{{ request.path }}"}
+  ]},
+  {"@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": "Which areas do you market?", "acceptedAnswer": {"@type": "Answer", "text": "We work with projects in Dubai Marina, Business Bay, Downtown Dubai, JVC, Abu Dhabi and Sharjah."}},
+    {"@type": "Question", "name": "Can you market an area we haven’t listed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Send us the project details and we will tell you honestly whether we can run it well."}},
+    {"@type": "Question", "name": "Do you create separate landing pages for each area?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each campaign has its own landing page built around the project and the area."}},
+    {"@type": "Question", "name": "How do you decide which buyers to target?", "acceptedAnswer": {"@type": "Answer", "text": "We use your project details, past enquiries, price range and area data to build audiences, then refine them with campaign results."}}
+  ]}
+ ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
+<style>
+  .dt-page--areas { --ar-glass: rgba(255,255,255,.06); --ar-line: rgba(255,255,255,.14); --ar-ink: #0E1120; }
+  .ar-hero { overflow: hidden; }
+  .ar-hero .dt-page-hero__grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); align-items: center; gap: clamp(24px,4vw,64px); }
+  .ar-hero .dt-page-hero__title { font-size: clamp(38px,4.6vw,66px); line-height: 1.02; }
+  .ar-hero .dt-lead { max-width: 56ch; }
+  .ar-hero__art { position: relative; aspect-ratio: 560/520; width: 100%; max-width: 600px; justify-self: end; }
+  .ar-hero__art::before { content: ""; position: absolute; inset: 8% 6% 4%; border-radius: 36px; filter: blur(10px);
+    background: radial-gradient(circle at 60% 40%, rgba(185,166,242,.28), transparent 62%), radial-gradient(circle at 30% 80%, rgba(250,178,6,.18), transparent 55%); }
+  .ar-hero__art svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+  .ar-float { animation: arFloat 6s ease-in-out infinite; }
+  .ar-float--2 { animation-delay: -2s; } .ar-float--3 { animation-delay: -4s; }
+  .ar-dash { stroke-dasharray: 4 6; animation: arDash 2.4s linear infinite; }
+  @keyframes arFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes arDash { to { stroke-dashoffset: -20; } }
+
+  /* Area cards */
+  .ar-areas { scroll-margin-top: 110px; }
+  .ar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px,2vw,28px); margin-top: clamp(28px,3.5vw,44px); }
+  .ar-card { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; border: 1px solid var(--dt-line); background: var(--dt-surface, transparent);
+    transition: transform .35s ease, box-shadow .35s ease; }
+  .ar-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(80,60,160,.55); }
+  .ar-media { position: relative; aspect-ratio: 16/10; overflow: hidden; background: linear-gradient(160deg,#1B1F36 0%,var(--ar-ink) 70%); }
+  .ar-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .ar-card:hover .ar-media img { transform: scale(1.05); }
+  .ar-credits { margin-top: 18px; font-size: 12px; line-height: 1.6; color: var(--dt-text-3); }
+  .ar-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .ar-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,17,32,.55), transparent 45%); pointer-events: none; }
+  .ar-media__tag { position: absolute; left: 16px; bottom: 14px; z-index: 2; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #fff;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .ar-media__tag i { color: var(--dt-gold); margin-right: 6px; }
+  .ar-card__body { display: flex; flex-direction: column; flex: 1; padding: clamp(20px,2.2vw,28px); }
+  .ar-card__title { font-size: clamp(20px,1.6vw,24px); line-height: 1.2; }
+  .ar-card__sub { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--dt-gold); }
+  .ar-card__text { margin-top: 10px; color: var(--dt-text-2); line-height: 1.6; }
+  .ar-card__count { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--dt-line); font-size: 14px; color: var(--dt-text-3); }
+  .ar-card__count strong { color: var(--dt-gold); }
+  .ar-card .ar-card__count + .dt-link-arrow { margin-top: 14px; }
+  .ar-card__text + .ar-card__count { margin-top: 18px; }
+  .ar-card .dt-link-arrow { margin-top: 14px; }
+
+  /* Case study details */
+  .ar-cases { scroll-margin-top: 110px; }
+  .ar-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .ar-chip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--ar-line); background: var(--ar-glass); font-size: 14px; color: inherit; text-decoration: none;
+    transition: border-color .25s ease, background .25s ease; }
+  .ar-chip:hover, .ar-chip:focus-visible { border-color: var(--dt-gold); }
+  .ar-case-list { display: grid; gap: clamp(20px,2.4vw,32px); margin-top: clamp(28px,3.5vw,44px); }
+  .ar-case { scroll-margin-top: 110px; padding: clamp(24px,3.2vw,44px); border-radius: 28px; border: 1px solid var(--ar-line);
+    background: radial-gradient(circle at 92% 8%, rgba(185,166,242,.16), transparent 50%), var(--ar-glass); }
+  .ar-case__head { max-width: 70ch; }
+  .ar-case__tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; border: 1px solid var(--ar-line); }
+  .ar-case__tag i { color: var(--dt-gold); }
+  .ar-case__title { margin-top: 16px; font-size: clamp(24px,2.4vw,34px); line-height: 1.15; }
+  .ar-case__lead { margin-top: 12px; color: var(--dt-text-2); line-height: 1.65; }
+  .ar-case__grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 28px; border: 1px solid var(--ar-line); border-radius: 20px; overflow: hidden; }
+  .ar-case__grid section { padding: clamp(18px,2vw,26px); }
+  .ar-case__grid section:nth-child(even) { border-left: 1px solid var(--ar-line); }
+  .ar-case__grid section:nth-child(n+3) { border-top: 1px solid var(--ar-line); }
+  .ar-case__grid h4 { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+  .ar-case__grid h4 i { width: 18px; text-align: center; color: var(--dt-gold); }
+  .ar-case__grid p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: var(--dt-text-2); }
+  .ar-case__metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 0; }
+  .ar-case__metrics div { display: flex; flex-direction: column-reverse; gap: 6px; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--ar-line); }
+  .ar-case__metrics dd { margin: 0; font-size: 26px; font-weight: 700; line-height: 1; }
+  .ar-case__metrics dt { font-size: 13px; color: var(--dt-text-3); }
+  .ar-case__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; margin-top: 20px; }
+  .ar-case__draft { max-width: 62ch; font-size: 13px; line-height: 1.5; color: var(--dt-text-3); }
+
+  /* Approach: five planning points */
+  .ar-approach { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: clamp(28px,3.5vw,44px);
+    border: 1px solid var(--ar-line); border-radius: 24px; overflow: hidden; background: var(--ar-glass); }
+  .ar-approach article { padding: clamp(22px,2.4vw,32px); }
+  .ar-approach article + article { border-left: 1px solid var(--ar-line); }
+  .ar-approach .dt-card__icon { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px;
+    background: linear-gradient(145deg,#F4F5FA,#B9BCCB); color: #3B2E7A; box-shadow: inset 0 1px 0 #fff, 0 10px 20px -10px rgba(185,166,242,.7); }
+  .ar-approach h3 { font-size: 19px; }
+  .ar-approach p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--dt-text-2); }
+
+  /* Strategy call band */
+  .ar-band { display: grid; grid-template-columns: minmax(0,1.4fr) auto; align-items: center; gap: clamp(20px,3vw,48px);
+    padding: clamp(28px,4vw,56px); border-radius: 28px; border: 1px solid var(--ar-line);
+    background: radial-gradient(circle at 85% 20%, rgba(185,166,242,.28), transparent 55%), radial-gradient(circle at 10% 90%, rgba(250,178,6,.16), transparent 50%), var(--ar-glass); }
+  .ar-band .dt-h2 { font-size: clamp(28px,3vw,42px); }
+  .ar-band p { margin-top: 14px; max-width: 60ch; }
+
+  .ar-contact { scroll-margin-top: 120px; }
+  .ar-contact .dt-formcard { border-radius: 26px; }
+  .ar-select { width: 100%; }
+
+  @media (max-width: 1080px) {
+    .ar-approach { grid-template-columns: repeat(2, 1fr); }
+    .ar-approach article + article { border-left: 0; }
+    .ar-approach article { border-top: 1px solid var(--ar-line); }
+    .ar-approach article:nth-child(even) { border-left: 1px solid var(--ar-line); }
+    .ar-approach article:first-child { border-top: 0; }
+  }
+  @media (max-width: 960px) {
+    .ar-hero .dt-page-hero__grid { grid-template-columns: 1fr; }
+    .ar-hero__art { justify-self: center; max-width: 480px; order: -1; }
+    .ar-grid { grid-template-columns: repeat(2, 1fr); }
+    .ar-band { grid-template-columns: 1fr; }
+    .ar-case__metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .ar-case__grid { grid-template-columns: 1fr; }
+    .ar-case__grid section:nth-child(even) { border-left: 0; }
+    .ar-case__grid section:nth-child(n+2) { border-top: 1px solid var(--ar-line); }
+  }
+  @media (max-width: 640px) {
+    .ar-grid, .ar-approach { grid-template-columns: 1fr; }
+    .ar-approach article:nth-child(even) { border-left: 0; }
+    .ar-approach article:nth-child(2) { border-top: 1px solid var(--ar-line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ar-float, .ar-dash { animation: none; }
+    .ar-card, .ar-card:hover { transition: none; transform: none; }
+    .ar-media img, .ar-card:hover .ar-media img { transition: none; transform: none; }
+    .ar-chip { transition: none; }
+  }
+  html[data-dt-theme="light"] .dt-page--areas { --ar-glass: rgba(255,255,255,.6); --ar-line: rgba(20,24,50,.1); }
+  html[data-dt-theme="light"] .ar-media { background: linear-gradient(160deg,#F3F1FB 0%,#E3E5EF 70%); }
+  html[data-dt-theme="light"] .ar-media::after { background: linear-gradient(to top, rgba(20,24,50,.25), transparent 45%); }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--areas">
+
+  <!-- Shared SVG gradients used by the hero illustration -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="arPlatTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F7FB"/><stop offset=".6" stop-color="#D9DAE6"/><stop offset="1" stop-color="#C7B9F3"/></linearGradient>
+      <linearGradient id="arPlatL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B84AE"/><stop offset="1" stop-color="#5A5480"/></linearGradient>
+      <linearGradient id="arPlatR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E679A"/><stop offset="1" stop-color="#433E66"/></linearGradient>
+      <linearGradient id="arTwL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F2F8"/><stop offset="1" stop-color="#B7B9C9"/></linearGradient>
+      <linearGradient id="arTwR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC6F2"/><stop offset="1" stop-color="#8576C9"/></linearGradient>
+      <linearGradient id="arTwT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E1F5"/></linearGradient>
+      <linearGradient id="arGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD25E"/><stop offset="1" stop-color="#E09A00"/></linearGradient>
+      <linearGradient id="arGoldDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99300"/><stop offset="1" stop-color="#A86F00"/></linearGradient>
+      <linearGradient id="arWater" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9EC9F5"/><stop offset="1" stop-color="#6F86E0"/></linearGradient>
+      <linearGradient id="arSand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF3E0"/><stop offset="1" stop-color="#E9D7B0"/></linearGradient>
+      <linearGradient id="arGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset="1" stop-color="#B9A6F2" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="arBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A08BEF"/><stop offset="1" stop-color="#5B45C2"/></linearGradient>
+      <radialGradient id="arGlow"><stop offset="0" stop-color="#B9A6F2" stop-opacity=".75"/><stop offset="1" stop-color="#B9A6F2" stop-opacity="0"/></radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Hero -->
+  <section class="dt-page-hero dt-noise dm-hero ar-hero" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+    
+      <div class="dt-page-hero__grid">
+        <div>
+          <h1 class="dt-page-hero__title" data-reveal><em class="dt-accent">Areas</em> We Market</h1>
+          <p class="dt-lead" data-reveal style="--d:80ms">Every area attracts a different buyer. A campaign that works for Business Bay investors will not work the same way for families looking in JVC or Sharjah. We build audiences, creatives and landing pages around the area, the project and the people most likely to buy.</p>
+          <div class="dt-page-hero__actions" data-reveal style="--d:160ms">
+            <a href="#areas-contact" class="dt-btn dt-btn--gold">Get Free Marketing Audit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="ar-hero__art" data-reveal="fade" style="--d:120ms">
+          <svg viewBox="0 0 560 520" role="img" aria-label="Isometric map platform with towers and location pins for Dubai Marina, Downtown, Business Bay, JVC, Abu Dhabi and Sharjah">
+<polygon points="110,130 290,40 290,250 110,340" fill="url(#arGlass)" stroke="rgba(255,255,255,.35)"/><polygon points="280,290 510,405 280,520 50,405" fill="#3A355C" opacity=".55"/><g transform="translate(120 240)"><polygon points="-40,130 160,230 160,250 -40,150" fill="url(#arPlatL)"/><polygon points="160,230 360,130 360,150 160,250" fill="url(#arPlatR)"/><polygon points="160,30 360,130 160,230 -40,130" fill="url(#arPlatTop)"/></g><polygon points="200,370 280,330 360,370 280,410" fill="url(#arWater)" opacity=".0"/><ellipse cx="280" cy="370" rx="130" ry="48" fill="url(#arGlow)"/><polygon points="80,370 180,320 240,350 140,400" fill="url(#arWater)"/><polygon points="300,232 316,240 300,248 284,240" fill="url(#arTwT)"/><polygon points="284,240 300,248 300,338 284,330" fill="url(#arTwL)"/><polygon points="300,248 316,240 316,330 300,338" fill="url(#arTwR)"/><g stroke="#8F86BE" stroke-width="1.2" opacity=".5"><line x1="284" y1="252" x2="300" y2="260"/><line x1="300" y1="260" x2="316" y2="252" stroke="#fff"/><line x1="284" y1="267" x2="300" y2="275"/><line x1="300" y1="275" x2="316" y2="267" stroke="#fff"/><line x1="284" y1="282" x2="300" y2="290"/><line x1="300" y1="290" x2="316" y2="282" stroke="#fff"/><line x1="284" y1="297" x2="300" y2="305"/><line x1="300" y1="305" x2="316" y2="297" stroke="#fff"/><line x1="284" y1="312" x2="300" y2="320"/><line x1="300" y1="320" x2="316" y2="312" stroke="#fff"/></g><polygon points="260,205 280,215 260,225 240,215" fill="url(#arTwT)"/><polygon points="240,215 260,225 260,355 240,345" fill="url(#arTwL)"/><polygon points="260,225 280,215 280,345 260,355" fill="url(#arTwR)"/><g stroke="#8F86BE" stroke-width="1.2" opacity=".5"><line x1="240" y1="227" x2="260" y2="237"/><line x1="260" y1="237" x2="280" y2="227" stroke="#fff"/><line x1="240" y1="248.667" x2="260" y2="258.667"/><line x1="260" y1="258.667" x2="280" y2="248.667" stroke="#fff"/><line x1="240" y1="270.333" x2="260" y2="280.333"/><line x1="260" y1="280.333" x2="280" y2="270.333" stroke="#fff"/><line x1="240" y1="292" x2="260" y2="302"/><line x1="260" y1="302" x2="280" y2="292" stroke="#fff"/><line x1="240" y1="313.667" x2="260" y2="323.667"/><line x1="260" y1="323.667" x2="280" y2="313.667" stroke="#fff"/><line x1="240" y1="335.333" x2="260" y2="345.333"/><line x1="260" y1="345.333" x2="280" y2="335.333" stroke="#fff"/></g><polygon points="330,283 344,290 330,297 316,290" fill="url(#arTwT)"/><polygon points="316,290 330,297 330,357 316,350" fill="url(#arTwL)"/><polygon points="330,297 344,290 344,350 330,357" fill="url(#arTwR)"/><g stroke="#8F86BE" stroke-width="1.2" opacity=".5"><line x1="316" y1="302" x2="330" y2="309"/><line x1="330" y1="309" x2="344" y2="302" stroke="#fff"/><line x1="316" y1="312" x2="330" y2="319"/><line x1="330" y1="319" x2="344" y2="312" stroke="#fff"/><line x1="316" y1="322" x2="330" y2="329"/><line x1="330" y1="329" x2="344" y2="322" stroke="#fff"/><line x1="316" y1="332" x2="330" y2="339"/><line x1="330" y1="339" x2="344" y2="332" stroke="#fff"/><line x1="316" y1="342" x2="330" y2="349"/><line x1="330" y1="349" x2="344" y2="342" stroke="#fff"/></g><polygon points="225,319 237,325 225,331 213,325" fill="url(#arTwT)"/><polygon points="213,325 225,331 225,376 213,370" fill="url(#arTwL)"/><polygon points="225,331 237,325 237,370 225,376" fill="url(#arTwR)"/><g stroke="#8F86BE" stroke-width="1.2" opacity=".5"><line x1="213" y1="337" x2="225" y2="343"/><line x1="225" y1="343" x2="237" y2="337" stroke="#fff"/><line x1="213" y1="347" x2="225" y2="353"/><line x1="225" y1="353" x2="237" y2="347" stroke="#fff"/><line x1="213" y1="357" x2="225" y2="363"/><line x1="225" y1="363" x2="237" y2="357" stroke="#fff"/></g><polygon points="300,338 314,345 300,352 286,345" fill="url(#arTwT)"/><polygon points="286,345 300,352 300,392 286,385" fill="url(#arTwL)"/><polygon points="300,352 314,345 314,385 300,392" fill="url(#arTwR)"/><g stroke="#8F86BE" stroke-width="1.2" opacity=".5"><line x1="286" y1="357" x2="300" y2="364"/><line x1="300" y1="364" x2="314" y2="357" stroke="#fff"/><line x1="286" y1="367" x2="300" y2="374"/><line x1="300" y1="374" x2="314" y2="367" stroke="#fff"/><line x1="286" y1="377" x2="300" y2="384"/><line x1="300" y1="384" x2="314" y2="377" stroke="#fff"/></g><polygon points="370,339 382,345 370,351 358,345" fill="#FFE08A"/><polygon points="358,345 370,351 370,381 358,375" fill="url(#arGold)"/><polygon points="370,351 382,345 382,375 370,381" fill="url(#arGoldDk)"/><polygon points="395,332 407,338 395,344 383,338" fill="#FFE08A"/><polygon points="383,338 395,344 395,394 383,388" fill="url(#arGold)"/><polygon points="395,344 407,338 407,388 395,394" fill="url(#arGoldDk)"/><path class="ar-dash" d="M130 204 L180 355" stroke="#B9A6F2" stroke-width="1.5" fill="none"/><g class="ar-float ar-float--1"><rect x="69.4" y="176" width="121.2" height="28" rx="14" fill="rgba(255,255,255,.92)"/><path d="M85.4 180 c-6 0 -9 4 -9 8 c0 6 9 13 9 13 s9 -7 9 -13 c0 -4 -3 -8 -9 -8 z" fill="url(#arBadge)"/><circle cx="85.4" cy="188" r="3" fill="#fff"/><text x="97.4" y="194.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#2A2350">Dubai Marina</text></g><path class="ar-dash" d="M250 109 L260 215" stroke="#B9A6F2" stroke-width="1.5" fill="none"/><g class="ar-float ar-float--2"><rect x="204.6" y="81" width="90.8" height="28" rx="14" fill="rgba(255,255,255,.92)"/><path d="M220.6 85 c-6 0 -9 4 -9 8 c0 6 9 13 9 13 s9 -7 9 -13 c0 -4 -3 -8 -9 -8 z" fill="url(#arBadge)"/><circle cx="220.6" cy="93" r="3" fill="#fff"/><text x="232.6" y="99.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#2A2350">Downtown</text></g><path class="ar-dash" d="M405 164 L320 300" stroke="#B9A6F2" stroke-width="1.5" fill="none"/><g class="ar-float ar-float--3"><rect x="344.4" y="136" width="121.2" height="28" rx="14" fill="rgba(255,255,255,.92)"/><path d="M360.4 140 c-6 0 -9 4 -9 8 c0 6 9 13 9 13 s9 -7 9 -13 c0 -4 -3 -8 -9 -8 z" fill="url(#arBadge)"/><circle cx="360.4" cy="148" r="3" fill="#fff"/><text x="372.4" y="154.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#2A2350">Business Bay</text></g><path class="ar-dash" d="M470 294 L420 370" stroke="#B9A6F2" stroke-width="1.5" fill="none"/><g class="ar-float ar-float--1"><rect x="443.6" y="266" width="52.8" height="28" rx="14" fill="rgba(255,255,255,.92)"/><path d="M459.6 270 c-6 0 -9 4 -9 8 c0 6 9 13 9 13 s9 -7 9 -13 c0 -4 -3 -8 -9 -8 z" fill="url(#arBadge)"/><circle cx="459.6" cy="278" r="3" fill="#fff"/><text x="471.6" y="284.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#2A2350">JVC</text></g><path class="ar-dash" d="M60 314 L130 375" stroke="#B9A6F2" stroke-width="1.5" fill="none"/><g class="ar-float ar-float--2"><rect x="10.8" y="286" width="98.4" height="28" rx="14" fill="rgba(255,255,255,.92)"/><path d="M26.8 290 c-6 0 -9 4 -9 8 c0 6 9 13 9 13 s9 -7 9 -13 c0 -4 -3 -8 -9 -8 z" fill="url(#arBadge)"/><circle cx="26.8" cy="298" r="3" fill="#fff"/><text x="38.8" y="304.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#2A2350">Abu Dhabi</text></g><path class="ar-dash" d="M380 249 L360 340" stroke="#B9A6F2" stroke-width="1.5" fill="none"/><g class="ar-float ar-float--3"><rect x="338.4" y="221" width="83.2" height="28" rx="14" fill="rgba(255,255,255,.92)"/><path d="M354.4 225 c-6 0 -9 4 -9 8 c0 6 9 13 9 13 s9 -7 9 -13 c0 -4 -3 -8 -9 -8 z" fill="url(#arBadge)"/><circle cx="354.4" cy="233" r="3" fill="#fff"/><text x="366.4" y="239.5" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#2A2350">Sharjah</text></g><text transform="translate(300 470) rotate(-26.57)" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="#E6E8F0" opacity=".85">Area Campaign Map</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Locations -->
+  <section class="dt-section ar-areas" id="areas">
+    <div class="dt-container">
+      <div class="dt-section-head" data-reveal>
+        <p class="dt-eyebrow">Locations</p>
+        <h2 class="dt-h2">Choose Your <em class="dt-accent">Area</em></h2>
+        <p class="dt-lead">Six proposed case study profiles covering different buyer segments and property marketing needs. Select an area to see the full detail below.</p>
+      </div>
+      <div class="ar-grid">
+        <article class="ar-card" data-reveal style="--d:0ms">
+          <div class="ar-media"><img src="{% static 'img/areas/business-bay.webp' %}" width="960" height="600" alt="Business Bay towers along the road towards Burj Khalifa" loading="lazy" decoding="async"><span class="ar-media__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Business Bay</span></div>
+          <div class="ar-card__body">
+            <h3 class="ar-card__title">Business Bay</h3>
+            <p class="ar-card__sub">Investor-focused property marketing</p>
+            <p class="ar-card__text">Investment-led advertising for buyers interested in centrally located apartments and mixed-use developments.</p>
+            <p class="ar-card__count">Campaign results: pending verification</p>
+            <a class="dt-link-arrow" href="#case-business-bay">View Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="ar-card" data-reveal style="--d:80ms">
+          <div class="ar-media"><img src="{% static 'img/areas/dubai-marina.webp' %}" width="960" height="600" alt="Dubai Marina skyline across the water" loading="lazy" decoding="async"><span class="ar-media__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Dubai Marina</span></div>
+          <div class="ar-card__body">
+            <h3 class="ar-card__title">Dubai Marina</h3>
+            <p class="ar-card__sub">Waterfront property marketing</p>
+            <p class="ar-card__text">Lifestyle-led campaigns for waterfront apartments and internationally minded buyers.</p>
+            <p class="ar-card__count">Campaign results: pending verification</p>
+            <a class="dt-link-arrow" href="#case-dubai-marina">View Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="ar-card" data-reveal style="--d:160ms">
+          <div class="ar-media"><img src="{% static 'img/areas/downtown-dubai.webp' %}" width="960" height="600" alt="Downtown Dubai skyline with Burj Khalifa at night" loading="lazy" decoding="async"><span class="ar-media__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Downtown Dubai</span></div>
+          <div class="ar-card__body">
+            <h3 class="ar-card__title">Downtown Dubai</h3>
+            <p class="ar-card__sub">Luxury property lead generation</p>
+            <p class="ar-card__text">Premium campaigns for luxury apartments and branded residence enquiries.</p>
+            <p class="ar-card__count">Campaign results: pending verification</p>
+            <a class="dt-link-arrow" href="#case-downtown-dubai">View Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="ar-card" data-reveal style="--d:0ms">
+          <div class="ar-media"><img src="{% static 'img/areas/jvc.jpg' %}" width="960" height="600" alt="Residential buildings in Jumeirah Village Circle" loading="lazy" decoding="async"><span class="ar-media__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Jumeirah Village Circle</span></div>
+          <div class="ar-card__body">
+            <h3 class="ar-card__title">Jumeirah Village Circle (JVC)</h3>
+            <p class="ar-card__sub">Residential property lead generation</p>
+            <p class="ar-card__text">Value-led campaigns for residential buyers and first-time property investors.</p>
+            <p class="ar-card__count">Campaign results: pending verification</p>
+            <a class="dt-link-arrow" href="#case-jvc">View Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="ar-card" data-reveal style="--d:80ms">
+          <div class="ar-media"><img src="{% static 'img/areas/abu-dhabi.webp' %}" width="960" height="600" alt="Abu Dhabi city skyline at night" loading="lazy" decoding="async"><span class="ar-media__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Abu Dhabi</span></div>
+          <div class="ar-card__body">
+            <h3 class="ar-card__title">Abu Dhabi</h3>
+            <p class="ar-card__sub">Premium residential project marketing</p>
+            <p class="ar-card__text">Community-focused campaigns for residential developments and long-term buyers.</p>
+            <p class="ar-card__count">Campaign results: pending verification</p>
+            <a class="dt-link-arrow" href="#case-abu-dhabi">View Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+        <article class="ar-card" data-reveal style="--d:160ms">
+          <div class="ar-media"><img src="{% static 'img/areas/sharjah.webp' %}" width="960" height="600" alt="Sharjah skyline across Khalid Lagoon" loading="lazy" decoding="async"><span class="ar-media__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Sharjah</span></div>
+          <div class="ar-card__body">
+            <h3 class="ar-card__title">Sharjah</h3>
+            <p class="ar-card__sub">Family-oriented property marketing</p>
+            <p class="ar-card__text">Community and value-focused campaigns for families, end-users and long-term investors.</p>
+            <p class="ar-card__count">Campaign results: pending verification</p>
+            <a class="dt-link-arrow" href="#case-sharjah">View Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case study details -->
+  <section class="dt-section dt-section--white ar-cases" id="case-studies">
+    <div class="dt-container">
+      <div class="dt-section-head" data-reveal>
+        <p class="dt-eyebrow">Case Study Details</p>
+        <h2 class="dt-h2">From Campaign Challenge to <em class="dt-accent">Sales Opportunity</em></h2>
+        <p class="dt-lead">Each profile follows the same structure: objective, challenge, proposed strategy, marketing channels, lead response and measurable results.</p>
+        <nav class="ar-chips" aria-label="Jump to an area case study">
+          <a class="ar-chip" href="#case-business-bay">Business Bay</a>
+          <a class="ar-chip" href="#case-dubai-marina">Dubai Marina</a>
+          <a class="ar-chip" href="#case-downtown-dubai">Downtown Dubai</a>
+          <a class="ar-chip" href="#case-jvc">JVC</a>
+          <a class="ar-chip" href="#case-abu-dhabi">Abu Dhabi</a>
+          <a class="ar-chip" href="#case-sharjah">Sharjah</a>
+        </nav>
+      </div>
+
+      <div class="ar-case-list">
+
+        <article class="ar-case" id="case-business-bay" data-reveal>
+          <header class="ar-case__head">
+            <p class="ar-case__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Business Bay · Proposed case study</p>
+            <h3 class="ar-case__title">Investor-focused property marketing</h3>
+            <p class="ar-case__lead">Reach investors and professionals evaluating connectivity, rental demand and property fundamentals.</p>
+          </header>
+          <div class="ar-case__grid">
+            <section><h4><i class="fa-solid fa-flag" aria-hidden="true"></i>The Challenge</h4><p>Property advertising in a competitive business district needs to distinguish the development from similar offers and attract enquiries that match the available inventory.</p></section>
+            <section><h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Marketing Strategy</h4><p>Segment audiences by buying intent and project suitability. Test investment-led messages alongside connectivity and lifestyle themes.</p></section>
+            <section><h4><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Campaign Channels &amp; Creatives</h4><p>Meta Ads, Google Search, project-specific landing pages and short property videos.</p></section>
+            <section><h4><i class="fa-solid fa-address-card" aria-hidden="true"></i>Lead Response with X-OPP CRM</h4><p>Capture buyer budget, property preference and purchase timeline; route enquiries to the appropriate sales representative.</p></section>
+          </div>
+          <dl class="ar-case__metrics">
+            <div><dt>Leads generated</dt><dd>300</dd></div>
+            <div><dt>Cost per lead (AED)</dt><dd>100</dd></div>
+            <div><dt>Qualified enquiries</dt><dd>90</dd></div>
+            <div><dt>Projects marketed</dt><dd>2–3</dd></div>
+          </dl>
+          <div class="ar-case__foot">
+            <p class="ar-case__draft">Draft: client, project, campaign dates, implementation and results require confirmation.</p>
+            <a class="dt-link-arrow" href="#areas-contact" data-ar-area="Business Bay">Discuss a campaign for this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="ar-case" id="case-dubai-marina" data-reveal>
+          <header class="ar-case__head">
+            <p class="ar-case__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Dubai Marina · Proposed case study</p>
+            <h3 class="ar-case__title">Waterfront property marketing</h3>
+            <p class="ar-case__lead">Attract buyers interested in waterfront living, investment apartments and established residential communities.</p>
+          </header>
+          <div class="ar-case__grid">
+            <section><h4><i class="fa-solid fa-flag" aria-hidden="true"></i>The Challenge</h4><p>A campaign should distinguish views, building amenities and the actual location without relying on generic luxury messaging.</p></section>
+            <section><h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Marketing Strategy</h4><p>Test waterfront lifestyle creatives and investment-focused messages separately, with landing pages that explain the specific property.</p></section>
+            <section><h4><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Campaign Channels &amp; Creatives</h4><p>Cinematic video, Meta Ads, high-intent Google Search and remarketing where permitted.</p></section>
+            <section><h4><i class="fa-solid fa-address-card" aria-hidden="true"></i>Lead Response with X-OPP CRM</h4><p>Record preferred views, bedroom requirements, budget and viewing availability in a structured lead workflow.</p></section>
+          </div>
+          <dl class="ar-case__metrics">
+            <div><dt>Leads generated</dt><dd>280</dd></div>
+            <div><dt>Cost per lead (AED)</dt><dd>125</dd></div>
+            <div><dt>Qualified enquiries</dt><dd>78</dd></div>
+            <div><dt>Projects marketed</dt><dd>2–3</dd></div>
+          </dl>
+          <div class="ar-case__foot">
+            <p class="ar-case__draft">Draft: client, project, campaign dates, implementation and results require confirmation.</p>
+            <a class="dt-link-arrow" href="#areas-contact" data-ar-area="Dubai Marina">Discuss a campaign for this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="ar-case" id="case-downtown-dubai" data-reveal>
+          <header class="ar-case__head">
+            <p class="ar-case__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Downtown Dubai · Proposed case study</p>
+            <h3 class="ar-case__title">Luxury property lead generation</h3>
+            <p class="ar-case__lead">Reach buyers interested in premium addresses, distinctive architecture and high-end residential experiences.</p>
+          </header>
+          <div class="ar-case__grid">
+            <section><h4><i class="fa-solid fa-flag" aria-hidden="true"></i>The Challenge</h4><p>Luxury campaigns need to demonstrate genuine project differences while filtering enquiries that do not match the property requirements.</p></section>
+            <section><h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Marketing Strategy</h4><p>Use project-specific storytelling, premium visual assets and targeted landing pages. Refine messaging using sales-team feedback.</p></section>
+            <section><h4><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Campaign Channels &amp; Creatives</h4><p>Luxury video creatives, Meta Ads, Google Search and appropriate international campaigns.</p></section>
+            <section><h4><i class="fa-solid fa-address-card" aria-hidden="true"></i>Lead Response with X-OPP CRM</h4><p>Qualify budget, investment purpose and purchase readiness; track consultation and viewing requests.</p></section>
+          </div>
+          <dl class="ar-case__metrics">
+            <div><dt>Leads generated</dt><dd>250</dd></div>
+            <div><dt>Cost per lead (AED)</dt><dd>160</dd></div>
+            <div><dt>Qualified enquiries</dt><dd>60</dd></div>
+            <div><dt>Projects marketed</dt><dd>2–3</dd></div>
+          </dl>
+          <div class="ar-case__foot">
+            <p class="ar-case__draft">Draft: client, project, campaign dates, implementation and results require confirmation.</p>
+            <a class="dt-link-arrow" href="#areas-contact" data-ar-area="Downtown Dubai">Discuss a campaign for this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="ar-case" id="case-jvc" data-reveal>
+          <header class="ar-case__head">
+            <p class="ar-case__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Jumeirah Village Circle (JVC) · Proposed case study</p>
+            <h3 class="ar-case__title">Residential property lead generation</h3>
+            <p class="ar-case__lead">Connect apartment and townhouse inventory with buyers comparing layouts, payment terms and investment potential.</p>
+          </header>
+          <div class="ar-case__grid">
+            <section><h4><i class="fa-solid fa-flag" aria-hidden="true"></i>The Challenge</h4><p>Buyers may compare several similar projects, so campaign messages need to communicate practical differences clearly.</p></section>
+            <section><h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Marketing Strategy</h4><p>Test project layouts, verified payment terms, community features and investment messaging. Optimise based on relevant enquiries rather than lead volume alone.</p></section>
+            <section><h4><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Campaign Channels &amp; Creatives</h4><p>Meta lead campaigns, Google Search, carousel creatives and mobile-friendly landing pages.</p></section>
+            <section><h4><i class="fa-solid fa-address-card" aria-hidden="true"></i>Lead Response with X-OPP CRM</h4><p>Collect budget, property type and financing preferences; maintain structured callbacks and follow-up tasks.</p></section>
+          </div>
+          <dl class="ar-case__metrics">
+            <div><dt>Leads generated</dt><dd>400</dd></div>
+            <div><dt>Cost per lead (AED)</dt><dd>70</dd></div>
+            <div><dt>Qualified enquiries</dt><dd>112</dd></div>
+            <div><dt>Projects marketed</dt><dd>2–3</dd></div>
+          </dl>
+          <div class="ar-case__foot">
+            <p class="ar-case__draft">Draft: client, project, campaign dates, implementation and results require confirmation.</p>
+            <a class="dt-link-arrow" href="#areas-contact" data-ar-area="Jumeirah Village Circle (JVC)">Discuss a campaign for this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="ar-case" id="case-abu-dhabi" data-reveal>
+          <header class="ar-case__head">
+            <p class="ar-case__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Abu Dhabi · Proposed case study</p>
+            <h3 class="ar-case__title">Premium residential project marketing</h3>
+            <p class="ar-case__lead">Reach relevant local and international audiences for the specific development and its ownership eligibility.</p>
+          </header>
+          <div class="ar-case__grid">
+            <section><h4><i class="fa-solid fa-flag" aria-hidden="true"></i>The Challenge</h4><p>Different communities appeal to different lifestyles and budgets, requiring messaging that reflects the actual location and available homes.</p></section>
+            <section><h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Marketing Strategy</h4><p>Build campaigns around the verified community features, property specifications and buyer requirements. Adapt language where appropriate.</p></section>
+            <section><h4><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Campaign Channels &amp; Creatives</h4><p>Community videos, Meta Ads, search advertising and multilingual landing pages where needed.</p></section>
+            <section><h4><i class="fa-solid fa-address-card" aria-hidden="true"></i>Lead Response with X-OPP CRM</h4><p>Capture buyer location, ownership requirements, preferred property and consultation requests.</p></section>
+          </div>
+          <dl class="ar-case__metrics">
+            <div><dt>Leads generated</dt><dd>250</dd></div>
+            <div><dt>Cost per lead (AED)</dt><dd>120</dd></div>
+            <div><dt>Qualified enquiries</dt><dd>70</dd></div>
+            <div><dt>Projects marketed</dt><dd>2–3</dd></div>
+          </dl>
+          <div class="ar-case__foot">
+            <p class="ar-case__draft">Draft: client, project, campaign dates, implementation and results require confirmation.</p>
+            <a class="dt-link-arrow" href="#areas-contact" data-ar-area="Abu Dhabi">Discuss a campaign for this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="ar-case" id="case-sharjah" data-reveal>
+          <header class="ar-case__head">
+            <p class="ar-case__tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Sharjah · Proposed case study</p>
+            <h3 class="ar-case__title">Family-oriented property marketing</h3>
+            <p class="ar-case__lead">Generate relevant enquiries from buyers comparing practical layouts, community facilities and purchase terms.</p>
+          </header>
+          <div class="ar-case__grid">
+            <section><h4><i class="fa-solid fa-flag" aria-hidden="true"></i>The Challenge</h4><p>Campaigns should communicate everyday living benefits and eligibility accurately, without broad affordability or return guarantees.</p></section>
+            <section><h4><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Marketing Strategy</h4><p>Use family-oriented storytelling and project-specific information. Test messages about space, connectivity and community features.</p></section>
+            <section><h4><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Campaign Channels &amp; Creatives</h4><p>Social advertising, search campaigns, community creatives and dedicated enquiry pages.</p></section>
+            <section><h4><i class="fa-solid fa-address-card" aria-hidden="true"></i>Lead Response with X-OPP CRM</h4><p>Qualify household needs, property preferences, budget and moving timeline; track follow-ups and viewing requests.</p></section>
+          </div>
+          <dl class="ar-case__metrics">
+            <div><dt>Leads generated</dt><dd>400</dd></div>
+            <div><dt>Cost per lead (AED)</dt><dd>50</dd></div>
+            <div><dt>Qualified enquiries</dt><dd>128</dd></div>
+            <div><dt>Projects marketed</dt><dd>2–3</dd></div>
+          </dl>
+          <div class="ar-case__foot">
+            <p class="ar-case__draft">Draft: client, project, campaign dates, implementation and results require confirmation.</p>
+            <a class="dt-link-arrow" href="#areas-contact" data-ar-area="Sharjah">Discuss a campaign for this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="dt-section dt-dark dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-container" style="position:relative">
+      <div class="dt-section-head dt-section-head--center" data-reveal>
+        <p class="dt-eyebrow">Approach</p>
+        <h2 class="dt-h2">Why <em class="dt-accent">Area-Specific</em> Marketing Works</h2>
+        <p class="dt-lead">Most property ads fail because they are too general. For each area we plan five things.</p>
+      </div>
+      <div class="ar-approach" data-reveal>
+        <article><span class="dt-card__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><h3>Audience</h3><p>Who buys here: investors, families, professionals or international buyers.</p></article>
+        <article><span class="dt-card__icon"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span><h3>Message</h3><p>What matters to them: rental yield, lifestyle, location, payment plan or price.</p></article>
+        <article><span class="dt-card__icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span><h3>Channels</h3><p>Meta Ads for reach, Google Ads for buyers already searching for the area.</p></article>
+        <article><span class="dt-card__icon"><i class="fa-solid fa-desktop" aria-hidden="true"></i></span><h3>Landing page</h3><p>A page built around the project and the area, not a generic form.</p></article>
+        <article><span class="dt-card__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><h3>Follow-up</h3><p>Every enquiry goes to your CRM and WhatsApp straight away.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-process">
+      <div class="dt-process__sticky" data-reveal="fade">
+        <p class="dt-eyebrow">Process</p>
+        <h2 class="dt-h2">How We Plan a Campaign for <em class="dt-accent">Your Area</em></h2>
+        <p class="dt-lead">A four-step process, repeated for every area.</p>
+      </div>
+      <div class="dt-process__list" data-dt-progress>
+        <div class="dt-process__line" aria-hidden="true"><span></span></div>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 01</p><h3>Research</h3><p>We review the area, price range, competing projects and buyer behaviour.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 02</p><h3>Audience and message</h3><p>We decide who to target and what to say to them.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 03</p><h3>Creatives and landing page</h3><p>Reels, carousels and a fast mobile page for the project.</p></article>
+        <article class="dt-process__card" data-reveal><p class="dt-process__num">Step 04</p><h3>Launch and optimise</h3><p>We track cost per lead, lead quality and meetings, then adjust weekly.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategy call -->
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="ar-band" data-reveal>
+        <div>
+          <h2 class="dt-h2">Not Sure Which Area to <em class="dt-accent">Focus On?</em></h2>
+          <p class="dt-lead">If you are choosing where to launch or which inventory to push first, we can review your options and show you where demand and competition look strongest for your budget.</p>
+        </div>
+        <a href="#areas-contact" class="dt-btn dt-btn--gold">Book a Free Strategy Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="dt-section dt-section--white">
+    <div class="dt-container dt-faq">
+      <div class="dt-faq__aside" data-reveal="fade">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">Areas We Market: <em class="dt-accent">FAQs</em></h2>
+      </div>
+      <div class="dt-acc" data-dt-accordion data-reveal style="--d:100ms">
+        <details open>
+          <summary>Which areas do you market?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>We work with projects in Dubai Marina, Business Bay, Downtown Dubai, JVC, Abu Dhabi and Sharjah.</div></div>
+        </details>
+        <!-- TODO: add the answer, then also add this question to the FAQPage schema above
+        <details>
+          <summary>Do you charge differently for different areas?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>[Add answer]</div></div>
+        </details>
+        -->
+        <details>
+          <summary>Can you market an area we haven’t listed?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Yes. Send us the project details and we will tell you honestly whether we can run it well.</div></div>
+        </details>
+        <details>
+          <summary>Do you create separate landing pages for each area?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Yes. Each campaign has its own landing page built around the project and the area.</div></div>
+        </details>
+        <details>
+          <summary>How do you decide which buyers to target?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>We use your project details, past enquiries, price range and area data to build audiences, then refine them with campaign results.</div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="dt-section ar-contact" id="areas-contact">
+    <div class="dt-container dt-contact">
+      <div data-reveal>
+        <p class="dt-eyebrow">Get started</p>
+        <h2 class="dt-h2" style="margin-top:18px">Planning a Launch in <em class="dt-accent">Your Area?</em></h2>
+        <p class="dt-lead" style="margin-top:20px">Tell us about your project and we’ll show you how we’d market it.</p>
+        <p style="margin-top:28px"><a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a></p>
+      </div>
+      <div class="dt-formcard" data-dt-form-host data-reveal style="--d:100ms">
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="Areas we market page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="Area-specific property marketing">
+            <div class="dt-form__row">
+              <div class="dt-field">
+                <label for="ar-name">Full name</label>
+                <input id="ar-name" name="name" type="text" autocomplete="name" required maxlength="120">
+                <p class="dt-field__error">Please enter your name.</p>
+              </div>
+              <div class="dt-field">
+                <label for="ar-phone">WhatsApp number</label>
+                <input id="ar-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971" maxlength="20" data-dt-phone>
+                <p class="dt-field__error">Please enter a valid phone number.</p>
+              </div>
+            </div>
+            <div class="dt-form__row">
+              <div class="dt-field">
+                <label for="ar-project">Project</label>
+                <input id="ar-project" name="message" type="text" maxlength="300">
+              </div>
+              <div class="dt-field">
+                <label for="ar-area">Area</label>
+                <select id="ar-area" name="area" class="ar-select"><option value="">Select an area</option><option>Business Bay</option><option>Dubai Marina</option><option>Downtown Dubai</option><option>Jumeirah Village Circle (JVC)</option><option>Abu Dhabi</option><option>Sharjah</option><option>Other</option></select>
+              </div>
+            </div>
+            <div class="dt-field">
+              <label for="ar-budget">Monthly ad budget</label>
+              <input id="ar-budget" name="budget" type="text" maxlength="100" placeholder="AED">
+            </div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Get Free Marketing Audit</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <div class="dt-success__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions">
+            <a class="dt-btn dt-btn--gold" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+            <button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* "Discuss a campaign for this area" links pre-select that area in the contact form */
+(function () {
+  var select = document.getElementById('ar-area');
+  if (!select) return;
+  document.querySelectorAll('[data-ar-area]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      select.value = link.getAttribute('data-ar-area');
+    });
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Site-wide typography: gives older pages the same fonts as the home page.
+   Redesigned (dt-modern) pages and the header/footer (.dt-scope) already use
+   these through dt.css, so they are left alone. Icon fonts and code are skipped.
+   !important is needed to beat the inline and per-page font rules.
+   ========================================================================== */
+body.dt-legacy {
+  font-family: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+
+body.dt-legacy :where(*:not(.dt-scope, .dt-scope *, .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands,
+  [class*="flaticon"], code, pre, kbd, samp, code *, pre *)) {
+  font-family: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+
+/* Headings, including any text wrapped inside them */
+body.dt-legacy :where(h1, h2, h3, h4, h5, h6):where(:not(.dt-scope *)),
+body.dt-legacy :where(h1, h2, h3, h4, h5, h6) :where(*:not(.dt-scope, .dt-scope *, .fa, .fas, .far, .fab,
+  .fa-solid, .fa-regular, .fa-brands, [class*="flaticon"], code)) {
+  font-family: "Space Grotesk", "Inter Tight", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+body.dt-legacy :where(h1, h2, h3):where(:not(.dt-scope *)) {
+  font-weight: 600 !important;
+  letter-spacing: -.03em !important;
+}

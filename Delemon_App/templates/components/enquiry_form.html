@@ -1,0 +1,130 @@
+{% comment %}
+  Enquiry form card for the hero of a service page (styles: static/dt/service.css).
+
+  {% include "components/enquiry_form.html" with heading="Get a Free Email Audit" subject="Advertising Enquiry — Delemon Technology" budget_label="Monthly Ad Budget (AED)" message_label="Your Goal" message_placeholder="Leads, sales, app installs, awareness…" %}
+
+  Every value is optional:
+    heading              card title                   (default "Have any questions?")
+    subject              email subject line           (default "Form Submission From Delemon Website")
+    message_label        label of the message box     (default "Your Message")
+    message_placeholder  hint in the message box      (default "Type here")
+    budget_label         adds a budget box with this label, sent as "budget" (left out by default)
+    budget_placeholder   hint in the budget box       (default "e.g., 10,000")
+    button               button label                 (default "SUBMIT")
+    form_id              id of the <form>             (default "web-page-form")
+    service              adds a hidden "service" value to the email, e.g. "Graphic Design" (left out by default)
+    rfp_contact          where the small print sends RFPs (default "@delemontechnology.ae")
+
+  Use it once per page: the field ids (name, email, phone, budget, message) are fixed.
+{% endcomment %}
+<div class="dt-formcard dm-form" data-reveal="scale" style="--d:200ms">
+    <div class="dt-formcard__head">
+        <h2>{{ heading|default:"Have any questions?" }}</h2>
+    </div>
+    <form id="{{ form_id|default:'web-page-form' }}" class="dt-form" action="https://api.web3forms.com/submit" method="POST"
+        onsubmit="return validatecontact(event)" novalidate>
+        <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
+        <input type="hidden" name="subject" value="{{ subject|default:'Form Submission From Delemon Website' }}">
+        {% if service %}<input type="hidden" name="service" value="{{ service }}">{% endif %}
+        <div class="dt-form__row">
+            <div class="dt-field">
+                <label for="name">Your Name</label>
+                <input type="text" placeholder="Enter your name" id="name" name="name" autocomplete="name">
+                <p class="dt-field__error" id="name-error"></p>
+            </div>
+            <div class="dt-field">
+                <label for="email">Your Email</label>
+                <input type="email" name="email" id="email" placeholder="Enter your email" autocomplete="email">
+                <p class="dt-field__error" id="email-error"></p>
+            </div>
+        </div>
+        {% if budget_label %}
+        <div class="dt-form__row">
+            <div class="dt-field">
+                <label for="phone">Your Number</label>
+                <input type="tel" name="phonenumber" id="phone" placeholder="Enter your number" autocomplete="tel">
+                <p class="dt-field__error" id="phone-error"></p>
+            </div>
+            <div class="dt-field">
+                <label for="budget">{{ budget_label }}</label>
+                <input type="text" name="budget" id="budget" placeholder="{{ budget_placeholder|default:'e.g., 10,000' }}">
+            </div>
+        </div>
+        <div class="dt-field">
+            <label for="message">{{ message_label|default:"Your Message" }}</label>
+            <input type="text" name="message" id="message" placeholder="{{ message_placeholder|default:'Type here' }}">
+        </div>
+        {% else %}
+        <div class="dt-form__row">
+            <div class="dt-field">
+                <label for="phone">Your Number</label>
+                <input type="tel" name="phonenumber" id="phone" placeholder="Enter your number" autocomplete="tel">
+                <p class="dt-field__error" id="phone-error"></p>
+            </div>
+            <div class="dt-field">
+                <label for="message">{{ message_label|default:"Your Message" }}</label>
+                <input type="text" name="message" id="message" placeholder="{{ message_placeholder|default:'Type here' }}">
+            </div>
+        </div>
+        {% endif %}
+        <button type="submit" class="dt-btn dt-btn--gold dt-btn--block">{{ button|default:"SUBMIT" }} <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        <p class="dm-form__status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="dm-form__foot">If you have any RFP requirements, please share them with us at
+        <span>{{ rfp_contact|default:"@delemontechnology.ae" }}</span>. For career enquiries, visit our <a href="{% url 'careers' %}">Careers</a>
+        section.</p>
+</div>
+<script>
+    function validatecontact(event) {
+        event.preventDefault();
+        var form = event.target;
+
+        var fields = {
+            name: document.getElementById("name"),
+            email: document.getElementById("email"),
+            phone: document.getElementById("phone")
+        };
+        var messages = {};
+        if (fields.name.value.trim() === "") messages.name = "This field is required";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value.trim())) messages.email = "Enter a valid email";
+        if (fields.phone.value.trim() === "") messages.phone = "This field is required";
+
+        var firstInvalid = null;
+        Object.keys(fields).forEach(function (key) {
+            var error = document.getElementById(key + "-error");
+            error.textContent = messages[key] || "";
+            error.parentNode.classList.toggle("is-invalid", Boolean(messages[key]));
+            if (messages[key] && !firstInvalid) firstInvalid = fields[key];
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+        else submitForm(form);
+        return false;
+    }
+
+    function submitForm(form) {
+        var button = form.querySelector('button[type="submit"]');
+        var status = form.querySelector(".dm-form__status");
+
+        status.textContent = "";
+        status.classList.remove("is-error");
+        button.classList.add("is-loading");
+        button.disabled = true;
+
+        fetch(form.action, { method: "POST", body: new FormData(form) })
+            .then(function (response) {
+                if (!response.ok) throw new Error(response.statusText);
+                alert("Thank You for Contacting Us");
+                form.reset();
+            })
+            .catch(function (error) {
+                console.error("Form submission failed:", error);
+                status.textContent = "We could not send your message. Please try again, or call us.";
+                status.classList.add("is-error");
+            })
+            .then(function () {
+                button.classList.remove("is-loading");
+                button.disabled = false;
+            });
+    }
+</script>

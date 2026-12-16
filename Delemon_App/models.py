@@ -146,9 +146,23 @@ class TeamModel(models.Model):
     specalization = models.CharField(max_length=300, blank=True, null=True)
     post = models.CharField(max_length=255, blank=True, null=True)
     notes = models.TextField(blank=True, null=True)
+    display_order = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        db_index=True,
+        help_text="Position on the Team page: 1 = first card, 8 = eighth card, and so on. Leave blank to fill the remaining spots automatically (by role, then name).",
+    )
 
+    class Meta:
+        ordering = [models.F('display_order').asc(nulls_last=True), 'name']
 
-    def _str_(self):
+    def save(self, *args, **kwargs):
+        # 0 means "no position", same as leaving the box blank
+        if self.display_order == 0:
+            self.display_order = None
+        super().save(*args, **kwargs)
+
+    def __str__(self):
         return self.name
 
 class News(models.Model):

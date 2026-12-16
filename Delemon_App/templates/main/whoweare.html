@@ -1,359 +1,452 @@
 {% extends "base.html" %}
-{% block robots %}index, follow, {% endblock %}
-{% block title %}Delemon Technology – Leading Digital Marketing Agency Dubai{% endblock %}
 {% load static %}
-{% block content %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Discover Delemon Technology, Dubai’s top digital marketing agency. Trusted by 400+ businesses, delivering SEO, web design, and measurable results." name="description">
+{% block robots %}index, follow{% endblock %}
+{% block title %}Delemon Technology – Leading Digital Marketing Agency Dubai{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/who-we-are-digital-experts" />
+{% endblock %}
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-</head>
+{% block head_meta %}
+<meta name="description"
+    content="Discover Delemon Technology, Dubai’s top digital marketing agency. Trusted by 400+ businesses, delivering SEO, web design, and measurable results.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Delemon Technology – Leading Digital Marketing Agency Dubai">
+<meta property="og:description"
+    content="Discover Delemon Technology, Dubai’s top digital marketing agency. Trusted by 400+ businesses, delivering SEO, web design, and measurable results.">
+<meta property="og:url" content="https://www.delemontechnology.com/who-we-are-digital-experts">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
 <style>
-    .bg-overview{
-        background-image: linear-gradient(rgb(0,0,0,0.4),rgb(0,0,0,0.4)),url("{% static 'img/who-we-bg.jpg' %}");
-        height: 200vh;
-        background-size: cover;
-        width: 100%;
+    /* The page's headings are written in capitals: a short title can run larger, and the tracking opens a little */
+    .who-hero .dt-page-hero__title {
+        font-size: clamp(46px, 7.4vw, 108px);
+        letter-spacing: -.03em;
+    }
+
+    .who-why .dt-h2,
+    .who-stats .dt-h2 {
+        letter-spacing: -.028em;
+    }
+
+    .who-stats .dt-h2 {
+        font-size: clamp(30px, 3.7vw, 52px);
+        line-height: 1.08;
+    }
+
+    /* ---- Why choose us: heading on the left, statement and button on the right ---- */
+    .who-why {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: clamp(28px, 6vw, 96px);
+        align-items: start;
+    }
+
+    .who-why > * {
+        min-width: 0;
+    }
+
+    .who-why__aside .dt-h2 {
+        margin-top: 18px;
+    }
+
+    .who-statement {
+        margin-top: 0;
+        font-size: clamp(21px, 2.15vw, 31px);
+        line-height: 1.34;
+        letter-spacing: -.024em;
+    }
+
+    /* The proof points light up in gold word by word (dt.js); this is their colour when motion is switched off */
+    .who-statement em {
+        color: var(--dt-gold-text);
+    }
+
+    .who-why__actions {
         display: flex;
-        align-items: center;
-        flex-direction: column;
-        justify-content: space-between;
-        background-attachment: fixed;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: clamp(28px, 3vw, 40px);
     }
-    .bg-overview-1{
-      height: 80vh;
-      width: 90%;
-      display: flex;
-        align-items: center;
-        flex-direction: column;
-        justify-content: space-evenly;
+
+    /* ---- Statistics: icon in a ring, number, label ---- */
+    /* The dark section's cursor glow is 1000px wide: clip it so phones get no sideways scroll */
+    .who-stats {
+        overflow: hidden;
     }
-    .bg-overview-1 h5{
-        color: white;
+
+    .who-stat {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: clamp(16px, 1.6vw, 22px);
     }
-    .bg-overview-1 h1{
-        font-size: 40px;
-        font-weight: 700;
-        color: white;
-        text-align: center;
-    }
-    .overview-card{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-    .overview-image-div{
-        width: 120px;
-        height: 120px;
+
+    .who-stat__icon {
+        flex: none;
+        width: 76px;
+        height: 76px;
         border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid white;
+        display: grid;
+        place-items: center;
+        background: rgba(250, 178, 6, .08);
+        box-shadow: inset 0 0 0 1px rgba(250, 178, 6, .32), 0 0 24px -8px rgba(250, 178, 6, .6);
+        transition: background-color .3s;
     }
-    .overview-card h1{
-        font-weight: 700;
-        color: white;
-        text-align: center;
+
+    .who-stat:hover .who-stat__icon {
+        background: rgba(250, 178, 6, .18);
     }
-    .overview-card span{
-        color: white;
-        font-size: 14px;
-        font-weight: 700;
-        text-align: center;
-    }
-    .overview-image-div img{
-        height: 60px;
-        width: 60px;
+
+    .who-stat__icon img {
+        width: 36px;
+        height: 36px;
         object-fit: contain;
     }
-    .why-choose-us h1{
-        font-weight: 700;
+
+    .who-stat__body {
+        min-width: 0;
     }
-    .why-choose-us-p{
-        width: 60%;
+
+    .who-stat__value {
+        display: block;
+        font: 600 clamp(38px, 3.8vw, 54px)/1 var(--fx-display);
+        letter-spacing: -.04em;
+        color: var(--dt-on-dark);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .who-stat__value em {
+        font-style: normal;
+        color: var(--dt-gold-text);
+    }
+
+    .who-stat__label {
+        display: block;
+        margin-top: 10px;
+        font: 600 12.5px/1.45 var(--dt-font);
+        letter-spacing: .1em;
+        color: var(--dt-on-dark-2);
+    }
+
+    /* ---- Free quote form ---- */
+    .who-quote-section:focus {
+        outline: none;
+    }
+
+    .who-quote {
+        max-width: 860px;
+        margin-inline: auto;
+    }
+
+    .who-quote .dt-formcard__head {
         text-align: center;
     }
-    .why-choose-us-button{
-        background-color: #FAB206;
-        height: 40px;
-        width: 150px;
-        border: hidden;
-        color: white;
+
+    .who-quote .dt-formcard__head p {
+        max-width: 600px;
+        margin: 12px auto 0;
+        line-height: 1.65;
+    }
+
+    .who-quote .dt-formcard__head p span {
+        color: var(--dt-gold-text);
         font-weight: 600;
-        font-size: 14px;
-        border-radius: 20px;
     }
-    .who-we-are h1{
-        font-weight: 700;
-        color: white;
+
+    .who-quote .dt-form {
+        margin-top: clamp(24px, 3vw, 36px);
     }
-    .who-we-are-p{
-        width: 60%;
-        text-align: center;
-        color: white;
+
+    /* The shared select arrow is drawn in black, which does not show on the dark field */
+    .who-quote .dt-field select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23B3B9CA' stroke-width='1.6'/%3E%3C/svg%3E");
     }
-    .who-we-are h1 span{
-        color: #FAB206;
-    }
-    .who-we-are-button{
-        background-color: #FAB206;
-        height: 40px;
-        width: 120px;
-        border: hidden;
-        color: white;
-        font-weight: 600;
-        font-size: 14px;
-        border-radius: 20px;
-    }
-    .who-we-are{
-        height: 300px;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-    .why-choose-us{
-        height: 300px;
-        background-color: white;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-    .modal-body p{
-    font-size: 14px;
-}
-.free-quote-form input{
-    width: 100%;
-  height: 40px;
-  font-size: 14px;
-  transition: 0.6s;
-  border: none;
-  border-bottom: 2px solid #CCC;
-  background-color: transparent;
-}
-.free-quote-form input:focus{
-    outline: none;
-    border-bottom: 2px solid #FAB206;
-}
-.free-quote-form select{
-    width: 100%;
-  height: 40px;
-  font-size: 14px;
-  transition: 0.6s;
-  border: none;
-  border-bottom: 2px solid #CCC;
-  background-color: transparent;
-}
-.free-quote-form button{
-    width: 100px;
-    height: 40px;
-    background-color: #FAB206;
-    color: white;
-    border-radius: 20px;
-    border: hidden;
-    font-size: 12px;
-}
-.free-quote-form label{
-    font-weight: 600;
-    font-size: 14px;
-}
-.modal-body{
-    padding: 8%;
-}
-    @media(min-width:320px) and (max-width:480px){
-        .bg-overview{
-            height: auto;
+
+    @media (max-width: 960px) {
+        .who-why {
+            grid-template-columns: 1fr;
         }
-        .why-choose-us-p{
-            width: 90%;
-            font-size: 12px;
-        }
-        .who-we-are-p{
-            width: 90%;
-            font-size: 12px;
-        }
-        .bg-overview-1{
-            height: 110vh;
-        }
-        .bg-overview-1 h1{
-            font-size: 25px;
-        }
-        .modal-body{
-            padding:3%;
+    }
+
+    @media (max-width: 640px) {
+        .who-stat__icon {
+            width: 64px;
+            height: 64px;
         }
 
+        .who-stat__icon img {
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    /* ---- Light theme ---- */
+    /* Words that have not lit up yet: the shared rule dims them in white, which vanishes on a white page */
+    html[data-dt-theme="light"] .who-statement .dt-w:not(.is-on) {
+        color: rgba(17, 20, 29, .2);
+    }
+
+    html[data-dt-theme="light"] .who-stat__icon {
+        background: rgba(250, 178, 6, .13);
+        box-shadow: inset 0 0 0 1px rgba(250, 178, 6, .4);
+    }
+
+    html[data-dt-theme="light"] .who-stat:hover .who-stat__icon {
+        background: rgba(250, 178, 6, .24);
+    }
+
+    /* The icons are white artwork: turn them dark on the white theme */
+    html[data-dt-theme="light"] .who-stat__icon img {
+        filter: brightness(0);
+        opacity: .72;
+    }
+
+    html[data-dt-theme="light"] .who-quote .dt-field select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23454C5E' stroke-width='1.6'/%3E%3C/svg%3E");
     }
 </style>
-<body>
-    <div class="bg-overview">
-        <div class="who-we-are">
-            <h1>WHO WE <span>ARE?</span></h1>
-            <p class="who-we-are-p">We are Delemon Technology. We’re united in our approach to digital marketing; united in our attitude towards excellent customer service; and, most importantly, united in the knowledge that we offer the best digital marketing services in Dubai. Oh, and united in our need for coffee, morning, noon, and night. Why not learn a bit more about us?</p>
-            <button class="who-we-are-button" onclick="window.location.href='{% url 'contact' %}'">Learn More</button>
-        </div>
-        <div class="why-choose-us">
-            <h1>WHY CHOOSE US?</h1>
-            <p class="why-choose-us-p">We’re trusted by over 400 businesses in the UAE alone. We've generated Millions in extra revenue for our clients. We’re ranked at the top of Google.ae. We’ve got over 50 experts working in our Dubai office. And we boast an amazing 4.8/5 rating on Google, from over 450 reviews. If that’s not enough to persuade you we’re the top choice for SEO in Dubai, then what is?</p>
-            <button class="why-choose-us-button" id="why-choose-us-button" data-bs-toggle="modal" data-bs-target="#exampleModalpage">GET FREE QUOTE</button>
-            <div class="modal fade" id="exampleModalpage" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">GET A FREE QUOTE</h5>
-          <button type="button" style="background-color: #FAB206;color: white;" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <p class="mb-5 text-center">If you have any requirement please share with us at <span style="color: #FAB206;">sales@delemontechnology.com</span> or simply send us your inquiry by filling out the form below.</p>
-             <form class="free-quote-form" id="contact-form-3" action="https://api.web3forms.com/submit" method="POST" onsubmit="return submitForm3(event)">
-              <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-                <input type="hidden" name="subject" id="" value="Free Quote Request From Delemon Website">
-       <div class="row mb-5">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Name</label>
-            <input type="text" id="name-quote" name="name" placeholder="Enter Name" required>
-        </div>
-    </div>
-    <div class="col">
-        <div class="d-flex flex-column">
-        <label for="">Inquiring about</label>
-        <select name="Enquiry" id="about-quote">
-            <option value="Digital Marketing">Digital Marketing</option>
-            <option value="Social Media Marketing">Social Media Marketing</option>
-            <option value="Web Design Development">Web Design Development</option>
-        </select>
-    </div>
-</div>
-       </div>
-       <div class="row mb-5">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Email</label>
-            <input type="text" id="email-quote" name="email" placeholder="Enter Email" required>
-        </div>
-    </div>
-    <div class="col">
-        <div class="d-flex flex-column">
-        <label for="">Phone</label>
-        <input type="text" id="phone-quote" name="phone" placeholder="Enter Phone" required>
-    </div>
-</div>
-       </div>
-       <div class="row mb-4">
-        <div class="col">
-            <div class="d-flex flex-column">
-            <label for="">Company Name</label>
-            <input type="text" id="company-quote" name="company" placeholder="Enter company name">
-        </div>
-    </div>
-       </div>
-       <button type="submit">SUBMIT</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-        </div>
-        <div class="bg-overview-1">
-<h5>STATISTICS</h5>
-<h1>WE’RE A RESULTS-DRIVEN WHITE LABEL SEO AGENCY</h1>
-<div class="row gx-5">
-    <div class="col-6 col-md-2">
-<div class="overview-card">
-<div class="overview-image-div">
-<img src="{% static 'img/dubai.png' %}" alt="">
-</div>
-<h1>15+</h1>
-<span>YEARS IN DUBAI</span>
-</div>
-    </div>
-    <div class="col-6 col-md-2">
-        <div class="overview-card">
-            <div class="overview-image-div">
-            <img src="{% static 'img/management.png' %}" alt="">
-            </div>
-            <h1>20+</h1>
-            <span>HIGHLY TRAINED TEAM MEMBERS</span>
-            </div>
-    </div>
-    <div class="col-6 col-md-2">
-        <div class="overview-card">
-            <div class="overview-image-div">
-            <img src="{% static 'img/ranking.png' %}" alt="">
-            </div>
-            <h1>100+</h1>
-            <span>PAGE 1 RANKINGS</span>
-            </div>
-    </div>
-    <div class="col-6 col-md-2">
-        <div class="overview-card">
-            <div class="overview-image-div">
-            <img src="{% static 'img/wallet.png' %}" alt="">
-            </div>
-            <h1>5M+</h1>
-            <span>MONTHLY BUDGET MANAGED</span>
-            </div>
-    </div>
-    <div class="col-6 col-md-2">
-        <div class="overview-card">
-            <div class="overview-image-div">
-            <img src="{% static 'img/review.png' %}" alt="">
-            </div>
-            <h1>150+</h1>
-            <span>HAPPY CLIENTS</span>
-            </div>
-    </div>
-    <div class="col-6 col-md-2">
-        <div class="overview-card">
-            <div class="overview-image-div">
-            <img src="{% static 'img/web-design.png' %}" alt="">
-            </div>
-            <h1>50+</h1>
-            <span>WEBSITES DESIGNED & DEVELOPED</span>
-            </div>
-    </div>
-</div>
-        </div>
-    </div>
+{% endblock %}
 
+{% block content %}
+<main class="dt-page dt-page--whoweare">
+
+    <!-- ============================== HERO: WHO WE ARE ============================== -->
+    <section class="dt-page-hero dt-noise who-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Our company</p>
+            <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">WHO WE <em class="dt-accent">ARE?</em></h1>
+            <p class="dt-lead" data-reveal style="--d:160ms">We are Delemon Technology. We’re united in our approach to
+                digital marketing; united in our attitude towards excellent customer service; and, most importantly,
+                united in the knowledge that we offer the best digital marketing services in Dubai. Oh, and united in
+                our need for coffee, morning, noon, and night. Why not learn a bit more about us?</p>
+            <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+                <a class="dt-btn dt-btn--gold dt-btn--lg" href="{% url 'contact' %}">Learn More <i
+                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== WHY CHOOSE US ============================== -->
+    <section class="dt-section">
+        <div class="dt-container who-why">
+            <div class="who-why__aside" data-reveal="fade">
+                <p class="dt-eyebrow">Why Delemon</p>
+                <h2 class="dt-h2">WHY CHOOSE <em class="dt-accent">US?</em></h2>
+            </div>
+            <div>
+                <p class="dt-statement who-statement" data-dt-words>We’re trusted by <em>over 400 businesses</em> in the
+                    UAE alone. We've generated <em>Millions in extra revenue</em> for our clients. We’re ranked at the
+                    <em>top of Google.ae</em>. We’ve got <em>over 50 experts</em> working in our Dubai office. And we
+                    boast an amazing <em>4.8/5 rating on Google</em>, from over 450 reviews. If that’s not enough to
+                    persuade you we’re the top choice for SEO in Dubai, then what is?</p>
+                <div class="who-why__actions" data-reveal>
+                    <a class="dt-btn dt-btn--gold dt-btn--lg" id="why-choose-us-button" href="#free-quote">GET FREE
+                        QUOTE <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== STATISTICS ============================== -->
+    <section class="dt-section dt-dark dt-noise who-stats" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container" style="position:relative">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">STATISTICS</p>
+                <h2 class="dt-h2">WE’RE A <em class="dt-accent">RESULTS-DRIVEN</em> WHITE LABEL SEO AGENCY</h2>
+            </div>
+            <div class="dt-cards">
+                <article class="dt-card who-stat" data-reveal>
+                    <span class="who-stat__icon"><img src="{% static 'img/dubai.png' %}" alt="" width="36" height="36"
+                            loading="lazy" decoding="async"></span>
+                    <div class="who-stat__body">
+                        <strong class="who-stat__value"><span data-dt-count="15">15</span><em>+</em></strong>
+                        <span class="who-stat__label">YEARS IN DUBAI</span>
+                    </div>
+                </article>
+                <article class="dt-card who-stat" data-reveal style="--d:80ms">
+                    <span class="who-stat__icon"><img src="{% static 'img/management.png' %}" alt="" width="36"
+                            height="36" loading="lazy" decoding="async"></span>
+                    <div class="who-stat__body">
+                        <strong class="who-stat__value"><span data-dt-count="20">20</span><em>+</em></strong>
+                        <span class="who-stat__label">HIGHLY TRAINED TEAM MEMBERS</span>
+                    </div>
+                </article>
+                <article class="dt-card who-stat" data-reveal style="--d:160ms">
+                    <span class="who-stat__icon"><img src="{% static 'img/ranking.png' %}" alt="" width="36"
+                            height="36" loading="lazy" decoding="async"></span>
+                    <div class="who-stat__body">
+                        <strong class="who-stat__value"><span data-dt-count="100">100</span><em>+</em></strong>
+                        <span class="who-stat__label">PAGE 1 RANKINGS</span>
+                    </div>
+                </article>
+                <article class="dt-card who-stat" data-reveal>
+                    <span class="who-stat__icon"><img src="{% static 'img/wallet.png' %}" alt="" width="36" height="36"
+                            loading="lazy" decoding="async"></span>
+                    <div class="who-stat__body">
+                        <strong class="who-stat__value"><span data-dt-count="5">5</span>M<em>+</em></strong>
+                        <span class="who-stat__label">MONTHLY BUDGET MANAGED</span>
+                    </div>
+                </article>
+                <article class="dt-card who-stat" data-reveal style="--d:80ms">
+                    <span class="who-stat__icon"><img src="{% static 'img/review.png' %}" alt="" width="36" height="36"
+                            loading="lazy" decoding="async"></span>
+                    <div class="who-stat__body">
+                        <strong class="who-stat__value"><span data-dt-count="150">150</span><em>+</em></strong>
+                        <span class="who-stat__label">HAPPY CLIENTS</span>
+                    </div>
+                </article>
+                <article class="dt-card who-stat" data-reveal style="--d:160ms">
+                    <span class="who-stat__icon"><img src="{% static 'img/web-design.png' %}" alt="" width="36"
+                            height="36" loading="lazy" decoding="async"></span>
+                    <div class="who-stat__body">
+                        <strong class="who-stat__value"><span data-dt-count="50">50</span><em>+</em></strong>
+                        <span class="who-stat__label">WEBSITES DESIGNED &amp; DEVELOPED</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== FREE QUOTE FORM (was a pop-up) ============================== -->
+    <section class="dt-section dt-section--paper2 who-quote-section" id="free-quote" tabindex="-1"
+        aria-labelledby="free-quote-title">
+        <div class="dt-container">
+            <div class="dt-formcard who-quote" data-reveal>
+                <div class="dt-formcard__head">
+                    <h2 id="free-quote-title">GET A FREE QUOTE</h2>
+                    <p>If you have any requirement please share with us at <span>sales@delemontechnology.com</span> or
+                        simply send us your inquiry by filling out the form below.</p>
+                </div>
+                <form class="dt-form" id="contact-form-3" action="https://api.web3forms.com/submit" method="POST"
+                    novalidate>
+                    <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
+                    <input type="hidden" name="subject" value="Free Quote Request From Delemon Website">
+                    <div class="dt-form__row">
+                        <div class="dt-field">
+                            <label for="name-quote">Name</label>
+                            <input type="text" id="name-quote" name="name" placeholder="Enter Name" autocomplete="name"
+                                required aria-describedby="name-quote-error">
+                            <p class="dt-field__error" id="name-quote-error"></p>
+                        </div>
+                        <div class="dt-field">
+                            <label for="about-quote">Inquiring about</label>
+                            <select name="Enquiry" id="about-quote">
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Social Media Marketing">Social Media Marketing</option>
+                                <option value="Web Design Development">Web Design Development</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="dt-form__row">
+                        <div class="dt-field">
+                            <label for="email-quote">Email</label>
+                            <input type="email" id="email-quote" name="email" placeholder="Enter Email"
+                                autocomplete="email" required aria-describedby="email-quote-error">
+                            <p class="dt-field__error" id="email-quote-error"></p>
+                        </div>
+                        <div class="dt-field">
+                            <label for="phone-quote">Phone</label>
+                            <input type="tel" id="phone-quote" name="phone" placeholder="Enter Phone" autocomplete="tel"
+                                required aria-describedby="phone-quote-error">
+                            <p class="dt-field__error" id="phone-quote-error"></p>
+                        </div>
+                    </div>
+                    <div class="dt-field">
+                        <label for="company-quote">Company Name</label>
+                        <input type="text" id="company-quote" name="company" placeholder="Enter company name"
+                            autocomplete="organization">
+                    </div>
+                    <button type="submit" class="dt-btn dt-btn--gold dt-btn--block">SUBMIT <i
+                            class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                    <p class="dt-form__status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
 
 <script>
-    function submitForm3(event) {
-        event.preventDefault();
-        const form = document.getElementById('contact-form-3');
-        const formData = new FormData(form);
-
-        fetch(form.action, {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-                alert('Thank You for Contacting Us');
-                document.getElementById('contact-form-3').reset();
-            } else {
-                console.error('Form submission failed:', response.statusText);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
+    (function () {
+        /* "GET FREE QUOTE" used to open a pop-up; it now scrolls to the form section */
+        var section = document.getElementById("free-quote");
+        Array.prototype.forEach.call(document.querySelectorAll('a[href="#free-quote"]'), function (link) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+                section.focus({ preventScroll: true });
+                if (window.history && history.replaceState) history.replaceState(null, "", "#free-quote");
+            });
         });
-    }
+
+        /* Free quote form: name, email and phone are required (as before); sent to web3forms without leaving the page */
+        var form = document.getElementById("contact-form-3");
+        var requiredIds = ["name-quote", "email-quote", "phone-quote"];
+        var button = form.querySelector('button[type="submit"]');
+        var status = form.querySelector(".dt-form__status");
+
+        function check(id) {
+            var input = document.getElementById(id);
+            var error = document.getElementById(id + "-error");
+            var missing = input.value.trim() === "";
+            error.textContent = missing ? "This field is required" : "";
+            input.parentNode.classList.toggle("is-invalid", missing);
+            if (missing) input.setAttribute("aria-invalid", "true");
+            else input.removeAttribute("aria-invalid");
+            return missing ? input : null;
+        }
+
+        requiredIds.forEach(function (id) {
+            document.getElementById(id).addEventListener("input", function () {
+                if (this.parentNode.classList.contains("is-invalid")) check(id);
+            });
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var firstInvalid = null;
+            requiredIds.forEach(function (id) {
+                var invalid = check(id);
+                if (invalid && !firstInvalid) firstInvalid = invalid;
+            });
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+
+            status.textContent = "";
+            status.classList.remove("is-error");
+            button.classList.add("is-loading");
+            button.disabled = true;
+
+            fetch(form.action, { method: "POST", body: new FormData(form) })
+                .then(function (response) {
+                    if (!response.ok) throw new Error(response.statusText);
+                    alert("Thank You for Contacting Us");
+                    form.reset();
+                })
+                .catch(function (error) {
+                    console.error("Form submission failed:", error);
+                    status.textContent = "We could not send your message. Please try again, or call us.";
+                    status.classList.add("is-error");
+                })
+                .then(function () {
+                    button.classList.remove("is-loading");
+                    button.disabled = false;
+                });
+        });
+    })();
 </script>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
 {% endblock %}
-</body>
-</html>

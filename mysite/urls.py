@@ -21,7 +21,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('Delemon_App.urls')),
-    path("ckeditor/", include("ckeditor_uploader.urls")),  # ✅ add here
+    path("ckeditor5/", include("django_ckeditor_5.urls")), 
 ]
 
 if settings.DEBUG:

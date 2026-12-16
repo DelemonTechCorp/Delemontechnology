@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404,redirect
 from .models import *
 from django.core.paginator import Paginator
+from django.db.models import Q
 import logging
 from django.contrib import messages
 from django.core.mail import send_mail
@@ -16,7 +17,8 @@ def base(request):
     return render(request, 'base.html')
 
 def home(request):
-    return render(request, 'main/home.html')
+    latest_blogs = Blog.objects.order_by('-created_at')[:3]
+    return render(request, 'main/home.html', {'latest_blogs': latest_blogs})
 
 
 
@@ -178,6 +180,20 @@ def realestate_marketing(request):
 def social(request):
     return render(request, 'services/marketing_advertising/social.html')
 
+# Cards on the off-plan campaigns page. Fill in verified details and they replace the "coming soon" text.
+# image: path inside static/, e.g. 'img/my-project.webp'. Numbers show only when leads, cpl and meetings are all set.
+OFFPLAN_CAMPAIGNS = [
+    {'area_key': 'marina', 'area': 'Dubai Marina', 'name': '', 'developer': '', 'image': '', 'leads': '', 'cpl': '', 'meetings': '', 'url': ''},
+    {'area_key': 'business-bay', 'area': 'Business Bay', 'name': '', 'developer': '', 'image': '', 'leads': '', 'cpl': '', 'meetings': '', 'url': ''},
+    {'area_key': 'downtown', 'area': 'Downtown', 'name': '', 'developer': '', 'image': '', 'leads': '', 'cpl': '', 'meetings': '', 'url': ''},
+    {'area_key': 'jvc', 'area': 'JVC', 'name': '', 'developer': '', 'image': '', 'leads': '', 'cpl': '', 'meetings': '', 'url': ''},
+]
+
+def offplan_campaigns(request):
+    return render(request, 'services/marketing_advertising/offplan_campaigns.html', {'campaigns': OFFPLAN_CAMPAIGNS})
+def areas_we_market(request):
+    return render(request, "main/area_market.html")
+
 def real_estate_agency_abudhabi(request):
     return render(request, 'services/marketing_advertising/real_estate_agency_abudhabi.html')
 
@@ -188,18 +204,31 @@ def realestate(request):
     return render(request, 'main/realestate.html')
 def homenew(request):
     return render(request, 'main/Homenew.html')
+def homenew(request):
+    return render(request, 'main/Homenew.html')
 
+def crm_lead(request):
+    return render(request, 'main/crm_result.html')
 
 def landingservice(request):
     return render(request, 'main/landingservice.html')
 
 def blog(request):
     blogs = Blog.objects.all().order_by('-created_at')
+    query = request.GET.get('q', '').strip()[:100]
+    if query:
+        blogs = blogs.filter(Q(title__icontains=query) | Q(content__icontains=query))
     paginator = Paginator(blogs, 6)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
+    page_range = paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1)
 
-    return render(request, 'main/blog.html', {'page_obj': page_obj,'blogs':blogs})
+    return render(request, 'main/blog.html', {
+        'page_obj': page_obj,
+        'blogs': blogs,
+        'query': query,
+        'page_range': page_range,
+    })
 
 logger = logging.getLogger(__name__)
 
@@ -349,7 +378,7 @@ from .models import TeamModel
 
 #     return render(request, 'main/team.html', context)
 
-from django.db.models import Case, When, Value, IntegerField
+from django.db.models import Case, When, Value, IntegerField, F
 from django.shortcuts import render
 from .models import TeamModel
 
@@ -416,7 +445,7 @@ from .models import TeamModel
 #     return render(request, 'main/team.html', context)
 
 def team(request):
-    # Manager first, then HR, then the rest in your existing order
+    # Admin-set display_order comes first; ties fall back to this role order, then name
     order = [
         'Manager',
         'Human Resources',
@@ -444,9 +473,21 @@ def team(request):
     }
 
     # Skip the CEO here only if the CEO is also saved in the database with post="CEO"
+    members = TeamModel.objects.exclude(post__iexact='CEO')
+
+    # Members without a number (blank or 0) fill the page in role order, then name
     teams = list(
-        TeamModel.objects.exclude(post__iexact='CEO').order_by(ordering, 'name')
+        members.filter(Q(display_order__isnull=True) | Q(display_order=0)).order_by(ordering, 'name')
     )
+
+    # A number from the admin panel is the exact position on the page
+    # (8 = 8th card). Ties keep role/name order; numbers past the end go last.
+    last_index = -1
+    for member in members.filter(display_order__gte=1).order_by('display_order', ordering, 'name'):
+        index = max(member.display_order - 1, last_index + 1)
+        index = min(index, len(teams))
+        teams.insert(index, member)
+        last_index = index
 
     for member in teams:
         member.phone = member.phone or default_contact['phone']
@@ -470,6 +511,7 @@ def team(request):
         'admin': by('Admin'),
         'sales': by('Sales Executive'),
     }
+    context['ops_count'] = sum(len(context[k]) for k in ('managers', 'hr', 'admin', 'sales'))
 
     return render(request, 'main/team.html', context)
 def news_list(request):
@@ -486,6 +528,7 @@ def news_list(request):
 
     context = {
         'page_obj': page_obj,  # Pass the paginated object to the template
+        'page_range': paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
     }
     return render(request, 'main/news.html', context)
 
@@ -578,10 +621,58 @@ def sitemap(request):
         {'loc': reverse('content'), 'priority': '0.7'},
         {'loc': reverse('social'), 'priority': '0.7'},
         {'loc': reverse('realestate'), 'priority': '0.7'},
+        {'loc': reverse('offplan_campaigns'), 'priority': '0.7'},
         {'loc': reverse('whoweare'), 'priority': '0.7'},
         {'loc': reverse('team'), 'priority': '0.7'},
         {'loc': reverse('blog'), 'priority': '0.8'},
         {'loc': reverse('news_list'), 'priority': '0.8'},
+
+        # Added pages
+        {'loc': reverse('areas_we_market'), 'priority': '0.7'},
+        {'loc': reverse('website_audit'), 'priority': '0.7'},
+        {'loc': reverse('crm_lead_response'), 'priority': '0.7'},
+        {'loc': reverse('lead_generation'), 'priority': '0.7'},
+        {'loc': reverse('landingservice'), 'priority': '0.7'},
+        {'loc': reverse('ios'), 'priority': '0.7'},
+        {'loc': reverse('android'), 'priority': '0.7'},
+        {'loc': reverse('flutter'), 'priority': '0.7'},
+        {'loc': reverse('react'), 'priority': '0.7'},
+        {'loc': reverse('clinical'), 'priority': '0.7'},
+        {'loc': reverse('product_design'), 'priority': '0.7'},
+        {'loc': reverse('print_design'), 'priority': '0.7'},
+        {'loc': reverse('graphic'), 'priority': '0.7'},
+        {'loc': reverse('pps'), 'priority': '0.7'},
+        {'loc': reverse('sem'), 'priority': '0.7'},
+        {'loc': reverse('advertising'), 'priority': '0.7'},
+        {'loc': reverse('angular'), 'priority': '0.7'},
+        {'loc': reverse('blockchain'), 'priority': '0.7'},
+        {'loc': reverse('branding'), 'priority': '0.7'},
+        {'loc': reverse('customeweb'), 'priority': '0.7'},
+        {'loc': reverse('digital_design'), 'priority': '0.7'},
+        {'loc': reverse('dotnet'), 'priority': '0.7'},
+        {'loc': reverse('email'), 'priority': '0.7'},
+        {'loc': reverse('influencer'), 'priority': '0.7'},
+        {'loc': reverse('java'), 'priority': '0.7'},
+        {'loc': reverse('logo_design'), 'priority': '0.7'},
+        {'loc': reverse('magento'), 'priority': '0.7'},
+        {'loc': reverse('research'), 'priority': '0.7'},
+        {'loc': reverse('nodejs'), 'priority': '0.7'},
+        {'loc': reverse('php'), 'priority': '0.7'},
+        {'loc': reverse('python'), 'priority': '0.7'},
+        {'loc': reverse('shopify'), 'priority': '0.7'},
+        {'loc': reverse('softwaretesting'), 'priority': '0.7'},
+        {'loc': reverse('woocommerce'), 'priority': '0.7'},
+        {'loc': reverse('wordpress'), 'priority': '0.7'},
+        {'loc': reverse('chatgpt'), 'priority': '0.7'},
+        {'loc': reverse('marketing'), 'priority': '0.7'},
+        {'loc': reverse('real-estate-seo-service-uae'), 'priority': '0.7'},
+        {'loc': reverse('real-estate-social-media-marketing-uae'), 'priority': '0.7'},
+        {'loc': reverse('googleads'), 'priority': '0.7'},
+        {'loc': reverse('real_estate_lead_agency'), 'priority': '0.7'},
+        {'loc': reverse('google_ads_agency_real_estate'), 'priority': '0.7'},
+        {'loc': reverse('ecommerce-website-development-dubai'), 'priority': '0.7'},
+        {'loc': reverse('social_media_marketing_agency_dubai'), 'priority': '0.7'},
+        {'loc': reverse('real_estate_agency_abudhabi'), 'priority': '0.7'},
     ]
 
     # Fetch dynamic pages from the database
@@ -618,23 +709,43 @@ def sitemap(request):
 
     return HttpResponse(xml_content, content_type='application/xml')
 
-
-
 @require_POST
 def contact_submit(request):
 
-    name = request.POST.get("Name") or request.POST.get("name") or ""
-    email = request.POST.get("Email") or request.POST.get("email") or ""
-    phone = request.POST.get("PhoneNumber") or request.POST.get("phone") or ""
-    company = request.POST.get("company") or ""
+    def field(*keys, limit=None):
+        for key in keys:
+            value = (request.POST.get(key) or "").strip()
+            if value:
+                return value[:limit] if limit else value
+        return ""
+
+    # Lengths follow the ContactRequest columns so long input can't break the insert
+    name = field("Name", "name", limit=255)
+    email = field("Email", "email", limit=254)
+    phone = field("PhoneNumber", "phone", limit=20)
+    company = field("company", limit=255)
 
     # ✅ FIX: safe fallback for service (prevents NULL crash)
-    service = (
-        request.POST.get("service")
-        or request.POST.get("Enquiry")
-        or request.POST.get("Message")
-        or ""
-    )
+    service = field("service", "Enquiry", "Message", limit=100)
+
+    # Optional details sent by the redesigned forms; forwarded to the CRM and email, not stored
+    message = field("message", limit=3000)
+    budget = field("budget", limit=100)
+    timeline = field("timeline", limit=100)
+    source = field("source", limit=100)
+    page = field("page", limit=300)
+
+    extra_lines = [
+        f"{label}: {value}"
+        for label, value in (
+            ("Budget", budget),
+            ("Timeline", timeline),
+            ("Message", message),
+            ("Form", source),
+            ("Page", page),
+        )
+        if value
+    ]
 
     try:
         # ------------------------
@@ -666,7 +777,7 @@ def contact_submit(request):
             "last_name": last_name,
             "email": email,
             "phone": phone,
-            "message": f"Service: {service}\nCompany: {company}"
+            "message": "\n".join([f"Service: {service}", f"Company: {company}"] + extra_lines)
         }
 
         try:
@@ -692,6 +803,9 @@ def contact_submit(request):
             "company": company,
             "service": service,
         }
+        for key, value in (("budget", budget), ("timeline", timeline), ("message", message), ("form", source), ("page", page)):
+            if value:
+                web3_payload[key] = value
 
         web3_response = requests.post(
             "https://api.web3forms.com/submit",
@@ -718,3 +832,379 @@ def contact_submit(request):
             "success": False,
             "error": str(e)
         }, status=500)
+
+"""
+Website audit tool: page view + JSON endpoint.
+
+Install:  pip install requests beautifulsoup4
+Add these functions to your views.py (or import them from this file).
+"""
+import ipaddress
+import json
+import re
+import socket
+import time
+from urllib.parse import urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+from django.core.cache import cache
+from django.http import JsonResponse
+from django.shortcuts import render
+from django.views.decorators.http import require_POST
+
+TIMEOUT = 8                    # seconds per request
+MAX_BYTES = 2 * 1024 * 1024    # read at most 2 MB of HTML
+MAX_REDIRECTS = 4
+RATE_LIMIT = 10                # audits per IP per window
+RATE_WINDOW = 60 * 60          # 1 hour
+USER_AGENT = "DelemonAuditBot/1.0 (+https://www.delemontechnology.com)"
+
+
+class AuditError(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------
+# Safe fetching (blocks requests to private / internal addresses: SSRF)
+# --------------------------------------------------------------------------
+def _normalise_url(raw):
+    raw = (raw or "").strip()
+    if not raw or len(raw) > 300:
+        raise AuditError("Please enter a valid website address.")
+    if not re.match(r"^https?://", raw, re.I):
+        raw = "https://" + raw
+    p = urlparse(raw)
+    if p.scheme not in ("http", "https") or not p.hostname or "." not in p.hostname:
+        raise AuditError("Please enter a valid website address, for example yourwebsite.com.")
+    if p.username or p.password:
+        raise AuditError("Please enter the address without a username or password.")
+    if p.port not in (None, 80, 443):
+        raise AuditError("Only standard web ports (80 and 443) are supported.")
+    return raw
+
+
+def _is_public_host(host):
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except socket.gaierror:
+        return False
+    if not infos:
+        return False
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if not ip.is_global:
+            return False
+    return True
+
+
+def _safe_get(url, max_bytes=MAX_BYTES):
+    """GET with manual redirect handling; every hop must resolve to a public IP."""
+    start = time.monotonic()
+    for _ in range(MAX_REDIRECTS + 1):
+        host = urlparse(url).hostname
+        if not host or not _is_public_host(host):
+            raise AuditError("We could not reach that website. Please check the address.")
+        try:
+            resp = requests.get(
+                url,
+                headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
+                timeout=TIMEOUT,
+                allow_redirects=False,
+                stream=True,
+            )
+        except requests.exceptions.SSLError:
+            raise AuditError("The website’s SSL certificate is invalid or expired.")
+        except requests.exceptions.RequestException:
+            raise AuditError("We could not reach that website. Please check the address.")
+
+        if resp.status_code in (301, 302, 303, 307, 308):
+            location = resp.headers.get("Location")
+            resp.close()
+            if not location:
+                raise AuditError("The website redirected without a destination.")
+            url = urljoin(url, location)
+            if urlparse(url).scheme not in ("http", "https"):
+                raise AuditError("The website redirected to an unsupported address.")
+            continue
+
+        body = b""
+        try:
+            for chunk in resp.iter_content(65536):
+                body += chunk
+                if len(body) >= max_bytes:
+                    break
+        except requests.exceptions.RequestException:
+            pass
+        finally:
+            resp.close()
+        return resp, body[:max_bytes], time.monotonic() - start, url
+    raise AuditError("The website redirects too many times.")
+
+
+def _fetch_page(url, user_typed_scheme):
+    """Fetch the page; if the visitor typed no scheme and HTTPS fails, try plain HTTP."""
+    try:
+        return _safe_get(url)
+    except AuditError:
+        if user_typed_scheme:
+            raise
+        try:
+            return _safe_get("http://" + url[len("https://"):])
+        except AuditError:
+            pass
+        raise
+
+
+def _exists(url, looks_like):
+    """True only if the URL returns 200 *and* the body is really that file (many sites
+    answer every unknown path with a 200 HTML page)."""
+    try:
+        resp, body, _, _ = _safe_get(url, max_bytes=100_000)
+    except AuditError:
+        return False, b""
+    if resp.status_code != 200:
+        return False, b""
+    head = body[:2048].lstrip().lower()
+    if head.startswith((b"<!doctype html", b"<html")) or (b"<html" in head and b"<urlset" not in body[:4096].lower()):
+        return False, b""
+    return bool(looks_like(body)), body
+
+
+# --------------------------------------------------------------------------
+# Checks
+# --------------------------------------------------------------------------
+def _short(text, n=90):
+    text = " ".join((text or "").split())
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def _run_checks(final_url, resp, body, elapsed):
+    soup = BeautifulSoup(body, "html.parser")
+    html_text = body.decode(resp.encoding or "utf-8", errors="ignore")
+    parsed = urlparse(final_url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+
+    cats = {}
+    order = ["On-page SEO", "Technical SEO", "Speed", "Mobile and security", "Tracking", "Sharing and schema"]
+    for name in order:
+        cats[name] = []
+
+    def add(cat, label, status, detail, weight=1):
+        cats[cat].append({"label": label, "status": status, "detail": detail, "weight": weight})
+
+    # ---- On-page SEO
+    title_tag = (soup.head.find("title") if soup.head else None) or soup.find("title")
+    title = " ".join(title_tag.get_text(" ", strip=True).split()) if title_tag else ""
+    if not title:
+        add("On-page SEO", "Page title", "fail", "No title tag found. Add a clear title with your main keyword.", 3)
+    elif 30 <= len(title) <= 60:
+        add("On-page SEO", "Page title", "pass", f"{len(title)} characters: “{_short(title)}”", 3)
+    else:
+        add("On-page SEO", "Page title", "warn", f"{len(title)} characters. Aim for 30 to 60 so it is not cut off in search results.", 3)
+
+    md = soup.find("meta", attrs={"name": re.compile("^description$", re.I)})
+    desc = (md.get("content") or "").strip() if md else ""
+    if not desc:
+        add("On-page SEO", "Meta description", "fail", "No meta description found. Write a 70 to 160 character summary of the page.", 3)
+    elif 70 <= len(desc) <= 160:
+        add("On-page SEO", "Meta description", "pass", f"{len(desc)} characters.", 3)
+    else:
+        add("On-page SEO", "Meta description", "warn", f"{len(desc)} characters. Aim for 70 to 160.", 3)
+
+    h1s = soup.find_all("h1")
+    if not h1s:
+        add("On-page SEO", "Main heading (H1)", "fail", "No H1 found. Each page should have one clear main heading.", 2)
+    elif len(h1s) == 1:
+        add("On-page SEO", "Main heading (H1)", "pass", f"“{_short(h1s[0].get_text(' ', strip=True), 70)}”", 2)
+    else:
+        add("On-page SEO", "Main heading (H1)", "warn", f"{len(h1s)} H1 headings found. Use one per page.", 2)
+
+    imgs = soup.find_all("img")
+    if not imgs:
+        add("On-page SEO", "Image alt text", "pass", "No images found on this page.", 2)
+    else:
+        missing = sum(1 for i in imgs if not i.has_attr("alt"))
+        decorative = sum(1 for i in imgs if i.has_attr("alt") and not i["alt"].strip())
+        ratio = (len(imgs) - missing) / len(imgs)
+        if missing:
+            detail = (f"{missing} of {len(imgs)} images {'has' if missing == 1 else 'have'} no alt attribute. "
+                      "Describe each image so Google and screen readers understand it.")
+        else:
+            detail = f"All {len(imgs)} images have an alt attribute"
+            detail += f" ({decorative} marked as decorative)." if decorative else "."
+        add("On-page SEO", "Image alt text", "pass" if not missing else "warn" if ratio >= .6 else "fail", detail, 2)
+
+    # ---- Technical SEO
+    robots_meta = soup.find("meta", attrs={"name": re.compile("^robots$", re.I)})
+    robots_val = (robots_meta.get("content") or "").lower() if robots_meta else ""
+    x_robots = resp.headers.get("X-Robots-Tag", "").lower()
+    if any(w in v for v in (robots_val, x_robots) for w in ("noindex", "none")):
+        add("Technical SEO", "Search engine access", "fail", "This page is set to noindex, so search engines will not list it.", 3)
+    else:
+        add("Technical SEO", "Search engine access", "pass", "The page can be indexed.", 3)
+
+    canonical = soup.find("link", rel=lambda v: v and "canonical" in v)
+    add("Technical SEO", "Canonical tag", "pass" if canonical and canonical.get("href") else "warn",
+        "Canonical tag found." if canonical and canonical.get("href") else "No canonical tag. Add one to avoid duplicate page issues.", 1)
+
+    html_tag = soup.find("html")
+    lang = (html_tag.get("lang") or "").strip() if html_tag else ""
+    add("Technical SEO", "Page language", "pass" if lang else "warn",
+        f"Language set to “{_short(lang, 12)}”." if lang else "No lang attribute on the html tag.", 1)
+
+    robots_ok, robots_body = _exists(origin + "/robots.txt",
+                                     lambda b: re.search(rb"(?im)^\s*(user-agent|disallow|allow|sitemap)\s*:", b))
+    add("Technical SEO", "robots.txt", "pass" if robots_ok else "warn",
+        "robots.txt found." if robots_ok else "No robots.txt found at the root of your site.", 1)
+
+    sitemap_ok = bool(robots_ok and b"sitemap:" in robots_body.lower())
+    if not sitemap_ok:
+        sitemap_ok, _ = _exists(origin + "/sitemap.xml",
+                                lambda b: b"<urlset" in b.lower() or b"<sitemapindex" in b.lower())
+    add("Technical SEO", "XML sitemap", "pass" if sitemap_ok else "fail",
+        "Sitemap found." if sitemap_ok else "No sitemap found. A sitemap helps Google discover all your pages.", 2)
+
+    # ---- Speed (time until the server starts answering for the final page, redirects excluded)
+    ttfb = resp.elapsed.total_seconds() if getattr(resp, "elapsed", None) else elapsed
+    if ttfb < 0.8:
+        add("Speed", "Server response", "pass", f"Server responded in {ttfb:.2f} seconds.", 3)
+    elif ttfb < 1.8:
+        add("Speed", "Server response", "warn", f"Server responded in {ttfb:.2f} seconds. Aim for under 0.8 seconds.", 3)
+    else:
+        add("Speed", "Server response", "fail", f"Server responded in {ttfb:.2f} seconds. This is slow and will cost you visitors.", 3)
+
+    kb = len(body) / 1024
+    size_txt = f"{kb:,.0f} KB of HTML" + (" (truncated at 2 MB)" if len(body) >= MAX_BYTES else "") + "."
+    add("Speed", "HTML size", "pass" if kb < 200 else "warn" if kb < 500 else "fail", size_txt, 1)
+
+    enc = resp.headers.get("Content-Encoding", "").lower()
+    add("Speed", "Compression", "pass" if ("gzip" in enc or "br" in enc or "zstd" in enc) else "warn",
+        f"Compression enabled ({enc})." if enc else "No gzip or Brotli compression. Turn it on to shrink pages.", 1)
+
+    # ---- Mobile and security
+    viewport = soup.find("meta", attrs={"name": re.compile("^viewport$", re.I)})
+    add("Mobile and security", "Mobile viewport", "pass" if viewport else "fail",
+        "Viewport tag found." if viewport else "No viewport tag. The page may not display properly on phones.", 3)
+
+    https = parsed.scheme == "https"
+    add("Mobile and security", "HTTPS", "pass" if https else "fail",
+        "The site loads securely over HTTPS." if https else "The site loads over plain HTTP. Install an SSL certificate and redirect to HTTPS.", 3)
+
+    add("Mobile and security", "HSTS header", "pass" if resp.headers.get("Strict-Transport-Security") else "warn",
+        "HSTS is enabled." if resp.headers.get("Strict-Transport-Security") else "No Strict-Transport-Security header. It tells browsers to always use HTTPS.", 1)
+
+    # ---- Tracking
+    has_ga = any(s in html_text for s in ("googletagmanager.com", "google-analytics.com", "gtag("))
+    add("Tracking", "Google Analytics or Tag Manager", "pass" if has_ga else "warn",
+        "Google tracking code found." if has_ga else "No Google Analytics or Tag Manager found. You cannot measure visitors or leads.", 2)
+
+    has_gtm = "googletagmanager.com/gtm.js" in html_text or "GTM-" in html_text
+    has_pixel = "connect.facebook.net" in html_text or "fbq(" in html_text
+    if has_pixel:
+        add("Tracking", "Meta Pixel", "pass", "Meta Pixel found.", 2)
+    elif has_gtm:
+        add("Tracking", "Meta Pixel", "warn", "No Meta Pixel in the page code. If it is set up inside Google Tag Manager, you can ignore this.", 2)
+    else:
+        add("Tracking", "Meta Pixel", "warn", "No Meta Pixel found. You need it to track and retarget leads from Meta ads.", 2)
+
+    # ---- Sharing and schema
+    def _og(prop):
+        m = soup.find("meta", attrs={"property": prop}) or soup.find("meta", attrs={"name": prop})
+        return m if m and (m.get("content") or "").strip() else None
+    og_title, og_image = _og("og:title"), _og("og:image")
+    if og_title and og_image:
+        add("Sharing and schema", "Open Graph tags", "pass", "Title and image set for link previews.", 1)
+    elif og_title or og_image:
+        add("Sharing and schema", "Open Graph tags", "warn", f"{'og:image' if og_title else 'og:title'} is missing. Add it so shared links show a proper preview.", 1)
+    else:
+        add("Sharing and schema", "Open Graph tags", "fail", "No Open Graph tags. Shared links will look plain on WhatsApp and social media.", 1)
+
+    ld_ok = False
+    for s in soup.find_all("script", type=lambda t: t and t.strip().lower() == "application/ld+json"):
+        try:
+            json.loads(s.string or "")
+            ld_ok = True
+            break
+        except (ValueError, TypeError):
+            continue
+    add("Sharing and schema", "Structured data", "pass" if ld_ok else "warn",
+        "Valid JSON-LD structured data found." if ld_ok else "No structured data found. Schema can help your pages stand out in search.", 1)
+
+    return order, cats
+
+
+def _score(checks):
+    pts = {"pass": 1.0, "warn": 0.5, "fail": 0.0}
+    total = sum(c["weight"] for c in checks) or 1
+    return round(sum(pts[c["status"]] * c["weight"] for c in checks) / total * 100)
+
+
+def _grade(score):
+    if score >= 85:
+        return "Strong foundation"
+    if score >= 70:
+        return "Good start, a few fixes needed"
+    if score >= 50:
+        return "Needs work in several areas"
+    return "Serious issues to fix"
+
+
+# --------------------------------------------------------------------------
+# Views
+# --------------------------------------------------------------------------
+def website_audit(request):
+    return render(request, "main/website_audit.html")
+
+
+def _client_ip(request):
+    # If you are behind nginx or a proxy, make sure it sets X-Forwarded-For itself.
+    fwd = request.META.get("HTTP_X_FORWARDED_FOR")
+    return fwd.split(",")[0].strip() if fwd else request.META.get("REMOTE_ADDR", "unknown")
+
+
+@require_POST
+def website_audit_run(request):
+    key = f"website_audit:{_client_ip(request)}"
+    cache.add(key, 0, RATE_WINDOW)
+    try:
+        used = cache.incr(key)
+    except ValueError:
+        used = 1
+    if used > RATE_LIMIT:
+        return JsonResponse({"error": "You have run several audits already. Please try again in an hour or contact us for a full audit."}, status=429)
+
+    try:
+        raw = (request.POST.get("url") or "").strip()
+        url = _normalise_url(raw)
+        resp, body, elapsed, final_url = _fetch_page(url, bool(re.match(r"^https?://", raw, re.I)))
+        ctype = resp.headers.get("Content-Type", "").lower()
+        if resp.status_code >= 400:
+            raise AuditError(f"The website returned an error (HTTP {resp.status_code}).")
+        if "html" not in ctype and b"<html" not in body[:2048].lower():
+            raise AuditError("That address does not look like a web page.")
+        order, cats = _run_checks(final_url, resp, body, elapsed)
+    except AuditError as exc:
+        return JsonResponse({"error": str(exc)}, status=400)
+    except Exception:
+        return JsonResponse({"error": "We could not audit that website. Please try again."}, status=500)
+
+    all_checks = [c for name in order for c in cats[name]]
+    score = _score(all_checks)
+    counts = {k: sum(1 for c in all_checks if c["status"] == k) for k in ("pass", "warn", "fail")}
+    categories = [
+        {
+            "name": name,
+            "score": _score(cats[name]),
+            "checks": [{"label": c["label"], "status": c["status"], "detail": c["detail"]} for c in cats[name]],
+        }
+        for name in order
+    ]
+    return JsonResponse({
+        "url": final_url,
+        "score": score,
+        "grade": _grade(score),
+        "counts": counts,
+        "load_time": f"{elapsed:.2f}",
+        "categories": categories,
+    })

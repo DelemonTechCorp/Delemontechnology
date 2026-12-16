@@ -1,401 +1,153 @@
-{% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}{{ news.title }}{% endblock %}
+{% extends 'base.html' %}
 {% load static %}
+
+{% block robots %}index, follow{% endblock %}
+{% block title %}{{ news.title }}{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{% url 'news_detail' news.slug %}"/>{% endblock %}
+
+{% block head_meta %}
+{% with desc=news.content|striptags|cut:"#"|truncatewords:30 %}
+<meta name="description" content="{{ desc }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="{{ news.title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="https://www.delemontechnology.com{% url 'news_detail' news.slug %}">
+<meta property="og:image" content="https://www.delemontechnology.com{% if news.image %}{{ news.image.url }}{% else %}{% static 'img/delemon-logo.png' %}{% endif %}">
+<meta property="article:published_time" content="{{ news.published_date|date:'c' }}">
+<meta name="twitter:card" content="{% if news.image %}summary_large_image{% else %}summary{% endif %}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "{{ news.title|escapejs }}",
+      "description": "{{ desc|escapejs }}",
+      {% if news.image %}"image": "https://www.delemontechnology.com{{ news.image.url }}",{% endif %}
+      "datePublished": "{{ news.published_date|date:'c' }}",
+      "author": { "@type": "Organization", "name": "Delemon Technology" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Delemon Technology",
+        "logo": { "@type": "ImageObject", "url": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}" }
+      },
+      "mainEntityOfPage": "https://www.delemontechnology.com{% url 'news_detail' news.slug %}"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "News", "item": "https://www.delemontechnology.com{% url 'news_list' %}" },
+        { "@type": "ListItem", "position": 3, "name": "{{ news.title|escapejs }}", "item": "https://www.delemontechnology.com{% url 'news_detail' news.slug %}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endwith %}
+{% endblock %}
+
 {% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ news.title }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://www.delemontechnology.com/news/{{news.slug}}">
-</head>
-<style>
-    .news-container {
-        width: 100%;
-        padding: 50px 0;
-    }
+{% with share_url="https://www.delemontechnology.com"|add:request.path %}
+<div class="dt-read-progress" data-dt-read-progress aria-hidden="true"></div>
+<main class="dt-page dt-page--article">
 
-    .news-header {
-        text-align: center;
-        margin-bottom: 30px;
-    }
+  <section class="dt-page-hero dt-article-hero{% if news.image %} dt-article-hero--cover{% endif %} dt-noise" data-dt-spotlight>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container">
+      <nav class="dt-crumbs" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span>
+        <a href="{% url 'news_list' %}">News</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{{ news.title|truncatewords:6 }}</span>
+      </nav>
+      <h1 class="dt-page-hero__title" data-reveal>{{ news.title }}</h1>
+      <div class="dt-page-hero__meta" data-reveal style="--d:100ms">
+        <span><i class="fa-regular fa-calendar" aria-hidden="true"></i><time datetime="{{ news.published_date|date:'c' }}">{{ news.published_date|date:"F j, Y" }}</time></span>
+        <span><i class="fa-regular fa-building" aria-hidden="true"></i>Delemon Technology</span>
+        <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio news.content|striptags|wordcount|add:100 200 1 %} min read</span>
+      </div>
+    </div>
+  </section>
 
-    .news-header h1 {
-        font-size: 36px;
-        font-weight: 700;
-        color: #062f60;
-    }
+  {% if news.image %}
+  <div class="dt-container dt-article-cover" data-reveal="scale">
+    <figure><img src="{{ news.image.url }}" alt="{{ news.title }}" decoding="async" fetchpriority="high"></figure>
+  </div>
+  {% endif %}
 
-    .news-header p {
-        font-size: 16px;
-        color: gray;
-    }
+  <section class="dt-section dt-section--tight">
+    <div class="dt-container dt-article">
+      <article>
+        {% if messages %}{% for message in messages %}<p class="dt-flash">{{ message }}</p>{% endfor %}{% endif %}
+        <div class="dt-prose{% if '<p' not in news.content %} dt-prose--plain{% endif %}" data-dt-article{% if '<p' not in news.content %} data-plain{% endif %}>{{ news.formatted_content }}</div>
 
-    .news-image img {
-        width: 100%;
-        height: 500px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-    }
-
-    .news-content {
-        font-size: 18px;
-        line-height: 1.8;
-        color: #333;
-        white-space: pre-line;
-    }
-
-    .contact-card {
-        background: linear-gradient(to right, #3e70ad, #1586bc, #009bc4);
-        color: white;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .contact-card h5 {
-        font-size: 20px;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
-
-    .contact-card input, .contact-card select {
-        width: 100%;
-        margin-bottom: 10px;
-        padding: 8px;
-        border: none;
-        border-radius: 4px;
-    }
-
-    .contact-card button {
-        background-color: #FAB206;
-        border: none;
-        color: white;
-        font-weight: bold;
-        padding: 10px;
-        width: 100%;
-        border-radius: 4px;
-        cursor: pointer;
-    }
-
-    .contact-card button:hover {
-        background-color: #b98304;
-    }
-    .blog-card {
-        background-color: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: all 0.3s ease;
-        height: 100%; /* Adjust dynamically */
-    }
-
-    .blog-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .blog-image {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .blog-content {
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-    }
-
-    .blog-title {
-        font-size: 20px;
-        font-weight: bold;
-        color: #333;
-        margin-bottom: 15px;
-        text-align: left; /* Align to left */
-    }
-
-    .blog-description {
-        font-size: 15px;
-        color: #555;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        flex-grow: 1; /* Allows content to fill space */
-    }
-
-    .read-more {
-        align-self: flex-start; /* Align to the left */
-        font-size: 14px;
-        font-weight: bold;
-        color: #FAB206;
-        text-decoration: none;
-        padding: 8px 16px;
-        border: 2px solid #FAB206;
-        border-radius: 25px;
-        transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .read-more:hover {
-        background-color: #FAB206;
-        color: #fff;
-    }
-
-        /* Responsive Styling */
-        @media (max-width: 768px) {
-            .hero-section h1 {
-                font-size: 32px;
-            }
-
-            .blogs-grid {
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .blogs-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-         .you-may-like {
-        margin-top: 50px;
-        padding: 20px;
-        background-color: #181717; /* Matches the footer background */
-        color: white; /* Text color */
-        width: 100%;
-    }
-
-    .you-may-like h2 {
-        text-align: left;
-        color: white;
-        font-size: 20px;
-        font-weight: bold;
-        margin-bottom: 20px;
-        text-transform: uppercase;
-    }
-
-    .you-may-like-container {
-        display: flex;
-        gap: 10px;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    }
-    .related-blog-card {
-        background-color: 181717; /* Transparent background */
-        border: 1px solid rgba(87, 87, 87, 0.2); /* Subtle border for contrast */
-        border-radius: 10px;
-        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        width: 20%;
-        padding: 10px;
-        text-align: left;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        color: white;
-    }
-
-    .related-blog-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3); /* Slightly darker shadow on hover */
-    }
-
-    .related-blog-image {
-        width: 100%;
-        border-radius: 10px;
-        height: 120px;
-        object-fit: cover;
-        margin-bottom: 10px;
-    }
-
-    .related-blog-title {
-        font-size: 16px;
-        font-weight: bold;
-        color: white;
-        margin-bottom: 5px;
-    }
-
-    .related-blog-description {
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.8); /* Slightly faded text for description */
-        line-height: 1.4;
-        margin-bottom: 10px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 2; /* Limit to 2 lines */
-        -webkit-box-orient: vertical;
-    }
-
-    .read-more-btn {
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: bold;
-        color: #FAB206;
-        padding: 5px;
-        text-align: left;
-        display: inline-block;
-        transition: color 0.3s ease;
-    }
-
-    .read-more-btn:hover {
-        color: white;
-    }
-
-    .see-all-blogs {
-        text-align: right;
-        margin-top: 15px;
-        color: #FAB206;
-        font-size: 14px;
-        font-weight: bold;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-    }
-
-    .see-all-blogs i {
-        margin-left: 5px;
-        font-size: 14px;
-        transition: transform 0.3s ease;
-    }
-
-    .see-all-blogs:hover i {
-        transform: translateX(5px);
-    }
-
-    /* Responsive Styling */
-    @media screen and (max-width: 768px) {
-        .related-blog-card {
-            width: 48%; /* Adjust card width for smaller screens */
-        }
-
-        .see-all-blogs {
-            justify-content: center; /* Center-align on smaller screens */
-        }
-
-
-        }
-
-    @media (max-width: 480px) {
-        .related-blog-card {
-            width: 100%; /* Stack cards on small screens */
-        }
-
-    }
-     /* Blog Content */
-     .blog-detail-content {
-            margin-top: 20px;
-            font-size: 18px;
-            text-align: justify;
-        }
-</style>
-<body>
-<div class="container news-container">
-    <div class="row">
-        <!-- Main Content -->
-        <div class="col-md-8">
-            <div class="news-header">
-                <h1>{{ news.title }}</h1>
-                <p>Published on {{ news.published_date|date:"F d, Y" }}</p>
-            </div>
-            <div class="news-image">
-                {% if news.image %}
-                    <img src="{{ news.image.url }}" alt="{{ news.title }}">
-                {% endif %}
-            </div>
-            <div class="news-content">
-                {{ news.formatted_content|safe }}
-            </div>
+        <div class="dt-article__foot">
+          <span>Share this update</span>
+          <div class="dt-share">
+            <a href="https://wa.me/?text={{ news.title|urlencode }}%20{{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://twitter.com/intent/tweet?url={{ share_url|urlencode }}&amp;text={{ news.title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <button type="button" class="dt-share__copy" data-dt-copy><i class="fa-solid fa-link" aria-hidden="true"></i><span>Copy link</span></button>
+          </div>
         </div>
+      </article>
 
-        <!-- Sidebar Contact Section -->
-        <div class="col-md-4">
-            <div class="contact-card">
-    <h5>Have Questions?</h5>
-    <p>Contact us for more information or a free consultation.</p>
-    <!-- <form method="post" action="{% url 'news_detail' news.slug %}"> -->
-    <form action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
-    {% csrf_token %}
-    <input type="text" name="customername" placeholder="Your Name" required>
-    <input type="text" name="phone" placeholder="Phone Number" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="text" name="company" placeholder="Company Name"> <!-- Optional -->
-    <select name="service" required>
-        <option value="" disabled selected>Choose a Service</option>
-        <option value="news inquiry">News Enquiry</option>
-        <option value="consultation">Consultation</option>
-        <option value="other">Other</option>
-    </select>
-    <button type="submit">Request Callback</button>
-</form>
-
-    {% if messages %}
-        <div>
-            {% for message in messages %}
-                <div class="alert alert-success">{{ message }}</div>
+      <aside class="dt-article__aside" aria-label="Article tools">
+        <div class="dt-aside-card" data-dt-toc-wrap>
+          <p class="dt-aside-card__title">On this page</p>
+          <ol class="dt-toc" data-dt-toc></ol>
+        </div>
+        {% if latest_blogs %}
+        <div class="dt-aside-card">
+          <p class="dt-aside-card__title">From the blog</p>
+          <ul class="dt-aside-list">
+            {% for post in latest_blogs|slice:":3" %}
+            <li><a href="{% url 'blog_detail' post.slug %}"><strong>{{ post.title }}</strong><span>{{ post.created_at|date:"M j, Y" }}</span></a></li>
             {% endfor %}
+          </ul>
         </div>
-    {% endif %}
-</div>
-
-            <div class="contact-card">
-                {% for news in related_news_items %}
-                <div class="blog-card">
-                    <img src="{{ news.image.url }}"  class="blog-image" alt="{{ news.title }}">
-
-                        <div class="blog-content">
-                            <!-- <h6>{{ blog.created_at|date:"F j, Y" }}</h6> -->
-                            <h3 class="blog-title">{{ news.title }}</h3>
-                            <p class="blog-description">{{ news.content|truncatewords:20 }}</p>
-                            {% if news.slug %}
-                            <a href="{% url 'news_detail' news.slug %}" class="read-more">Read More</a>
-                            {% else %}
-                            <span>Details Unavailable</span>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% empty %}
-                    <p>No blogs available at the moment.</p>
-                    {% endfor %}
-
-
-            </div>
+        {% endif %}
+        <div class="dt-aside-card dt-aside-card--dark">
+          <p class="dt-aside-card__title">Free consultation</p>
+          <h3>Planning your next campaign or website?</h3>
+          <p>Tell us your goals and our team will come back with a clear plan and quote.</p>
+          <button type="button" class="dt-btn dt-btn--gold dt-btn--block" data-dt-quote>Get a free proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
+      </aside>
     </div>
-</div>
+  </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
-        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
-        integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
-        crossorigin="anonymous"></script>
-</body>
-
-<div class="you-may-like">
-    <h6>WORTH READ!</h6>
-    <h2>YOU MAY ALSO LIKE</h2>
-    <div class="you-may-like-container">
-        {% for related_blog in latest_blogs  %}
-        <div class="related-blog-card">
-            <img src="{{ related_blog.image.url }}" alt="{{ related_blog.title }}" class="related-blog-image">
-            <h3 class="related-blog-title">{{ related_blog.title }}</h3>
-            <p class="related-blog-description">{{ related_blog.content|truncatewords:15 }}</p>
-            <a href="{% url 'blog_detail' related_blog.slug %}" class="read-more-btn">Read More →</a>
+  {% if related_news_items %}
+  <section class="dt-section dt-section--tight dt-section--white">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split" data-reveal>
+        <div>
+          <p class="dt-eyebrow">More news</p>
+          <h2 class="dt-h2">Recent <em class="dt-accent">updates</em></h2>
         </div>
+        <div style="justify-self:end"><a class="dt-link-arrow" href="{% url 'news_list' %}">All news <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      </div>
+      <div class="dt-post-grid">
+        {% for item in related_news_items %}
+        <a class="dt-post" href="{% url 'news_detail' item.slug %}" data-reveal style="--d:{% cycle '0ms' '80ms' '160ms' %}">
+          <div class="dt-post__media">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy" decoding="async">{% else %}<span class="dt-post__ph" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></span>{% endif %}</div>
+          <div class="dt-post__body">
+            <div class="dt-post__meta"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ item.published_date|date:"M j, Y" }}</span></div>
+            <h3 class="dt-post__title">{{ item.title }}</h3>
+            <span class="dt-post__more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
         {% endfor %}
+      </div>
     </div>
-    <a href="{% url 'blog' %}" class="see-all-blogs">
-        See All Blogs →
-
-    </a>
-</div>
+  </section>
+  {% endif %}
+</main>
+{% endwith %}
 {% endblock %}

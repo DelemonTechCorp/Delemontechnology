@@ -1,0 +1,61 @@
+{% load static %}
+{% comment %}
+  Client video reviews (Instagram reels). Each card links to the reel, so it still works without JavaScript;
+  static/dt/reels.js opens the official Instagram player in a pop-up instead. Needs static/dt/reels.css.
+  To add a reel: save its cover as static/img/reels/<reel id>.jpg (540x960) and add a card below.
+{% endcomment %}
+<div class="dt-container dt-reels" data-dt-carousel>
+  <div class="dt-reels__head" data-reveal>
+    <div>
+      <h3 class="dt-reels__title"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Video reviews</h3>
+      <p class="dt-reels__sub">Hear it from our clients, on camera.</p>
+    </div>
+    <a class="dt-link-arrow" href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener">More on Instagram <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+
+  <ul class="dt-reels__grid" data-dt-carousel-track data-cursor="Drag" tabindex="0" aria-label="Client video reviews, scroll horizontally">
+    <li data-reveal style="--d:0ms">
+      <a class="dt-reel" href="https://www.instagram.com/reel/DgZxgQvurSk/" target="_blank" rel="noopener" data-dt-reel="DgZxgQvurSk" data-cursor="Play">
+        <img src="{% static 'img/reels/DgZxgQvurSk.jpg' %}" alt="Video review: clients share their experience working with us" width="540" height="960" loading="lazy">
+        <span class="dt-reel__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+        <span class="dt-reel__cap"><strong>Hear their experience with us</strong><small><i class="fa-brands fa-instagram" aria-hidden="true"></i> Watch the reel</small></span>
+      </a>
+    </li>
+    <li data-reveal style="--d:80ms">
+      <a class="dt-reel" href="https://www.instagram.com/reel/DfmwIQ9tmpS/" target="_blank" rel="noopener" data-dt-reel="DfmwIQ9tmpS" data-cursor="Play">
+        <img src="{% static 'img/reels/DfmwIQ9tmpS.jpg' %}" alt="Video review: hear what our client has to say" width="540" height="960" loading="lazy">
+        <span class="dt-reel__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+        <span class="dt-reel__cap"><strong>Hear what our client has to say</strong><small><i class="fa-brands fa-instagram" aria-hidden="true"></i> Watch the reel</small></span>
+      </a>
+    </li>
+    <li data-reveal style="--d:160ms">
+      <a class="dt-reel" href="https://www.instagram.com/reel/DU5te_eE020/" target="_blank" rel="noopener" data-dt-reel="DU5te_eE020" data-cursor="Play">
+        <img src="{% static 'img/reels/DU5te_eE020.jpg' %}" alt="Video review: Masaar 2, a 2 million AED deal closed" width="540" height="960" loading="lazy">
+        <span class="dt-reel__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+        <span class="dt-reel__cap"><strong>Masaar 2: a 2 million AED deal</strong><small><i class="fa-brands fa-instagram" aria-hidden="true"></i> Watch the reel</small></span>
+      </a>
+    </li>
+   
+    <li data-reveal style="--d:240ms">
+      <a class="dt-reel" href="https://www.instagram.com/reel/DUvPcS5k7x7/" target="_blank" rel="noopener" data-dt-reel="DUvPcS5k7x7" data-cursor="Play">
+        <img src="{% static 'img/reels/DUvPcS5k7x7.jpg' %}" alt="Video review: how a client closed a million dirham deal in one month" width="540" height="960" loading="lazy">
+        <span class="dt-reel__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+        <span class="dt-reel__cap"><strong>A million-dirham deal in one month</strong><small><i class="fa-brands fa-instagram" aria-hidden="true"></i> Watch the reel</small></span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="dt-tst__controls">
+    <div class="dt-tst__progress" aria-hidden="true"><span data-dt-carousel-progress></span></div>
+    <button type="button" class="dt-round-btn" data-dt-magnetic data-dt-carousel-prev aria-label="Previous video reviews"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+    <button type="button" class="dt-round-btn" data-dt-magnetic data-dt-carousel-next aria-label="Next video reviews"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<dialog class="dt-reelbox" data-dt-reelbox aria-label="Client video review">
+  <button type="button" class="dt-reelbox__close" data-dt-reelbox-close aria-label="Close video"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <div class="dt-reelbox__frame">
+    <iframe title="Client video review on Instagram" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <a class="dt-reelbox__link" href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener">Open on Instagram <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+</dialog>

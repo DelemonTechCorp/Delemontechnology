@@ -1,1461 +1,1012 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Digital Marketing Agency in Dubai | Best Advertising Company UAE{% endblock %}
 {% load static %}
-{% block content %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Digital Marketing Agency in Dubai | Best Advertising Company UAE{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/digital-marketing-and-advertising-services" />
+{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>about</title>
-    <meta content="Delemon Technology is Dubai’s leading digital marketing agency, offering expert SEO, SEM, SMM, branding, web design, video production, and more. Elevate your business with the best advertising company in the UAE." name="description">
+{% block head_meta %}
+<meta name="description"
+    content="Delemon Technology is Dubai’s leading digital marketing agency, offering expert SEO, SEM, SMM, branding, web design, video production, and more. Elevate your business with the best advertising company in the UAE.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Digital Marketing Agency in Dubai | Delemon Technology">
+<meta property="og:description"
+    content="Delemon Technology is Dubai’s leading digital marketing agency, offering expert SEO, SEM, SMM, branding, web design, video production, and more.">
+<meta property="og:url" content="https://www.delemontechnology.com/digital-marketing-and-advertising-services">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com{% url 'services' %}" },
+        { "@type": "ListItem", "position": 3, "name": "Digital marketing", "item": "https://www.delemontechnology.com/digital-marketing-and-advertising-services" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How can digital marketing benefit my business's online presence?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Digital marketing boosts online visibility through strategic approaches like SEO, social media, and content marketing. Our expertise ensures increased brand recognition and engagement. Explore our successful online presence campaigns." } },
+        { "@type": "Question", "name": "Can you explain the role of social media marketing in promoting our brand and engaging with our audience?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Social media marketing is crucial for brand promotion and audience engagement. Our strategies involve creating compelling content, running targeted campaigns, and analyzing metrics for optimal results. Check our social media success stories." } },
+        { "@type": "Question", "name": "What digital advertising options do you offer to drive traffic and conversions?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We provide a range of digital advertising solutions, including pay-per-click (PPC), display ads, and social media ads. Our campaigns are tailored for maximum ROI, driving traffic and conversions. Explore our successful digital advertising campaigns." } },
+        { "@type": "Question", "name": "How do you ensure our digital marketing strategy aligns with our business goals and target audience?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Our approach begins with a thorough understanding of your business goals and target audience. We craft customized digital strategies that align with your objectives, ensuring measurable success. See our case studies for strategic alignment examples." } },
+        { "@type": "Question", "name": "What analytics and reporting do you provide to measure the effectiveness of digital marketing campaigns?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We provide detailed analytics and regular reports to measure the effectiveness of digital marketing campaigns. Metrics include website traffic, conversion rates, and engagement data, allowing for continuous optimization. Check our analytics-driven success stories." } }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-        <link rel="canonical" href="https://www.delemontechnology.com/digital-marketing-and-advertising-services"/>
-    </head>
+{% block extra_head %}
 <style>
-    h2{
-        text-align: center;
-    text-transform: capitalize;
-    padding-bottom: 20px;
-    font-size: 30px;
-    font-weight: 600;
-    }
-    .web-page-bg {
-        width: 100%;
-        height: 100vh;
-        background-size: cover;
-        display: flex;
+    /* ===== Digital marketing page ("dm-"), built on the dt design system ===== */
+
+    /* Hero */
+    .dm-hero .dt-page-hero__grid {
         align-items: center;
-        justify-content: space-evenly;
-        flex-direction: row;
-        background-repeat: no-repeat;
-
-          background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url('{% static 'img/marketing-bg.png' %}');
+        grid-template-columns: 1.05fr .95fr;
     }
 
-    .web-page-bg-1 {
-        width: 50%;
-        height: 100%;
+    .dm-hero .dt-page-hero__title {
+        font-size: clamp(40px, 5vw, 72px);
+    }
+
+    .dm-social {
         display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 36px;
     }
 
-    .web-page-bg-2 {
-        width: 40%;
-        height: 90%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    .dm-social a {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        color: var(--dt-on-dark);
+        border: 1px solid var(--dt-line-strong);
+        background: rgba(255, 255, 255, .03);
+        transition: background-color .25s, color .25s, border-color .25s, transform .3s var(--dt-ease);
     }
 
-    .web-page-bg-icons {
-        width: 10%;
-        height: 45%;
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-        flex-direction: column;
+    .dm-social a:hover {
+        background: var(--dt-gold);
+        border-color: var(--dt-gold);
+        color: #05060B;
+        transform: translateY(-3px);
     }
 
-    .web-page-bg-1 h1 {
-        color: white;
-        font-weight: 700;
-        font-size: 35px;
+    .dm-form .dt-formcard__head h2 {
+        font-size: clamp(24px, 2.2vw, 30px);
     }
-    .card h3{
-        color: #FAB206;
-        text-transform: uppercase;
+
+    .dm-form .dt-form {
+        margin-top: 24px;
+    }
+
+    .dm-form .dt-field__error:empty {
+        display: none;
+    }
+
+    .dm-form .dt-field__error:not(:empty) {
+        display: block;
+    }
+
+    .dm-form__foot {
+        margin-top: 18px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--dt-text-3);
+    }
+
+    .dm-form__foot span {
+        color: var(--dt-gold-text);
         font-weight: 600;
-        font-size: 20px;
     }
 
-    .web-page-bg-1-content p {
-        color: white;
-        font-weight: 300;
+    /* Process + numbers */
+    .dm-numbers {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(28px, 3vw, 40px);
+        border-radius: 28px;
+        background: var(--dt-white);
+        border: 1px solid var(--dt-line);
+        box-shadow: var(--dt-shadow-2);
+    }
+
+    .dm-numbers::before {
+        content: "";
+        position: absolute;
+        inset: -40% -20% auto auto;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(250, 178, 6, .18), transparent 70%);
+        pointer-events: none;
+    }
+
+    .dm-numbers h3 {
+        position: relative;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -.01em;
+    }
+
+    .dm-numbers__grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 28px;
+        border-top: 1px solid var(--dt-line-strong);
+    }
+
+    .dm-num {
+        padding: 24px 16px 0 0;
+    }
+
+    .dm-num+.dm-num {
+        padding-left: 20px;
+        border-left: 1px solid var(--dt-line);
+    }
+
+    .dm-num strong {
+        display: block;
+        font: 600 clamp(38px, 4vw, 56px)/1 var(--dt-serif);
+        letter-spacing: -.04em;
+        color: var(--dt-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dm-num strong em {
+        font-style: normal;
+        color: var(--dt-gold-text);
+    }
+
+    .dm-num > span {
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--dt-text-2);
+    }
+
+    /* Truth section image */
+    .dm-photo {
+        aspect-ratio: 4 / 3.2;
+    }
+
+    .dm-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+        pointer-events: none;
+    }
+
+    .dm-photo__tag {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(5, 7, 13, .72);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .dm-photo__tag i {
+        color: var(--dt-gold);
+    }
+
+    /* Understanding cards */
+    .dm-understand .dt-card {
+        padding: clamp(28px, 3vw, 44px);
+    }
+
+    .dm-understand .dt-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .dm-understand .dt-card__big {
+        font: 600 64px/1 var(--dt-serif);
+        color: transparent;
+        -webkit-text-stroke: 1px var(--dt-line-strong);
+        letter-spacing: -.04em;
+        transition: -webkit-text-stroke-color .3s;
+    }
+
+    .dm-understand .dt-card:hover .dt-card__big {
+        -webkit-text-stroke-color: var(--dt-gold);
+    }
+
+    .dm-understand .dt-card__title {
+        font-size: clamp(22px, 2vw, 26px);
+    }
+
+    .dm-understand .dt-card__text {
+        font-size: 15.5px;
+        line-height: 1.8;
+    }
+
+    /* Frustrations: numbered guide */
+    .dm-guide {
+        display: grid;
+        grid-template-columns: .75fr 1.25fr;
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+    }
+
+    @media (min-width: 961px) {
+        .dm-guide__aside {
+            position: sticky;
+            top: calc(var(--dt-header-h) + 32px);
+        }
+    }
+
+    .dm-guide__aside .dt-h2 {
+        margin-top: 18px;
+    }
+
+    .dm-guide__list {
+        counter-reset: dm-step;
+        display: grid;
+        gap: 16px;
+    }
+
+    .dm-step {
+        counter-increment: dm-step;
+        position: relative;
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 0 24px;
+        padding: clamp(22px, 2.6vw, 34px);
+        border-radius: 24px;
+        background: var(--dt-ink-3);
+        border: 1px solid rgba(255, 255, 255, .08);
+        transition: border-color .3s, transform .45s var(--dt-ease);
+    }
+
+    .dm-step:hover {
+        border-color: rgba(250, 178, 6, .4);
+        transform: translateY(-3px);
+    }
+
+    .dm-step::before {
+        content: "0" counter(dm-step);
+        grid-row: span 2;
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font: 600 22px/1 var(--dt-serif);
+        color: #05060B;
+        background: var(--fx-grad);
+        box-shadow: 0 12px 30px -12px rgba(250, 178, 6, .6);
+    }
+
+    .dm-step h3 {
+        font-size: clamp(19px, 1.7vw, 23px);
+        line-height: 1.3;
+        font-weight: 600;
+        letter-spacing: -.02em;
+        color: var(--dt-on-dark);
+    }
+
+    .dm-step__body {
+        margin-top: 12px;
+        font-size: 15.5px;
+        line-height: 1.8;
+        color: var(--dt-on-dark-2);
+    }
+
+    .dm-note {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: rgba(250, 178, 6, .07);
+        border: 1px solid rgba(250, 178, 6, .22);
+    }
+
+    .dm-note i {
+        grid-row: span 2;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgba(250, 178, 6, .16);
+        color: var(--dt-gold);
         font-size: 14px;
     }
 
-    .web-page-bg-1-content {
-        width: 100%;
-        display: flex;
-        align-items: flex-start;
+    .dm-note strong {
+        font-size: 14.5px;
+        color: var(--dt-on-dark);
+        font-weight: 600;
     }
 
-    .icon-container {
-        width: 30px;
-        height: 30px;
+    .dm-note p {
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--dt-on-dark-2);
+    }
+
+    .dm-note--flag {
+        background: rgba(201, 55, 44, .08);
+        border-color: rgba(201, 55, 44, .3);
+    }
+
+    .dm-note--flag i {
+        background: rgba(201, 55, 44, .16);
+        color: #FF7A6E;
+    }
+
+    /* Key services */
+    .dm-svc h3 {
+        margin-top: 28px;
         display: flex;
         align-items: center;
-        justify-content: center;
-        background: none;
-        border-radius: 50%;
+        gap: 12px;
+        font-size: clamp(19px, 1.7vw, 22px);
+        font-weight: 600;
+        letter-spacing: -.02em;
     }
 
-    .icon-container i {
-        color: white;
+    .dm-svc h3 i {
+        width: 38px;
+        height: 38px;
+        flex: none;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        background: var(--dt-gold-tint);
+        color: var(--dt-gold-text);
+    }
+
+    .dm-svc h3+p {
+        margin-top: 12px;
+        color: var(--dt-text-2);
+        line-height: 1.8;
+    }
+
+    /* SEO image: clean card, same treatment as the home page media */
+    .dm-visual {
+        position: relative;
+        margin: 0;
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--dt-paper-2);
+        border: 1px solid var(--dt-line);
+        box-shadow: var(--dt-shadow-2);
+    }
+
+    .dm-visual img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        transition: transform 1.2s var(--dt-ease);
+    }
+
+    .dm-visual:hover img {
+        transform: scale(1.04);
+    }
+
+    .dm-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+        pointer-events: none;
+    }
+
+    /* Delivery lifecycle */
+    .dm-cycle {
+        position: relative;
+    }
+
+    .dm-cycle .dt-card {
+        padding-top: 30px;
+    }
+
+    .dm-cycle .dt-card__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .dm-cycle .dt-card__num {
         font-size: 13px;
     }
 
-    .icon-container:hover {
-        background-color: white;
-        border: 2px solid #FAB206;
-        transition: 0.3s ease;
+    .dm-cycle .dt-card:hover .dt-card__icon {
+        background: var(--dt-gold);
+        color: #05060B;
     }
 
-    .icon-container:hover i {
-        color: black;
+    .dm-cycle .dt-card__icon {
+        transition: background-color .3s, color .3s;
     }
 
-    #web-page-form {
-        background-color: white;
-        width: 90%;
-        padding: 8%;
-        height: auto;
+    .dm-list {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
     }
 
-    #web-page-form h3 {
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    #web-page-form label {
-        font-size: 12px;
-    }
-
-    .web-page-form-input {
-        border: hidden;
-        outline: none;
-        padding-left: 5px;
-        width: 100%;
-        font-size: 12px;
-        height: 30px;
-        background-color: #F1EFF0;
-    }
-
-    .web-page-form-button {
-        background-color: rgb(255, 255, 255);
-        color: #FAB206;
-        outline: none;
-        width: 100px;
-        height: 30px;
-        font-size: 12px;
-        border: 2px solid #FAB206;
-
-    }
-
-    #form-bottom-p {
-        font-size: 12px;
-        color: rgb(170, 169, 169);
-        text-align: center;
-    }
-
-    #web-page-form p span {
-        color: #FAB206;
-        font-weight: 600;
-    }
-
-    .error-message {
-        color: red;
-        font-size: 12px;
-    }
-
-    .web-page-container-2 {
-        width: 100%;
-        /*height: 80vh;*/
-        /* padding-top: 20px; */
-
+    .dm-list li {
         display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-
-    .web-page-clients {
-        height: 70%;
-        width: 40%;
-        display: flex;
-        flex-direction: column;
+        gap: 10px;
         align-items: flex-start;
-        justify-content: center;
+        font-size: 15px;
+        line-height: 1.45;
+        color: var(--dt-text-2);
     }
 
-
-    .web-page-clients h2 {
-        font-size: 30px;
-        font-weight: 600;
+    .dm-list li i {
+        flex: none;
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--dt-gold-text);
     }
 
-    .web-page-clients p {
-        font-size: 14px;
-        line-height:2;
-        margin-top:10px;
-    }
-
-    .web-page-clients-counts {
-        width: 100%;
-        height: 180px;
-        display: flex;
-        padding: 20px;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        background-color: #F6F6F6;
-    }
-
-    .web-page-clients-counts h5 {
-        font-size: 18px;
-        font-weight: 600;
-    }
-
-    .clients-counts {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-
-    .counts-row {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        height: 80px;
-        width: 30%;
-        border-right: 1px solid #dfdfdf;
-        justify-content: space-between;
-    }
-
-    .counts-row span {
-        font-size: 14px;
-        font-weight: 300;
-    }
-
-    .counts-row h2 {
-        font-size: 35px;
-        font-weight: 800;
-        color: #FAB206;
-    }
-
-    .web-page-cards {
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 10px;
-        cursor: pointer;
-
-    }
-
-    .card-icon-div {
-        width: 60px;
-        height: 60px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #C1C1C1;
-    }
-
-    .card-icon-div i {
-        font-size: 20px;
-        color: white;
-
-    }
-
-    .web-page-cards h3 {
-        font-size: 22px;
-    }
-
-    .web-page-cards span i {
-        margin-right: 8px;
-        color: #C1C1C1;
-        font-size: 20px;
-    }
-
-    .web-page-cards:hover {
-        background-color: #F6F6F6;
-        border-radius: 10px;
-    }
-
-    .web-page-cards:hover .card-icon-div {
-        background-color: #FAB206;
-    }
-
-    .web-page-cards:hover span i {
-        color: #FAB206;
-    }
-
-    .social-media-stack {
-        width: 100%;
-        height: 60vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        background-image: linear-gradient(to bottom, #dddde3, #e6e5ea, #eeeef1, #f7f6f8, #ffffff);
-
-    }
-
-    .stack-header {
-        width: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-        flex-direction: column;
-    }
-
-    .stack-header h2 {
-        font-size: 30px;
-    }
-
-    .stack-header p {
-        font-size: 14px;
-        font-weight: 300;
-    }
-
-    .stack-scroll {
-        width: 100%;
-        display: flex;
-        align-items: center;
-    }
-
-    @keyframes slide {
-        from {
-            transform: translateX(0);
-        }
-
-        to {
-            transform: translateX(-100%);
-        }
-    }
-
-    .logos {
-        overflow: hidden;
-        padding: 60px 0;
-        white-space: nowrap;
-        position: relative;
-    }
-
-    .logos:before,
-    .logos:after {
-        position: absolute;
-        top: 0;
-        width: 250px;
-        height: 100%;
-        content: "";
-        z-index: 2;
-    }
-
-    .logos:before {
-        left: 0;
-    }
-
-    .logos:after {
-        right: 0;
-    }
-
-    .logos:hover .logos-slide {
-        animation-play-state: paused;
-    }
-
-    .logos-slide {
-        display: inline-block;
-        animation: 35s slide infinite linear;
-    }
-
-    .logos-slide img {
-        height: 50px;
-        margin: 0 40px;
-    }
-
-    .faq-section {
-        height: 90vh;
-        width: 100%;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-        display: flex;
-        background-color: #E3E3E3;
-    }
-
-    .faq-section-header {
-        width: 90%;
-        display: flex;
-        align-items: flex-start;
-        justify-content: flex-start;
-    }
-
-    .faq-section-header h3 {
-        -webkit-text-stroke: 1px rgb(0, 0, 0);
+    /* FAQ */
+    .dm-faq-title {
+        font: 600 clamp(72px, 10vw, 150px)/.9 var(--dt-serif);
+        letter-spacing: -.05em;
         color: transparent;
-        font-size: 70px;
+        -webkit-text-stroke: 1.5px var(--dt-gold);
+        margin-top: 14px;
     }
 
-    .faq-cards {
-        display: flex;
-        width: 90%;
-        justify-content: space-between;
-        flex-direction: row;
-        align-items: center;
+    .dm-faq .dt-acc__body>div {
+        color: var(--dt-text-2);
     }
 
-    .faq-card {
-        position: relative;
-        overflow: hidden;
-        width: 220px;
-        height: 300px;
-        display: flex;
-        cursor: pointer;
-        align-items: flex-start;
-        padding: 20px;
-        flex-direction: column;
-        background-color: white;
-        justify-content: space-evenly;
+    @media (max-width: 960px) {
 
-    }
-
-    .card-overlay {
-        padding: 20px;
-        position: absolute;
-        background: rgba(0, 0, 0, .5);
-        left: 0;
-        top: 100%;
-        width: 100%;
-        height: 100%;
-        z-index: 1;
-        transition: all 350ms cubic-bezier(0, 0, 0.2, 1);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-evenly;
-        align-items: flex-start;
-        background: rgb(0, 0, 0)
-    }
-
-    .faq-card:hover .card-overlay {
-        top: 0;
-    }
-
-    .card-overlay.left {
-        left: -100%;
-        top: 0;
-    }
-
-    .faq-card:hover .card-overlay.left {
-        left: 0;
-    }
-
-    .card-overlay.right {
-        left: 100%;
-        top: 0;
-    }
-
-    .faq-card:hover .card-overlay.right {
-        left: 0;
-    }
-
-    .faq-card:hover .card-overlay.top {
-        left: 0;
-        top: -100%;
-    }
-
-    .faq-card:hover .card-overlay.top {
-        left: 0;
-        top: 0;
-    }
-
-    .faq-card h2 {
-        -webkit-text-stroke: 1px #FAB206;
-        color: transparent;
-        font-size: 50px;
-        font-family: "Manrope", sans-serif;
-    }
-    p {
-    font-family: "Lato", sans-serif;
-    font-style: normal;
- 
-  line-height: 2;
-}
-    .faq-question {
-        font-size: 14px;
-        font-weight: 700;
-        font-family: "Manrope", sans-serif;
-    }
-
-    .card-overlay p {
-        font-size: 10px;
-        color: white;
-        font-family: "Manrope", sans-serif;
-    }
-
-    .faq-card i {
-        height: 30px;
-        width: 30px;
-        border: 2px solid #FAB206;
-        background-color: white;
-        color: #FAB206;
-        font-size: 12px;
-        justify-content: center;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-    }
-
-    @media(min-width:320px) and (max-width:480px) {
-        .web-page-bg {
-            flex-direction: column;
-            height: 140vh;
-        }
-
-        .web-page-bg-icons {
-            flex-direction: row;
-            width: 90%;
-            height: 10%;
-        }
-
-        .web-page-bg-1 {
-            width: 90%;
-            height: 30%;
-        }
-
-        .web-page-bg-1 h1 {
-            font-size: 25px;
-        }
-        .web-page-container-2 {
-            display:flex;
-
-            flex-direction:column;
-        }
-        .web-page-container-2{
-             padding-top:0;
-        }
-           .web-page-container-2 img{
-               width:100%;
-           }
-
-        #web-page-form {
-            width: 90%;
-            height: auto;
-        }
-
-        .web-page-bg-2 {
-            width: 100%;
-        }
-
-        .web-page-container-2 {
-            flex-direction: column;
-            height: 100vh;
-        }
-
-        .web-page-clients {
-            width: 90%;
-
-        }
-        .text-section{
-            display:flex;
-            flex-direction:column;
-            width:100%;
-        }
-         .text-section img {
-             width:80%;
-         }
-
-        .web-page-clients-details {
-            width: 90%;
-        }
-        .infographic{
-            display:flex;
-            flex-direction:column;
-        }
-
-         .infographic .card{
-            width:300px;
-        }
-
-        .counts-row {
-            border: hidden;
-        }
-
-        .stack-header {
-            width: 90%;
-        }
-
-        .stack-header h2 {
-            font-size: 20px;
-        }
-
-        .faq-section {
-            height: auto;
-        }
-
-        .faq-cards {
-            height: 340px;
-            overflow-x: auto;
-        }
-
-        .faq-card {
-            min-width: 220px;
-            margin-right: 10px;
-        }
-
-        .faq-section-header h3 {
-            font-size: 35px;
-            overflow-y: hidden;
-            margin-top: 10px;
-            margin-bottom: 10px;
-        }
-
-        .faq-card p {
-            font-size: 12px;
-        }
-
-        .card-overlay p {
-            font-size: 10px;
+        .dm-hero .dt-page-hero__grid,
+        .dm-guide {
+            grid-template-columns: 1fr;
         }
     }
 
-    .detail-sec h2 {
-        font-size: 30px;
-        font-weight: 600;
+    @media (max-width: 640px) {
+        .dm-numbers__grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dm-num,
+        .dm-num+.dm-num {
+            padding: 20px 0 0;
+            border-left: 0;
+        }
+
+        .dm-num+.dm-num {
+            margin-top: 20px;
+            border-top: 1px solid var(--dt-line);
+        }
+
+        .dm-step {
+            grid-template-columns: 1fr;
+        }
+
+        .dm-step::before {
+            grid-row: auto;
+            width: 52px;
+            height: 52px;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
     }
 
-    .detail-sec h2 {
-        font-size: 28px;
-        font-weight: 600;
-        text-align: center;
-     padding: 10px;
-   
-    }
-    .detail-sec p{
-        text-align: justify;
+    /* Light theme */
+    html[data-dt-theme="light"] .dm-social a {
+        background: #fff;
+        color: var(--dt-text);
     }
 
-    .detail-sec h3 {
-        font-size: 25px;
-        font-weight: 600;
+    html[data-dt-theme="light"] .dm-social a:hover {
+        color: #05060B;
     }
 
-    .detail-sec h4 {
-        font-size: 22px;
-        font-weight: 600;
+    html[data-dt-theme="light"] .dm-step {
+        background: linear-gradient(160deg, #FFFFFF, #F6F7FB);
+        border-color: var(--dt-line);
+        box-shadow: 0 14px 34px -22px rgba(20, 30, 60, .22);
+    }
+
+    html[data-dt-theme="light"] .dm-note i {
+        color: var(--dt-gold-text);
+    }
+
+    html[data-dt-theme="light"] .dm-note--flag i {
+        color: var(--dt-red);
+    }
+
+    html[data-dt-theme="light"] .dm-faq-title {
+        -webkit-text-stroke-color: #B97400;
     }
 </style>
+{% endblock %}
 
-<body>
-    <div class="web-page-bg">
-        <div class="web-page-bg-icons">
-            <div class="icon-container">
-                <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i
-                        class="fa-brands fa-facebook"></i></a>
-            </div>
-            <div class="icon-container">
-                <a href=""><i class="fa-brands fa-x-twitter"></i></a>
-            </div>
-            <div class="icon-container">
-                <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i
-                        class="fa-brands fa-instagram"></i></a>
-            </div>
-            <div class="icon-container">
-                <a href="https://www.linkedin.com/company/delemon-technology/"><i
-                        class="fa-brands fa-linkedin-in"></i></a>
-            </div>
-            <div class="icon-container">
-                <a href=""><i class="fa-brands fa-youtube"></i></a>
-            </div>
-        </div>
-        <div class="web-page-bg-1">
-            <h1>Digital Marketing Agency <br> In Dubai</h1>
-            <div class="web-page-bg-1-content">
-                <p>Boost your online growth with Digital Gravity. As a leading digital <br> marketing agency in the UAE,
-                    we offer bespoke and multi-channel <br> digital marketing services to a range of big and small
-                    businesses <br> from various industries.</p>
-            </div>
-        </div>
-        <div class="web-page-bg-2">
-            <form id="web-page-form" action="https://api.web3forms.com/submit" method="POST"
-                onsubmit="return validatecontact(event)">
-                <h3>Have any questions?</h3>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
+{% block content %}
+<main class="dt-page dt-page--digital">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <!-- <nav class="dt-crumbs" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a><span aria-hidden="true">/</span><a
+                    href="{% url 'services' %}">Services</a><span aria-hidden="true">/</span><span
+                    aria-current="page">Digital marketing</span>
+            </nav> -->
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Digital marketing &amp; advertising</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Digital Marketing Agency <em
+                            class="dt-accent">In Dubai</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">Boost your online growth with Digital Gravity. As a
+                        leading digital marketing agency in the UAE, we offer bespoke and multi-channel digital
+                        marketing services to a range of big and small businesses from various industries.</p>
+                    <div class="dm-social" data-reveal style="--d:240ms">
+                        <a href="https://www.facebook.com/profile.php?id=61554857870065&amp;sfnsn=wiwspwa&amp;mibextid=RUbZ1f"
+                            target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"
+                                aria-hidden="true"></i></a>
+                        <a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz" target="_blank"
+                            rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"
+                                aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="dt-formcard dm-form" data-reveal="scale" style="--d:200ms">
+                    <div class="dt-formcard__head">
+                        <h2>Have any questions?</h2>
+                    </div>
+                    <form id="web-page-form" class="dt-form" action="https://api.web3forms.com/submit" method="POST"
+                        onsubmit="return validatecontact(event)" novalidate>
                         <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
                         <input type="hidden" name="subject" value="Form Submission From Delemon Website">
-                        <label for="">Your Name</label>
-                        <input type="text" placeholder="Enter your name" id="name" name="name"
-                            class="web-page-form-input">
-                        <p class="error-message" id="name-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Email</label>
-                        <input type="text" name="email" id="email" placeholder="Enter your email"
-                            class="web-page-form-input">
-                        <p class="error-message" id="email-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Number</label>
-                        <input type="text" name="phonenumber" id="phone" placeholder="Enter your Number"
-                            class="web-page-form-input">
-                        <p class="error-message" id="phone-error"></p>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="">Your Message</label>
-                        <input type="text" name="message" id="message" placeholder="Type here"
-                            class="web-page-form-input">
-                    </div>
-                </div>
-                <input type="submit" class="web-page-form-button" value="SUBMIT" />
-                <p class="mt-4" id="form-bottom-p">if you have any RFP requirement please share with us at
-                    <span>@delemontechnology.ae</span> and if you are looking for a career related enquiry please check
-                    our Career section
-                </p>
-            </form>
-        </div>
-    </div>
-
-    <div class="web-page-container-2 mt-5">
-        <div class="web-page-clients">
-            <h2>Our Digital Marketing Process</h2>
-            <p>Instead of relying on the whims or myths, we create our strategy after studying the numbers of your
-                industry and understanding the psychology of your target audience. Be it SMM, SEO, or PPC, we leverage
-                our extensive experience to set your brand apart.</p>
-        </div>
-        <div class="web-page-clients-details">
-            <div class="web-page-clients-counts">
-                <h5>Key Highlights Our Work In Numbers.</h5>
-                <div class="clients-counts">
-                    <div class="counts-row">
-                        <span>Happy Clients</span>
-                        <h2>145+</h2>
-                    </div>
-                    <div class="counts-row">
-                        <span>Projects Completed</span>
-                        <h2>212+</h2>
-                    </div>
-                    <div class="counts-row">
-                        <span>Years of experience</span>
-                        <h2>15+</h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-
-
-    <style>
-        .infographic-container {
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 20px;
-        }
-        h2{
-            text-align: center;
-        }
-
-
-        .infographic {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            padding: 20px;
-
-        }
-
-        .infographic p {
-            text-align: justify;
-            padding-left: 15px;
-            padding-right: 15px;
-        }
-
-        .card {
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s;
-            width: 600px;
-        }
-
-        .card:hover {
-            transform: scale(1.05);
-        }
-
-        .icon {
-            font-size: 50px;
-            margin-bottom: 15px;
-        }
-
-        .fa-solid {
-            padding-right: 18px;
-        }
-
-        .web-img img{
-            width:40%;
-            height: auto;
-        }
-        @media (max-width: 768px) {
-            .infographic {
-                flex-direction: column;
-                align-items: center;
-            }
-            .detail-sec{
-                padding-right:10%;
-                padding-left:10%;
-            }
-            .text-section{
-                 padding-right:10%;
-                padding-left:10%;
-            }
-
-        }
-        .web-section {
-      display: flex;
-      gap: 20px;
-
-      width: 80%;
-
-    }
-
-
-    .web-img img {
-      width:100%;
-      height:auto;
-      object-fit: cover;
-      display: block;
-      border-radius: 10px;
-    }
-
-    .web-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8px;
-      background-color: #f9f9f9;
-    }
-
-    @media (max-width: 768px) {
-      .web-section {
-        flex-direction: column;
-        width: 100%;
-        padding: 0;
-        padding-left: 10px;
-        padding-right: 10px;
-        font-size: 14px;
-        
-      }
-      h2{
-        text-align: center;
-        padding-left: 10px;
-        padding-right: 10px;
-        
-      }
-
-.infographic p{
-    text-align: left;
-}
-    }
-    </style>
-<div class="web-section container mt-5">
-    <div class="web-img">
-      <img src="https://img.freepik.com/free-photo/high-angle-people-working-with-laptop_23-2149636255.jpg?t=st=1746089037~exp=1746092637~hmac=446d136561c7b8fd4af29896ae85816553c1fb02b071eb8b39d09c3a1de205f8&w=1380" alt="People working with laptop">
-    </div>
-    <div class="web-content">
-      <h2>The Truth About Digital Marketing Agencies in UAE: How to Choose the Right Partner</h2>
-      <p>If I suddenly vanish after this post, you’ll know why—some shady, back-street digital marketing agencies might be plotting revenge! Maybe my story will become a Netflix documentary: “The Digital Marketing Whistleblower!” But until then, let’s focus on what really matters—helping you choose the right digital marketing partner to drive your business forward with an effective digital marketing campaign.</p>
-    </div>
-  </div>
-  
-
-    <div class="infographic-conatiner mt-5">
-        <h2 class="">Understanding Digital Marketing</h2>
-        <div class="infographic">
-            <div class="card">
-
-          
-
-                <h3>Definition of Digital Marketing</h3>
-                <p>Digital marketing is the art and science of promoting products, brands, or services through digital
-                    channels like search engines, social media platforms, email, and websites. Imagine using a toolbox
-                    filled with digital tools and techniques to reach, engage, and convert your target audience into
-                    loyal customers. This dynamic field encompasses a variety of activities, including search engine
-                    optimization (SEO), pay-per-click (PPC) advertising, content marketing, social media marketing, and
-                    email marketing. Each of these components plays a vital role in crafting a comprehensive digital
-                    marketing strategy that drives results.</p>
-            </div>
-            <div class="card">
-              
-                <h3>Importance of Digital Marketing</h3>
-                <p>In today’s digital age, digital marketing is not just an option—it’s a necessity. It allows
-                    businesses to reach a vast audience, build brand awareness, drive website traffic, and generate
-                    valuable leads and sales. One of the standout features of digital marketing is its ability to
-                    provide measurable results. This means you can track the effectiveness of your campaigns and make
-                    data-driven decisions to optimize your efforts. As more consumers turn to the internet to research
-                    and purchase products and services, staying competitive requires a robust digital marketing
-                    strategy. Embrace digital marketing to ensure your business thrives in this ever-evolving landscape.
-                </p>
-            </div>
-        </div>
-    </div>
-
-
-
-
-
-     <div class="detail-sec container">
-
-        <h2 class="mt-5">Why Are Businesses Frustrated With Digital Marketing?</h2>
-
-
-            <style>
-                .order-list h3 {
-                    color: black;
-                }
-
-                .ol-cards,
-                .ol-cards *,
-                .ol-cards *::before,
-                .ol-cards *::after {
-                    margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
-                }
-
-                .ol-cards {
-                    --ol-cards-color-bg: var(--color-bg);
-                    list-style-type: none;
-                    display: flex;
-                    flex-direction: column;
-                    width: 100%;
-             
-                    gap: 2em;
-                    counter-reset: ol-cards-counter;
-                }
-
-                .ol-cards li {
-                    display: grid;
-                    grid-template-areas:
-                        "step title"
-                        "step content";
-                    padding: 1em 2em 1em 0;
-                    row-gap: 0.5em;
-                    column-gap: 2em;
-                    box-shadow: 0.5em 0.5em 1em rgba(0, 0, 0, 0.4),
-                        inset 0.05em 0.05em rgba(255, 255, 255, 1);
-                    counter-increment: ol-cards-counter;
-                    text-align: left;
-                    background-color: var(--ol-cards-color-bg);
-                }
-
-                .ol-cards.alternate li:nth-child(even) {
-                    grid-template-areas:
-                        "title step"
-                        "content step";
-                    padding: 1em 0 1em 2em;
-                }
-
-                .ol-cards li .step {
-                    grid-area: step;
-                    display: flex;
-                    align-self: flex-start;
-                    background-color:#fab206;
-                    /* background-color: var(--ol-cards-color-accent); */
-                    border-radius: 0 50em 50em 0;
-                    padding: 10px;
-                    justify-content: flex-end;
-                    box-shadow: inset 0.25em 0.25em 0.5em rgba(0, 0, 0, 0.4),
-                        0em 0.05em rgba(255, 255, 255, 1);
-                    flex: 1;
-                    gap: 1em;
-                }
-
-                .ol-cards li .step::before {
-                    content: "0" counter(ol-cards-counter);
-                    flex: 1;
-                    align-self: center;
-                    color: #fff;
-                    /* color: var(--ol-cards-color-bg); */
-                    font-weight: bold;
-                    font-size: 2em;
-                    text-shadow: 0.025em 0.025em 0.125em rgba(0, 0, 0, 0.4);
-                }
-
-                .ol-cards.alternate li:nth-child(even) .step {
-                    border-radius: 50em 0 0 50em;
-                    flex-direction: row-reverse;
-                }
-
-                .ol-cards li .step i {
-                    color: var(--ol-cards-color-accent);
-                    width: 2em;
-                    height: 2em;
-                    font-size: 1.8em;
-                    border-radius: 50%;
-                    display: grid;
-                    place-items: center;
-                    background-color: var(--ol-cards-color-bg);
-                    box-shadow: 0.25em 0.25em 0.5em rgba(0, 0, 0, 0.4),
-                        inset 0.05em 0.05em rgba(255, 255, 255, 1);
-                }
-
-                .ol-cards li .title {
-                    grid-area: title;
-                    /* color: var(--ol-cards-color-accent); */
-                    color: #FAB206;
-                    font-weight: 600;
-                    font-size: 20px;
-                    text-transform: uppercase;
-                }
-                b{
-                    color: #313130;
-                }
-                .ol-cards li .content {
-                    grid-area: content;
-               
-                    font-family: "Lato", sans-serif;
-                    font-style: normal;
-                    font-size: 14px;
-                    line-height: 2;
-
-                }
-
-              @media only screen and (max-width: 500px) {
-            .ol-cards {
-                padding: 5px;
-            }
-
-            .ol-cards li {
-                column-gap: 0em;
-                grid-template-areas:
-                    'step title'
-                    'content content';
-                grid-template-columns: min-content auto;
-                padding: 1em 0em;
-            }
-
-            .ol-cards.alternate li:nth-child(even) {
-                column-gap: 0em;
-                grid-template-areas:
-                    'title step'
-                    'content content';
-                grid-template-columns: auto min-content;
-                padding: 1em 0em;
-            }
-
-            .ol-cards li .title {
-                padding: 0 1em;
-                align-self: center;
-                width: auto;
-
-            }
-
-            .ol-cards li .step {
-                font-size: .5em;
-            }
-
-            .ol-cards li .content {
-                padding: 0 1em;
-            }
-            p{
-                text-align: left;
-                font-size: 14px;
-            }
-            .infographic p{
-                font-size: 14px;
-            }
-            .ol-cards li .content{
-                text-align: left;
-            }
-        }
-            </style>
-
-            <div class=" order-list">
-
-                <ol class="ol-cards alternate">
-                    <li style="--ol-cards-color-accent:#062f60">
-                        <div class="step"><i class=""></i></div>
-                        <div class="title"> Do Thorough Research Before Shortlisting Agencies</div>
-                        <div class="content">If you don’t have recommendations from trusted sources, invest time in research.
-                            Start with Google rankings, but don’t stop there—high rankings don’t always mean quality. Check the
-                            agency’s LinkedIn profile to review the team structure and staff locations. Be cautious if only
-                            sales staff are listed in the UAE, as your project might be outsourced.<br>
-                            <b>Red Flag to Watch Out For: Lack of Search Engine Optimization Expertise</b>
-                            <p>If an agency outsources your campaign to third-party companies overseas, you lose transparency
-                                and often end up with poor quality results.</p>
+                        <div class="dt-form__row">
+                            <div class="dt-field">
+                                <label for="name">Your Name</label>
+                                <input type="text" placeholder="Enter your name" id="name" name="name"
+                                    autocomplete="name">
+                                <p class="dt-field__error" id="name-error"></p>
+                            </div>
+                            <div class="dt-field">
+                                <label for="email">Your Email</label>
+                                <input type="email" name="email" id="email" placeholder="Enter your email"
+                                    autocomplete="email">
+                                <p class="dt-field__error" id="email-error"></p>
+                            </div>
                         </div>
-                    </li>
-                    <li style="--ol-cards-color-accent:#062f60">
-                        <div class="step"><i class=""></i></div>
-                        <div class="title">Assess Their Interest in Your Business Goals</div>
-                        <div class="content">A reputable agency should start the conversation by asking, “What are your business
-                            goals?” and “What results do you hope to achieve?” By understanding your needs, they can develop
-                            effective digital marketing strategies that align with your specific objectives, such as lead
-                            generation and brand awareness. If they immediately push a specific campaign—like SEO or Google
-                            Ads—without first understanding your needs, consider this a red flag.
-                            <br>
-                            <b>Tip: Evaluate Their Social Media Marketing Skills</b>
-                            <p>
-                                The right agency will focus on creating strategies aligned with your goals, rather than bragging
-                                about case studies or large clients that have no relevance to your business.
+                        <div class="dt-form__row">
+                            <div class="dt-field">
+                                <label for="phone">Your Number</label>
+                                <input type="tel" name="phonenumber" id="phone" placeholder="Enter your Number"
+                                    autocomplete="tel">
+                                <p class="dt-field__error" id="phone-error"></p>
+                            </div>
+                            <div class="dt-field">
+                                <label for="message">Your Message</label>
+                                <input type="text" name="message" id="message" placeholder="Type here">
+                            </div>
+                        </div>
+                        <button type="submit" class="dt-btn dt-btn--gold dt-btn--block">SUBMIT <i
+                                class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                    </form>
+                    <p class="dm-form__foot">if you have any RFP requirement please share with us at
+                        <span>@delemontechnology.ae</span> and if you are looking for a career related enquiry please
+                        check our Career section
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== PROCESS + NUMBERS ============================== -->
+    <section class="dt-section dt-section--tight">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">Our process</p>
+                <h2 class="dt-h2">Our Digital Marketing <em class="dt-accent">Process</em></h2>
+                <p class="dt-lead">Instead of relying on the whims or myths, we create our strategy after studying the
+                    numbers of your industry and understanding the psychology of your target audience. Be it SMM, SEO,
+                    or PPC, we leverage our extensive experience to set your brand apart.</p>
+            </div>
+            <div class="dm-numbers" data-reveal="scale" style="--d:120ms">
+                <h3>Key Highlights Our Work In Numbers.</h3>
+                <div class="dm-numbers__grid">
+                    <div class="dm-num"><strong><em><span data-dt-count="145">145</span>+</em></strong><span>Happy
+                            Clients</span></div>
+                    <div class="dm-num"><strong><em><span data-dt-count="100">100</span>+</em></strong><span>Projects
+                            Completed</span></div>
+                    <div class="dm-num"><strong><em><span data-dt-count="10">10</span>+</em></strong><span>Years of
+                            experience</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== THE TRUTH ============================== -->
+    <section class="dt-section dt-section--white">
+        <div class="dt-container dt-split">
+            <figure class="dt-split__media dm-photo" data-reveal="scale">
+                <img src="{% static 'img/seo-digital.jpg' %}" alt="People working with laptop" loading="lazy"
+                    decoding="async">
+            </figure>
+            <div class="dt-split__copy" data-reveal style="--d:120ms">
+                <p class="dt-eyebrow">How to choose</p>
+                <h2 class="dt-h2">The Truth About Digital Marketing Agencies in UAE: <em class="dt-accent">How to Choose
+                        the Right Partner</em></h2>
+                <p>If I suddenly vanish after this post, you’ll know why—some shady, back-street digital marketing
+                    agencies might be plotting revenge! Maybe my story will become a Netflix documentary: “The Digital
+                    Marketing Whistleblower!” But until then, let’s focus on what really matters—helping you choose the
+                    right digital marketing partner to drive your business forward with an effective digital marketing
+                    campaign.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== UNDERSTANDING ============================== -->
+    <section class="dt-section dm-understand">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">The basics</p>
+                <h2 class="dt-h2">Understanding <em class="dt-accent">Digital Marketing</em></h2>
+            </div>
+            <div class="dt-cards dt-cards--2">
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__head">
+                        <span class="dt-card__icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                        <span class="dt-card__big" aria-hidden="true">01</span>
+                    </div>
+                    <h3 class="dt-card__title">Definition of Digital Marketing</h3>
+                    <p class="dt-card__text">Digital marketing is the art and science of promoting products, brands, or
+                        services through digital channels like search engines, social media platforms, email, and
+                        websites. Imagine using a toolbox filled with digital tools and techniques to reach, engage, and
+                        convert your target audience into loyal customers. This dynamic field encompasses a variety of
+                        activities, including search engine optimization (SEO), pay-per-click (PPC) advertising, content
+                        marketing, social media marketing, and email marketing. Each of these components plays a vital
+                        role in crafting a comprehensive digital marketing strategy that drives results.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:100ms">
+                    <div class="dt-card__head">
+                        <span class="dt-card__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                        <span class="dt-card__big" aria-hidden="true">02</span>
+                    </div>
+                    <h3 class="dt-card__title">Importance of Digital Marketing</h3>
+                    <p class="dt-card__text">In today’s digital age, digital marketing is not just an option—it’s a
+                        necessity. It allows businesses to reach a vast audience, build brand awareness, drive website
+                        traffic, and generate valuable leads and sales. One of the standout features of digital
+                        marketing is its ability to provide measurable results. This means you can track the
+                        effectiveness of your campaigns and make data-driven decisions to optimize your efforts. As more
+                        consumers turn to the internet to research and purchase products and services, staying
+                        competitive requires a robust digital marketing strategy. Embrace digital marketing to ensure
+                        your business thrives in this ever-evolving landscape.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== FRUSTRATIONS GUIDE ============================== -->
+    <section class="dt-section dt-dark dt-noise" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container dm-guide" style="position:relative">
+            <div class="dm-guide__aside" data-reveal="fade">
+                <p class="dt-eyebrow">4 steps</p>
+                <h2 class="dt-h2">Why Are Businesses <em class="dt-accent">Frustrated</em> With Digital Marketing?</h2>
+            </div>
+
+            <ol class="dm-guide__list">
+                <li class="dm-step" data-reveal>
+                    <h3>Do Thorough Research Before Shortlisting Agencies</h3>
+                    <div class="dm-step__body">
+                        If you don’t have recommendations from trusted sources, invest time in research. Start with
+                        Google rankings, but don’t stop there—high rankings don’t always mean quality. Check the
+                        agency’s LinkedIn profile to review the team structure and staff locations. Be cautious if only
+                        sales staff are listed in the UAE, as your project might be outsourced.
+                        <div class="dm-note dm-note--flag">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <strong>Red Flag to Watch Out For: Lack of Search Engine Optimization Expertise</strong>
+                            <p>If an agency outsources your campaign to third-party companies overseas, you lose
+                                transparency and often end up with poor quality results.</p>
+                        </div>
+                    </div>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Assess Their Interest in Your Business Goals</h3>
+                    <div class="dm-step__body">
+                        A reputable agency should start the conversation by asking, “What are your business goals?” and
+                        “What results do you hope to achieve?” By understanding your needs, they can develop effective
+                        digital marketing strategies that align with your specific objectives, such as lead generation
+                        and brand awareness. If they immediately push a specific campaign—like SEO or Google Ads—without
+                        first understanding your needs, consider this a red flag.
+                        <div class="dm-note">
+                            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                            <strong>Tip: Evaluate Their Social Media Marketing Skills</strong>
+                            <p>The right agency will focus on creating strategies aligned with your goals, rather than
+                                bragging about case studies or large clients that have no relevance to your business.
                             </p>
                         </div>
-                    </li>
-                    <li style="--ol-cards-color-accent:#062f60">
-                        <div class="step"><i class=""></i></div>
-                        <div class="title">Verify Who Will Manage Your Campaign</div>
-                        <div class="content">Digital marketing is a service-based industry where you’re investing in the
-                            expertise of real people, so ensuring accountability is crucial. Confirm who your Account Manager
-                            will be, verify their experience, expertise, and location, and ensure they incorporate key
-                            performance indicators (KPIs) into your campaign. Use LinkedIn to check their role and
-                            qualifications to make an informed decision.
-                            <br>
-                            <b>Red Flag to Avoid:</b>
-                            <p>Agencies that outsource their campaign management overseas often cause delays, miscommunication,
-                                and poor campaign performance.</p>
+                    </div>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Verify Who Will Manage Your Campaign</h3>
+                    <div class="dm-step__body">
+                        Digital marketing is a service-based industry where you’re investing in the expertise of real
+                        people, so ensuring accountability is crucial. Confirm who your Account Manager will be, verify
+                        their experience, expertise, and location, and ensure they incorporate key performance
+                        indicators (KPIs) into your campaign. Use LinkedIn to check their role and qualifications to
+                        make an informed decision.
+                        <div class="dm-note dm-note--flag">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <strong>Red Flag to Avoid:</strong>
+                            <p>Agencies that outsource their campaign management overseas often cause delays,
+                                miscommunication, and poor campaign performance.</p>
                         </div>
-                    </li>
-                    <li style="--ol-cards-color-accent:#062f60">
-                        <div class="step"><i class=""></i></div>
-                        <div class="title">Ask for a Clear Digital Marketing Strategy and Measurable Guarantees</div>
-                        <div class="content">Whether your campaign focuses on SEO, Google Ads, or social media marketing,
-                            digital marketing strategies should be tailored to meet your specific goals and drive relevant
-                            traffic while generating a positive ROI. For example, SEO isn’t just about ranking for 30
-                            keywords—it’s about ranking for the right keywords that attract your ideal audience. Similarly,
-                            Google Ads should prioritize audience targeting to deliver qualified leads, not just clicks.
-                        <br>
-                    <b>Pro Tip: </b>
-                        <p>Ask the agency if they offer performance guarantees. This holds them accountable and provides peace of mind that your investment is protected.</p>
-                   </div>
-                    </li>
+                    </div>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Ask for a Clear Digital Marketing Strategy and Measurable Guarantees</h3>
+                    <div class="dm-step__body">
+                        Whether your campaign focuses on SEO, Google Ads, or social media marketing, digital marketing
+                        strategies should be tailored to meet your specific goals and drive relevant traffic while
+                        generating a positive ROI. For example, SEO isn’t just about ranking for 30 keywords—it’s about
+                        ranking for the right keywords that attract your ideal audience. Similarly, Google Ads should
+                        prioritize audience targeting to deliver qualified leads, not just clicks.
+                        <div class="dm-note">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <strong>Pro Tip:</strong>
+                            <p>Ask the agency if they offer performance guarantees. This holds them accountable and
+                                provides peace of mind that your investment is protected.</p>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
 
-            </div>
-  </div>
-       <style>
-        .text-section{
-            display: flex; align-items: center; gap: 20px;
-        }
-        .text-section h3{
-            color: #FAB206;
-            font-weight: 600;
-            font-size: 20px;
-            text-transform: uppercase;
-        }
-       </style>
-
-        <h2 class="mt-5">Key Digital Marketing Agency Services</h2>
-        <div class="text-section container">
-            <div style="flex: 1;">
-                <h3>Search Engine Optimization (SEO)</h3>
-                <p>Search engine optimization (SEO) is the process of enhancing your website’s visibility and ranking on search
-                    engine results pages (SERPs). Think of it as making sure your site properly stands out in the crowded
-                    digital marketplace. SEO involves various techniques, including keyword research, on-page optimization, link
-                    building, and content creation. By implementing a well-planned SEO strategy, businesses can increase their
-                    online visibility, drive organic traffic to their website, and stay ahead of the competition. Effective SEO
-                    not only helps build brand awareness but also drives conversions and fuels business growth. In a world where
-                    consumers often make decisions in just a few seconds, having a strong SEO presence is crucial for success.
-                </p>
-
-                <h3>Final Thoughts: Results Matter More Than Promises</h3>
+    <!-- ============================== KEY SERVICES ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy dm-svc" data-reveal>
+                <p class="dt-eyebrow">What we offer</p>
+                <h2 class="dt-h2">Key Digital Marketing <em class="dt-accent">Agency Services</em></h2>
+                <h3><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>Search Engine Optimization
+                    (SEO)</h3>
+                <p>Search engine optimization (SEO) is the process of enhancing your website’s visibility and ranking on
+                    search engine results pages (SERPs). Think of it as making sure your site properly stands out in the
+                    crowded digital marketplace. SEO involves various techniques, including keyword research, on-page
+                    optimization, link building, and content creation. By implementing a well-planned SEO strategy,
+                    businesses can increase their online visibility, drive organic traffic to their website, and stay
+                    ahead of the competition. Effective SEO not only helps build brand awareness but also drives
+                    conversions and fuels business growth. In a world where consumers often make decisions in just a few
+                    seconds, having a strong SEO presence is crucial for success.</p>
+                <h3><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>Final Thoughts: Results Matter More
+                    Than Promises</h3>
                 <p>Choosing the right digital marketing agency can transform your business. At United SEO, we prioritize
-                    transparency, results, and long-term relationships. Are we perfect? No. But we continuously refine our
-                    strategies, including leveraging social media channels, to deliver measurable results tailored to your
-                    goals.</p>
+                    transparency, results, and long-term relationships. Are we perfect? No. But we continuously refine
+                    our strategies, including leveraging social media channels, to deliver measurable results tailored
+                    to your goals.</p>
             </div>
-            <div style="flex: 1;">
-                <!-- <img src="https://img.freepik.com/free-vector/mobile-marketing-concept-illustration_114360-2534.jpg?t=st=1741602812~exp=1741606412~hmac=7fb094ca83bf816e8ca162e31bc9476dcac289ed14a311b70a10f02361d3614d&w=900" alt="SEO Strategy" style="max-width: 100%; border-radius: 10px;"> -->
-                <img src="https://cips.org.in/wp-content/uploads/2022/06/e-Governance.png" alt="SEO Strategy" style="max-width: 100%; border-radius: 10px;">
+            <figure class="dm-visual" data-reveal="scale" style="--d:120ms">
+                <img src="{% static 'img/seoservice.jpg' %}" width="1200" height="600" alt="SEO Strategy" loading="lazy"
+                    decoding="async">
+            </figure>
+        </div>
+    </section>
 
+    <!-- ============================== DELIVERY LIFECYCLE ============================== -->
+    <section class="dt-section dt-section--paper2 dt-section--tight">
+        <div class="dt-container">
+            <div class="dt-cards dt-cards--4 dm-cycle">
+                <article class="dt-card" data-reveal>
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-comments"
+                                aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Planning</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Business analysis</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Document specifications</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Preparing wireframes</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Getting client approval</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-gear"
+                                aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">Development</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Coding</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Mockup &amp; page layout creation
+                        </li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Review</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Approval cycle</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-laptop-code"
+                                aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">Testing</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Preparing test cases</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Testing</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Review by the QA team</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Approval cycle</li>
+                    </ul>
+                </article>
+                <article class="dt-card" data-reveal style="--d:240ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-rocket"
+                                aria-hidden="true"></i></span><span class="dt-card__num">04</span></div>
+                    <h3 class="dt-card__title">Deployment</h3>
+                    <ul class="dm-list">
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Launch</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Opinion monitoring</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Maintenance</li>
+                        <li><i class="fa-solid fa-caret-right" aria-hidden="true"></i>Post-deployment support</li>
+                    </ul>
+                </article>
             </div>
         </div>
+    </section>
 
-        <!-- <h3>Search Engine Optimization (SEO)</h3>
-
-        <p>Search engine optimization (SEO) is the process of enhancing your website’s visibility and ranking on search
-            engine results pages (SERPs). Think of it as making sure your site properly stands out in the crowded
-            digital marketplace. SEO involves various techniques, including keyword research, on-page optimization, link
-            building, and content creation. By implementing a well-planned SEO strategy, businesses can increase their
-            online visibility, drive organic traffic to their website, and stay ahead of the competition. Effective SEO
-            not only helps build brand awareness but also drives conversions and fuels business growth. In a world where
-            consumers often make decisions in just a few seconds, having a strong SEO presence is crucial for success.
-        </p>
-
-        <h2>Final Thoughts: Results Matter More Than Promises</h2>
-
-        <p>Choosing the right digital marketing agency can transform your business. At United SEO, we prioritize
-            transparency, results, and long-term relationships. Are we perfect? No. But we continuously refine our
-            strategies, including leveraging social media channels, to deliver measurable results tailored to your
-            goals.</p> -->
-
-        <!--<h3>Let’s Work Together</h3>-->
-
-        <!--<p>If you’re ready to partner with an agency that puts your success first, get in touch today!</p>-->
-
-
-
-
-
-        <!--Connect with me on LinkedIn: United SEO LinkedIn-->
-
-
-
-        <!--Email me directly: Dean.thornton@useo.ae-->
-
-    </div>
-
-    <div class="container mb-5">
-        <div class="row ">
-            <div class="col-md-3 col-12">
-                <div class="web-page-cards">
-                    <div class="card-icon-div mb-3">
-                        <i class="fa-solid fa-comments"></i>
+    <!-- ============================== FAQ ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <h2 class="dm-faq-title">FAQ</h2>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>How can digital marketing benefit my business's online presence?<span class="dt-acc__icon"
+                            aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Digital marketing boosts online visibility through strategic approaches like SEO, social
+                            media, and content marketing. Our expertise ensures increased brand recognition and
+                            engagement. Explore our successful online presence campaigns.</div>
                     </div>
-                    <h3 class="mb-3">Planning</h3>
-                    <span><i class="fa-solid fa-caret-right"></i>Business analysis</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Document specifications</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Preparing wireframes</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Getting client approval</span>
-                </div>
-            </div>
-            <div class="col-md-3 col-12">
-                <div class="web-page-cards">
-                    <div class="card-icon-div mb-3">
-                        <i class="fa-solid fa-gear"></i>
+                </details>
+                <details>
+                    <summary>Can you explain the role of social media marketing in promoting our brand and engaging with
+                        our audience?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Social media marketing is crucial for brand promotion and audience engagement. Our
+                            strategies involve creating compelling content, running targeted campaigns, and analyzing
+                            metrics for optimal results. Check our social media success stories.</div>
                     </div>
-                    <h3 class="mb-3">Development</h3>
-                    <span><i class="fa-solid fa-caret-right"></i>Coding</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Mockup & page layout creation</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Review</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Approval cycle</span>
-                </div>
-            </div>
-            <div class="col-md-3 col-12">
-                <div class="web-page-cards">
-                    <div class="card-icon-div mb-3">
-                        <i class="fa-solid fa-laptop-code"></i>
+                </details>
+                <details>
+                    <summary>What digital advertising options do you offer to drive traffic and conversions?<span
+                            class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>We provide a range of digital advertising solutions, including pay-per-click (PPC), display
+                            ads, and social media ads. Our campaigns are tailored for maximum ROI, driving traffic and
+                            conversions. Explore our successful digital advertising campaigns.</div>
                     </div>
-                    <h3 class="mb-3">Testing</h3>
-                    <span><i class="fa-solid fa-caret-right"></i>Preparing test cases</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Testing</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Review by the QA team</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Approval cycle</span>
-                </div>
-            </div>
-            <div class="col-md-3 col-12">
-                <div class="web-page-cards">
-                    <div class="card-icon-div mb-3">
-                        <i class="fa-solid fa-rocket"></i>
+                </details>
+                <details>
+                    <summary>How do you ensure our digital marketing strategy aligns with our business goals and target
+                        audience?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Our approach begins with a thorough understanding of your business goals and target
+                            audience. We craft customized digital strategies that align with your objectives, ensuring
+                            measurable success. See our case studies for strategic alignment examples.</div>
                     </div>
-                    <h3 class="mb-3">Deployment</h3>
-                    <span><i class="fa-solid fa-caret-right"></i>Launch</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Opinion monitoring</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Maintenance</span>
-                    <span><i class="fa-solid fa-caret-right"></i>Post-deployment support</span>
-                </div>
+                </details>
+                <details>
+                    <summary>What analytics and reporting do you provide to measure the effectiveness of digital
+                        marketing campaigns?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>We provide detailed analytics and regular reports to measure the effectiveness of digital
+                            marketing campaigns. Metrics include website traffic, conversion rates, and engagement data,
+                            allowing for continuous optimization. Check our analytics-driven success stories.</div>
+                    </div>
+                </details>
             </div>
         </div>
-    </div>
+    </section>
+</main>
 
-    <!-- <div class="social-media-stack">
-        <div class="stack-header">
-            <h2 class="text-center">Digital Marketing Technology Stack</h2>
-            <p class="text-center">We are experts with highly innovative and cutting-edge digital technology, built
-                exclusively around your business vision.</p>
-        </div>
-        <div class="stack-scroll">
-            <div class="logos">
-                <div class="logos-slide">
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-13.svg" alt="logo1"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-14.svg" alt="logo2"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-15.svg" alt="logo3"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-16.svg"alt="logo4" />
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-17.svg" alt="logo5"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-18.svg" alt="logo6"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-19.svg" alt="logo7"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-20.svg"alt="logo8" />
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-11.svg" alt="logo9"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-23.svg" alt="logo10"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-10.svg"alt="logo12" />
-                </div>
+<script>
+    function validatecontact(event) {
+        event.preventDefault();
 
-                <div class="logos-slide">
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-13.svg" alt="logo13"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-14.svg" alt="logo14"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-15.svg" alt="logo15"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-16.svg" alt="logo16"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-17.svg" alt="logo17"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-18.svg"alt="logo18" />
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-19.svg" alt="logo19"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-20.svg" alt="logo20"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-11.svg" alt="logo21"/>
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-23.svg"alt="logo22" />
-                    <img src="https://www.digitalgravity.ae/assets/svg/digital-marketing/technology-icon-10.svg" alt="logo23"/>
-                </div>
-            </div>
-        </div>
-    </div> -->
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var phone = document.getElementById("phone").value.trim();
 
-    <div class="faq-section">
-        <div class="faq-section-header">
-            <h3>FAQ</h3>
-        </div>
-        <div class="faq-cards">
-            <div class="faq-card">
-                <h2>1</h2>
-                <p class="faq-question">How can digital marketing benefit my business's online presence?</p>
-                <i class="fa-solid fa-arrow-right-long"></i>
-                <div class="card-overlay">
-                    <h2>1</h2>
-                    <p>"Digital marketing boosts online visibility through strategic approaches like SEO, social media,
-                        and content marketing. Our expertise ensures increased brand recognition and engagement. Explore
-                        our successful online presence campaigns."</p>
-                </div>
-            </div>
-            <div class="faq-card">
-                <h2>2</h2>
-                <p class="faq-question">Can you explain the role of social media marketing in promoting our brand and
-                    engaging with our audience?</p>
-                <i class="fa-solid fa-arrow-right-long"></i>
-                <div class="card-overlay left">
-                    <h2>2</h2>
-                    <p>"Social media marketing is crucial for brand promotion and audience engagement. Our strategies
-                        involve creating compelling content, running targeted campaigns, and analyzing metrics for
-                        optimal results. Check our social media success stories."</p>
-                </div>
-            </div>
-            <div class="faq-card">
-                <h2>3</h2>
-                <p class="faq-question">What digital advertising options do you offer to drive traffic and conversions?
-                </p>
-                <i class="fa-solid fa-arrow-right-long"></i>
-                <div class="card-overlay right">
-                    <h2>3</h2>
-                    <p>"We provide a range of digital advertising solutions, including pay-per-click (PPC), display ads,
-                        and social media ads. Our campaigns are tailored for maximum ROI, driving traffic and
-                        conversions. Explore our successful digital advertising campaigns."</p>
-                </div>
-            </div>
-            <div class="faq-card">
-                <h2>4</h2>
-                <p class="faq-question"> How do you ensure our digital marketing strategy aligns with our business goals
-                    and target audience?</p>
-                <i class="fa-solid fa-arrow-right-long"></i>
-                <div class="card-overlay top">
-                    <h2>4</h2>
-                    <p>" Our approach begins with a thorough understanding of your business goals and target audience.
-                        We craft customized digital strategies that align with your objectives, ensuring measurable
-                        success. See our case studies for strategic alignment examples."</p>
-                </div>
-            </div>
-            <div class="faq-card">
-                <h2>5</h2>
-                <p class="faq-question">What analytics and reporting do you provide to measure the effectiveness of
-                    digital marketing campaigns?</p>
-                <i class="fa-solid fa-arrow-right-long"></i>
-                <div class="card-overlay left">
-                    <h2>5</h2>
-                    <p>" We provide detailed analytics and regular reports to measure the effectiveness of digital
-                        marketing campaigns. Metrics include website traffic, conversion rates, and engagement data,
-                        allowing for continuous optimization. Check our analytics-driven success stories."</p>
-                </div>
-            </div>
-        </div>
-    </div>
+        var nameError = document.getElementById("name-error");
+        var emailError = document.getElementById("email-error");
+        var phoneError = document.getElementById("phone-error");
 
-    <script>
-        // document.getElementById("contact-form").addEventListener("submit", function(event) {
-        //         if (!validatecontact()) {
-        //             event.preventDefault();
-        //         }
-        //          else {
-        //         $('#staticBackdrop21').modal('hide');
-        //     }
-        //     });
-        function validatecontact(event) {
-            event.preventDefault();
+        nameError.textContent = "";
+        emailError.textContent = "";
+        phoneError.textContent = "";
+        [nameError, emailError, phoneError].forEach(function (el) { el.parentNode.classList.remove("is-invalid"); });
 
-            var name = document.getElementById("name").value;
-            var email = document.getElementById("email").value;
-            var phone = document.getElementById("phone").value;
-            var message = document.getElementById("message").value;
+        var isValid = true;
 
-            var nameError = document.getElementById("name-error");
-            var emailError = document.getElementById("email-error");
-            var phoneError = document.getElementById("phone-error");
-
-            nameError.textContent = "";
-            emailError.textContent = "";
-            phoneError.textContent = "";
-
-            var isValid = true;
-
-            if (name === "") {
-                nameError.textContent = "This field is required";
-                isValid = false;
-            }
-
-            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                emailError.textContent = "This field is required";
-                isValid = false;
-            }
-
-
-            if (phone === "") {
-                phoneError.textContent = "This field is required";
-                isValid = false;
-            }
-            if (isValid) {
-                submitForm();
-            }
-
-
-            return false;
+        if (name === "") {
+            nameError.textContent = "This field is required";
+            nameError.parentNode.classList.add("is-invalid");
+            isValid = false;
         }
-        function submitForm() {
-            // Get form data
-            const form = document.getElementById('web-page-form');
-            const formData = new FormData(form);
 
-            // Send form data asynchronously
-            fetch(form.action, {
-                method: 'POST',
-                body: formData
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            emailError.textContent = "This field is required";
+            emailError.parentNode.classList.add("is-invalid");
+            isValid = false;
+        }
+
+        if (phone === "") {
+            phoneError.textContent = "This field is required";
+            phoneError.parentNode.classList.add("is-invalid");
+            isValid = false;
+        }
+
+        if (isValid) {
+            submitForm();
+        }
+        return false;
+    }
+
+    function submitForm() {
+        var form = document.getElementById("web-page-form");
+        var formData = new FormData(form);
+
+        fetch(form.action, { method: "POST", body: formData })
+            .then(function (response) {
+                if (response.ok) {
+                    alert("Thank You for Contacting Us");
+                    form.reset();
+                } else {
+                    console.error("Form submission failed:", response.statusText);
+                }
             })
-                .then(response => {
-                    if (response.ok) {
-                        alert('Thank You for Contacting Us');
-                        document.getElementById('web-page-form').reset();
-                        // Reset form fields
-                    } else {
-                        // Handle error
-                        console.error('Form submission failed:', response.statusText);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                });
-            event.preventDefault();
-        }
-
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
-        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
-        integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
-        crossorigin="anonymous"></script>
-    {% endblock %}
-</body>
-
-</html>
+            .catch(function (error) {
+                console.error("Error:", error);
+            });
+    }
+</script>
+{% endblock %}

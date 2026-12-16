@@ -1,444 +1,174 @@
-<!DOCTYPE html>
-<html lang="en">
-    {% extends "base.html" %}
-{% block robots %}index, follow,{% endblock %}
-{% block title %}Chrono Corp App & Website Case Study | Delemon Technology{% endblock %}
+{% extends "base.html" %}
 {% load static %}
-{% block content %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="A detailed case study on Chrono Corp showcasing Delemon Technology’s UX research, UI design, and web development process in Dubai." name="description">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="canonical" href="https://delemontechnology.com/chrono-corp-innovative-solutions"/>
-</head>
-<style>
-    .about-us-main{
-    width: 100%;
-    height: 50vh;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-    background-color: #ffffff;
-}
-.about-us-sub{
-    width: 50%;
-    height: 70%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    flex-direction: column;
-}
-.about-us-sub-2{
-    width: 30%;
-    height: 60%;
-    display: flex;
-    flex-direction: column;
-    align-items:flex-start;
-    justify-content:space-evenly;
-}
-.about-us-sub-2 span{
-    font-weight: 600;
-}
-.about-us-sub-2 p{
-    font-size: 14px;
-    font-weight: 400;
-}
-.about-us-sub h1{
-    font-size: 60px;
-    letter-spacing: 5px;
-    font-weight: 800;
-    color: rgb(0, 0, 0);
-}
-.digital-span{
-    color:#FAB206;
-    font-weight: 700;
-}
-.sub-text{
-    width: 20%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-.horizontal-line{
-    height: 2px;
-    width: 30px;
-    background-color: #FAB206;
-}
-.about-us-sub-2 p{
-    color: rgb(0, 0, 0);
-}
-    .challenges-container{
-        height: 100vh;
-        display: flex;
-        width: 100%;
-        background-image: linear-gradient(to bottom, #0c85ca, #0a7bbb, #0971ac, #08689d, #085e8e);
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-    }
-    .challenges-container h3{
-        color: white;
-    }
-    .challenges-text{
-        width: 30%;
-    }
-    .challenges-text p{
-        color: white;
-        text-align: center;
-    }
-    .challenges-container img{
-        object-fit: contain;
-        width: 60%;
-        height: 60%;
-    }
-    .process-container{
-        width: 100%;
-        height: 70vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-    .process-container h3{
-        font-size: 30px;
-        font-weight: 700;
-        color: #FAB206;
-    }
-    .process-container p{
-        font-size: 15px;
-        font-weight: 400;
-    }
-    .model-dropdown::-webkit-scrollbar{
-        display: block;
-    }
-    .process-all{
-        width: 90%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-    .process-each{
-        width: 200px;
-        flex-direction: column;
-        align-items: center;
-        justify-self: center;
-        height: 250px;
-    }
-    .each-header{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-    }
-    .each-header h1{
-        font-size: 50px;
-        -webkit-text-stroke: 1px rgb(137, 137, 137);
-    color: transparent;
-    letter-spacing: 5px;
-    }
-    .each-circle{
-        width:180px;
-        height: 180px;
-        position: absolute;
-        border: 1px solid #FAB206;
-        display: flex;
-        border-radius: 50%;
-        margin-top: -35px;
-        align-items: center;
-        justify-content: center;
-    }
-    .container-three{
-        width: 80%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-direction: row;
-        margin: auto;
-        height: 40vh;
-    }
-    .three-sub-1{
-        width: 30%;
-        display: flex;
-        align-items: flex-start;
-    }
-    .three-sub-1 h2{
-        font-weight: 700;
-        font-size: 30px;
-    }
-    .three-sub-2{
-        width: 50%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-evenly;
-    }
-    .three-sub-2 p{
-        font-size: 14px;
-        font-weight: 400;
-    }
-    .three-sub-2 li{
-        font-size: 14px;
-    }
-    .three-sub-2 a{
-        font-size: 20px;
-        text-decoration: none;
-        color: #FAB206;
-        font-weight: 700;
-    }
-    .project-images{
-        width: 100%;
-        height: 100vh;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-    }
-    .project-image-1{
-        width: 45%;
-        height: 100%;
-    }
-    .project-image-1 img{
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-    }
-    .project-image-2{
-        width: 55%;
-        height: 100%;
-        background-color: #E4E4E4;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .project-image-2 img{
-        width: 80%;
-        object-fit: contain;
-        height: 80%;
-
-    }
-    .website-images{
-        background-color: #0C85CA;
-        height: auto;
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-    .website-image-1{
-        width: 45%;
-        height: auto;
-        margin-top: 8%;
-    }
-    .website-image-2{
-        width: 45%;
-        height: auto;
-    }
-    .website-image-1 img{
-        width: 100%;
-        height: auto;
-    }
-    .website-image-2 img{
-        width: 100%;
-        height: auto;
-    }
-    @media(min-width:320px) and (max-width:480px){
-           .about-us-main{
-        flex-direction: column;
-        height:40vh;
-        padding-top:10px;
-    }
-    .about-us-sub{
-        width: 90%;
-    }
-    .challenges-container{
-        height:auto;
-        padding-top:2%;
-    }
-    .about-us-sub-2{
-        width:90%;
-    }
-    .about-us-sub h1{
-        font-size:22px;
-    }
-    .about-us-sub-2 p{
-        font-size:12px;
-    }
-    .sub-text{
-        width:40%;
-    }
-        .process-all{
-            height: auto;
-            flex-wrap: wrap;
-            width: 100%;
-        }
-        .process-container{
-            height: auto;
-        }
-        .process-each{
-        width:150px;
-        height: 180px;
-    }
-    .each-circle{
-    width: 140px;
-    height: 140px;
-    }
-    .process-container p{
-        font-size: 13px;
-        text-align: center;
-    }
-    .challenges-text{
-        width: 90%;
-    }
-    .container-three{
-        flex-direction: column;
-        height: 45vh;
-        width:95%;
-    }
-    .three-sub-1{
-        width: 95%;
-    }
-    .three-sub-1 h2{
-        font-size:22px;
-    }
-    .three-sub-2{
-        width: 95%;
-    }
-    .project-images{
-        flex-direction: column;
-        height: 80vh;
-    }
-    .project-image-1{
-        width: 100%;
-        height: 50%;
-    }
-    .project-image-2{
-        width: 100%;
-        height: 50%;
-    }
-    .website-images{
-        flex-direction: column;
-    }
-    .website-image-1{
-        width: 100%;
-    }
-    .website-image-2{
-        width: 100%;
-    }
- }
-</style>
-<body>
-    <div class="about-us-main">
-        <div class="about-us-sub">
-            <div class="sub-text">
-                <div class="horizontal-line">
-
-                </div>
-                <span class="digital-span">Case Study</span>
-            </div>
-<h1>CHRONO CORP</h1>
-        </div>
-        <div class="about-us-sub-2">
-            <span>App | website</span>
-<p>Delemon Technology is an accomplished digital transformation company in Dubai with a progressive perspective. We offer scalable web and mobile solutions coupled with digital marketing services under one roof — without silos or handoffs.</p>
-        </div>
-
-    </div>
-<div class="challenges-container">
-<h3 class="mb-3">Challenges</h3>
-<div class="challenges-text">
-<p>One of the main challenges of this project was the creation of a user journey based on which a complete website was to be developed from scratch.</p>
-</div>
-<img src="{% static 'img/delemon23.png' %}" alt="">
-</div>
-
-<div class="process-container">
-<h3>Design Process</h3>
-<p class="text-center">Every client has unique requirements, we fulfill those by adhering to our proven web development process. <br> Here’s how we do it:</p>
-<div class="process-all">
-<div class="process-each">
-<div class="each-header">
-    <h1>01</h1>
-</div>
-<div class="each-circle">
-<h5>Research</h5>
-</div>
-</div>
-<div class="process-each">
-    <div class="each-header">
-        <h1>02</h1>
-    </div>
-    <div class="each-circle">
-    <h5>Analysis</h5>
-    </div>
-</div>
-<div class="process-each">
-    <div class="each-header">
-        <h1>03</h1>
-    </div>
-    <div class="each-circle">
-    <h5>Wireframing</h5>
-    </div>
-</div>
-<div class="process-each">
-    <div class="each-header">
-        <h1>04</h1>
-    </div>
-    <div class="each-circle">
-    <h5>UI designing</h5>
-    </div>
-</div>
-<div class="process-each">
-    <div class="each-header">
-        <h1>05</h1>
-    </div>
-    <div class="each-circle">
-    <h5>Prototyping</h5>
-    </div>
-</div>
-</div>
-</div>
-
-<div class="container-three">
-    <div class="three-sub-1">
-<h2>Proposed Solution and Results</h2>
-    </div>
-    <div class="three-sub-2">
-        <p>The outstanding website design helped in attracting more potential customers and retaining the existing ones.</p>
-        <li>Comprehensive and segregated sections of content for easy navigation</li>
-        <li>Prominent and powerful CTA to prompt immediate action</li>
-        <li>Accurate and correct price listings to enhance user experience</li>
-        <a href="https://www.chronocorp.ae/" class="mt-3">www.chronocorp.ae</a>
-    </div>
-</div>
-
-<div class="project-images mb-5">
-    <div class="project-image-1">
-<img src="{% static 'img/insta-image.jpg' %}" alt="">
-    </div>
-    <div class="project-image-2">
-        <img src="{% static 'img/ccss.png' %}" alt="">
-    </div>
-</div>
-
-<!--<div class="website-images mt-3 mb-3">-->
-<!--<div class="website-image-1">-->
-<!--<img src="https://www.digitalgravity.ae/assets/images/case-studies-details/palm-marina/about-leftimg.jpg" alt="">-->
-<!--</div>-->
-<!--<div class="website-image-2">-->
-<!--    <img src="https://www.digitalgravity.ae/assets/images/case-studies-details/palm-marina/about-rightimg.jpg" alt="">-->
-<!--</div>-->
-<!--</div>-->
-
-
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+{% block robots %}index, follow{% endblock %}
+{% block title %}Chrono Corp App & Website Case Study | Delemon Technology{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/chrono-corp-innovative-solutions" />
 {% endblock %}
-</body>
-</html>
+
+{% block head_meta %}
+<meta name="description"
+    content="A detailed case study on Chrono Corp showcasing Delemon Technology’s UX research, UI design, and web development process in Dubai.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Chrono Corp App &amp; Website Case Study | Delemon Technology">
+<meta property="og:description"
+    content="A detailed case study on Chrono Corp showcasing Delemon Technology’s UX research, UI design, and web development process in Dubai.">
+<meta property="og:url" content="https://www.delemontechnology.com/chrono-corp-innovative-solutions">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Our work", "item": "https://www.delemontechnology.com{% url 'projects' %}" },
+    { "@type": "ListItem", "position": 3, "name": "Chrono Corp", "item": "https://www.delemontechnology.com/chrono-corp-innovative-solutions" }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+    /* Case study pages (chronocorp.html and luxuryacres.html share these rules) */
+    .cs-tags { margin-top: 28px; }
+    .cs-tags li { text-transform: capitalize; }
+    /* Device mock-ups carry their own transparent margin, so the panel needs less padding */
+    .cs-mock img { padding: clamp(8px, 1.2vw, 16px); }
+    /* The spotlight glow of the dark section is 1000px wide: keep it from widening the page on phones */
+    .cs-process { overflow-x: clip; }
+    /* Process steps that are a title only: the number and the title share one row */
+    .cs-steps .dm-step { align-items: center; padding-block: clamp(16px, 1.8vw, 22px); }
+    .cs-steps .dm-step::before { grid-row: auto; }
+    @media (max-width: 640px) {
+        .cs-steps .dm-step { grid-template-columns: 52px 1fr; gap: 0 16px; }
+        .cs-steps .dm-step::before { margin-bottom: 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--case">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="dt-page-hero dt-noise dm-hero dm-hero--solo" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Case Study</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">CHRONO <em
+                            class="dt-accent">CORP</em></h1>
+                    <ul class="dt-pills cs-tags" aria-label="Project type" data-reveal style="--d:160ms">
+                        <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>App</li>
+                        <li><i class="fa-solid fa-globe" aria-hidden="true"></i>website</li>
+                    </ul>
+                    <p class="dt-lead" data-reveal style="--d:240ms">Delemon Technology is an accomplished digital
+                        transformation company in Dubai with a progressive perspective. We offer scalable web and mobile
+                        solutions coupled with digital marketing services under one roof — without silos or handoffs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== CHALLENGES ============================== -->
+    <section class="dt-section">
+        <div class="dt-container dt-split">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">The brief</p>
+                <h2 class="dt-h2">Challenges</h2>
+                <p class="dt-lead">One of the main challenges of this project was the creation of a user journey based
+                    on which a complete website was to be developed from scratch.</p>
+            </div>
+            <figure class="dm-visual dm-visual--tall dm-visual--contain cs-mock" data-reveal="scale"
+                style="--d:120ms">
+                <img src="{% static 'img/delemon23.png' %}" width="500" height="500"
+                    alt="Chrono Corp mobile website shown on three phones" loading="lazy" decoding="async">
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============================== DESIGN PROCESS ============================== -->
+    <section class="dt-section dt-dark dt-noise cs-process" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container dm-guide" style="position:relative">
+            <div class="dm-guide__aside" data-reveal="fade">
+                <p class="dt-eyebrow">Our process</p>
+                <h2 class="dt-h2">Design <em class="dt-accent">Process</em></h2>
+                <p class="dt-lead">Every client has unique requirements, we fulfill those by adhering to our proven web
+                    development process. <br> Here’s how we do it:</p>
+            </div>
+
+            <ol class="dm-guide__list cs-steps">
+                <li class="dm-step" data-reveal>
+                    <h3>Research</h3>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Analysis</h3>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Wireframing</h3>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>UI designing</h3>
+                </li>
+                <li class="dm-step" data-reveal style="--d:60ms">
+                    <h3>Prototyping</h3>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================== SOLUTION AND RESULTS ============================== -->
+    <section class="dt-section dt-section--white">
+        <div class="dt-container dt-split dt-split--top">
+            <div class="dt-split__copy" data-reveal>
+                <p class="dt-eyebrow">The outcome</p>
+                <h2 class="dt-h2">Proposed Solution and <em class="dt-accent">Results</em></h2>
+            </div>
+            <div class="dt-split__copy" data-reveal style="--d:120ms">
+                <p class="dt-lead">The outstanding website design helped in attracting more potential customers and
+                    retaining the existing ones.</p>
+                <ul class="dt-checklist">
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Comprehensive and segregated sections
+                            of content for easy navigation</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Prominent and powerful CTA to prompt
+                            immediate action</span></li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Accurate and correct price listings to
+                            enhance user experience</span></li>
+                </ul>
+                <div class="dt-split__actions">
+                    <a class="dt-link-arrow" href="https://www.chronocorp.ae/">www.chronocorp.ae <i
+                            class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== PROJECT IMAGES ============================== -->
+    <section class="dt-section dt-section--tight" aria-label="Project images">
+        <div class="dt-container">
+            <div class="dt-work-grid">
+                <figure class="dm-visual dm-visual--square" data-reveal="scale">
+                    <img src="{% static 'img/insta-image.jpg' %}" width="1283" height="1600"
+                        alt="Steel watch with a green bezel photographed on coffee beans" loading="lazy"
+                        decoding="async">
+                </figure>
+                <figure class="dm-visual dm-visual--square dm-visual--contain" data-reveal="scale" style="--d:120ms">
+                    <img src="{% static 'img/ccss.png' %}" width="1642" height="1367"
+                        alt="Chrono Corp website shop page shown on a desktop monitor" loading="lazy" decoding="async">
+                </figure>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

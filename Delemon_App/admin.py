@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.db import models
 from .models import *
 from import_export.admin import ExportMixin, ImportExportModelAdmin
 from import_export import resources
@@ -14,9 +15,11 @@ class BlogResource(resources.ModelResource):
 
 
 class TeamModelAdmin(admin.ModelAdmin):
-    list_display = ('name', 'designation','post', 'profileimage_display')
+    list_display = ('name', 'display_order', 'designation', 'post', 'profileimage_display')
+    list_editable = ('display_order',)
     list_filter = ('designation',)
     search_fields = ('name', 'designation')
+    ordering = (models.F('display_order').asc(nulls_last=True), 'name')
 
     def profileimage_display(self, obj):
         if obj.profileimage:

@@ -1,353 +1,223 @@
 {% load static %}
-<style>
-    .footer-container {
-        height: 80vh;
-        width: 100%;
-        background-image: linear-gradient(90deg, #FAB206 40%, rgb(0, 0, 0) 40%, rgb(0, 0, 0) 60%);
-        display: flex;
-        align-items: flex-start;
-        /* Align items to the start */
-        justify-content: flex-start;
-        /* Align content to the start */
-        flex-direction: column;
-    }
+<footer class="dt-scope dt-footer">
+  <section class="dt-footer__cta" data-dt-spotlight>
+    <div class="dt-container dt-footer__cta-inner">
+      <div class="dt-footer__cta-copy">
+        <p class="dt-eyebrow dt-eyebrow--gold">Let's talk growth</p>
+        <h2 class="dt-footer__cta-title" data-dt-split>Ready to turn your marketing into a <em>measurable</em> growth engine?</h2>
+        <p class="dt-footer__cta-text">Tell us where you want to be. We'll come back with a clear plan, timeline and quote. No obligation.</p>
+      </div>
+      <div class="dt-footer__cta-actions">
+        <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>
+          Get a free proposal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <a class="dt-btn dt-btn--ghost dt-btn--lg" href="https://wa.me/971503482299?text=Hi%20Delemon%20Technology%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us
+        </a>
+      </div>
+    </div>
+  </section>
 
-    .footer-head {
-        margin-top: 5%;
-        width: 70%;
-        display: flex;
-        align-items: flex-start;
-        /* Align items to the start */
-        justify-content: flex-start;
-        /* Align content to the start */
-    }
+  <div class="dt-container dt-footer__main">
+    <div class="dt-footer__brand">
+      <a class="dt-brand dt-brand--footer" href="{% url 'home' %}" aria-label="Delemon Technology — home">
+        <img class="dt-brand__mark" src="{% static 'img/delemon-logo.png' %}" alt="" width="48" height="48" loading="lazy">
+        <span class="dt-brand__word"><strong>Delemon</strong><span>Technology</span></span>
+      </a>
+      <p class="dt-footer__about">Delemon Technology for Marketing and PR is a Dubai-based digital marketing and technology company. We plan, build and run websites, apps, SEO and paid media for brands across 100+ UAE industries.</p>
+      <ul class="dt-footer__social" aria-label="Social media">
+        <li><a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+        <li><a href="https://wa.me/971503482299" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
 
-    .footer-head h1 {
-        -webkit-text-stroke: 1px white;
-        color: transparent;
-        font-size: 76px;
-    }
+    <nav class="dt-footer__col" aria-label="Services">
+      <p class="dt-footer__title">Services</p>
+      <ul>
+        <li><a href="{% url 'seo' %}">SEO services</a></li>
+        <li><a href="{% url 'ppc' %}">PPC advertising</a></li>
+        <li><a href="{% url 'social' %}">Social media marketing</a></li>
+        <li><a href="{% url 'content' %}">Content marketing</a></li>
+        <li><a href="{% url 'web' %}">Web development</a></li>
+        <li><a href="{% url 'mobile' %}">Mobile apps</a></li>
+        <li><a href="{% url 'ecommerce' %}">E-commerce</a></li>
+        <li><a href="{% url 'uiux' %}">UI/UX design</a></li>
+        <li><a href="{% url 'services' %}" class="dt-footer__more">All services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
 
-    .footer-sub {
-        margin-top: 1%;
-        width: 40%;
-        display: flex;
-        flex-direction: column;
-        padding-left: 10%;
-        color: white;
-    }
+    <nav class="dt-footer__col" aria-label="Real estate">
+      <p class="dt-footer__title">Real estate</p>
+      <ul>
+        <li><a href="{% url 'marketing' %}">Dubai real estate marketing</a></li>
+        <li><a href="{% url 'real_estate_lead_agency' %}">Lead generation</a></li>
+        <li><a href="{% url 'googleads' %}">Google Ads for real estate</a></li>
+        <li><a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a></li>
+        <li><a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a></li>
+        <li><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi real estate</a></li>
+        <li><a href="{% url 'offplan_campaigns' %}">Off-plan campaigns</a></li>
+      </ul>
+    </nav>
 
-    .footer-sub-1 {
-        color: white;
-        font-size: 24px;
-        font-weight: 400;
-    }
+    <nav class="dt-footer__col" aria-label="Company">
+      <p class="dt-footer__title">Company</p>
+      <ul>
+        <li><a href="{% url 'about' %}">About us</a></li>
+        <li><a href="{% url 'projects' %}">Our work</a></li>
+        <li><a href="{% url 'team' %}">Team</a></li>
+        <li><a href="{% url 'careers' %}">Careers</a></li>
+        <li><a href="{% url 'blog' %}">Insights</a></li>
+        <li><a href="{% url 'news_list' %}">News</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </nav>
 
-    .footer-address {
-        width: 70%;
-    }
+    <div class="dt-footer__col dt-footer__contact">
+      <p class="dt-footer__title">Visit us</p>
+      <address>
+        Office 407, 4th Floor, Al Moosa Tower 1<br>
+        Sheikh Zayed Road, near Emirates Towers Metro<br>
+        Dubai, United Arab Emirates
+      </address>
+      <a class="dt-footer__contact-link" href="tel:+971503482299"><i class="fa-solid fa-phone" aria-hidden="true"></i> +971 50 348 2299</a>
+      <a class="dt-footer__contact-link" href="mailto:sales@delemontechnology.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> sales@delemontechnology.com</a>
+    </div>
+  </div>
 
-    .footer-address h6 {
-        font-size: 14px;
-        font-weight: 400;
-    }
+  <div class="dt-container dt-footer__badges">
+    <span>Certified &amp; recognised</span>
+    <ul>
+      <li><img src="{% static 'img/svg.svg' %}" alt="MENA Search Awards" width="150" height="44" loading="lazy"></li>
+      <li><img src="{% static 'img/svg2.svg' %}" alt="Google Partner" width="90" height="42" loading="lazy"></li>
+      <li><img src="{% static 'img/svg3.svg' %}" alt="Meta Business Partner" width="110" height="38" loading="lazy"></li>
+      <li><img src="{% static 'img/svg4.svg' %}" alt="HubSpot Certified Partner" width="97" height="44" loading="lazy"></li>
+      <li><img src="{% static 'img/svg5.svg' %}" alt="Semrush Certified" width="86" height="44" loading="lazy"></li>
+    </ul>
+  </div>
 
-    .footer-sub-2 {
-        font-size: 14px;
-        font-weight: 400;
-    }
+  <div class="dt-footer__bottom">
+    <div class="dt-container dt-footer__bottom-inner">
+      <p>&copy; {% now "Y" %} Delemon Technology for Marketing and PR. All rights reserved.</p>
+      <ul>
+        <li><a href="{% url 'privacy' %}">Privacy policy</a></li>
+        <li><a href="{% url 'terms' %}">Terms &amp; conditions</a></li>
+        <li><a href="{% url 'sitemap' %}">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="dt-footer__wordmark" aria-hidden="true" data-dt-wordmark data-dt-progress="in">Delemon</div>
+</footer>
 
-    .footer-line {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-    }
+<!-- ============ Global overlays ============ -->
 
-    .footer-line-1 {
-        width: 20%;
-        height: 90%;
-        border-top: 2px solid white;
-        padding: 10px;
-    }
+<!-- Quote drawer -->
+<div class="dt-scope dt-drawer" id="dt-quote" data-dt-drawer role="dialog" aria-modal="true" aria-labelledby="dt-quote-title" aria-hidden="true">
+  <div class="dt-drawer__backdrop" data-dt-close></div>
+  <div class="dt-drawer__panel">
+    <button type="button" class="dt-drawer__close" data-dt-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div class="dt-drawer__body">
+      <div data-dt-form-wrap>
+        <p class="dt-eyebrow">Free consultation</p>
+        <h2 class="dt-drawer__title" id="dt-quote-title">Tell us about your project</h2>
+        <p class="dt-drawer__lead">Share a few details and our team will get back to you shortly with ideas and a clear quote.</p>
 
-    .footer-social {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        width: 60%;
-    }
-
-    .footer-social i {
-        color: white;
-        /* font-size: 24px; */
-    }
-
-    .footer-main {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-    }
-
-    .footer-content {
-        width: 60%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-evenly;
-    }
-
-    .footer-content-sub {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-evenly;
-        color: white;
-        height: 100%;
-    }
-
-    .footer-content-sub a {
-        color: white;
-        text-decoration: none;
-        font-size: 12px;
-    }
-
-    .footer-content-sub h4 {
-        font-size: 16px;
-    }
-
-    .footer-section-main {
-        width: 100%;
-        height: auto;
-        padding: 5%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        background-color: black;
-        justify-content: space-evenly;
-    }
-
-    .footer-content-mobile {
-        height: 160px;
-        width: 90%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        /* justify-content: center; */
-    }
-
-    .footer-base-screen-view {
-        height: 60px;
-        width: 100%;
-        border-top: 1px solid grey;
-        display: flex;
-        align-items: center;
-        background-color: black;
-        justify-content: center;
-    }
-
-    .footer-content-mobile h5 {
-        font-size: 16px;
-        font-weight: 700;
-        color: white;
-        letter-spacing: 1px;
-    }
-
-    .footer-content-mobile p {
-        font-size: 13px;
-        color: white;
-    }
-
-    .social-icons-footer {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .social-icons-footer i {
-        color: white;
-        font-size: 18px;
-        margin-right: 15px;
-    }
-
-    .social-icons-footer a {
-        text-decoration: none;
-        color: white;
-    }
-
-    .footer-base-screen-view span {
-        color: white;
-        font-size: 14px;
-    }
-
-    .footer-content-mobile h5 i {
-        color: #FAB206;
-        font-size: 16px;
-        margin-right: 8px;
-        overflow-y: hidden;
-    }
-
-    .footer-content-mobile a {
-        color: white;
-        font-size: 13px;
-        text-decoration: none;
-    }
-
-    .footer-base {
-        display: none;
-    }
-
-    @media(min-width:320px) and (max-width:480px) {
-        h5 {
-            overflow-y: hidden;
-        }
-
-        .footer-container {
-            display: none;
-        }
-
-        .footer-section-main {
-            width: 100%;
-            height: auto;
-            padding: 5%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background-color: black;
-            justify-content: space-evenly;
-        }
-
-        .footer-content-mobile {
-            height: 160px;
-            width: 90%;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-        }
-
-        .footer-base {
-            height: 60px;
-            width: 100%;
-            border-top: 1px solid grey;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .footer-content-mobile h5 {
-            font-size: 16px;
-            font-weight: 700;
-            color: white;
-            letter-spacing: 1px;
-        }
-
-        .footer-content-mobile p {
-            font-size: 13px;
-            color: white;
-        }
-
-        .social-icons-footer {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .social-icons-footer i {
-            color: white;
-            font-size: 18px;
-            margin-right: 15px;
-        }
-
-        .social-icons-footer a {
-            text-decoration: none;
-            color: white;
-        }
-
-        .footer-base span {
-            color: white;
-            font-size: 14px;
-        }
-
-        .footer-content-mobile h5 i {
-            color: #FAB206;
-            font-size: 16px;
-            margin-right: 8px;
-            overflow-y: hidden;
-        }
-
-        .footer-content-mobile a {
-            color: white;
-            font-size: 13px;
-            text-decoration: none;
-        }
-
-        .footer-base-screen-view {
-            display: none;
-        }
-    }
-</style>
-<footer>
-    <div class="footer-section-main">
-        <div class="footer-content-mobile">
-            <h5>DELEMON TECHNOLOGY FOR MARKETING AND PR</h5>
-             <!-- <p>Office 407, 4th Floor,
-                Al Moosa Tower 1,<br>
-                Sheikh Zayed Road,<br>
-                Metro Station Near to Emirates Towers ,<br>
-                Dubai, UAE
-            </p> -->
-
-            <p>Office 407, 4th Floor,Al Moosa Tower 1,<br>
-                Sheikh Zayed Road,
-        Metro Station , <br>Near to Emirates Towers ,<br>
-           
-                Dubai,UAE | +971 50 348 2299
-            </p> 
-            <div class="social-icons-footer">
-                <a href=""><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.facebook.com/profile.php?id=61554857870065&sfnsn=wiwspwa&mibextid=RUbZ1f"><i
-                        class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/delemon_technology?igsh=emF2ajg3bm00cDUz"><i
-                        class="fa-brands fa-instagram"></i></a>
-                <a href=""><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.linkedin.com/company/delemon-technology/"><i class="fa-brands fa-linkedin"></i></a>
+        <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="source" value="Quote form">
+          <input type="hidden" name="page" value="{{ request.path }}">
+          <fieldset class="dt-form__fieldset">
+            <legend class="dt-form__label">What do you need?</legend>
+            <div class="dt-choices">
+              <label class="dt-choice"><input type="radio" name="service" value="Real estate lead generation" required><span><i class="fa-solid fa-building" aria-hidden="true"></i>Real estate leads</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="Digital marketing"><span><i class="fa-solid fa-bullhorn" aria-hidden="true"></i>Digital marketing</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="SEO"><span><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>SEO</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="Social media marketing"><span><i class="fa-solid fa-hashtag" aria-hidden="true"></i>Social media</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="Web development"><span><i class="fa-solid fa-code" aria-hidden="true"></i>Website</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="App development"><span><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Mobile app</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="Branding and design"><span><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Branding &amp; design</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="Other"><span><i class="fa-solid fa-ellipsis" aria-hidden="true"></i>Something else</span></label>
             </div>
-        </div>
-        <div class="footer-content-mobile">
-            <h5><i class="fa-solid fa-square-full"></i>OVERVIEW</h5>
-            <a href="{% url 'about' %}">About Us</a>
-            <a href="{% url 'services' %}">Services</a>
-            <a href="">Partners</a>
-            <a href="{% url 'terms' %}">Terms & Conditions</a>
-            <a href="{% url 'privacy' %}">Privacy Policy</a>
-        </div>
-        <div class="footer-content-mobile">
-            <h5><i class="fa-solid fa-square-full"></i>WEB SOLUTIONS</h5>
-            <a href="{% url 'web' %}">Web Development</a>
-            <a href="{% url 'uiux' %}">UI/UX Design</a>
-            <a href="{% url 'digital' %}">Digital Marketing Services</a>
-            <a href="{% url 'ecommerce' %}">Ecommerce Web Development</a>
-            <a href="{% url 'mobile' %}">Mobile App Development</a>
-        </div>
-        <div class="footer-content-mobile">
-            <h5><i class="fa-solid fa-square-full"></i>DIGITAL MARKETING SERVICES</h5>
-            <a href="{% url 'ppc' %}">PPC</a>
-            <a href="{% url 'seo' %}">SEO</a>
-            <a href="{% url 'sem' %}">SEM</a>
-            <a href="{% url 'content' %}">Content Marketing</a>
-            <a href="{% url 'social' %}">Social Media Marketing</a>
-            <a href="{% url 'realestate' %}">Real Estate Marketing</a>
-            <a href="{% url 'pps' %}">Podcast Production</a>
-        </div>
+            <p class="dt-field__error" data-dt-error-for="service">Please choose what you need help with.</p>
+          </fieldset>
+          <div class="dt-form__row">
+            <div class="dt-field">
+              <label for="q-name">Full name</label>
+              <input id="q-name" name="name" type="text" autocomplete="name" required maxlength="120">
+              <p class="dt-field__error">Please enter your name.</p>
+            </div>
+            <div class="dt-field">
+              <label for="q-company">Company <span>(optional)</span></label>
+              <input id="q-company" name="company" type="text" autocomplete="organization" maxlength="120">
+            </div>
+          </div>
+          <div class="dt-form__row">
+            <div class="dt-field">
+              <label for="q-email">Email</label>
+              <input id="q-email" name="email" type="email" autocomplete="email" required maxlength="160">
+              <p class="dt-field__error">Please enter a valid email address.</p>
+            </div>
+            <div class="dt-field">
+              <label for="q-phone">Phone / WhatsApp</label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971" maxlength="20" data-dt-phone>
+              <p class="dt-field__error">Please enter a valid phone number.</p>
+            </div>
+          </div>
+          <div class="dt-field">
+            <label for="q-message">Project details <span>(optional)</span></label>
+            <textarea id="q-message" name="message" rows="3" maxlength="1500" placeholder="Goals, budget, timeline…"></textarea>
+          </div>
+          <button class="dt-btn dt-btn--gold dt-btn--block dt-btn--lg dt-form__submit" type="submit">
+            <span>Send my request</span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+          <p class="dt-form__status" role="status" aria-live="polite"></p>
+          <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+        </form>
+      </div>
 
+      <div class="dt-success" data-dt-success hidden tabindex="-1">
+        <div class="dt-success__icon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <h2 class="dt-drawer__title">Thank you, request received</h2>
+        <p class="dt-drawer__lead">Our team will get back to you shortly. Need an answer right now? Message us on WhatsApp.</p>
+        <div class="dt-success__actions">
+          <a class="dt-btn dt-btn--gold" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+          <button type="button" class="dt-btn dt-btn--outline" data-dt-close>Close</button>
+        </div>
+      </div>
     </div>
-    <div class="footer-base-screen-view">
-        <span>Copyright © 2024 <a href="https://www.delemontechnology.com/"
-                class="text-decoration-none text-light">www.delemontechnology.com</a></span>
+    <div class="dt-drawer__aside">
+      <a href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span><small>WhatsApp</small>+971 50 348 2299</span></a>
+      <a href="mailto:sales@delemontechnology.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span><small>Email</small>sales@delemontechnology.com</span></a>
     </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="dt-scope dt-lightbox" data-dt-lightbox-root role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+  <button type="button" class="dt-lightbox__close" data-dt-close aria-label="Close preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <button type="button" class="dt-lightbox__nav dt-lightbox__nav--prev" data-dt-prev aria-label="Previous image"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+  <figure class="dt-lightbox__figure">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" data-dt-lightbox-img>
+    <figcaption data-dt-lightbox-cap></figcaption>
+  </figure>
+  <button type="button" class="dt-lightbox__nav dt-lightbox__nav--next" data-dt-next aria-label="Next image"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+</div>
+
+<!-- Floating dock (desktop) -->
+<div class="dt-scope dt-dock is-compact">
+  <a class="dt-dock__wa" href="https://wa.me/971503482299?text=Hi%20Delemon%20Technology%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with us</span>
+  </a>
+  <button type="button" class="dt-dock__top" data-dt-top aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="dt-dock__track" cx="24" cy="24" r="21"/><circle class="dt-dock__ring" cx="24" cy="24" r="21" data-dt-progress-ring/></svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+</div>
+
+<!-- Quick contact bar (mobile) -->
+<nav class="dt-scope dt-actionbar" aria-label="Quick contact">
+  <a href="tel:+971503482299"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Call</span></a>
+  <a href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+  <button type="button" data-dt-quote><i class="fa-solid fa-file-signature" aria-hidden="true"></i><span>Free quote</span></button>
+</nav>
