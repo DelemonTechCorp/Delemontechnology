@@ -9,6 +9,15 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'dt/reels.css' %}?v=4">
+<style>
+  /* Audit link, bottom left of the hero: floats above the badges on wide screens, sits in the flow on smaller ones */
+  .hm-audit { text-align: left; }
+  @media (min-width: 1100px) {
+    .dt-hero__badges { position: relative; }
+    .hm-audit { position: absolute; left: 0; right: 0; bottom: 100%; pointer-events: none; }
+    .hm-audit .dt-btn { pointer-events: auto; }
+  }
+</style>
 {% endblock %}
 {% block extra_js %}
 <script src="{% static 'dt/reels.js' %}?v=2" defer></script>
@@ -126,6 +135,7 @@
     </div>
 
     <div class="dt-hero__badges">
+      <div class="dt-container hm-audit"><a class="dt-btn dt-btn--ghost dt-btn--sm" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Free website audit</a></div>
       <div class="dt-container dt-hero__badges-inner">
         <p>Certified &amp; recognised</p>
         <ul>
