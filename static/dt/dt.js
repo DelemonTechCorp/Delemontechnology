@@ -432,34 +432,9 @@
   function initPointerFx() {
     if (!finePointer || reduceMotion) return;
 
-    $$('[data-dt-spotlight]').forEach(function (sec) {
-      var engine = $('[data-dt-engine]', sec);
-      var queued = false, ev = null, rect = null;
-      /* measure once per hover/scroll instead of on every move (no forced layout per frame) */
-      on(sec, 'pointerenter', function () { rect = null; });
-      on(window, 'scroll', function () { rect = null; }, { passive: true });
-      on(window, 'resize', function () { rect = null; });
-      on(sec, 'pointermove', function (e) {
-        ev = e;
-        if (queued) return;
-        queued = true;
-        raf(function () {
-          queued = false;
-          var r = rect || (rect = sec.getBoundingClientRect());
-          var nx = ((ev.clientX - r.left) / r.width - 0.5).toFixed(3);
-          var ny = ((ev.clientY - r.top) / r.height - 0.5).toFixed(3);
-          sec.style.setProperty('--sx', (ev.clientX - r.left) + 'px');
-          sec.style.setProperty('--sy', (ev.clientY - r.top) + 'px');
-          sec.style.setProperty('--hx', nx); /* -0.5..0.5, used for layer parallax */
-          sec.style.setProperty('--hy', ny);
-          if (engine) { engine.style.setProperty('--mx', nx); engine.style.setProperty('--my', ny); }
-        });
-      });
-      on(sec, 'pointerleave', function () {
-        sec.style.setProperty('--hx', 0); sec.style.setProperty('--hy', 0);
-        if (engine) { engine.style.setProperty('--mx', 0); engine.style.setProperty('--my', 0); }
-      });
-    });
+    /* The section-wide cursor spotlight was removed: it restyled whole sections on every
+       pointer move (browsers also fire those during scroll), which made scrolling stutter.
+       The glows now stay at their CSS default positions. */
 
     $$('[data-dt-spotlight-cards]').forEach(function (wrap) {
       var cev = null, cq = false;
