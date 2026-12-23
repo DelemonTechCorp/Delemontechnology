@@ -178,7 +178,7 @@ html[data-dt-theme="light"] .dt-tilt__glare { --dt-glare: rgba(250, 178, 6, .16)
 html[data-dt-theme="light"] .fx-edge { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 150, 0, .95), rgba(40, 170, 220, .4) 45%, transparent 75%); }
 
 /* Footer "Delemon" wordmark: the black theme outlines it in faint white, invisible on white */
-html[data-dt-theme="light"] .dt-footer .dt-footer__wordmark { -webkit-text-stroke-color: rgba(20, 30, 60, .16); }
+html[data-dt-theme="light"] .dt-footer .dt-footer__wordmark { color: rgba(20, 30, 60, .03); -webkit-text-stroke-color: rgba(20, 30, 60, .3); }
 html[data-dt-theme="light"] .dt-wm__l:hover { color: rgba(250, 178, 6, .14); -webkit-text-stroke-color: rgba(214, 140, 0, .85); }
 
 /* ==========================================================================

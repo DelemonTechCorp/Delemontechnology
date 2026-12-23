@@ -434,14 +434,18 @@
 
     $$('[data-dt-spotlight]').forEach(function (sec) {
       var engine = $('[data-dt-engine]', sec);
-      var queued = false, ev = null;
+      var queued = false, ev = null, rect = null;
+      /* measure once per hover/scroll instead of on every move (no forced layout per frame) */
+      on(sec, 'pointerenter', function () { rect = null; });
+      on(window, 'scroll', function () { rect = null; }, { passive: true });
+      on(window, 'resize', function () { rect = null; });
       on(sec, 'pointermove', function (e) {
         ev = e;
         if (queued) return;
         queued = true;
         raf(function () {
           queued = false;
-          var r = sec.getBoundingClientRect();
+          var r = rect || (rect = sec.getBoundingClientRect());
           var nx = ((ev.clientX - r.left) / r.width - 0.5).toFixed(3);
           var ny = ((ev.clientY - r.top) / r.height - 0.5).toFixed(3);
           sec.style.setProperty('--sx', (ev.clientX - r.left) + 'px');
@@ -458,15 +462,23 @@
     });
 
     $$('[data-dt-spotlight-cards]').forEach(function (wrap) {
+      var cev = null, cq = false;
       on(wrap, 'pointermove', function (e) {
-        var card = e.target.closest('[data-dt-spotlight-cards] > *');
-        if (!card || card.parentElement !== wrap) return;
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--px', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--py', (e.clientY - r.top) + 'px');
-        card.style.setProperty('--nx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        card.style.setProperty('--ny', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-      });
+        cev = e;
+        if (cq) return;
+        cq = true;
+        raf(function () {
+          cq = false;
+          var e = cev;
+          var card = e.target.closest('[data-dt-spotlight-cards] > *');
+          if (!card || card.parentElement !== wrap) return;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--px', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--py', (e.clientY - r.top) + 'px');
+          card.style.setProperty('--nx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+          card.style.setProperty('--ny', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+      }, { passive: true });
       on(wrap, 'pointerout', function (e) {
         var card = e.target.closest('[data-dt-spotlight-cards] > *');
         if (card && card.parentElement === wrap && !card.contains(e.relatedTarget)) {
@@ -477,15 +489,26 @@
 
     /* Individual `translate` (not `transform`) so the pull composes with hover and :active scaling */
     $$('[data-dt-magnetic]').forEach(function (btn) {
+      var r = null, bev = null, bq = false, inside = false;
+      on(btn, 'pointerenter', function () { inside = true; r = null; });
       on(btn, 'pointermove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) * 0.22;
-        var y = (e.clientY - r.top - r.height / 2) * 0.32;
-        btn.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
-        btn.style.setProperty('--mgx', (x * 0.45).toFixed(1) + 'px');
-        btn.style.setProperty('--mgy', (y * 0.45).toFixed(1) + 'px');
-      });
+        bev = e;
+        if (bq) return;
+        bq = true;
+        raf(function () {
+          bq = false;
+          if (!inside) return;
+          /* measure once per hover: the pull itself moves the button, so re-measuring chases it */
+          if (!r) r = btn.getBoundingClientRect();
+          var x = (bev.clientX - r.left - r.width / 2) * 0.22;
+          var y = (bev.clientY - r.top - r.height / 2) * 0.32;
+          btn.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+          btn.style.setProperty('--mgx', (x * 0.45).toFixed(1) + 'px');
+          btn.style.setProperty('--mgy', (y * 0.45).toFixed(1) + 'px');
+        });
+      }, { passive: true });
       on(btn, 'pointerleave', function () {
+        inside = false; r = null;
         btn.style.translate = '';
         btn.style.setProperty('--mgx', '0px'); btn.style.setProperty('--mgy', '0px');
       });
@@ -1416,22 +1439,35 @@
 
     var HOVER = 'a[href], button:not(:disabled), summary, label[for], [role="tab"], input[type="range"], input[type="checkbox"], input[type="radio"], [data-dt-lightbox]';
     var NATIVE = 'input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, iframe, [contenteditable="true"]';
-    var mx = 0, my = 0, rx = 0, ry = 0, running = false, shown = false;
+    var mx = 0, my = 0, rx = 0, ry = 0, running = false, shown = false, lastT = 0, dotX = NaN, dotY = NaN;
 
     function setState(cls, on_) { ring.classList.toggle(cls, on_); dot.classList.toggle(cls, on_); }
-    function frame() {
-      rx += (mx - rx) * 0.2;
-      ry += (my - ry) * 0.2;
+    function placeDot() {
+      if (mx === dotX && my === dotY) return;
+      dotX = mx; dotY = my;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
+    }
+    /* One rAF loop moves the dot and the ring together, in step with the screen.
+       Time-based easing: the ring glides the same on 60Hz and 144Hz screens and
+       settles exactly on the pointer instead of stopping a fraction short. */
+    function frame(now) {
+      var dt = lastT ? Math.min(now - lastT, 50) : 16.7;
+      lastT = now;
+      placeDot();
+      var k = 1 - Math.pow(1 - 0.55, dt / 16.7);
+      rx += (mx - rx) * k;
+      ry += (my - ry) * k;
+      if (Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1) { rx = mx; ry = my; running = false; lastT = 0; }
       ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0) translate(-50%,-50%)';
-      if (Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1) running = false; else raf(frame);
+      if (running) raf(frame);
     }
     function hide() { shown = false; setState('is-visible', false); }
 
     on(doc, 'pointermove', function (e) {
       if (e.pointerType !== 'mouse') { hide(); return; }
       mx = e.clientX; my = e.clientY;
-      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
       if (!shown) {
+        placeDot();
         rx = mx; ry = my; /* reappear under the pointer instead of sweeping in from where it left */
         root.classList.add('dt-cursor-on');
         shown = true;
@@ -1440,8 +1476,7 @@
       if (!running) { running = true; raf(frame); }
     }, { passive: true });
 
-    on(doc, 'pointerover', function (e) {
-      var t = e.target;
+    function updateTarget(t) {
       if (!t || !t.closest) return;
       var labelled = t.closest('[data-cursor]');
       var txt = labelled ? labelled.getAttribute('data-cursor') : '';
@@ -1450,7 +1485,16 @@
       setState('is-label', !!txt);
       ring.classList.toggle('is-ink', !!txt && labelled.getAttribute('data-cursor-style') === 'ink');
       setState('is-hover', !txt && !!t.closest(HOVER));
-    });
+      ring.classList.toggle('is-small', !!t.closest('.dt-mega a, .dt-drop a, .dt-mega button, .dt-drop button'));
+    }
+    on(doc, 'pointerover', function (e) { updateTarget(e.target); });
+    /* The page moves under a still pointer while scrolling: re-check what is under it */
+    var scrollT = 0;
+    on(window, 'scroll', function () {
+      if (!shown) return;
+      clearTimeout(scrollT);
+      scrollT = setTimeout(function () { updateTarget(doc.elementFromPoint(mx, my)); }, 120);
+    }, { passive: true });
     on(doc, 'pointerout', function (e) { if (!e.relatedTarget) hide(); }); /* left the window or entered an iframe */
     on(doc, 'pointerdown', function (e) { if (e.pointerType === 'mouse') setState('is-down', true); });
     on(doc, 'pointerup', function () { setState('is-down', false); });
@@ -1484,8 +1528,7 @@
      ------------------------------------------------------------------------ */
   function isModern() { return doc.body.classList.contains('dt-modern'); }
 
-  /* Starfield: depth-parallax stars that streak with scroll speed and drift
-     away from the cursor, with constellation lines drawn to the pointer. */
+  /* Starfield: depth-parallax stars that streak with scroll speed. */
   function initStarfield() {
     var canvas = doc.createElement('canvas');
     var ctx = canvas.getContext && canvas.getContext('2d');
@@ -1497,7 +1540,6 @@
 
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var w = 0, h = 0, stars = [];
-    var mx = -9999, my = -9999, hasMouse = false;
     var lastY = window.scrollY, vel = 0, running = false, visible = !doc.hidden;
 
     function build() {
@@ -1510,7 +1552,7 @@
         var z = Math.pow(Math.random(), 1.6) * 0.85 + 0.15; /* most stars far away */
         stars.push({
           x: Math.random() * w, y: Math.random() * h, z: z,
-          r: 0.35 + z * 1.25, ox: 0, oy: 0,
+          r: 0.35 + z * 1.25,
           tw: Math.random() * Math.PI * 2, ts: 0.6 + Math.random() * 1.6,
           gold: Math.random() < 0.16
         });
@@ -1525,22 +1567,10 @@
       var cGold = light ? '196,128,0' : '255,197,61';
       var cNear = light ? '24,32,58' : '235,240,255';
       var cFar = light ? '96,110,146' : '170,200,255';
-      var cLine = light ? '196,128,0' : '250,178,6';
-      var near = [];
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         /* parallax: deeper stars move less with the page */
-        var py = ((s.y - sy * s.z * 0.22) % h + h) % h;
-        var px = s.x;
-        if (hasMouse) {
-          var dx = px - mx, dy = py - my, d2 = dx * dx + dy * dy;
-          if (d2 < 22500) { /* 150px repel radius */
-            var d = Math.sqrt(d2) || 1, f = (1 - d / 150) * 26 * s.z;
-            s.ox += ((dx / d) * f - s.ox) * 0.12; s.oy += ((dy / d) * f - s.oy) * 0.12;
-            if (d < 170 && s.z > 0.35) near.push([px + s.ox, py + s.oy, d]);
-          } else { s.ox *= 0.93; s.oy *= 0.93; }
-        }
-        var x = px + s.ox, y = py + s.oy;
+        var x = s.x, y = ((s.y - sy * s.z * 0.22) % h + h) % h;
         var a = (0.35 + s.z * 0.6) * (reduceMotion ? 1 : 0.75 + 0.25 * Math.sin(t * 0.001 * s.ts + s.tw));
         var col = s.gold ? cGold : (s.z > 0.7 ? cNear : cFar);
         var streak = Math.min(Math.abs(vel) * s.z * 0.15, 4); /* capped so fast scrolls don't look like rain */
@@ -1553,23 +1583,17 @@
           ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.2832); ctx.fill();
         }
       }
-      if (near.length) {
-        near.sort(function (p, q) { return p[2] - q[2]; });
-        ctx.lineWidth = 0.7;
-        for (var k = 0; k < Math.min(near.length, 7); k++) {
-          var p = near[k];
-          ctx.strokeStyle = 'rgba(' + cLine + ',' + ((1 - p[2] / 170) * 0.55).toFixed(3) + ')';
-          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(p[0], p[1]); ctx.stroke();
-        }
-      }
     }
 
+    /* Redraw at ~30fps while the page is still (stars only twinkle) and every
+       frame while scrolling, so the canvas leaves frame time for the cursor. */
+    var lastDraw = 0;
     function loop(t) {
       if (!visible) { running = false; return; }
       var y = window.scrollY;
       vel += ((y - lastY) - vel) * 0.25;
       lastY = y;
-      draw(t);
+      if (Math.abs(vel) > 0.3 || t - lastDraw >= 33) { lastDraw = t; draw(t); }
       raf(loop);
     }
     function start() { if (!running && !reduceMotion) { running = true; raf(loop); } }
@@ -1578,10 +1602,6 @@
     draw(0);
     on(window, 'resize', function () { build(); if (reduceMotion) draw(0); });
     if (reduceMotion) { onScroll(function () { draw(0); }); return; }
-    if (finePointer) {
-      on(doc, 'pointermove', function (e) { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; hasMouse = true; } }, { passive: true });
-      on(doc, 'pointerout', function (e) { if (!e.relatedTarget) { hasMouse = false; mx = my = -9999; } });
-    }
     on(doc, 'visibilitychange', function () { visible = !doc.hidden; if (visible) { lastY = window.scrollY; start(); } });
     start();
   }
@@ -1600,7 +1620,7 @@
 
   /* Decode effect: text resolves from random glyphs */
   var GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&/<>=+';
-  function scramble(el, dur) {
+  function scramble(el, dur, tick) {
     if (reduceMotion || el._fxScr) return;
     var node = null;
     for (var i = 0; i < el.childNodes.length; i++) {
@@ -1609,17 +1629,21 @@
     }
     if (!node) return;
     var text = el._fxText || (el._fxText = node.nodeValue);
-    var start = performance.now();
+    var start = performance.now(), lastSwap = -1e9, out = text;
     el._fxScr = true;
     (function step(now) {
-      var p = clamp((now - start) / dur, 0, 1), out = '';
-      for (var j = 0; j < text.length; j++) {
-        var ch = text[j];
-        if (ch === ' ' || j / text.length < p * 1.15 - 0.15) out += ch;
-        else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      var p = clamp((now - start) / dur, 0, 1);
+      if (!tick || now - lastSwap >= tick || p >= 1) { /* tick: ms between glyph swaps (calmer flicker) */
+        lastSwap = now; out = '';
+        for (var j = 0; j < text.length; j++) {
+          var ch = text[j];
+          if (ch === ' ' || j / text.length < p * 1.15 - 0.15) out += ch;
+          else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        }
       }
       node.nodeValue = p < 1 ? out : text;
-      if (p < 1) raf(step); else el._fxScr = false;
+      if (p < 1) raf(step);
+      else el._fxScr = false;
     })(start);
   }
 
@@ -1635,7 +1659,7 @@
       eyebrows.forEach(function (el) { io.observe(el); });
     }
     if (finePointer) {
-      $$('.dt-nav__link, .dt-eyebrow, .dt-link-arrow, .dt-footer__col a, .dt-footer a.dt-footer__link').forEach(function (el) {
+      $$('.dt-eyebrow, .dt-link-arrow, .dt-footer__col a, .dt-footer a.dt-footer__link').forEach(function (el) {
         on(el, 'mouseenter', function () { scramble(el, 420); });
       });
     }
@@ -1717,9 +1741,11 @@
       edge.setAttribute('aria-hidden', 'true');
       card.appendChild(edge);
     });
-    var active = null;
-    on(doc, 'pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
+    var active = null, ev = null, queued = false;
+    /* at most one measure + write per frame, however fast the mouse reports */
+    function apply() {
+      queued = false;
+      var e = ev;
       var card = e.target && e.target.closest ? e.target.closest('.fx-card') : null;
       if (card !== active) {
         if (active) active.classList.remove('is-near');
@@ -1731,6 +1757,11 @@
         card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
         card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
       }
+    }
+    on(doc, 'pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      ev = e;
+      if (!queued) { queued = true; raf(apply); }
     }, { passive: true });
   }
 
@@ -1844,11 +1875,67 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Smooth scrolling (mouse wheels only). Wheel notches glide instead of
+     jumping; trackpads, touch, keyboard and the scrollbar stay native. Wheels
+     over a scrollable panel (mega menu, drawer, modal) scroll that panel.
+     In-page #anchors glide to their target below the fixed header.
+     ------------------------------------------------------------------------ */
+  function initSmoothScroll() {
+    if (reduceMotion) return;
+    var target = window.scrollY, current = target, running = false, lastT = 0, selfScroll = false;
+
+    function maxY() { return Math.max(0, root.scrollHeight - window.innerHeight); }
+    function frame(now) {
+      if (!running) { lastT = 0; return; }
+      var dt = lastT ? Math.min(now - lastT, 64) : 16.7;
+      lastT = now;
+      current += (target - current) * (1 - Math.pow(1 - 0.18, dt / 16.7));
+      if (Math.abs(target - current) < 0.5) current = target;
+      selfScroll = true;
+      window.scrollTo({ top: current, left: window.scrollX, behavior: 'instant' });
+      if (current !== target) raf(frame); else { running = false; lastT = 0; }
+    }
+    function glideTo(y) {
+      target = clamp(y, 0, maxY());
+      if (!running) { current = window.scrollY; running = true; raf(frame); }
+    }
+
+    /* keep in step with scrolls we did not start (keyboard, scrollbar, scrollIntoView) */
+    on(window, 'scroll', function () {
+      if (selfScroll) { selfScroll = false; return; }
+      if (!running) target = current = window.scrollY;
+    }, { passive: true });
+
+    /* Mouse wheels scroll natively: the browser scrolls on its own thread, so the
+       page never lags behind the wheel and the cursor stays responsive. A wheel
+       turn only cancels an anchor glide that is still running. */
+    on(window, 'wheel', function () {
+      if (running) { running = false; target = current = window.scrollY; }
+    }, { passive: true });
+
+    on(doc, 'click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || a.hasAttribute('data-dt-no-smooth') || a.target === '_blank') return;
+      if (a.pathname !== location.pathname || a.host !== location.host) return;
+      var id = decodeURIComponent(a.hash.slice(1));
+      if (!id) return;
+      var el = doc.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      var hdr = $('[data-dt-header]');
+      var off = hdr ? hdr.getBoundingClientRect().height + 16 : 0;
+      glideTo(el.getBoundingClientRect().top + window.scrollY - off);
+      if (history.pushState) history.pushState(null, '', '#' + id);
+    });
+  }
+
   function boot() {
     var modules = [initHeader, initDrawer, initLeadForms, initSplit, initReveal, initCounters, initWords, initPointerFx,
       initTabs, initSteps, initLightbox, initCalc, initCarousels, initAccordions, initEngine,
       initProcess, initDock, initMarquee, initFilters, initArticle, initCardSearch, initApply,
-      initWordmark, initScrollFx, initTilt, initCursor,
+      initWordmark, initScrollFx, initTilt, initCursor, initSmoothScroll,
       initKinetic, initBus, initHeroFloor, initStarfield, initScramble, initProgress, initHud, initFxCards,
       initDeadImages];
     modules.forEach(function (fn) {

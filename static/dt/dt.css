@@ -245,13 +245,13 @@ body.dt-modern {
 .dt-scope .dt-brand__word span { font-size: 10.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--dt-gold); margin-top: 5px; }
 
 .dt-header .dt-nav { margin-left: auto; }
-.dt-header .dt-nav__list { display: flex; align-items: center; gap: 2px; }
+.dt-header .dt-nav__list { display: flex; align-items: center; gap: 12px; }
 .dt-header .dt-nav__item { position: relative; }
 .dt-header .dt-nav__item--mega { position: static; }
 .dt-header .dt-nav__link {
   display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 999px;
   font: 500 15px/1 var(--dt-font); color: rgba(255, 255, 255, .78); background: transparent; border: 0;
-  transition: color .2s, background-color .2s; cursor: pointer; white-space: nowrap;
+  transition: color .35s ease, background-color .35s ease; cursor: pointer; white-space: nowrap;
 }
 .dt-header .dt-nav__link:hover, .dt-header .dt-nav__item.is-open > .dt-nav__link { color: #fff; background: rgba(255, 255, 255, .08); }
 .dt-header .dt-nav__link.is-current { color: #fff; }
@@ -303,12 +303,10 @@ body.dt-modern {
 }
 .dt-header .dt-mega__title i { color: var(--dt-gold-text); font-size: 13px; }
 .dt-header .dt-mega__col li a {
-  display: flex; align-items: center; padding: 6px 0; font: 500 14.5px/1.35 var(--dt-font); color: var(--dt-text-2);
-  transition: color .2s, transform .25s var(--dt-ease);
+  display: flex; align-items: center; padding: 8px 0; font: 500 14.5px/1.35 var(--dt-font); color: var(--dt-text-2);
+  transition: color .3s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
 }
-.dt-header .dt-mega__col li a:hover { color: var(--dt-text); transform: translateX(4px); }
-.dt-header .dt-mega__col li a::before { content: ""; width: 0; height: 1.5px; background: var(--dt-gold); margin-right: 0; transition: width .25s var(--dt-ease), margin .25s var(--dt-ease); }
-.dt-header .dt-mega__col li a:hover::before { width: 10px; margin-right: 8px; }
+.dt-header .dt-mega__col li a:hover { color: var(--dt-text); transform: translateX(3px); }
 .dt-header .dt-mega__feature {
   position: relative; overflow: hidden; border-radius: 20px; padding: 26px; color: #fff;
   background: radial-gradient(120% 90% at 100% 0%, rgba(250, 178, 6, .35), transparent 55%), var(--dt-ink);
@@ -380,6 +378,7 @@ body.dt-modern {
   .dt-header .dt-header__phone span { display: none; }
   .dt-header .dt-header__phone { width: 40px; padding: 0; justify-content: center; }
   .dt-header .dt-nav__link { padding: 0 11px; }
+  .dt-header .dt-nav__list { gap: 6px; }
 }
 @media (max-width: 1060px) {
   .dt-header .dt-nav { display: none; }
@@ -953,14 +952,15 @@ body.dt-modern {
 .dt-footer .dt-footer__badges ul { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
 .dt-footer .dt-footer__badges img { height: 28px; width: auto; opacity: .55; transition: opacity .3s; }
 .dt-footer .dt-footer__badges img:hover { opacity: 1; }
-.dt-footer .dt-footer__bottom { border-top: 1px solid var(--dt-ink-line); }
+.dt-footer .dt-footer__bottom { position: relative; z-index: 2; border-top: 1px solid var(--dt-ink-line); }
 .dt-footer .dt-footer__bottom-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-block: 22px; font-size: 13.5px; color: var(--dt-on-dark-2); }
 .dt-footer .dt-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 20px; }
 .dt-footer .dt-footer__bottom a { color: var(--dt-on-dark-2); }
 .dt-footer .dt-footer__bottom a:hover { color: #fff; }
 .dt-footer .dt-footer__wordmark {
-  font-size: clamp(90px, 22vw, 360px); line-height: .78; font-weight: 700; letter-spacing: -.065em; text-align: center; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07); user-select: none; pointer-events: none; margin-bottom: -.1em;
+  font-size: clamp(90px, 22vw, 360px); line-height: .74; font-weight: 700; letter-spacing: -.065em; text-align: center; white-space: nowrap;
+  color: rgba(255, 255, 255, .03); -webkit-text-stroke: 1px rgba(255, 255, 255, .24); user-select: none; pointer-events: none;
+  padding-block: 4px 6px; overflow: hidden;
 }
 
 /* --------------------------------------------------------------------------
@@ -1116,7 +1116,8 @@ body.dt-modern {
   .dt-dock .dt-dock__wa { display: none; }
   .dt-scope.dt-dock { bottom: 86px; right: 14px; }
   .dt-dock .dt-dock__top { width: 46px; height: 46px; }
-  .dt-footer .dt-footer__bottom-inner { padding-bottom: 96px; }
+  /* the action bar hides once the footer bottom is in view, so no extra room is needed */
+  .dt-footer .dt-footer__bottom-inner { padding-bottom: 22px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1364,7 +1365,8 @@ html.dt-cursor-on :is(input:not([type="range"]):not([type="checkbox"]):not([type
 .dt-cursor-ring.is-down { width: 30px; height: 30px; }
 .dt-cursor-ring.is-hover.is-down { width: 50px; height: 50px; }
 .dt-cursor-ring.is-label.is-down { width: 76px; height: 76px; }
-.dt-cursor-dot.is-hover, .dt-cursor-dot.is-label, .dt-cursor-ring.is-native, .dt-cursor-dot.is-native { opacity: 0; }
+
+.dt-cursor-dot.is-label, .dt-cursor-ring.is-native, .dt-cursor-dot.is-native { opacity: 0; }
 .dt-cursor-ring__label { font: 600 13px/1 var(--dt-font); letter-spacing: .02em; color: var(--dt-text); opacity: 0; transform: scale(.5); transition: opacity .2s, transform .35s var(--dt-ease), color .2s; }
 .dt-cursor-ring.is-label .dt-cursor-ring__label { opacity: 1; transform: none; }
 /* [data-cursor-style="ink"]: a dark bubble, for labels that sit over gold */
@@ -1992,17 +1994,39 @@ body.dt-modern::after {
 .dt-header .dt-burger span { background: var(--dt-text); }
 .dt-header .dt-burger { background: rgba(170, 190, 255, .06); border-color: rgba(170, 190, 255, .18); }
 
-/* ---- Cursor: targeting reticle ---- */
-.dt-cursor-ring { border-color: rgba(250, 178, 6, .9); mix-blend-mode: normal; box-shadow: 0 0 18px -2px rgba(250, 178, 6, .55), inset 0 0 12px -4px rgba(250, 178, 6, .6); }
-.dt-cursor-ring::before, .dt-cursor-ring::after {
-  content: ""; position: absolute; left: 50%; top: 50%; background: rgba(250, 178, 6, .9); pointer-events: none;
-  transition: opacity .25s, transform .4s var(--dt-ease);
+/* ---- Cursor: clean pointer ----
+   The gold dot is the exact click point and is always shown (with a dark edge so
+   it reads on light and dark sections). The thin ring follows it closely, grows
+   a little over anything clickable and dips on click. */
+.dt-cursor-ring {
+  width: 30px; height: 30px; border: 1.5px solid rgba(250, 178, 6, .75); background: transparent;
+  mix-blend-mode: normal; box-shadow: 0 0 12px -4px rgba(250, 178, 6, .5);
+  transition: opacity .25s ease, width .3s cubic-bezier(.22, 1, .36, 1), height .3s cubic-bezier(.22, 1, .36, 1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.dt-cursor-ring::before { width: calc(100% + 14px); height: 1px; transform: translate(-50%, -50%); -webkit-mask: linear-gradient(90deg, #000 0 7px, transparent 7px calc(100% - 7px), #000 calc(100% - 7px)); mask: linear-gradient(90deg, #000 0 7px, transparent 7px calc(100% - 7px), #000 calc(100% - 7px)); }
-.dt-cursor-ring::after { width: 1px; height: calc(100% + 14px); transform: translate(-50%, -50%); -webkit-mask: linear-gradient(#000 0 7px, transparent 7px calc(100% - 7px), #000 calc(100% - 7px)); mask: linear-gradient(#000 0 7px, transparent 7px calc(100% - 7px), #000 calc(100% - 7px)); }
-.dt-cursor-ring.is-hover::before, .dt-cursor-ring.is-hover::after { transform: translate(-50%, -50%) rotate(45deg); }
-.dt-cursor-ring.is-label::before, .dt-cursor-ring.is-label::after { opacity: 0; }
-.dt-cursor-dot { background: var(--dt-gold); box-shadow: 0 0 10px 2px rgba(250, 178, 6, .8); mix-blend-mode: normal; }
+/* Link hover: the outline melts into a soft gold bubble that springs open around
+   the dot, with one faint halo rippling out from it. The dot stays the exact point. */
+.dt-cursor-ring.is-hover {
+  width: 40px; height: 40px; border-color: transparent; background: rgba(250, 178, 6, .16);
+  box-shadow: 0 0 22px -6px rgba(250, 178, 6, .6);
+  transition: opacity .25s ease, width .45s cubic-bezier(.34, 1.56, .64, 1), height .45s cubic-bezier(.34, 1.56, .64, 1), background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.dt-cursor-ring::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(250, 178, 6, .55); opacity: 0; transform: scale(.6);
+}
+.dt-cursor-ring.is-hover::after { animation: dt-cursor-halo .7s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes dt-cursor-halo { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.5); } }
+.dt-cursor-ring.is-down { width: 24px; height: 24px; }
+.dt-cursor-ring.is-hover.is-down { width: 32px; height: 32px; background: rgba(250, 178, 6, .28); }
+/* Mega menu and dropdown links sit close together: a small bubble so it never covers the next link */
+.dt-cursor-ring.is-hover.is-small { width: 24px; height: 24px; background: rgba(250, 178, 6, .14); }
+.dt-cursor-ring.is-hover.is-small.is-down { width: 18px; height: 18px; }
+.dt-cursor-ring.is-label::after { display: none; }
+.dt-cursor-dot {
+  width: 7px; height: 7px; background: var(--dt-gold); mix-blend-mode: normal;
+  box-shadow: 0 0 0 1.5px rgba(5, 6, 11, .55), 0 0 8px 1px rgba(250, 178, 6, .55);
+}
+.dt-cursor-dot.is-hover { opacity: 1; }
 .dt-cursor-ring.is-label .dt-cursor-ring__label { color: #05060B; font-family: var(--fx-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
 .dt-cursor-ring.is-ink .dt-cursor-ring__label { color: var(--dt-gold); }
 
@@ -2019,6 +2043,12 @@ body.dt-modern::after {
   transition: opacity .4s;
 }
 .fx-hud.is-hidden { opacity: 0; pointer-events: none; }
+/* The labels are invisible until hover, so they sit outside the layout: the HUD is only as wide
+   as its ticks and never swallows clicks on the page underneath (e.g. footer links). */
+.fx-hud .fx-hud__btn { position: relative; justify-content: flex-end; min-width: 34px; }
+.fx-hud .fx-hud__lbl { position: absolute; right: calc(100% + 10px); top: 50%; translate: 0 -50%; pointer-events: none; }
+.fx-hud:hover .fx-hud__lbl, .fx-hud:focus-within .fx-hud__lbl { pointer-events: auto; }
+.fx-hud.fx-hud::before { left: -230px; pointer-events: none; }
 .fx-hud__btn { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: inherit; background: none; border: 0; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .fx-hud__lbl { opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .35s var(--dt-ease), color .3s; white-space: nowrap; }
 .fx-hud__tick { width: 14px; height: 1px; background: currentColor; transition: width .35s var(--dt-ease), background-color .3s, box-shadow .3s; }
@@ -2094,10 +2124,11 @@ body.dt-modern::after {
   box-shadow: 0 0 0 70px rgba(250, 178, 6, .018), 0 0 0 150px rgba(107, 228, 255, .012);
 }
 .fx-planet__rim { /* hot spot that follows the cursor along the horizon */
-  position: absolute; left: var(--rim-x); top: -2px; width: 34%; height: 4px; translate: -50% 0; border-radius: 50%;
+  --rim-k: 2.06; /* 70% of the planet, in rim widths */
+  position: absolute; left: 50%; top: -2px; width: 34%; height: 4px; translate: calc(-50% + var(--hx, 0) * var(--rim-k) * 100%) 0; border-radius: 50%;
   background: radial-gradient(closest-side, #FFF3C4, rgba(255, 214, 107, .9) 40%, transparent);
   filter: blur(1px); box-shadow: 0 0 40px 10px rgba(255, 214, 107, .35);
-  transition: left .6s var(--dt-ease);
+  transition: translate .6s var(--dt-ease); will-change: translate;
 }
 .fx-planet__sweep { /* slow light sweep travelling along the rim */
   position: absolute; inset: 0; border-radius: 50%;
@@ -2208,6 +2239,10 @@ body.dt-modern::after {
   opacity: calc(1 - var(--p, 0) * .5);
   animation: fx-sunrise 2.2s cubic-bezier(.2, .7, .2, 1) both;
 }
+/* Keep the big sun layers on the GPU: scroll and pointer changes then move them without repainting */
+.fx-planet, .fx-sun__rays, .fx-sun__surface, .fx-planet__sweep { will-change: transform, translate, opacity; }
+.fx-sun::before { will-change: opacity; }
+.dt-hero .dt-glow, .dt-hero > .dt-gridlines, .dt-hero__copy, .dt-hero__visual { will-change: transform, translate, opacity; }
 @keyframes fx-sunrise { from { translate: -50% 320px; filter: brightness(.4) saturate(.6); } }
 .fx-sun::before { inset: -90px; border-color: rgba(255, 190, 80, .22); box-shadow: 0 0 0 90px rgba(255, 160, 40, .035), 0 0 0 200px rgba(255, 140, 20, .02); animation: fx-corona 6s ease-in-out infinite alternate; }
 @keyframes fx-corona { to { opacity: .55; } }
@@ -2227,7 +2262,7 @@ body.dt-modern::after {
   animation: fx-spin 240s linear infinite;
 }
 @keyframes fx-spin { to { rotate: 360deg; } }
-.fx-sun .fx-planet__rim { height: 6px; top: -3px; width: 26%; background: radial-gradient(closest-side, #fff, rgba(255, 245, 200, .95) 45%, transparent); box-shadow: 0 0 60px 18px rgba(255, 225, 150, .45); }
+.fx-sun .fx-planet__rim { --rim-k: 2.69; height: 6px; top: -3px; width: 26%; background: radial-gradient(closest-side, #fff, rgba(255, 245, 200, .95) 45%, transparent); box-shadow: 0 0 60px 18px rgba(255, 225, 150, .45); }
 .fx-sun .fx-planet__sweep { background: conic-gradient(from 0deg, transparent 0 338deg, rgba(255, 255, 255, .85) 352deg, transparent 360deg); }
 
 /* Readability on the sun's surface */
