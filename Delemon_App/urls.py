@@ -131,6 +131,9 @@ urlpatterns = [
     path("website-audit/", views.website_audit, name="website_audit"),
     path("website-audit/run/", views.website_audit_run, name="website_audit_run"),
     path("crm-lead-response/", views.crm_lead, name="crm_lead_response"),
+    path("meta-ads-agency-dubai/", views.meta_ads_agency_dubai, name="meta_ads_agency_dubai"),
+    path("tiktok-advertising-agency-dubai/", views.tiktok_advertising_agency_dubai,
+         name="tiktok_advertising_agency_dubai"),
 
 ]
 

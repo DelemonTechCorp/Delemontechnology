@@ -1910,7 +1910,7 @@
     var modules = [initHeader, initDrawer, initLeadForms, initSplit, initReveal, initCounters, initWords, initPointerFx,
       initTabs, initSteps, initLightbox, initCalc, initCarousels, initAccordions, initEngine,
       initProcess, initDock, initMarquee, initFilters, initArticle, initCardSearch, initApply,
-      initWordmark, initScrollFx, initTilt, initCursor, initSmoothScroll,
+      initWordmark, initScrollFx, initTilt, initSmoothScroll, /* initCursor removed: normal system cursor */
       initKinetic, initBus, initHeroFloor, initStarfield, initScramble, initProgress, initHud, initFxCards,
       initDeadImages];
     modules.forEach(function (fn) {

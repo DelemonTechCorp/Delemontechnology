@@ -73,6 +73,12 @@ def real_estate_lead_agency(request):
 def google_ads_agency_real_estate(request):
     return render(request, 'services/marketing_advertising/google_ads_agency_real_estate.html')
 
+def meta_ads_agency_dubai(request):
+    return render(request, "services/marketing_advertising/meta_ads_agency_dubai.html")
+
+def tiktok_advertising_agency_dubai(request):
+    return render(request, "services/marketing_advertising/tiktok_advertising_agency_dubai.html")
+
 def ecommerce_website_development_dubai(request):
     return render(request, 'services/marketing_advertising/ecommerce-website-development-dubai.html')
 
@@ -694,6 +700,8 @@ def sitemap(request):
         {'loc': reverse('ecommerce-website-development-dubai'), 'priority': '0.7'},
         {'loc': reverse('social_media_marketing_agency_dubai'), 'priority': '0.7'},
         {'loc': reverse('real_estate_agency_abudhabi'), 'priority': '0.7'},
+        {'loc': reverse('meta_ads_agency_dubai'), 'priority': '0.7'},
+        {'loc': reverse('tiktok_advertising_agency_dubai'), 'priority': '0.7'},
     ]
 
     # Fetch dynamic pages from the database
