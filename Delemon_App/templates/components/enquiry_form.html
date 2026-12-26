@@ -13,7 +13,7 @@
     button               button label                 (default "SUBMIT")
     form_id              id of the <form>             (default "web-page-form")
     service              adds a hidden "service" value to the email, e.g. "Graphic Design" (left out by default)
-    rfp_contact          where the small print sends RFPs (default "@delemontechnology.ae")
+    rfp_contact          where the small print sends RFPs (default "sales@delemontechnology.com")
 
   Use it once per page: the field ids (name, email, phone, budget, message) are fixed.
 {% endcomment %}
@@ -71,7 +71,7 @@
         <p class="dm-form__status" role="status" aria-live="polite"></p>
     </form>
     <p class="dm-form__foot">If you have any RFP requirements, please share them with us at
-        <span>{{ rfp_contact|default:"@delemontechnology.ae" }}</span>. For career enquiries, visit our <a href="{% url 'careers' %}">Careers</a>
+        <span>{{ rfp_contact|default:"sales@delemontechnology.com" }}</span>. For career enquiries, visit our <a href="{% url 'careers' %}">Careers</a>
         section.</p>
 </div>
 <script>

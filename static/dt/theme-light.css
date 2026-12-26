@@ -47,7 +47,7 @@ html[data-dt-theme="light"] .dt-modern .dt-stat__value { background: linear-grad
 
 /* Gold text needs a darker shade on white */
 html[data-dt-theme="light"] :is(.dt-eyebrow, .dt-dark .dt-eyebrow, .dt-eyebrow--gold, .dt-brand__word span, .dt-range output,
-  .dt-stat__suf, .dt-stat__pre, .fx-hud__count b, .fx-hud__btn.is-active, .dt-mega__title, .dt-footer__title, .dt-footer__more, .dt-card__num,
+  .dt-stat__suf, .dt-stat__pre, .dt-mega__title, .dt-footer__title, .dt-footer__more, .dt-card__num,
   .dt-process__num, .dt-explorer__num, .dt-steps__kicker, .dt-camp__type) { color: var(--dt-gold-text) !important; -webkit-text-fill-color: var(--dt-gold-text); }
 html[data-dt-theme="light"] .dt-modern :is(.dt-card__icon, .dt-explorer__icon, .dt-engine__toast-icon, .dt-svc__icon) { color: var(--dt-gold-text); background: rgba(250, 178, 6, .13); }
 html[data-dt-theme="light"] .dt-kinetic__row a:nth-of-type(even) { -webkit-text-stroke-color: #B97400; }
@@ -144,7 +144,6 @@ html[data-dt-theme="light"] .dt-dock .dt-dock__wa:hover { color: var(--dt-text);
 html[data-dt-theme="light"] .dt-dock .dt-dock__wa i { color: #128C4A; }
 html[data-dt-theme="light"] .dt-scope.dt-actionbar { background: rgba(255, 255, 255, .94); border-color: var(--dt-line-strong); }
 html[data-dt-theme="light"] .dt-actionbar a { color: var(--dt-text); }
-html[data-dt-theme="light"] .fx-hud::before { background: rgba(255, 255, 255, .92); border-color: var(--dt-line); }
 
 /* ---- White-on-dark artwork and outline text ---- */
 html[data-dt-theme="light"] .dt-hero--orbit .dt-hero__badges img,
@@ -243,3 +242,6 @@ html[data-dt-theme="light"] .dt-modern .dt-fsteps li.is-active span { color: #05
 
 /* Older pages: the strip behind the fixed header */
 html[data-dt-theme="light"] .dt-header-spacer { background: #FFFFFF; }
+
+/* The floating stars belong to the dark theme only */
+html[data-dt-theme="light"] .fx-stars { display: none; }

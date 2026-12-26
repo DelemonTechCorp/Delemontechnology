@@ -347,7 +347,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Reveal on scroll, counters, word highlight
+     Reveal on scroll, word highlight
      ------------------------------------------------------------------------ */
   function initReveal() {
     var els = $$('[data-reveal]');
@@ -361,38 +361,8 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  function formatNum(v, d) { return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-
-  function countUp(el, dur) {
-    var target = parseFloat(el.getAttribute('data-dt-count'));
-    var d = parseInt(el.getAttribute('data-dt-decimals') || '0', 10);
-    if (isNaN(target) || el._dtCounting) return;
-    el._dtCounting = true;
-    var start = performance.now();
-    (function step(now) {
-      var p = clamp((now - start) / dur, 0, 1);
-      var eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = formatNum(target * eased, d);
-      if (p < 1) raf(step); else el._dtCounting = false;
-    })(start);
-  }
-
-  function initCounters() {
-    if (reduceMotion) return;
-    $$('[data-dt-count]').forEach(function (el) {
-      if (isNaN(parseFloat(el.getAttribute('data-dt-count')))) return;
-      var done = false;
-      var io = whenVisible(el, function (vis) {
-        if (!vis || done) return;
-        done = true;
-        if (io) io.disconnect();
-        countUp(el, 1700);
-      }, { threshold: 0.4 });
-      /* hovering a stat replays its count */
-      var host = finePointer && el.closest('.dt-stat');
-      if (host) on(host, 'pointerenter', function () { if (done) countUp(el, 1100); });
-    });
-  }
+  /* Stat numbers are never animated: the HTML holds the final value and the
+     block fades in with [data-reveal]. */
 
   function initWords() {
     $$('[data-dt-words]').forEach(function (el) {
@@ -1014,12 +984,21 @@
       var useHash = wrap.hasAttribute('data-dt-filter-hash');
       var cat = 'all', q = '';
 
+      function inCat(it, c) {
+        return c === 'all' || (it.getAttribute('data-cat') || '').split(/\s+/).indexOf(c) > -1;
+      }
+      // Chip numbers are counted from the items on the page, never typed in by hand
+      btns.forEach(function (b) {
+        var chip = $('.dt-chip__count', b);
+        var c = b.getAttribute('data-dt-filter-btn');
+        if (chip) chip.textContent = items.filter(function (it) { return inCat(it, c); }).length;
+      });
+
       function apply() {
         var n = 0;
         items.forEach(function (it) {
-          var cats = (it.getAttribute('data-cat') || '').split(/\s+/);
           var text = (it.getAttribute('data-text') || it.textContent || '').toLowerCase();
-          var show = (cat === 'all' || cats.indexOf(cat) > -1) && (!q || text.indexOf(q) > -1);
+          var show = inCat(it, cat) && (!q || text.indexOf(q) > -1);
           it.hidden = !show;
           if (show) n++;
         });
@@ -1293,6 +1272,7 @@
   function initSplit() {
     if (reduceMotion) return;
     $$('[data-dt-split]').forEach(function (el) {
+      if (el.closest('.dt-hero, .dt-page-hero')) return; /* hero text shows at once, never animated in */
       var i = 0;
       (function walk(node) {
         Array.prototype.slice.call(node.childNodes).forEach(function (n) {
@@ -1498,18 +1478,21 @@
      Boot
      ------------------------------------------------------------------------ */
   /* ------------------------------------------------------------------------
-     FUTURISTIC LAYER: starfield, hero floor, text scramble, progress, HUD,
+     FUTURISTIC LAYER: starfield, hero floor, progress,
      neon card edges. Redesigned pages only (body.dt-modern).
      ------------------------------------------------------------------------ */
   function isModern() { return doc.body.classList.contains('dt-modern'); }
 
-  /* Starfield: depth-parallax stars that streak with scroll speed. */
+  /* Starfield: depth-parallax stars that streak with scroll speed. They live only
+     in the empty side margins, never behind the content column, so no star can
+     cross text. Screens without side margins get none. Older pages have opaque
+     sections, where stars could only sit on top of the text, so they get none too. */
   function initStarfield() {
+    if (!isModern() || reduceMotion) return; /* no particles for visitors who ask for less motion */
     var canvas = doc.createElement('canvas');
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
-    /* older pages paint opaque section backgrounds, so there the stars sit on top and blend in */
-    canvas.className = isModern() ? 'fx-stars' : 'fx-stars fx-stars--over';
+    canvas.className = 'fx-stars';
     canvas.setAttribute('aria-hidden', 'true');
     doc.body.appendChild(canvas);
 
@@ -1517,16 +1500,31 @@
     var w = 0, h = 0, stars = [];
     var lastY = window.scrollY, vel = 0, running = false, visible = !doc.hidden;
 
+    /* Width of the empty margin on each side of the widest content column */
+    function margins() {
+      var left = w, right = w;
+      $$('main .dt-container').forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        if (!r.width) return;
+        var cs = getComputedStyle(c);
+        left = Math.min(left, r.left + parseFloat(cs.paddingLeft));
+        right = Math.min(right, root.clientWidth - r.right + parseFloat(cs.paddingRight));
+      });
+      return Math.min(left, right, w / 2) - 16; /* 16px clear of the text */
+    }
+
     function build() {
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(clamp(w * h / (w < 760 ? 9000 : 7200), 40, 190));
       stars = [];
+      var m = margins();
+      if (m < 24) return; /* no room: phones and small tablets */
+      var n = Math.round(clamp(2 * m * h / 5200, 12, 150));
       for (var i = 0; i < n; i++) {
         var z = Math.pow(Math.random(), 1.6) * 0.85 + 0.15; /* most stars far away */
         stars.push({
-          x: Math.random() * w, y: Math.random() * h, z: z,
+          x: (i % 2 ? root.clientWidth - m : 0) + Math.random() * m, y: Math.random() * h, z: z,
           r: 0.35 + z * 1.25,
           tw: Math.random() * Math.PI * 2, ts: 0.6 + Math.random() * 1.6,
           gold: Math.random() < 0.16
@@ -1537,16 +1535,14 @@
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
       var sy = window.scrollY;
-      /* white theme (home page toggle): darker stars so they show on a light background */
-      var light = doc.documentElement.getAttribute('data-dt-theme') === 'light';
-      var cGold = light ? '196,128,0' : '255,197,61';
-      var cNear = light ? '24,32,58' : '235,240,255';
-      var cFar = light ? '96,110,146' : '170,200,255';
+      /* No stars in the white theme: they read as dirt on the page */
+      if (doc.documentElement.getAttribute('data-dt-theme') === 'light') return;
+      var cGold = '255,197,61', cNear = '235,240,255', cFar = '170,200,255';
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         /* parallax: deeper stars move less with the page */
         var x = s.x, y = ((s.y - sy * s.z * 0.22) % h + h) % h;
-        var a = (0.35 + s.z * 0.6) * (reduceMotion ? 1 : 0.75 + 0.25 * Math.sin(t * 0.001 * s.ts + s.tw));
+        var a = (0.35 + s.z * 0.6) * (0.75 + 0.25 * Math.sin(t * 0.001 * s.ts + s.tw));
         var col = s.gold ? cGold : (s.z > 0.7 ? cNear : cFar);
         var streak = Math.min(Math.abs(vel) * s.z * 0.15, 4); /* capped so fast scrolls don't look like rain */
         if (streak > 1.2) {
@@ -1571,12 +1567,11 @@
       if (Math.abs(vel) > 0.3 || t - lastDraw >= 33) { lastDraw = t; draw(t); }
       raf(loop);
     }
-    function start() { if (!running && !reduceMotion) { running = true; raf(loop); } }
+    function start() { if (!running) { running = true; raf(loop); } }
 
     build();
     draw(0);
-    on(window, 'resize', function () { build(); if (reduceMotion) draw(0); });
-    if (reduceMotion) { onScroll(function () { draw(0); }); return; }
+    on(window, 'resize', build);
     on(doc, 'visibilitychange', function () { visible = !doc.hidden; if (visible) { lastY = window.scrollY; start(); } });
     start();
   }
@@ -1593,53 +1588,6 @@
     });
   }
 
-  /* Decode effect: text resolves from random glyphs */
-  var GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&/<>=+';
-  function scramble(el, dur, tick) {
-    if (reduceMotion || el._fxScr) return;
-    var node = null;
-    for (var i = 0; i < el.childNodes.length; i++) {
-      var c = el.childNodes[i];
-      if (c.nodeType === 3 && c.nodeValue.trim()) { node = c; break; }
-    }
-    if (!node) return;
-    var text = el._fxText || (el._fxText = node.nodeValue);
-    var start = performance.now(), lastSwap = -1e9, out = text;
-    el._fxScr = true;
-    (function step(now) {
-      var p = clamp((now - start) / dur, 0, 1);
-      if (!tick || now - lastSwap >= tick || p >= 1) { /* tick: ms between glyph swaps (calmer flicker) */
-        lastSwap = now; out = '';
-        for (var j = 0; j < text.length; j++) {
-          var ch = text[j];
-          if (ch === ' ' || j / text.length < p * 1.15 - 0.15) out += ch;
-          else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        }
-      }
-      node.nodeValue = p < 1 ? out : text;
-      if (p < 1) raf(step);
-      else el._fxScr = false;
-    })(start);
-  }
-
-  function initScramble() {
-    if (!isModern() || reduceMotion) return;
-    var eyebrows = $$('main .dt-eyebrow');
-    if ('IntersectionObserver' in window && eyebrows.length) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { scramble(en.target, 900); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.6 });
-      eyebrows.forEach(function (el) { io.observe(el); });
-    }
-    if (finePointer) {
-      $$('.dt-eyebrow, .dt-link-arrow, .dt-footer__col a, .dt-footer a.dt-footer__link').forEach(function (el) {
-        on(el, 'mouseenter', function () { scramble(el, 420); });
-      });
-    }
-  }
-
   /* Thin scroll progress bar along the top edge */
   function initProgress() {
     if (!isModern() || $('.dt-read-progress')) return;
@@ -1650,57 +1598,6 @@
     onScroll(function () {
       var max = doc.documentElement.scrollHeight - window.innerHeight;
       bar.style.setProperty('--sp', max > 0 ? clamp(window.scrollY / max, 0, 1).toFixed(4) : 0);
-    });
-  }
-
-  /* HUD rail: one tick per section, labelled from the section's eyebrow */
-  function initHud() {
-    if (!isModern()) return;
-    var secs = $$('main > section').filter(function (s) { return s.offsetHeight > 200; });
-    var items = secs.map(function (s, i) {
-      var eb = $('.dt-eyebrow', s);
-      var txt = eb ? (eb._fxText || eb.textContent) : (s.classList.contains('dt-hero') || s.classList.contains('dt-page-hero') ? 'Intro' : s.getAttribute('aria-label') || '');
-      return { el: s, label: (txt || '').trim().replace(/\s+/g, ' ').slice(0, 28) };
-    }).filter(function (it) { return it.label; });
-    if (items.length < 3) return;
-
-    var nav = doc.createElement('nav');
-    nav.className = 'fx-hud';
-    nav.setAttribute('aria-label', 'Page sections');
-    var count = doc.createElement('div');
-    count.className = 'fx-hud__count';
-    count.setAttribute('aria-hidden', 'true');
-    nav.appendChild(count);
-    var total = (items.length < 10 ? '0' : '') + items.length;
-    items.forEach(function (it, i) {
-      var b = doc.createElement('button');
-      b.type = 'button';
-      b.className = 'fx-hud__btn';
-      b.innerHTML = '<span class="fx-hud__lbl"></span><span class="fx-hud__tick"></span>';
-      b.firstChild.textContent = it.label;
-      b.setAttribute('aria-label', 'Go to ' + it.label);
-      on(b, 'click', function () {
-        it.el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      });
-      it.btn = b;
-      nav.appendChild(b);
-    });
-    doc.body.appendChild(nav);
-
-    var footer = $('.dt-footer');
-    var current = -1;
-    onScroll(function () {
-      var mark = window.innerHeight * 0.4, idx = 0;
-      for (var i = 0; i < items.length; i++) if (items[i].el.getBoundingClientRect().top <= mark) idx = i;
-      if (idx !== current) {
-        if (current > -1) items[current].btn.classList.remove('is-active');
-        items[idx].btn.classList.add('is-active');
-        items[idx].btn.setAttribute('aria-current', 'true');
-        if (current > -1) items[current].btn.removeAttribute('aria-current');
-        current = idx;
-        count.innerHTML = '<b>' + (idx < 9 ? '0' : '') + (idx + 1) + '</b> / ' + total;
-      }
-      nav.classList.toggle('is-hidden', !!footer && footer.getBoundingClientRect().top < window.innerHeight * 0.7);
     });
   }
 
@@ -1907,11 +1804,11 @@
   }
 
   function boot() {
-    var modules = [initHeader, initDrawer, initLeadForms, initSplit, initReveal, initCounters, initWords, initPointerFx,
+    var modules = [initHeader, initDrawer, initLeadForms, initSplit, initReveal, initWords, initPointerFx,
       initTabs, initSteps, initLightbox, initCalc, initCarousels, initAccordions, initEngine,
       initProcess, initDock, initMarquee, initFilters, initArticle, initCardSearch, initApply,
       initWordmark, initScrollFx, initTilt, initSmoothScroll, /* initCursor removed: normal system cursor */
-      initKinetic, initBus, initHeroFloor, initStarfield, initScramble, initProgress, initHud, initFxCards,
+      initKinetic, initBus, initHeroFloor, initStarfield, initProgress, initFxCards,
       initDeadImages];
     modules.forEach(function (fn) {
       try { fn(); } catch (err) { if (window.console) console.warn('[dt] ' + (fn.name || 'module') + ' failed:', err); }

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block robots %}index, follow{% endblock %}
-{% block title %}Digital Marketing Agency in Dubai | SEO & Web Development{% endblock %}
+{% block title %}AI-Powered Real Estate Marketing Agency in Dubai | Delemon {% endblock %}
 {% block body_class %}dt-modern dt-overlay-header{% endblock %}
 {% block legacy_head %}{% endblock %}
 {% block legacy_scripts %}{% endblock %}
@@ -9,6 +9,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'dt/reels.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'dt/home-ai.css' %}?v=2">
 <style>
   /* Audit link, bottom left of the hero: floats above the badges on wide screens, sits in the flow on smaller ones */
   .hm-audit { text-align: left; }
@@ -21,10 +22,11 @@
 {% endblock %}
 {% block extra_js %}
 <script src="{% static 'dt/reels.js' %}?v=2" defer></script>
+<script src="{% static 'dt/home-ai.js' %}?v=1" defer></script>
 {% endblock %}
 
 {% block head_meta %}
-<meta name="description" content="Dubai digital marketing agency for SEO, Meta & Google Ads, social media, web and app development, and real estate lead generation across 100+ UAE industries.">
+<meta name="description" content="AI-powered real estate marketing agency in Dubai. Get qualified property leads through Meta Ads, Google Ads, SEO, AI search and CRM automation.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Delemon Technology">
 <meta property="og:title" content="Delemon Technology | Digital Marketing Agency in Dubai">
@@ -36,7 +38,8 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Delemon Technology for Marketing and PR",
+  "name": "Delemon Technology",
+  "legalName": "Delemon Technology L.L.C", "foundingDate": "2018",
   "url": "https://www.delemontechnology.com/",
   "logo": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
   "image": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
@@ -68,7 +71,7 @@
     { "@type": "Question", "name": "Our website is outdated and not mobile-friendly. How can your web development services help?",
       "acceptedAnswer": { "@type": "Answer", "text": "We specialise in modern web development, creating fast, visually appealing, responsive websites built for search engines and conversions." } },
     { "@type": "Question", "name": "How can your strategies help create and manage effective online ads?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Our team crafts and manages targeted campaigns on Meta, Google and Bing, optimised for cost per lead and return on ad spend." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Our team crafts and manages targeted campaigns on Meta, Google and Microsoft Advertising, optimised for cost per lead and return on ad spend." } },
     { "@type": "Question", "name": "We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. From website design to comprehensive digital marketing, we support startups with end-to-end solutions run by one team." } }
   ]
@@ -89,11 +92,11 @@
         <a class="dt-pill" href="{% url 'about' %}" data-reveal>
           <span class="dt-pill__tag">Dubai</span> Google Partner &amp; Meta Business Partner <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <h1 class="dt-display" data-reveal="split" data-dt-split style="--d:80ms">Real Estate Marketing agency in  <em class="dt-accent">Dubai</em></h1>
-        <p class="dt-lead" data-reveal style="--d:160ms">We Help Dubai Businesses Get Real Calls, &amp; Real Leads & Real Sales With SEO, & Google Ads & Websites That Convert.</p>
+        <h1 class="dt-display" data-reveal="split" data-dt-split style="--d:80ms">AI-Powered Real Estate Marketing Agency in <em class="dt-accent">Dubai</em></h1>
+        <p class="dt-lead" data-reveal style="--d:160ms">We help Dubai brokerages and developers win more buyers with Meta and Google Ads, SEO, AI search and automated lead follow-up, all run by one team.</p>
         <div class="dt-hero__ctas" data-reveal style="--d:240ms">
           <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>Get a free growth plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-          <a class="dt-btn dt-btn--ghost dt-btn--lg" href="{% url 'projects' %}#campaigns" data-dt-magnetic>See real results</a>
+          <a class="dt-btn dt-btn--ghost dt-btn--lg" href="{% url 'projects' %}#work-campaigns" data-dt-magnetic>See real results</a>
           <div class="dt-hero__trust">
             <div class="dt-avatars" aria-hidden="true">
               <img src="{% static 'img/malak.jpeg' %}" alt="" width="38" height="38">
@@ -130,7 +133,7 @@
             <li class="fx-bus__chip"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>Meetings</li>
           </ul>
         </div>
-        <p class="fx-bus__feed" aria-hidden="true"><span class="fx-bus__live">Live</span><b data-fx-feed-t>New enquiry · Meta lead form</b><span data-fx-feed-s>2-bed off-plan · sent to CRM</span></p>
+        <p class="fx-bus__feed" aria-hidden="true"><span class="fx-bus__live">Example</span><b data-fx-feed-t>New enquiry · Meta lead form</b><span data-fx-feed-s>2-bed off-plan · sent to CRM</span></p>
       </div>
     </div>
 
@@ -157,32 +160,32 @@
     <div class="dt-marquee" data-dt-marquee style="--dt-marquee-s:80s">
       <div class="dt-marquee__track">
         <ul class="dt-marquee__list">
-          <li class="dt-marquee__item"><img src="{% static 'img/client_bkb.png' %}" alt="BKB Signature Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_discovery.webp' %}" alt="Discovery Homes" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_aijustoffplan1.webp' %}" alt="AI Just Offplan" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_hanland1.webp' %}" alt="Hanland Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_kaysan.png' %}" alt="Kaysan Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_kif_consultancy1.webp' %}" alt="KIF Consultancy" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_five_luxury1.webp' %}" alt="Five Luxury Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_buy_offplan1.webp' %}" alt="Buy Offplan UAE" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_livington1.webp' %}" alt="Livington Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_ktop.png' %}" alt="Key to Paradise Real Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_lovino.webp' %}" alt="Lovino Real Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_aile1.webp' %}" alt="AILE" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_lumena1.webp' %}" alt="Lumena" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_kif_realty1.webp' %}" alt="KIF Realty" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_goldvault.png' %}" alt="Gold Vault" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_leadersfort1.webp' %}" alt="Leaders Fort Real Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_cash_buyer1.webp' %}" alt="Cash Buyer Property" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_legacy1.webp' %}" alt="Legacy" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_kismet1.webp' %}" alt="Kismet Homes" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_distress_deal1.webp' %}" alt="Distress Deal" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_he_properties1.webp' %}" alt="HE Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_lohana1.webp' %}" alt="Lohana" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_fibs1.webp' %}" alt="FIBS" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_oromax.jpeg' %}" alt="oromax" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_hayat.png' %}" alt="hayat" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_hammerhand.jpeg' %}" alt="hammerhand" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/bkb-grey.webp' %}" alt="BKB Signature Properties" width="107" height="49" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/discovery-grey.webp' %}" alt="Discovery Homes" width="122" height="43" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/aijustoffplan-grey.webp' %}" alt="AI Just Offplan" width="148" height="20" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/hanland-grey.webp' %}" alt="Hanland Estate" width="93" height="56" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kaysan-grey.webp' %}" alt="Kaysan Properties" width="91" height="57" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kif_consultancy-grey.webp' %}" alt="KIF Consultancy" width="124" height="42" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/five_luxury-grey.webp' %}" alt="Five Luxury Properties" width="47" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/buy_offplan-grey.webp' %}" alt="Buy Offplan UAE" width="148" height="12" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/livington-grey.webp' %}" alt="Livington Properties" width="148" height="32" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/ktop-grey.webp' %}" alt="Key to Paradise Real Estate" width="83" height="63" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/lovino-grey.webp' %}" alt="Lovino Real Estate" width="97" height="54" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/aile-grey.webp' %}" alt="AILE" width="99" height="52" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/lumena-grey.webp' %}" alt="Lumena" width="148" height="24" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kif_realty-grey.webp' %}" alt="KIF Realty" width="57" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/goldvault-grey.webp' %}" alt="Gold Vault" width="148" height="34" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/leadersfort-grey.webp' %}" alt="Leaders Fort Real Estate" width="125" height="41" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/cash_buyer-grey.webp' %}" alt="Cash Buyer Property" width="115" height="45" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/legacy-grey.webp' %}" alt="Legacy" width="68" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kismet-grey.webp' %}" alt="Kismet Homes" width="120" height="43" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/distress_deal-grey.webp' %}" alt="Distress Deal" width="89" height="58" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/he_properties-grey.webp' %}" alt="HE Properties" width="116" height="45" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/lohana-grey.webp' %}" alt="Lohana" width="80" height="65" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/fibs-grey.webp' %}" alt="FIBS" width="117" height="44" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/oromax-grey.webp' %}" alt="oromax" width="73" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/hayat-grey.webp' %}" alt="hayat" width="148" height="21" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/hammerhand-grey.webp' %}" alt="hammerhand" width="92" height="57" loading="lazy"></li>
 
         </ul>
       </div>
@@ -190,42 +193,43 @@
     <div class="dt-marquee dt-marquee--reverse" data-dt-marquee style="--dt-marquee-s:90s">
       <div class="dt-marquee__track">
         <ul class="dt-marquee__list">
-          <li class="dt-marquee__item"><img src="{% static 'img/client_utopia1.webp' %}" alt="Realty Utopia" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_omega1.webp' %}" alt="Omega Real Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_royal1.webp' %}" alt="Royal Ideal Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_spacesmith.webp' %}" alt="Spacesmith Real Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_positive1.webp' %}" alt="Positive Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_zamindaar.png' %}" alt="Zamindaar Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_rose_island1.webp' %}" alt="Rose Island Real Estate" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_offplan_market1.webp' %}" alt="Offplan Market" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_viona.webp' %}" alt="Viona Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_topten1.webp' %}" alt="Top Ten Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_xopp1.webp' %}" alt="X-OPP" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_rich_brokers1.webp' %}" alt="Rich Brokers" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_stride_homes1.webp' %}" alt="Stride Homes" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_noor1.webp' %}" alt="Noor" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_orangespace.jpeg' %}" alt="Orange Spaces" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_nborn1.webp' %}" alt="Nborn Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_whiterock1.webp' %}" alt="Whiterock Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_quantis1.webp' %}" alt="Quantis" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_seeknsettle.svg' %}" alt="Seek n Settle" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_parva1.webp' %}" alt="Parva" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_neos1.webp' %}" alt="Neos Properties" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_rada1.webp' %}" alt="Rada" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_young&right1.webp' %}" alt="Young &amp; Right" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_mega.jpeg' %}" alt="mega" loading="lazy"></li>
-          <li class="dt-marquee__item"><img src="{% static 'img/client_mahira.jpeg' %}" alt="mahira" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/utopia-grey.webp' %}" alt="Realty Utopia" width="110" height="47" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/omega-grey.webp' %}" alt="Omega Real Estate" width="74" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/royal-grey.webp' %}" alt="Royal Ideal Properties" width="125" height="42" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/spacesmith-grey.webp' %}" alt="Spacesmith Real Estate" width="148" height="30" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/positive-grey.webp' %}" alt="Positive Properties" width="108" height="48" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/zamindaar-grey.webp' %}" alt="Zamindaar Properties" width="99" height="53" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/rose_island-grey.webp' %}" alt="Rose Island Real Estate" width="133" height="39" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/offplan_market-grey.webp' %}" alt="Offplan Market" width="148" height="19" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/viona-grey.webp' %}" alt="Viona Properties" width="59" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/topten-grey.webp' %}" alt="Top Ten Properties" width="109" height="48" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/rich_brokers-grey.webp' %}" alt="Rich Brokers" width="89" height="58" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/stride_homes-grey.webp' %}" alt="Stride Homes" width="60" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/noor-grey.webp' %}" alt="Noor" width="77" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/orangespace-grey.webp' %}" alt="Orange Spaces" width="66" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/nborn-grey.webp' %}" alt="Nborn Properties" width="118" height="44" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/whiterock-grey.webp' %}" alt="Whiterock Properties" width="121" height="43" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/quantis-grey.webp' %}" alt="Quantis" width="143" height="36" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/seeknsettle-grey.webp' %}" alt="Seek n Settle" width="90" height="58" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/parva-grey.webp' %}" alt="Parva" width="83" height="63" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/neos-grey.webp' %}" alt="Neos Properties" width="133" height="39" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/rada-grey.webp' %}" alt="Rada" width="128" height="41" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/young_right-grey.webp' %}" alt="Young &amp; Right" width="83" height="63" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/mega-grey.webp' %}" alt="mega" width="70" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/mahira-grey.webp' %}" alt="mahira" width="37" height="66" loading="lazy"></li>
 
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- ============================== HOW WE USE AI ============================== -->
+
   <!-- ============================== STATEMENT + STATS ============================== -->
   <section class="dt-section">
     <div class="dt-container">
       <p class="dt-eyebrow" data-reveal>Who we are</p>
-      <p class="dt-statement" data-dt-words>Drawing from a decade of expertise, Delemon Technology brings search engine optimisation, tailored web design, branding, social media marketing and strategic management <em>under one roof</em>, so every campaign, page and lead works towards the same goal: <em>your growth.</em></p>
+      <p class="dt-statement" data-dt-words>Since 2018, Delemon Technology has brought search engine optimisation, tailored web design, branding, social media marketing and strategic management <em>under one roof</em>, so every campaign, page and lead works towards the same goal: <em>your growth.</em></p>
 
       <div class="dt-stats" data-reveal>
         <div class="dt-stat">
@@ -233,8 +237,8 @@
           <p class="dt-stat__label">in sales generated for our clients</p>
         </div>
         <div class="dt-stat">
-          <div class="dt-stat__value"><span data-dt-count="10">10</span><span class="dt-stat__suf">+</span></div>
-          <p class="dt-stat__label">years of experience</p>
+          <div class="dt-stat__value"><span class="dt-stat__pre">Since</span><span>2018</span></div>
+          <p class="dt-stat__label">in business</p>
         </div>
         <div class="dt-stat">
           <div class="dt-stat__value"><span data-dt-count="4.8" data-dt-decimals="1">4.8</span><span class="dt-stat__suf">/5</span></div>
@@ -316,7 +320,7 @@
             <span class="dt-explorer__big" aria-hidden="true">01</span>
             <span class="dt-explorer__icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
             <h3>Social media that builds audiences and books enquiries</h3>
-            <p>As a leading social media marketing agency in Dubai, we create strategies that grow your presence, spark engagement and turn followers into customers, with every campaign tracked to the lead.</p>
+            <p>As a social media marketing agency in Dubai, we create strategies that grow your presence, spark engagement and turn followers into customers, with every campaign tracked to the lead.</p>
             <ul class="dt-checks">
               <li>Content strategy &amp; monthly calendars</li>
               <li>Reels, carousels &amp; short-form video</li>
@@ -377,7 +381,7 @@
             <span class="dt-explorer__big" aria-hidden="true">04</span>
             <span class="dt-explorer__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
             <h3>Paid search managed for cost per lead, not clicks</h3>
-            <p>Our Google Ads and Bing Ads specialists build tailored search marketing strategies that put you in front of buyers at the moment they are searching, and keep optimising until the numbers work.</p>
+            <p>Our Google Ads and Microsoft Advertising specialists build tailored search marketing strategies that put you in front of buyers at the moment they are searching, and keep optimising until the numbers work.</p>
             <ul class="dt-checks">
               <li>Search, Performance Max &amp; display</li>
               <li>Keyword &amp; competitor research</li>
@@ -397,7 +401,7 @@
             <span class="dt-explorer__big" aria-hidden="true">05</span>
             <span class="dt-explorer__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span>
             <h3>SEO services in Dubai that compound every month</h3>
-            <p>As a premier SEO agency in Dubai, we improve your rankings, grow organic traffic and keep your brand visible in a competitive market, with technical fixes, content and authority working together.</p>
+            <p>As an SEO agency in Dubai, we improve your rankings, grow organic traffic and keep your brand visible in a competitive market, with technical fixes, content and authority working together.</p>
             <ul class="dt-checks">
               <li>Technical SEO audits &amp; fixes</li>
               <li>Keyword strategy &amp; content</li>
@@ -444,7 +448,7 @@
           <p class="dt-eyebrow">Why Delemon</p>
           <h2 class="dt-h2" data-dt-split>One team for every part of your <em class="dt-accent">real estate lead</em></h2>
         </div>
-        <p class="dt-lead" data-reveal style="--d:100ms">Most agencies in Dubai use one company for ads, another for the website and a third for the CRM, and leads slip through the gaps. Our marketers and developers sit in the same office, so a new off-plan launch page, its campaigns and its CRM tracking are planned and built together.</p>
+        <p class="dt-lead" data-reveal style="--d:100ms">Most agencies in Dubai use one company for ads, another for the website and a third for the CRM, and leads slip through the gaps. Our marketers and developers work as one team across Dubai and Kerala, so a new off-plan launch page, its campaigns and its CRM tracking are planned and built together.</p>
       </div>
 
       <div class="dt-steps" data-dt-steps data-reveal>
@@ -520,7 +524,7 @@
             </div>
             <div class="dt-steps__mockwrap" aria-hidden="true">
               <div class="dt-mock" data-dt-tilt="7">
-                <div class="dt-mock__head"><b>New leads</b><span class="dt-mock__pill dt-mock__pill--gold">Live</span></div>
+                <div class="dt-mock__head"><b>New leads</b><span class="dt-mock__pill dt-mock__pill--gold">Example</span></div>
                 <div style="margin-top:10px">
                   <div class="dt-mock__lead"><span class="dt-mock__avatar">SA</span><span><b>2-bed enquiry</b><small>Meta lead form · assigned to agent</small></span><span class="dt-mock__pill">WhatsApp sent</span></div>
                   <div class="dt-mock__lead"><span class="dt-mock__avatar">RK</span><span><b>Villa viewing request</b><small>Google Search · assigned to agent</small></span><span class="dt-mock__pill">WhatsApp sent</span></div>
@@ -619,7 +623,7 @@
       <div class="dt-industries__copy" data-reveal="fade">
         <p class="dt-eyebrow">Expertise</p>
         <h2 class="dt-h2" data-dt-split>Industries <em class="dt-accent">we serve</em></h2>
-        <p class="dt-lead">From Dubai's best restaurants to respected schools, healthcare providers and major brands, our methods adapt to every industry. We take the time to understand your business and its values, and that personal approach is what sets us apart.</p>
+        <p class="dt-lead">From Dubai restaurants to respected schools, healthcare providers and major brands, our methods adapt to every industry. We take the time to understand your business and its values, and that personal approach is what sets us apart.</p>
         <button type="button" class="dt-btn dt-btn--dark" data-dt-quote data-dt-magnetic>Discuss your industry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </div>
       <ul class="dt-ind-grid" data-dt-spotlight-cards data-dt-progress>
@@ -770,7 +774,7 @@
         </details>
         <details>
           <summary>How can your strategies help create and manage effective online ads?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
-          <div class="dt-acc__body"><div>Our team crafts and manages targeted campaigns on Meta, Google and Bing, optimised for cost per lead and return on ad spend, with clear reporting so you always know what your budget delivers.</div></div>
+          <div class="dt-acc__body"><div>Our team crafts and manages targeted campaigns on Meta, Google and Microsoft Advertising, optimised for cost per lead and return on ad spend, with clear reporting so you always know what your budget delivers.</div></div>
         </details>
         <details>
           <summary>We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
