@@ -658,6 +658,10 @@ def sitemap(request):
         {'loc': reverse('areas_we_market'), 'priority': '0.7'},
         {'loc': reverse('website_audit'), 'priority': '0.7'},
         {'loc': reverse('crm_lead_response'), 'priority': '0.7'},
+        {'loc': reverse('ai_automation'), 'priority': '0.8'},
+        {'loc': reverse('ai_search'), 'priority': '0.8'},
+        {'loc': reverse('ai_development'), 'priority': '0.8'},
+        {'loc': reverse('xopp_platform'), 'priority': '0.8'},
         {'loc': reverse('lead_generation'), 'priority': '0.7'},
         {'loc': reverse('landingservice'), 'priority': '0.7'},
         {'loc': reverse('ios'), 'priority': '0.7'},
@@ -1237,3 +1241,21 @@ def website_audit_run(request):
         "load_time": f"{elapsed:.2f}",
         "categories": categories,
     })
+
+
+def ai_automation(request):
+    # Shows the screen recording once static/video/ai-automation-demo.mp4 exists; an illustration until then.
+    from django.contrib.staticfiles import finders
+    return render(request, 'main/ai_automation.html', {'demo_video': bool(finders.find('video/ai-automation-demo.mp4'))})
+
+
+def ai_search(request):
+    return render(request, 'main/ai_search.html')
+
+
+def ai_development(request):
+    return render(request, 'main/ai_development.html')
+
+
+def xopp_platform(request):
+    return render(request, 'main/xopp.html')

@@ -1,0 +1,413 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}AI Development Company in Dubai | Delemon Technology{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/ai-development-company-dubai/">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Custom AI tools, assistants and agents for UAE businesses, from the company behind the X-OPP platform.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="AI Development Company in Dubai | Delemon Technology">
+<meta property="og:description" content="Custom AI tools, assistants and agents for UAE businesses, from the company behind the X-OPP platform.">
+<meta property="og:url" content="https://www.delemontechnology.com/ai-development-company-dubai/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "AI development",
+ "serviceType": "Custom AI tools, assistants and agents",
+ "url": "https://www.delemontechnology.com/ai-development-company-dubai/",
+ "provider": {
+  "@id": "https://www.delemontechnology.com/#organization"
+ },
+ "areaServed": "AE"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is AI development?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "AI development involves designing, building and implementing software systems that use artificial intelligence to perform tasks such as analysing data, generating responses, recognising patterns and automating workflows."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does AI development cost in Dubai?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The cost depends on project complexity, data requirements, integrations, infrastructure and development time. A simple chatbot generally requires fewer resources than a custom enterprise AI platform."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does AI development take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Timelines depend on the solution. A basic AI proof of concept may take a few weeks, while a complex enterprise application can require several months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between AI development and machine learning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "AI development is the broader process of building intelligent applications. Machine learning is one area of AI that enables systems to learn patterns from data and make predictions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can AI integrate with existing business software?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. AI solutions can integrate with compatible CRM platforms, websites, mobile applications, databases and enterprise systems through APIs and other integration methods."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you provide custom AI chatbot development?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Custom AI chatbots can be developed to support customer enquiries, lead qualification, business information retrieval and automated communication."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What industries can benefit from AI development?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Real estate, healthcare, e-commerce, finance, education, hospitality, logistics and manufacturing can all benefit from appropriately designed AI solutions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I choose the right AI development company?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look for technical expertise, relevant project experience, transparent development processes, data security practices, integration capabilities and ongoing support."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who owns the software?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ownership is agreed in writing before work starts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is our data safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We agree what data is used, where it is stored and who can see it before we build."
+   }
+  }
+ ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'dt/ai-pages.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--ad">
+
+  <section class="dt-page-hero dt-noise aa-hero">
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container aa-hero__grid">
+      <div>
+        <h1 class="dt-page-hero__title">AI Development Company in <em class="dt-accent">Dubai</em> <span class="ad-h1-sub">for Smarter Business Solutions</span></h1>
+        <p class="dt-lead">We build practical AI that automates repetitive work, improves operations and supports better decisions.</p>
+        <p class="dt-lead">We built X-OPP, our own AI platform with 11 live products.</p>
+        <div class="aa-hero__ctas">
+          <a href="#ad-review" class="dt-btn dt-btn--gold dt-btn--lg">Book a free AI consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="#ad-build" class="dt-btn dt-btn--ghost dt-btn--lg">See what we build</a>
+        </div>
+      </div>
+
+      <figure class="dt-card ai-proof ai-proof--wide">
+        <img src="{% static 'img/ai/dev-xopp-crm.png' %}" alt="X-OPP CRM sales pipeline screen with sample lead details and a suggested property match" width="1354" height="820">
+        <figcaption>X-OPP CRM, built by our team. Sales pipeline with sample data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {% include "components/lead_flow.html" %}
+
+  <section class="dt-section dt-section--paper2" id="ad-build">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Services</p>
+          <h2 class="dt-h2">Our <em class="dt-accent">services</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Solutions built around your workflows, customers and goals.</p>
+        </div>
+      </div>
+      <div class="aa-grid aa-grid--seven">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Custom AI software development</h3>
+          <p class="dt-card__text">Tailored applications that automate operations, analyse information and support decisions.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">AI chatbots</h3>
+          <p class="dt-card__text">Chatbots that answer questions, qualify leads and connect with your systems.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">AI agents</h3>
+          <p class="dt-card__text">Agents that complete multi-step tasks in support, lead management and operations.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">AI model development</h3>
+          <p class="dt-card__text">We design, train, test and deploy models on your business data.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Generative AI</h3>
+          <p class="dt-card__text">LLM assistants, document processing and AI content tools.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Machine learning</h3>
+          <p class="dt-card__text">Forecasting, recommendations and customer behaviour analysis.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">AI integration and consulting</h3>
+          <p class="dt-card__text">We add AI to your CRM and business apps through APIs and workflows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Why custom AI</p>
+          <h2 class="dt-h2">Why <em class="dt-accent">custom AI</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Off-the-shelf tools do not always fit. Custom AI is built around your own processes and data.</p>
+        </div>
+      </div>
+      <ul class="aa-ticks aa-ticks--cards aa-ticks--three">
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Business automation:</strong> Less manual work.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Better decision-making:</strong> Insights from your data.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Improved customer experiences:</strong> Faster, relevant replies.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Scalability:</strong> Grows with your business.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Operational efficiency:</strong> Connected systems.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Competitive advantage:</strong> Capabilities that set you apart.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Process</p>
+          <h2 class="dt-h2">Our <em class="dt-accent">process</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Five steps, each tied to a real business need.</p>
+        </div>
+      </div>
+      <div class="aa-grid aa-grid--five">
+        <article class="dt-card">
+          <span class="dt-card__num">Step 01</span>
+          <h3 class="dt-card__title">Discovery and consultation</h3>
+          <p class="dt-card__text">We learn your goals, systems and challenges.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 02</span>
+          <h3 class="dt-card__title">Strategy and planning</h3>
+          <p class="dt-card__text">We plan the technology, data and priorities.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 03</span>
+          <h3 class="dt-card__title">Design and development</h3>
+          <p class="dt-card__text">We build your app, model, chatbot or automation.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 04</span>
+          <h3 class="dt-card__title">Testing and integration</h3>
+          <p class="dt-card__text">We test reliability, security and performance, then integrate.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 05</span>
+          <h3 class="dt-card__title">Deploy and optimise</h3>
+          <p class="dt-card__text">We monitor, maintain and improve it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="aa-head aa-head--solo">
+        <div>
+          <p class="dt-eyebrow">Compare</p>
+          <h2 class="dt-h2">AI vs <em class="dt-accent">traditional software</em></h2>
+        </div>
+      </div>
+      <div class="gs-table">
+        <table>
+          <thead><tr><th scope="col">Comparison</th><th scope="col">Traditional software</th><th scope="col">AI development</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Functionality</th><td data-label="Traditional software">Predetermined rules</td><td data-label="AI development">Can use learned patterns and models</td></tr>
+            <tr><th scope="row">Data usage</th><td data-label="Traditional software">Primarily stores and processes data</td><td data-label="AI development">Can analyse data to generate predictions or responses</td></tr>
+            <tr><th scope="row">Automation</th><td data-label="Traditional software">Rule-based workflows</td><td data-label="AI development">Intelligent, context-aware workflows</td></tr>
+            <tr><th scope="row">Adaptability</th><td data-label="Traditional software">Changes require programming</td><td data-label="AI development">Models can be updated or retrained</td></tr>
+            <tr><th scope="row">Applications</th><td data-label="Traditional software">Websites and business systems</td><td data-label="AI development">Chatbots, predictive systems and intelligent applications</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aa-note">Both approaches can work together. The right choice depends on your business requirements.</p>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Visibility</p>
+          <h2 class="dt-h2">AI search <em class="dt-accent">visibility</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Customers now use AI search to find businesses. We help you show up there.</p>
+        </div>
+      </div>
+      <ul class="aa-ticks aa-ticks--cards aa-ticks--seven">
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>AI search engine optimisation:</strong> Better structure and relevance for AI search.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Generative Engine Optimisation (GEO):</strong> Get referenced by generative AI.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Answer Engine Optimisation (AEO):</strong> Clear answers to real questions.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>AI-powered SEO services:</strong> Proven SEO with AI-assisted research.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>AI search visibility optimisation:</strong> Track your brand in AI answers.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>ChatGPT search optimisation:</strong> Be discoverable and credible in ChatGPT.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Google AI Overviews optimisation:</strong> Quality content Google can use.</span></li>
+      </ul>
+      <p class="aa-note">Businesses looking for an AI search optimisation agency in Dubai can work with our team to develop a strategy that connects organic search performance with emerging AI discovery channels. <a href="{% url 'ai_search' %}">See AI search optimisation</a></p>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Why us</p>
+          <h2 class="dt-h2">Why <em class="dt-accent">Delemon?</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Strategy, software development and marketing expertise in one team.</p>
+        </div>
+      </div>
+      <ul class="aa-ticks aa-ticks--cards aa-ticks--three">
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Integrated expertise:</strong> Marketing, software and technology under one roof.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Business-focused development:</strong> Built around real requirements.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Custom technology:</strong> Designed for your workflows.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Multiple industry capabilities:</strong> Real estate, e-commerce, healthcare and more.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>End-to-end support:</strong> Consultation to optimisation.</span></li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Growth-oriented thinking:</strong> Built for efficiency and growth.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  {% include "components/superintelligence.html" with talk_url="#ad-review" %}
+
+  <section class="dt-section dt-section--white">
+    <div class="dt-container aa-faq">
+      <div class="aa-faq__head">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">Frequently asked <em class="dt-accent">questions</em></h2>
+      </div>
+      <div class="dt-acc aa-acc" data-dt-accordion>
+        <details open><summary>What is AI development?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>AI development involves designing, building and implementing software systems that use artificial intelligence to perform tasks such as analysing data, generating responses, recognising patterns and automating workflows.</div></div></details>
+        <details><summary>How much does AI development cost in Dubai?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>The cost depends on project complexity, data requirements, integrations, infrastructure and development time. A simple chatbot generally requires fewer resources than a custom enterprise AI platform.</div></div></details>
+        <details><summary>How long does AI development take?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Timelines depend on the solution. A basic AI proof of concept may take a few weeks, while a complex enterprise application can require several months.</div></div></details>
+        <details><summary>What is the difference between AI development and machine learning?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>AI development is the broader process of building intelligent applications. Machine learning is one area of AI that enables systems to learn patterns from data and make predictions.</div></div></details>
+        <details><summary>Can AI integrate with existing business software?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Yes. AI solutions can integrate with compatible CRM platforms, websites, mobile applications, databases and enterprise systems through APIs and other integration methods.</div></div></details>
+        <details><summary>Do you provide custom AI chatbot development?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Yes. Custom AI chatbots can be developed to support customer enquiries, lead qualification, business information retrieval and automated communication.</div></div></details>
+        <details><summary>What industries can benefit from AI development?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Real estate, healthcare, e-commerce, finance, education, hospitality, logistics and manufacturing can all benefit from appropriately designed AI solutions.</div></div></details>
+        <details><summary>How do I choose the right AI development company?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Look for technical expertise, relevant project experience, transparent development processes, data security practices, integration capabilities and ongoing support.</div></div></details>
+        <details><summary>Who owns the software?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Ownership is agreed in writing before work starts.</div></div></details>
+        <details><summary>Is our data safe?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>We agree what data is used, where it is stored and who can see it before we build.</div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2" id="ad-review">
+    <div class="dt-container dt-contact">
+      <div>
+        <p class="dt-eyebrow">Free consultation</p>
+        <h2 class="dt-h2">Ready to turn your AI idea into a <em class="dt-accent">business solution?</em></h2>
+        <p class="dt-lead">Custom software, chatbots, AI agents or automation: tell us what you need.</p>
+      </div>
+      <div class="dt-formcard" data-dt-form-host>
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="AI development page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="AI development">
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="ad-name">Full name</label><input id="ad-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="dt-field__error">Please enter your name.</p></div>
+              <div class="dt-field"><label for="ad-phone">WhatsApp number</label><input id="ad-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971 50 000 0000" maxlength="20" data-dt-phone><p class="dt-field__error">Please enter a valid phone number.</p></div>
+            </div>
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="ad-company">Company name</label><input id="ad-company" name="company" type="text" autocomplete="organization" maxlength="150"></div>
+              <div class="dt-field"><label for="ad-type">Business type</label><select id="ad-type" name="business_type" style="width:100%"><option>Real estate agency</option><option>Property developer</option><option>Other</option></select></div>
+            </div>
+            <div class="dt-field"><label for="ad-message">The task your team repeats every day</label><input id="ad-message" name="message" type="text" maxlength="300"></div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Request AI consultation</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p style="margin-top:12px"><a class="dt-link-arrow" id="ad-wa" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request AI consultation via WhatsApp</a></p>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions"><button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+/* Pre-fill the WhatsApp message with whatever the visitor has typed */
+(function () {
+  var link = document.getElementById('ad-wa');
+  if (!link) return;
+  link.addEventListener('click', function () {
+    var lines = ['Hi, I would like a free AI consultation.'];
+    [['Name', 'ad-name'], ['Company', 'ad-company'], ['Business type', 'ad-type'], ['Task we repeat', 'ad-message']].forEach(function (f) {
+      var value = document.getElementById(f[1]).value.trim();
+      if (value) lines.push(f[0] + ': ' + value);
+    });
+    link.href = 'https://wa.me/971503482299?text=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+{% endblock %}

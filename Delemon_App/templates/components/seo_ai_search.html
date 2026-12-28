@@ -1,0 +1,61 @@
+{% load static %}
+{% comment %}
+  "SEO that also works for AI search" section, shared by the SEO page and the real estate SEO page.
+  Options:
+    section_class  extra class for the <section>, e.g. "dt-section--white"
+    ai_search_url  URL of the AI search optimisation page; the link only shows when this is passed
+  The visual is an illustration with placeholder text, not client data.
+{% endcomment %}
+<link rel="stylesheet" href="{% static 'dt/seo-ai.css' %}?v=1">
+<section class="dt-section {{ section_class }}" id="ai-search" aria-labelledby="sa-title">
+    <div class="dt-container sa">
+        <div class="sa__copy" data-reveal>
+            <p class="dt-eyebrow">AI search</p>
+            <h2 class="dt-h2" id="sa-title">SEO that also works for <em class="dt-accent">AI search</em></h2>
+            <p class="dt-lead">Buyers search on Google and ask AI tools too. We structure your pages so both can find, understand and cite them.</p>
+            {% if ai_search_url %}<a class="dt-link-arrow" href="{{ ai_search_url }}">AI search optimisation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{% endif %}
+        </div>
+
+        <div class="sa__card" data-reveal style="--d:120ms" aria-hidden="true">
+            <div class="sa__cap"><span>One structured page</span><span>Example</span></div>
+
+            <div class="sa__page">
+                <div class="sa__url"><i class="fa-solid fa-lock"></i>yourwebsite.ae/dubai-marina-apartments</div>
+                <span class="sa__h">Apartments for sale in Dubai Marina</span>
+                <div class="sa__lines"><i></i><i></i><i></i></div>
+                <div class="sa__chips">
+                    <span><i class="fa-solid fa-heading"></i>Clear headings</span>
+                    <span><i class="fa-solid fa-circle-question"></i>FAQs</span>
+                    <span><i class="fa-solid fa-code"></i>Schema</span>
+                </div>
+                <span class="sa__scan" style="--p:1"></span>
+            </div>
+
+            <svg class="sa__fork" viewBox="0 0 400 56" preserveAspectRatio="none" focusable="false">
+                <path class="sa__wire" d="M200,0 C200,30 100,26 100,56"/>
+                <path class="sa__wire" d="M200,0 C200,30 300,26 300,56"/>
+                <path class="sa__pulse" style="--p:0" pathLength="100" d="M200,0 C200,30 100,26 100,56"/>
+                <path class="sa__pulse" style="--p:2" pathLength="100" d="M200,0 C200,30 300,26 300,56"/>
+            </svg>
+
+            <div class="sa__outs">
+                <div class="sa__out" style="--p:0">
+                    <div class="sa__out-top"><span><i class="fa-brands fa-google"></i>Google</span><span class="sa__tag">Found</span></div>
+                    <small>yourwebsite.ae › dubai-marina</small>
+                    <b>Apartments for sale in Dubai Marina</b>
+                    Prices, floor plans and payment plans in one place.
+                </div>
+                <div class="sa__out" style="--p:2">
+                    <div class="sa__out-top"><span><i class="fa-solid fa-wand-magic-sparkles"></i>AI answer</span><span class="sa__tag">Cited</span></div>
+                    Dubai Marina has apartments across several budgets. For current listings, see <mark style="--p:2">yourwebsite.ae</mark>
+                </div>
+            </div>
+
+            <ol class="sa__steps">
+                <li style="--p:0"><i class="fa-solid fa-magnifying-glass"></i>Find</li>
+                <li style="--p:1"><i class="fa-solid fa-brain"></i>Understand</li>
+                <li style="--p:2"><i class="fa-solid fa-quote-right"></i>Cite</li>
+            </ol>
+        </div>
+    </div>
+</section>

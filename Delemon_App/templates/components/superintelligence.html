@@ -1,0 +1,19 @@
+{% load static %}
+{% comment %}
+  "Building towards business superintelligence" vision section, for the AI development page and the future X-OPP page.
+  Options: roadmap adds the "where we're going" paragraph (X-OPP page); talk_url  where "Talk to us about AI" goes (defaults to the contact page).
+  Wording rules: the module is in development. Never present it as built, live or running a business today.
+{% endcomment %}
+<section class="dt-section" id="superintelligence" aria-labelledby="si-title">
+  <div class="dt-container">
+    <div class="dt-card si">
+      <p class="si__label">In development</p>
+      <h2 class="dt-h2" id="si-title">Building towards business <em class="dt-accent">superintelligence</em></h2>
+      <p class="si__text">Our 11 X-OPP products already connect the daily work of a business. The next step is our superintelligence module. It is being designed to bring every operation together, from leads and people to finance and tasks, and run them end to end without human intervention.</p>
+      {% if roadmap %}<p class="si__text">Where we're going: this is a step towards more autonomous business operations, where connected workflows can coordinate activities across business functions.</p>{% endif %}
+      <p class="si__status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> This module is in development and is not yet available.</p>
+      <p class="si__partner">Planning a superintelligence programme? We are open to development and research partnerships.</p>
+      {% if talk_url %}<a class="dt-btn dt-btn--gold dt-btn--lg" href="{{ talk_url }}">Talk to us about AI <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{% else %}<a class="dt-btn dt-btn--gold dt-btn--lg" href="{% url 'contact' %}">Talk to us about AI <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{% endif %}
+    </div>
+  </div>
+</section>

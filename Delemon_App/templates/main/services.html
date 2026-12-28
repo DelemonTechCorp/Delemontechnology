@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Delemon Technology">
 <meta property="og:title" content="Digital Services in Dubai | Delemon Technology">
-<meta property="og:description" content="51 specialist services across digital marketing, real estate growth, web and app development, software and design.">
+<meta property="og:description" content="{{ service_counts.total }} specialist services across AI, digital marketing, real estate growth, web and app development, software and design.">
 <meta property="og:url" content="https://www.delemontechnology.com/full-digital-services">
 <meta property="og:image" content="https://www.delemontechnology.com{% static 'dt/img/luxuryacres.webp' %}">
 <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,13 @@
         { "@type": "ListItem", "position": 48, "name": "Graphic design", "url": "https://www.delemontechnology.com{% url 'graphic' %}" },
         { "@type": "ListItem", "position": 49, "name": "Product design", "url": "https://www.delemontechnology.com{% url 'product_design' %}" },
         { "@type": "ListItem", "position": 50, "name": "Print design", "url": "https://www.delemontechnology.com{% url 'print_design' %}" },
-        { "@type": "ListItem", "position": 51, "name": "Animation & motion", "url": "https://www.delemontechnology.com{% url 'animation' %}" }
+        { "@type": "ListItem", "position": 51, "name": "Animation & motion", "url": "https://www.delemontechnology.com{% url 'animation' %}" },
+        { "@type": "ListItem", "position": 52, "name": "Meta Ads agency Dubai", "url": "https://www.delemontechnology.com{% url 'meta_ads_agency_dubai' %}" },
+        { "@type": "ListItem", "position": 53, "name": "TikTok advertising Dubai", "url": "https://www.delemontechnology.com{% url 'tiktok_advertising_agency_dubai' %}" },
+        { "@type": "ListItem", "position": 54, "name": "Off-plan campaigns", "url": "https://www.delemontechnology.com{% url 'offplan_campaigns' %}" },
+        { "@type": "ListItem", "position": 55, "name": "AI automation", "url": "https://www.delemontechnology.com{% url 'ai_automation' %}" },
+        { "@type": "ListItem", "position": 56, "name": "AI search optimisation", "url": "https://www.delemontechnology.com{% url 'ai_search' %}" },
+        { "@type": "ListItem", "position": 57, "name": "AI development", "url": "https://www.delemontechnology.com{% url 'ai_development' %}" }
       ]
     },
     {
@@ -111,8 +117,8 @@
           </div>
         </div>
         <div class="dt-hero-facts" data-reveal="scale" style="--d:200ms">
-          <div class="dt-hero-fact"><strong><span data-dt-count="51">51</span></strong><span>specialist services</span></div>
-          <div class="dt-hero-fact"><strong>5</strong><span>practice areas, one team</span></div>
+          <div class="dt-hero-fact"><strong><span data-dt-count="{{ service_counts.total }}">{{ service_counts.total }}</span></strong><span>specialist services</span></div>
+          <div class="dt-hero-fact"><strong>{{ service_counts.areas }}</strong><span>practice areas, one team</span></div>
           <div class="dt-hero-fact"><strong><span data-dt-count="100">100</span><em>+</em></strong><span>clients across the UAE</span></div>
           <div class="dt-hero-fact"><strong><span data-dt-count="4.8" data-dt-decimals="1">4.8</span><em>/5</em></strong><span>from 450+ Google reviews</span></div>
         </div>
@@ -129,19 +135,49 @@
           <input type="search" placeholder="Search services, e.g. SEO, Shopify, Meta Ads" data-dt-filter-search autocomplete="off">
         </label>
         <div class="dt-toolbar__chips" role="group" aria-label="Filter by category">
-          <button type="button" class="dt-chip" data-dt-filter-btn="all" aria-pressed="true">All <span class="dt-chip__count">51</span></button>
-          <button type="button" class="dt-chip" data-dt-filter-btn="marketing" aria-pressed="false">Digital marketing <span class="dt-chip__count">13</span></button>
-          <button type="button" class="dt-chip" data-dt-filter-btn="realestate" aria-pressed="false">Real estate growth <span class="dt-chip__count">9</span></button>
-          <button type="button" class="dt-chip" data-dt-filter-btn="web" aria-pressed="false">Web, e-commerce &amp; apps <span class="dt-chip__count">11</span></button>
-          <button type="button" class="dt-chip" data-dt-filter-btn="software" aria-pressed="false">Software development <span class="dt-chip__count">11</span></button>
-          <button type="button" class="dt-chip" data-dt-filter-btn="design" aria-pressed="false">Design &amp; creative <span class="dt-chip__count">7</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="all" aria-pressed="true">All <span class="dt-chip__count">{{ service_counts.total }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="ai" aria-pressed="false">AI services <span class="dt-chip__count">{{ service_counts.ai }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="marketing" aria-pressed="false">Digital marketing <span class="dt-chip__count">{{ service_counts.marketing }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="realestate" aria-pressed="false">Real estate growth <span class="dt-chip__count">{{ service_counts.realestate }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="web" aria-pressed="false">Web, e-commerce &amp; apps <span class="dt-chip__count">{{ service_counts.web }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="software" aria-pressed="false">Software development <span class="dt-chip__count">{{ service_counts.software }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="design" aria-pressed="false">Design &amp; creative <span class="dt-chip__count">{{ service_counts.design }}</span></button>
         </div>
-        <p class="dt-toolbar__count" aria-live="polite"><strong data-dt-filter-count>51</strong> services</p>
+        <p class="dt-toolbar__count" aria-live="polite"><strong data-dt-filter-count>{{ service_counts.total }}</strong> services</p>
       </div>
+
+      <section class="dt-dir__group" data-dt-filter-group id="ai-services" aria-labelledby="ai-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="ai-title"><span>01</span>AI services</h2>
+          <p>Automation, AI search and custom AI tools for UAE businesses.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'ai_automation' %}" data-dt-filter-item data-cat="ai" data-text="ai automation agency dubai crm, calls and lead follow-up. artificial intelligence whatsapp lead assignment call transcription ai services software development">
+            <span class="dt-svc__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">AI automation</span><span class="dt-svc__desc">CRM, calls and WhatsApp connected so every lead is followed up.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'ai_search' %}" data-dt-filter-item data-cat="ai" data-text="ai search optimisation geo aeo agency dubai chatgpt gemini perplexity google ai overviews digital marketing">
+            <span class="dt-svc__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">AI search optimisation</span><span class="dt-svc__desc">GEO and AEO so AI tools can find, mention and cite your brand.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'ai_development' %}" data-dt-filter-item data-cat="ai" data-text="ai development company dubai assistants agents voice custom ai platforms x-opp software development">
+            <span class="dt-svc__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">AI development</span><span class="dt-svc__desc">Custom AI assistants, agents and tools built into your business.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'chatgpt' %}" data-dt-filter-item data-cat="ai" data-text="chatgpt ads for real estate get your projects recommended in ai answers and chatgpt ads. ai chatgpt llm answers real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">ChatGPT ads for real estate</span><span class="dt-svc__desc">Get your projects recommended in AI answers and ChatGPT ads.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
 
       <section class="dt-dir__group" data-dt-filter-group id="marketing-services" aria-labelledby="marketing-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="marketing-title"><span>01</span>Digital marketing</h2>
+          <h2 id="marketing-title"><span>02</span>Digital marketing</h2>
           <p>Get found, get chosen: search, social and paid media planned around cost per lead.</p>
         </div>
         <div class="dt-dir__grid">
@@ -173,6 +209,16 @@
           <a class="dt-svc" href="{% url 'social_media_marketing_agency_dubai' %}" data-dt-filter-item data-cat="marketing" data-text="social media agency dubai a dubai team for instagram, tiktok, linkedin and meta ads. smm meta ads dubai agency digital marketing">
             <span class="dt-svc__icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
             <span class="dt-svc__body"><span class="dt-svc__title">Social media agency Dubai</span><span class="dt-svc__desc">A Dubai team for Instagram, TikTok, LinkedIn and Meta Ads.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'meta_ads_agency_dubai' %}" data-dt-filter-item data-cat="marketing" data-text="meta ads agency dubai facebook and instagram campaigns managed for cost per lead. facebook ads instagram ads paid social lead ads digital marketing">
+            <span class="dt-svc__icon"><i class="fa-brands fa-meta" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Meta Ads agency Dubai</span><span class="dt-svc__desc">Facebook and Instagram campaigns managed for cost per lead.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'tiktok_advertising_agency_dubai' %}" data-dt-filter-item data-cat="marketing" data-text="tiktok advertising dubai tiktok ad campaigns and creative that reach uae audiences. tiktok ads agency paid social short video digital marketing">
+            <span class="dt-svc__icon"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">TikTok advertising Dubai</span><span class="dt-svc__desc">TikTok ad campaigns and creative that reach UAE audiences.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
           </a>
           <a class="dt-svc" href="{% url 'content' %}" data-dt-filter-item data-cat="marketing" data-text="content marketing articles, landing pages and video scripts written to rank and convert. copywriting blog writing digital marketing">
@@ -215,7 +261,7 @@
 
       <section class="dt-dir__group" data-dt-filter-group id="realestate-services" aria-labelledby="realestate-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="realestate-title"><span>02</span>Real estate growth</h2>
+          <h2 id="realestate-title"><span>03</span>Real estate growth</h2>
           <p>Our core practice: leads, websites and campaigns for UAE brokerages and developers.</p>
         </div>
         <div class="dt-dir__grid">
@@ -249,9 +295,9 @@
             <span class="dt-svc__body"><span class="dt-svc__title">Real estate social media</span><span class="dt-svc__desc">Content, Meta Ads and targeting built for property buyers.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
           </a>
-          <a class="dt-svc" href="{% url 'chatgpt' %}" data-dt-filter-item data-cat="realestate" data-text="chatgpt ads for real estate get your projects recommended in ai answers and chatgpt ads. ai chatgpt llm answers real estate growth">
-            <span class="dt-svc__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
-            <span class="dt-svc__body"><span class="dt-svc__title">ChatGPT ads for real estate</span><span class="dt-svc__desc">Get your projects recommended in AI answers and ChatGPT ads.</span></span>
+          <a class="dt-svc" href="{% url 'offplan_campaigns' %}" data-dt-filter-item data-cat="realestate" data-text="off-plan campaigns launch marketing for new projects, from teaser to sell-out. offplan project launch developers property real estate growth">
+            <span class="dt-svc__icon"><i class="fa-solid fa-building-circle-arrow-right" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Off-plan campaigns</span><span class="dt-svc__desc">Launch marketing for new projects, from teaser to sell-out.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
           </a>
           <a class="dt-svc" href="{% url 'real_estate_agency_abudhabi' %}" data-dt-filter-item data-cat="realestate" data-text="real estate marketing abu dhabi campaigns tuned for abu dhabi buyers and investors. abu dhabi property real estate growth">
@@ -269,7 +315,7 @@
 
       <section class="dt-dir__group" data-dt-filter-group id="web-services" aria-labelledby="web-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="web-title"><span>03</span>Web, e-commerce &amp; apps</h2>
+          <h2 id="web-title"><span>04</span>Web, e-commerce &amp; apps</h2>
           <p>Fast websites, online stores and mobile apps that are easy to run and built to convert.</p>
         </div>
         <div class="dt-dir__grid">
@@ -333,7 +379,7 @@
 
       <section class="dt-dir__group" data-dt-filter-group id="software-services" aria-labelledby="software-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="software-title"><span>04</span>Software development</h2>
+          <h2 id="software-title"><span>05</span>Software development</h2>
           <p>Custom platforms, APIs and quality assurance by engineers who ship.</p>
         </div>
         <div class="dt-dir__grid">
@@ -397,7 +443,7 @@
 
       <section class="dt-dir__group" data-dt-filter-group id="design-services" aria-labelledby="design-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="design-title"><span>05</span>Design &amp; creative</h2>
+          <h2 id="design-title"><span>06</span>Design &amp; creative</h2>
           <p>Brand, interface and motion design that makes every touchpoint look the part.</p>
         </div>
         <div class="dt-dir__grid">

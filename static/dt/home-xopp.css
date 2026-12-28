@@ -1,0 +1,115 @@
+/* Home page: "Meet X-OPP" product section (main/home.html).
+   Intro on the left, a product console on the right: five modules wired into the X-OPP app.
+   Built on the dt.css tokens (gold on ink), so it matches the other sections and follows the light theme. Motion is CSS only. */
+@property --hx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.hm-xopp { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+
+/* ---- Intro ---- */
+.hm-xopp__intro .dt-h2 { margin-top: 18px; }
+.hm-xopp__intro .dt-lead { margin-top: 20px; }
+.hm-xopp__intro .dt-lead strong { color: var(--dt-text); font-weight: 600; }
+.hm-xopp__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* ---- Console card ---- */
+.hm-xopp__card { position: relative; border-radius: var(--dt-radius-xl); overflow: hidden; background: var(--dt-white); border: 1px solid var(--dt-line); box-shadow: var(--dt-shadow-2); isolation: isolate; }
+.hm-xopp__card::before {
+  content: ""; position: absolute; z-index: -1; right: -140px; top: -80px; width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(250, 178, 6, .2), transparent);
+}
+.hm-xopp__card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--dt-line) 1px, transparent 1px), linear-gradient(90deg, var(--dt-line) 1px, transparent 1px); background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(80% 80% at 70% 45%, #000, transparent 78%); mask-image: radial-gradient(80% 80% at 70% 45%, #000, transparent 78%);
+}
+
+.hm-xopp__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--dt-line); font: 500 11.5px/1 var(--fx-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dt-text-3); }
+.hm-xopp__bar span:first-child { display: flex; align-items: center; gap: 10px; color: var(--dt-text-2); }
+.hm-xopp__bar span:first-child::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dt-gold); box-shadow: 0 0 0 4px rgba(250, 178, 6, .18); }
+.hm-xopp__tag { padding: 6px 10px; border-radius: 999px; background: var(--dt-gold); color: #05060B; font: 700 10.5px/1 var(--dt-font); letter-spacing: .08em; white-space: nowrap; }
+
+.hm-xopp__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(40px, .45fr) minmax(0, 290px); align-items: stretch; padding: clamp(20px, 2.8vw, 34px); padding-left: clamp(18px, 2.4vw, 28px); }
+
+/* Modules */
+.hm-xopp__mods { display: grid; grid-template-rows: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+.hm-xopp__mods li { display: flex; align-items: center; }
+.hm-xopp__mod {
+  position: relative; width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 13px;
+  border: 1px solid var(--dt-line-strong); border-radius: var(--dt-radius); background: var(--dt-paper);
+  font: 600 16px/1.2 var(--fx-display); letter-spacing: -.02em; color: var(--dt-text);
+}
+.hm-xopp__mod i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; font-size: 15px; color: var(--dt-gold-text); background: rgba(250, 178, 6, .08); box-shadow: inset 0 0 0 1px rgba(250, 178, 6, .3); }
+.hm-xopp__mod::after { content: ""; position: absolute; right: -5px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--dt-white); border: 1px solid var(--dt-line-strong); }
+
+/* Wires */
+.hm-xopp__wires { width: 100%; height: 100%; overflow: visible; }
+.hm-xopp__wires path { fill: none; vector-effect: non-scaling-stroke; }
+.hm-xopp__wire { stroke: var(--dt-line-strong); stroke-width: 1; }
+.hm-xopp__pulse { stroke: #FFD66B; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 100; stroke-dashoffset: 14; opacity: 0; filter: drop-shadow(0 0 4px rgba(250, 178, 6, .9)); }
+
+/* App */
+.hm-xopp__device { position: relative; align-self: center; margin: 0; padding: 2px; border-radius: 26px; background: conic-gradient(from var(--hx-a), rgba(250, 178, 6, .12), #FFE08A, #FAB206, #FF8A1F, rgba(250, 178, 6, .12) 70%); box-shadow: 0 34px 70px -34px rgba(250, 178, 6, .55); }
+.hm-xopp__device img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 24px; background: #E9E9EC; }
+.hm-xopp__hub {
+  position: absolute; left: -22px; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: #05060B;
+  background: var(--fx-grad); box-shadow: 0 0 0 5px var(--dt-white), 0 0 30px rgba(250, 178, 6, .7);
+}
+.hm-xopp__device figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: rgba(5, 6, 11, .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 500 10.5px/1.2 var(--fx-mono); letter-spacing: .1em; text-transform: uppercase; color: #EDF0F7; }
+.hm-xopp__device figcaption i { color: var(--dt-gold); }
+
+/* Footer strip */
+.hm-xopp__foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--dt-line); }
+.hm-xopp__foot div { display: flex; align-items: center; gap: 12px; padding: 18px clamp(18px, 2.4vw, 28px); font-size: 14.5px; line-height: 1.35; color: var(--dt-text-2); }
+.hm-xopp__foot div + div { border-left: 1px solid var(--dt-line); background: var(--dt-gold-tint); }
+.hm-xopp__foot i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; font-size: 14px; color: var(--dt-gold-text); background: rgba(250, 178, 6, .08); box-shadow: inset 0 0 0 1px rgba(250, 178, 6, .3); }
+.hm-xopp__foot div + div i { background: var(--dt-gold); color: #05060B; box-shadow: none; }
+.hm-xopp__foot b { display: block; font-weight: 600; color: var(--dt-text); }
+
+/* ---- Motion: each module lights up in turn and sends a pulse to the app ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-xopp__device { animation: hm-xopp-spin 9s linear infinite; }
+  .hm-xopp__mod { animation: hm-xopp-on 10s infinite; animation-delay: calc(var(--n) * 2s); }
+  .hm-xopp__mod i { animation: hm-xopp-icon 10s infinite; animation-delay: calc(var(--n) * 2s); }
+  .hm-xopp__pulse { animation: hm-xopp-pulse 10s linear infinite; animation-delay: calc(var(--n) * 2s + .35s); }
+  .hm-xopp__hub { animation: hm-xopp-hub 2s ease-in-out infinite; animation-delay: 1.2s; }
+  .hm-xopp__bar span:first-child::before { animation: hm-xopp-live 2s ease-in-out infinite; }
+}
+@keyframes hm-xopp-spin { to { --hx-a: 360deg; } }
+@keyframes hm-xopp-on {
+  0%, 22%, 100% { border-color: var(--dt-line-strong); box-shadow: none; }
+  3%, 17% { border-color: rgba(250, 178, 6, .6); box-shadow: 0 0 44px -16px rgba(250, 178, 6, .75); }
+}
+@keyframes hm-xopp-icon {
+  0%, 22%, 100% { color: var(--dt-gold-text); background: rgba(250, 178, 6, .08); }
+  3%, 17% { color: #05060B; background: var(--dt-gold); }
+}
+@keyframes hm-xopp-pulse {
+  0% { stroke-dashoffset: 14; opacity: 0; }
+  1% { opacity: 1; }
+  13% { stroke-dashoffset: -100; opacity: 1; }
+  14%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes hm-xopp-hub { 0%, 100% { scale: 1; } 50% { scale: 1.1; } }
+@keyframes hm-xopp-live { 0%, 100% { box-shadow: 0 0 0 4px rgba(250, 178, 6, .18); } 50% { box-shadow: 0 0 0 7px rgba(250, 178, 6, .05); } }
+
+/* ---- Light theme: gold text needs the darker token, the rest follows the variables ---- */
+html[data-dt-theme="light"] .hm-xopp__mod { background: #FFFFFF; }
+html[data-dt-theme="light"] .hm-xopp__pulse { stroke: #E09A00; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1020px) {
+  .hm-xopp { grid-template-columns: 1fr; }
+  .hm-xopp__card { max-width: 680px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  .hm-xopp__body { grid-template-columns: 1fr; gap: 22px; justify-items: center; }
+  .hm-xopp__mods { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .hm-xopp__mod { width: auto; padding: 7px 14px 7px 7px; font-size: 15px; border-radius: 999px; }
+  .hm-xopp__mod i { width: 30px; height: 30px; border-radius: 50%; font-size: 13px; }
+  .hm-xopp__mod::after, .hm-xopp__wires, .hm-xopp__hub { display: none; }
+  .hm-xopp__device { width: min(290px, 88%); }
+  .hm-xopp__foot { grid-template-columns: 1fr; }
+  .hm-xopp__foot div + div { border-left: 0; border-top: 1px solid var(--dt-line); }
+  .hm-xopp__bar { letter-spacing: .1em; }
+  .hm-xopp__ctas .dt-btn { flex: 1 1 auto; }
+}

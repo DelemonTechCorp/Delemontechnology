@@ -335,6 +335,9 @@
         </div>
     </section>
 
+    <!-- ============================== AI SEARCH ============================== -->
+    {% url 'ai_search' as ai_search_page %}{% include "components/seo_ai_search.html" with section_class="dt-section--white" ai_search_url=ai_search_page %}
+
     <!-- ============================== PARTNER ============================== -->
     <section class="dt-section dt-section--tight">
         <div class="dt-container">

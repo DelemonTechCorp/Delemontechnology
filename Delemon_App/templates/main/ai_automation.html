@@ -1,0 +1,436 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}AI Automation Agency in Dubai | CRM, Calls & Leads{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/ai-automation-agency-dubai/">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="AI automation for Dubai real estate and growing businesses. Capture, assign and follow up every lead across your CRM, calls and WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="AI Automation Agency in Dubai | CRM, Calls &amp; Leads">
+<meta property="og:description" content="AI automation for Dubai real estate and growing businesses. Capture, assign and follow up every lead across your CRM, calls and WhatsApp.">
+<meta property="og:url" content="https://www.delemontechnology.com/ai-automation-agency-dubai/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "AI automation",
+ "serviceType": "AI automation for CRM, calls and lead follow-up",
+ "url": "https://www.delemontechnology.com/ai-automation-agency-dubai/",
+ "provider": { "@id": "https://www.delemontechnology.com/#organization" },
+ "areaServed": "AE"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does an AI automation agency in Dubai do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It develops intelligent workflows that automate repetitive tasks, connect business software and support customer management and operational efficiency."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will AI automation replace my sales team?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It supports agents through automated sorting, reminders, conversation summaries and administrative assistance."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a new CRM system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not necessarily. We evaluate your existing CRM and identify available integration options."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I choose who receives each lead?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Lead assignment rules can be configured according to agents, branches, campaigns and other business criteria."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can AI automation connect with WhatsApp?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, through supported WhatsApp Business integrations and approved messaging processes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does setup take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on your CRM and channels. You get a timeline after the free review."
+   }
+  }
+ ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'dt/ai-pages.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--aa">
+
+  <section class="dt-page-hero dt-noise aa-hero">
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container aa-hero__grid">
+      <div>
+        <h1 class="dt-page-hero__title">AI Automation Agency in <em class="dt-accent">Dubai</em></h1>
+        <p class="aa-hero__sub">Connect your ads, CRM, calls and WhatsApp with intelligent automation</p>
+        <p class="dt-lead">Leads go cold when nobody calls back. We connect your ads, CRM, calls and WhatsApp so every enquiry reaches the right agent and gets followed up.</p>
+        <div class="aa-hero__ctas">
+          <a href="#aa-review" class="dt-btn dt-btn--gold dt-btn--lg">Book a free automation review <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="#aa-how" class="dt-btn dt-btn--ghost dt-btn--lg">See how it works</a>
+        </div>
+      </div>
+
+      {% if demo_video %}
+      <figure class="dt-card ai-proof">
+        <video src="{% static 'video/ai-automation-demo.mp4' %}" controls muted playsinline preload="metadata" aria-label="Screen recording of one lead moving from an ad to the CRM to an agent"></video>
+        <figcaption>One lead: ad to CRM to agent.</figcaption>
+      </figure>
+      {% else %}
+      <figure class="dt-card ai-proof">
+        <img src="{% static 'img/xopp-app.jpeg' %}" alt="X-OPP app on two phones: the sign-in screen and the workspace dashboard" width="1024" height="1536">
+        <figcaption>X-OPP, the platform we built: sign-in and workspace screens.</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+  </section>
+
+  {% include "components/lead_flow.html" %}
+
+  <section class="dt-section" id="aa-about">
+    <div class="dt-container">
+      <div class="aa-head aa-head--solo">
+        <div>
+          <p class="dt-eyebrow">The basics</p>
+          <h2 class="dt-h2">What is <em class="dt-accent">AI automation?</em></h2>
+        </div>
+      </div>
+      <div class="aa-grid">
+        <article class="dt-card"><p class="dt-card__text">AI automation completes repetitive tasks with less manual work. It can also read, summarize and organize information.</p></article>
+        <article class="dt-card"><p class="dt-card__text">Use it to manage enquiries, assign tasks and spot what needs attention now.</p></article>
+        <article class="dt-card"><p class="dt-card__text">We focus on practical problems and support your team rather than replace it.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2" id="aa-what">
+    <div class="dt-container">
+      <div class="aa-head aa-head--solo">
+        <div>
+          <p class="dt-eyebrow">Automation</p>
+          <h2 class="dt-h2">What we <em class="dt-accent">automate</em></h2>
+        </div>
+      </div>
+      <div class="aa-grid">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Lead capture</h3>
+          <p class="dt-card__text">Meta lead forms, websites and campaigns go straight into your CRM.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Lead assignment</h3>
+          <p class="dt-card__text">Leads go to the right agent or branch by your rules.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Overdue alerts</h3>
+          <p class="dt-card__text">Unattended leads are flagged and reassigned.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Call transcription</h3>
+          <p class="dt-card__text">Calls become text with a summary and suggested outcome, with consent.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-house-circle-check" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Property matching</h3>
+          <p class="dt-card__text">Matches by budget, location and inventory.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">WhatsApp alerts</h3>
+          <p class="dt-card__text">Alerts for new enquiries and overdue follow-ups.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section" id="aa-services">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Services</p>
+          <h2 class="dt-h2">Our <em class="dt-accent">services</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Custom automation that cuts manual work.</p>
+        </div>
+      </div>
+      <div class="aa-grid gs-grid">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Business process automation</h3>
+          <p class="dt-card__text">Automate approvals, data entry and admin.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">AI workflow automation</h3>
+          <p class="dt-card__text">Triggers and rules that link your apps.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">CRM and ERP automation</h3>
+          <p class="dt-card__text">One view of customers, sales and operations.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">AI agent development</h3>
+          <p class="dt-card__text">Assistants for routine enquiries, within your rules.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Custom automation</h3>
+          <p class="dt-card__text">Built around your software and challenges, and ready to grow.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--white" id="aa-industries">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Industries</p>
+          <h2 class="dt-h2">Industries we <em class="dt-accent">automate</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Workflows shaped to each industry.</p>
+        </div>
+      </div>
+      <div class="aa-grid aa-grid--4">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Real estate</h3>
+          <p class="dt-card__text">Lead allocation, property matching, client follow-ups and campaign reporting.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Restaurants and food industry</h3>
+          <p class="dt-card__text">Reservation enquiries, customer communication and order-related notifications.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-sailboat" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Yacht, travel and tourism</h3>
+          <p class="dt-card__text">Booking enquiries, customer preferences and itinerary support.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Manufacturing and FMCG</h3>
+          <p class="dt-card__text">Inventory notifications, internal reporting and document workflows.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Professional services</h3>
+          <p class="dt-card__text">Client onboarding, appointment scheduling and task management.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Healthcare</h3>
+          <p class="dt-card__text">Administrative enquiries, appointment reminders and approved non-clinical workflows.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-house-chimney-user" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Holiday homes</h3>
+          <p class="dt-card__text">Guest communication, booking updates and service coordination.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-paint-roller" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Renovation and interior decor</h3>
+          <p class="dt-card__text">Project enquiries, quotation workflows and customer follow-ups.</p>
+        </article>
+      </div>
+      <p class="aa-note">Our enterprise AI automation services in the UAE can also be scoped around more complex integrations, departmental requirements and approval processes.</p>
+    </div>
+  </section>
+
+  <section class="dt-section" id="aa-how">
+    <div class="dt-container">
+      <div class="aa-head aa-head--solo">
+        <div>
+          <p class="dt-eyebrow">Process</p>
+          <h2 class="dt-h2">How it <em class="dt-accent">works</em></h2>
+        </div>
+      </div>
+      <div class="aa-grid aa-grid--five">
+        <article class="dt-card">
+          <span class="dt-card__num">Step 01</span>
+          <h3 class="dt-card__title">Business workflow assessment</h3>
+          <p class="dt-card__text">We map how enquiries and tasks move today.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 02</span>
+          <h3 class="dt-card__title">Define your automation rules</h3>
+          <p class="dt-card__text">We set assignment, deadlines and escalation rules.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 03</span>
+          <h3 class="dt-card__title">System integration and development</h3>
+          <p class="dt-card__text">We connect your ads, CRM, calls and WhatsApp.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 04</span>
+          <h3 class="dt-card__title">Testing and implementation</h3>
+          <p class="dt-card__text">We test real scenarios, including exceptions.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__num">Step 05</span>
+          <h3 class="dt-card__title">Training and performance review</h3>
+          <p class="dt-card__text">We train your team and review results.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="dt-card aa-band">
+        <div>
+          <p class="dt-eyebrow">Real estate</p>
+          <h2 class="dt-h2">Built for Dubai <em class="dt-accent">real estate businesses</em></h2>
+          <p class="dt-lead">Off-plan launches bring many enquiries at once. Automation shares them out and shows managers which leads are waiting.</p>
+          <ul class="aa-ticks">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Faster lead distribution</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Improved follow-up management</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>AI-assisted property recommendations</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Centralized customer information</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Greater visibility into agent activities</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i>Reduced repetitive administrative work</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2" id="aa-why">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Why us</p>
+          <h2 class="dt-h2">Why <em class="dt-accent">Delemon?</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>Marketing, software and CRM integration in one team.</p>
+        </div>
+      </div>
+      <ul class="aa-ticks aa-ticks--cards">
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Customized automation strategies</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Integration with existing business applications</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Real estate marketing expertise</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Intelligent lead management</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Practical workflow improvements</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Human-centered automation</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Performance monitoring and continuous improvement</li>
+        <li class="dt-card"><i class="fa-solid fa-check" aria-hidden="true"></i>Scalable business solutions</li>
+      </ul>
+      <p class="aa-note">We automate only where it adds practical value.</p>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container aa-faq">
+      <div class="aa-faq__head">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">Questions, <em class="dt-accent">answered</em></h2>
+      </div>
+      <div class="dt-acc aa-acc" data-dt-accordion>
+        <details open><summary>What does an AI automation agency in Dubai do?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>It develops intelligent workflows that automate repetitive tasks, connect business software and support customer management and operational efficiency.</div></div></details>
+        <details><summary>Will AI automation replace my sales team?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>No. It supports agents through automated sorting, reminders, conversation summaries and administrative assistance.</div></div></details>
+        <details><summary>Do I need a new CRM system?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Not necessarily. We evaluate your existing CRM and identify available integration options.</div></div></details>
+        <details><summary>Can I choose who receives each lead?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Yes. Lead assignment rules can be configured according to agents, branches, campaigns and other business criteria.</div></div></details>
+        <details><summary>Can AI automation connect with WhatsApp?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Yes, through supported WhatsApp Business integrations and approved messaging processes.</div></div></details>
+        <details><summary>How long does setup take?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>It depends on your CRM and channels. You get a timeline after the free review.</div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2" id="aa-review">
+    <div class="dt-container dt-contact">
+      <div>
+        <p class="dt-eyebrow">Free review</p>
+        <h2 class="dt-h2">Find out where your leads are <em class="dt-accent">getting lost.</em></h2>
+        <p class="dt-lead">Book a free automation review.</p>
+      </div>
+      <div class="dt-formcard" data-dt-form-host>
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="AI automation page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="AI automation">
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="aa-name">Full name</label><input id="aa-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="dt-field__error">Please enter your name.</p></div>
+              <div class="dt-field"><label for="aa-phone">WhatsApp number</label><input id="aa-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971 50 000 0000" maxlength="20" data-dt-phone><p class="dt-field__error">Please enter a valid phone number.</p></div>
+            </div>
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="aa-company">Company name</label><input id="aa-company" name="company" type="text" autocomplete="organization" maxlength="150"></div>
+              <div class="dt-field"><label for="aa-type">Business type</label><select id="aa-type" name="business_type" style="width:100%"><option>Real estate agency</option><option>Property developer</option><option>Other</option></select></div>
+            </div>
+            <div class="dt-field"><label for="aa-message">Your requirement</label><input id="aa-message" name="message" type="text" maxlength="300"></div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Request automation review</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p style="margin-top:12px"><a class="dt-link-arrow" id="aa-wa" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request automation review via WhatsApp</a></p>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions"><button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+/* Pre-fill the WhatsApp message with whatever the visitor has typed */
+(function () {
+  var link = document.getElementById('aa-wa');
+  if (!link) return;
+  link.addEventListener('click', function () {
+    var lines = ['Hi, I would like a free automation review.'];
+    [['Name', 'aa-name'], ['Company', 'aa-company'], ['Business type', 'aa-type'], ['Requirement', 'aa-message']].forEach(function (f) {
+      var value = document.getElementById(f[1]).value.trim();
+      if (value) lines.push(f[0] + ': ' + value);
+    });
+    link.href = 'https://wa.me/971503482299?text=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+{% endblock %}

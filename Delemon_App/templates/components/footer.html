@@ -58,6 +58,18 @@
         <li><a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a></li>
         <li><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi real estate</a></li>
         <li><a href="{% url 'offplan_campaigns' %}">Off-plan campaigns</a></li>
+        <li><a href="{% url 'xopp_platform' %}">X-OPP platform</a></li>
+      </ul>
+    </nav>
+
+    <div class="dt-footer__stack">
+    <nav class="dt-footer__col" aria-label="AI services">
+      <p class="dt-footer__title">AI services</p>
+      <ul>
+        <li><a href="{% url 'ai_automation' %}">AI automation</a></li>
+        <li><a href="{% url 'ai_search' %}">AI search optimisation</a></li>
+        <li><a href="{% url 'ai_development' %}">AI development</a></li>
+        <li><a href="{% url 'chatgpt' %}">ChatGPT ads</a></li>
       </ul>
     </nav>
 
@@ -65,14 +77,15 @@
       <p class="dt-footer__title">Company</p>
       <ul>
         <li><a href="{% url 'about' %}">About us</a></li>
-        <li><a href="{% url 'projects' %}">Our work</a></li>
-        <li><a href="{% url 'team' %}">Team</a></li>
+        <!-- <li><a href="{% url 'projects' %}">Our work</a></li> -->
+        <!-- <li><a href="{% url 'team' %}">Team</a></li> -->
         <li><a href="{% url 'careers' %}">Careers</a></li>
-        <li><a href="{% url 'blog' %}">Insights</a></li>
-        <li><a href="{% url 'news_list' %}">News</a></li>
+        <!-- <li><a href="{% url 'blog' %}">Insights</a></li> -->
+        <!-- <li><a href="{% url 'news_list' %}">News</a></li> -->
         <li><a href="{% url 'contact' %}">Contact</a></li>
       </ul>
     </nav>
+    </div>
 
     <div class="dt-footer__col dt-footer__contact">
       <p class="dt-footer__title">Visit us</p>
@@ -137,6 +150,8 @@
               <label class="dt-choice"><input type="radio" name="service" value="Web development"><span><i class="fa-solid fa-code" aria-hidden="true"></i>Website</span></label>
               <label class="dt-choice"><input type="radio" name="service" value="App development"><span><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Mobile app</span></label>
               <label class="dt-choice"><input type="radio" name="service" value="Branding and design"><span><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Branding &amp; design</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="AI automation"><span><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>AI automation</span></label>
+              <label class="dt-choice"><input type="radio" name="service" value="AI search (GEO)"><span><i class="fa-solid fa-robot" aria-hidden="true"></i>AI search (GEO)</span></label>
               <label class="dt-choice"><input type="radio" name="service" value="Other"><span><i class="fa-solid fa-ellipsis" aria-hidden="true"></i>Something else</span></label>
             </div>
             <p class="dt-field__error" data-dt-error-for="service">Please choose what you need help with.</p>

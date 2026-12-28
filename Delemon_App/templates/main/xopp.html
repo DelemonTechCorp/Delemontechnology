@@ -1,0 +1,390 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}X-OPP | AI Autonomy Platform for Service Businesses{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/x-opp-ai-autonomy-platform/">{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="X-OPP is the AI autonomy platform built by Delemon Technology. CRM, property, HR, finance and tasks connected for UAE service businesses.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="X-OPP | AI Autonomy Platform for Service Businesses">
+<meta property="og:description" content="X-OPP is the AI autonomy platform built by Delemon Technology. CRM, property, HR, finance and tasks connected for UAE service businesses.">
+<meta property="og:url" content="https://www.delemontechnology.com/x-opp-ai-autonomy-platform/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "X-OPP",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Web",
+ "description": "X-OPP is the AI autonomy platform built by Delemon Technology. CRM, property, HR, finance and tasks connected for UAE service businesses.",
+ "url": "https://www.delemontechnology.com/x-opp-ai-autonomy-platform/",
+ "sameAs": "https://x-opp.com/",
+ "creator": {
+  "@id": "https://www.delemontechnology.com/#organization"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is X-OPP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "X-OPP is an AI autonomy platform for service businesses that connects CRM, ERP, real estate, property management, healthcare, HR, finance, task management, social media and business intelligence products."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does an AI autonomy platform help businesses?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can help businesses automate defined routine tasks, organise workflows, track activities and improve coordination. Capabilities depend on the platform's available features and business configuration."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which industries is X-OPP designed for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "X-OPP is designed for real estate brokerages, property management companies, clinics and other service-based businesses across the UAE."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does X-OPP include CRM and ERP capabilities?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. X-OPP CRM supports lead management, follow-ups and conversion tracking, while X-OPP One focuses on connecting departments and core business operations."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can X-OPP help reduce manual business processes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "X-OPP is designed to support organised workflows and routine task automation. Businesses can review the available features to identify processes suitable for automation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the business superintelligence module available?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The module is currently in development and is not yet available. Businesses interested in development or research partnerships can contact the X-OPP team."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I find out whether X-OPP is right for my business?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Book a demo to discuss your workflows, operational requirements and the X-OPP products most relevant to your organisation."
+   }
+  }
+ ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'dt/ai-pages.css' %}?v=4">
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--xo">
+
+  <section class="dt-page-hero dt-noise aa-hero">
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container aa-hero__grid">
+      <div>
+        <h1 class="dt-page-hero__title">X-OPP: the <em class="dt-accent">AI autonomy platform</em> for service businesses</h1>
+        <p class="dt-lead">Manage your business operations with X-OPP, an AI autonomy platform that connects CRM, ERP, finance, HR, task management and reporting in one ecosystem.</p>
+        <p class="dt-lead">Designed for service businesses across the UAE, X-OPP helps streamline workflows, improve team coordination and reduce manual work while keeping important decisions under your team's control.</p>
+        <div class="aa-hero__ctas">
+          <a href="#xo-review" class="dt-btn dt-btn--gold dt-btn--lg">Book a demo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="https://x-opp.com/" class="dt-btn dt-btn--ghost dt-btn--lg" target="_blank" rel="noopener">Visit x-opp.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <figure class="dt-card ai-proof">
+        <img src="{% static 'img/xopp-app.jpeg' %}" alt="X-OPP app on two phones: the sign-in screen and the workspace dashboard" width="1024" height="1536">
+        <figcaption>X-OPP, the platform we built: sign-in and workspace screens.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {% include "components/lead_flow.html" %}
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Platform</p>
+          <h2 class="dt-h2">What is <em class="dt-accent">X-OPP?</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>X-OPP is an AI-powered business management platform that connects CRM, ERP, finance, HR, task management and reporting in one ecosystem. It helps service businesses across the UAE streamline workflows, improve team coordination and reduce manual work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Autonomy</p>
+          <h2 class="dt-h2">What <em class="dt-accent">AI autonomy</em> means</h2>
+        </div>
+        <div class="aa-head__text">
+          <p>AI autonomy enables X-OPP to handle routine tasks based on your business rules, such as assigning leads and flagging missed deadlines. Your team stays in control of important decisions while automation helps improve efficiency and reduce repetitive work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Products</p>
+          <h2 class="dt-h2">11 connected products, <em class="dt-accent">live today</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>X-OPP brings together 11 connected products designed to support different business functions. Each product addresses a specific operational need while contributing to a more integrated business management environment.</p>
+        </div>
+      </div>
+      <div class="aa-grid aa-grid--eleven">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP One</h3>
+          <p class="xo-kind">Enterprise resource planning</p>
+          <p class="dt-card__text">X-OPP One connects departments and core business operations, helping teams organise information and coordinate workflows more efficiently.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP CRM</h3>
+          <p class="xo-kind">Customer relationship management</p>
+          <p class="dt-card__text">X-OPP CRM supports lead management, follow-ups and conversion tracking, helping sales teams manage prospects and customer relationships.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Realty</h3>
+          <p class="xo-kind">Real estate management</p>
+          <p class="dt-card__text">X-OPP Realty helps real estate businesses manage projects and property inventory while organising essential property information.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Prop</h3>
+          <p class="xo-kind">Property and lease management</p>
+          <p class="dt-card__text">X-OPP Prop supports lease administration, tenant management, collections and maintenance coordination for property management teams.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Med</h3>
+          <p class="xo-kind">Healthcare administration</p>
+          <p class="dt-card__text">X-OPP Med supports clinic and healthcare administration, helping healthcare teams organise administrative workflows and daily operations.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Cost</h3>
+          <p class="xo-kind">Clinical cost management</p>
+          <p class="dt-card__text">X-OPP Cost focuses on clinical costing and cost management, helping healthcare organisations organise and monitor cost-related information.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP HR</h3>
+          <p class="xo-kind">Human resource management</p>
+          <p class="dt-card__text">X-OPP HR supports employee management, attendance tracking and payroll-related inputs, helping HR teams manage routine administrative processes.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Fin</h3>
+          <p class="xo-kind">Finance and accounting</p>
+          <p class="dt-card__text">X-OPP Fin supports finance and accounting management, helping businesses organise financial records and maintain operational visibility.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Task</h3>
+          <p class="xo-kind">Project and task management</p>
+          <p class="dt-card__text">X-OPP Task supports project management, task tracking and deadline management, helping teams organise responsibilities and monitor progress.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP Social</h3>
+          <p class="xo-kind">Social media management</p>
+          <p class="dt-card__text">X-OPP Social supports social media management and campaign execution, helping businesses organise marketing activities and coordinate campaigns.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">X-OPP BI</h3>
+          <p class="xo-kind">Business intelligence</p>
+          <p class="dt-card__text">X-OPP BI supports business intelligence and management reporting, helping decision-makers review business information and understand operational performance.</p>
+        </article>
+      </div>
+      <p class="aa-note">Together, these products provide a foundation for integrated business management solutions that connect important business functions within one ecosystem.</p>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2">
+    <div class="dt-container">
+      <div class="aa-head aa-head--solo">
+        <div>
+          <p class="dt-eyebrow">Benefits</p>
+          <h2 class="dt-h2">Key benefits of <em class="dt-accent">X-OPP</em></h2>
+        </div>
+      </div>
+      <div class="aa-grid gs-grid">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Reduce manual work</h3>
+          <p class="dt-card__text">Automating defined routine processes helps teams spend less time on repetitive administrative tasks and more time on customers and business development.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Improve team coordination</h3>
+          <p class="dt-card__text">Connected business functions help teams access relevant information and coordinate responsibilities across departments.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Strengthen operational visibility</h3>
+          <p class="dt-card__text">Organised workflows make it easier to track tasks, monitor deadlines and review business activities.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Support better business decisions</h3>
+          <p class="dt-card__text">Business intelligence and management reporting help leaders review operational information and make more informed decisions.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Support multiple business functions</h3>
+          <p class="dt-card__text">With products covering CRM, ERP, HR, finance, real estate, healthcare, task management, social media and business intelligence, X-OPP supports a range of service-business requirements.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="aa-head">
+        <div>
+          <p class="dt-eyebrow">Industries</p>
+          <h2 class="dt-h2">Who it's <em class="dt-accent">for</em></h2>
+        </div>
+        <div class="aa-head__text">
+          <p>X-OPP is designed for real estate brokerages, property management companies, clinics and other service-based businesses across the UAE.</p>
+        </div>
+      </div>
+      <div class="aa-grid aa-grid--4">
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Real estate brokerages</h3>
+          <p class="dt-card__text">Manage leads, organise property information and support sales follow-ups with connected business tools.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Property management companies</h3>
+          <p class="dt-card__text">Organise leases, tenant records, collections and maintenance workflows through a dedicated property management product.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Clinics and healthcare businesses</h3>
+          <p class="dt-card__text">Support healthcare administration and clinical cost management with products designed for healthcare-related workflows.</p>
+        </article>
+        <article class="dt-card">
+          <span class="dt-card__icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+          <h3 class="dt-card__title">Other service-based businesses</h3>
+          <p class="dt-card__text">Businesses managing customers, employees, projects and finances can explore X-OPP's products to identify opportunities to improve coordination and operational efficiency.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {% include "components/superintelligence.html" with talk_url="#xo-review" roadmap=True %}
+
+  <section class="dt-section">
+    <div class="dt-container aa-faq">
+      <div class="aa-faq__head">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2">Frequently asked <em class="dt-accent">questions</em></h2>
+      </div>
+      <div class="dt-acc aa-acc" data-dt-accordion>
+        <details open><summary>What is X-OPP?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>X-OPP is an AI autonomy platform for service businesses that connects CRM, ERP, real estate, property management, healthcare, HR, finance, task management, social media and business intelligence products.</div></div></details>
+        <details><summary>How does an AI autonomy platform help businesses?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>It can help businesses automate defined routine tasks, organise workflows, track activities and improve coordination. Capabilities depend on the platform's available features and business configuration.</div></div></details>
+        <details><summary>Which industries is X-OPP designed for?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>X-OPP is designed for real estate brokerages, property management companies, clinics and other service-based businesses across the UAE.</div></div></details>
+        <details><summary>Does X-OPP include CRM and ERP capabilities?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Yes. X-OPP CRM supports lead management, follow-ups and conversion tracking, while X-OPP One focuses on connecting departments and core business operations.</div></div></details>
+        <details><summary>Can X-OPP help reduce manual business processes?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>X-OPP is designed to support organised workflows and routine task automation. Businesses can review the available features to identify processes suitable for automation.</div></div></details>
+        <details><summary>Is the business superintelligence module available?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>No. The module is currently in development and is not yet available. Businesses interested in development or research partnerships can contact the X-OPP team.</div></div></details>
+        <details><summary>How can I find out whether X-OPP is right for my business?<span class="dt-acc__icon" aria-hidden="true"></span></summary><div class="dt-acc__body"><div>Book a demo to discuss your workflows, operational requirements and the X-OPP products most relevant to your organisation.</div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dt-section dt-section--paper2" id="xo-review">
+    <div class="dt-container dt-contact">
+      <div>
+        <p class="dt-eyebrow">Demo</p>
+        <h2 class="dt-h2">See X-OPP in action with your <em class="dt-accent">own workflow</em></h2>
+        <p class="dt-lead">Every business has its own processes and priorities. Explore how X-OPP's connected products may fit your workflow and support more organised operations.</p>
+        <p class="dt-lead">Book a demo to discuss your requirements and identify the products that best match your needs.</p>
+      </div>
+      <div class="dt-formcard" data-dt-form-host>
+        <div data-dt-form-wrap>
+          <form class="dt-form" data-dt-lexo-form action="{% url 'contact_submit' %}" method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="source" value="X-OPP page">
+            <input type="hidden" name="page" value="{{ request.path }}">
+            <input type="hidden" name="service" value="X-OPP demo">
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="xo-name">Full name</label><input id="xo-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="dt-field__error">Please enter your name.</p></div>
+              <div class="dt-field"><label for="xo-phone">WhatsApp number</label><input id="xo-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+971 50 000 0000" maxlength="20" data-dt-phone><p class="dt-field__error">Please enter a valid phone number.</p></div>
+            </div>
+            <div class="dt-form__row">
+              <div class="dt-field"><label for="xo-company">Company name</label><input id="xo-company" name="company" type="text" autocomplete="organization" maxlength="150"></div>
+              <div class="dt-field"><label for="xo-type">Business type</label><select id="xo-type" name="business_type" style="width:100%"><option>Real estate agency</option><option>Property developer</option><option>Other</option></select></div>
+            </div>
+            <div class="dt-field"><label for="xo-message">The workflow you want to see</label><input id="xo-message" name="message" type="text" maxlength="300"></div>
+            <button type="submit" class="dt-btn dt-btn--gold dt-form__submit"><span>Request a demo</span> <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p style="margin-top:12px"><a class="dt-link-arrow" id="xo-wa" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request a demo via WhatsApp</a></p>
+            <p class="dt-form__status" role="status" aria-live="polite"></p>
+            <p class="dt-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We only use your details to reply to your enquiry. <a href="{% url 'privacy' %}">Privacy policy</a></p>
+          </form>
+        </div>
+        <div class="dt-success" data-dt-success hidden tabindex="-1">
+          <h2 class="dt-drawer__title">Thank you, request received</h2>
+          <p class="dt-drawer__lead">Our team will get back to you shortly.</p>
+          <div class="dt-success__actions"><button type="button" class="dt-btn dt-btn--outline" data-dt-reset>Send another message</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+/* Pre-fill the WhatsApp message with whatever the visitor has typed */
+(function () {
+  var link = document.getElementById('xo-wa');
+  if (!link) return;
+  link.addEventListener('click', function () {
+    var lines = ['Hi, I would like an X-OPP demo.'];
+    [['Name', 'xo-name'], ['Company', 'xo-company'], ['Business type', 'xo-type'], ['Workflow', 'xo-message']].forEach(function (f) {
+      var value = document.getElementById(f[1]).value.trim();
+      if (value) lines.push(f[0] + ': ' + value);
+    });
+    link.href = 'https://wa.me/971503482299?text=' + encodeURIComponent(lines.join('\n'));
+  });
+})();
+</script>
+{% endblock %}

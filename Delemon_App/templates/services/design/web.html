@@ -165,7 +165,7 @@
             <div class="dm-tiles wd-svc">
                 <article class="dm-tile" data-reveal>
                     <div class="dm-tile__media wd-icon">
-                        <img src="https://static.vecteezy.com/system/resources/thumbnails/000/379/460/small/Business_2__28333_29.jpg"
+                        <img src="{% static 'img/external/business-2-28333-29-28d290.jpg' %}"
                             alt="Custom Web Development" loading="lazy" decoding="async">
                     </div>
                     <div class="dm-tile__body">
@@ -177,7 +177,7 @@
                 </article>
                 <article class="dm-tile" data-reveal style="--d:80ms">
                     <div class="dm-tile__media wd-icon">
-                        <img src="https://cmh.com.np/_next/static/media/Vision.2d426f6e.png"
+                        <img src="{% static 'img/external/vision-2d426f6e-af93b7.png' %}"
                             alt="E-Commerce Website Development" loading="lazy" decoding="async">
                     </div>
                     <div class="dm-tile__body">
@@ -194,7 +194,7 @@
                 </article>
                 <article class="dm-tile" data-reveal style="--d:160ms">
                     <div class="dm-tile__media wd-icon">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/b/bb/Google_Privacy_Sandbox_logo.png"
+                        <img src="{% static 'img/external/google-privacy-sandbox-logo-6464f4.png' %}"
                             alt="Web Application Development" loading="lazy" decoding="async">
                     </div>
                     <div class="dm-tile__body">
@@ -205,7 +205,7 @@
                 </article>
                 <article class="dm-tile" data-reveal>
                     <div class="dm-tile__media wd-icon">
-                        <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT8Q9sXvOeVELfhDnjIyILye2RIhiMJIZL2zJVWpwpyebfVPxW7"
+                        <img src="{% static 'img/external/images-7684ee.png' %}"
                             alt="Content Management Systems (CMS)" loading="lazy" decoding="async">
                     </div>
                     <div class="dm-tile__body">
@@ -216,7 +216,7 @@
                 </article>
                 <article class="dm-tile" data-reveal style="--d:80ms">
                     <div class="dm-tile__media wd-icon">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsWKS1xMc2hWUqlopmyFu_RKMc8_OgB43eNQ&amp;s"
+                        <img src="{% static 'img/external/images-d676ce.png' %}"
                             alt="Mobile Application Development" loading="lazy" decoding="async">
                     </div>
                     <div class="dm-tile__body">
@@ -237,15 +237,15 @@
             </div>
             <ul class="dm-logos wd-logos" data-reveal style="--d:80ms">
                 <li><img src="data:image/png;base64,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" alt="Semrush" loading="lazy" decoding="async"></li>
-                <li><img src="https://www.prosperohub.com/hubfs/diamond-badge-color.png"
+                <li><img src="{% static 'img/external/diamond-badge-color-2472db.png' %}"
                         alt="HubSpot Diamond Solutions Partner" loading="lazy" decoding="async"></li>
-                <li><img src="https://static.vecteezy.com/system/resources/previews/046/861/647/non_2x/google-logo-transparent-background-free-png.png"
+                <li><img src="{% static 'img/external/google-logo-transparent-background-free--44bde8.webp' %}"
                         alt="Google" loading="lazy" decoding="async"></li>
-                <li><img src="https://cdn-icons-png.flaticon.com/128/14777/14777069.png" alt="Snapchat" loading="lazy"
+                <li><img src="{% static 'img/external/14777069-eecaf5.png' %}" alt="Snapchat" loading="lazy"
                         decoding="async"></li>
-                <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdagcBXJzjmh3OdhIVIS_O6I7xQoNGRPAkFQ&amp;s"
+                <li><img src="{% static 'img/external/images-01de3b.png' %}"
                         alt="Meta Business Partners" loading="lazy" decoding="async"></li>
-                <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzKUYhyGTBETsJENDhzAkwGfBdiOch8Kmud5jvwVRPUVVLqO_1U6qQUCiHBs8HJLRu8w&amp;usqp=CAU"
+                <li><img src="{% static 'img/external/images-293085.png' %}"
                         alt="TikTok Marketing Partners" loading="lazy" decoding="async"></li>
             </ul>
         </div>
@@ -329,7 +329,7 @@
             </div>
             <figure class="dm-visual dm-visual--tall dm-visual--contain wd-visual" data-reveal="scale"
                 style="--d:120ms">
-                <img src="https://www.uplers.com/wp-content/uploads/2021/12/shutterstock_1918015178-Converted.png"
+                <img src="{% static 'img/external/shutterstock-1918015178-converted-b4aa73.webp' %}"
                     alt="Web design and development team illustration" loading="lazy" decoding="async">
             </figure>
         </div>
@@ -353,7 +353,7 @@
                             expectations. Our traffic and conversions have improved significantly!”</blockquote>
                     </div>
                     <figcaption class="dt-tst__person"><img
-                            src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="Vision Nexus" loading="lazy"
+                            src="{% static 'img/external/300221-b30cd2.png' %}" alt="Vision Nexus" loading="lazy"
                             decoding="async" width="50" height="50"><span><strong>vision nexus</strong></span>
                     </figcaption>
                 </figure>
@@ -368,7 +368,7 @@
                             Dubai!”</blockquote>
                     </div>
                     <figcaption class="dt-tst__person"><img
-                            src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="Positive Properties" loading="lazy"
+                            src="{% static 'img/external/300221-b30cd2.png' %}" alt="Positive Properties" loading="lazy"
                             decoding="async" width="50" height="50"><span><strong>Positive Properties</strong></span>
                     </figcaption>
                 </figure>

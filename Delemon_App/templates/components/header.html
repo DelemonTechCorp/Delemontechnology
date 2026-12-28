@@ -100,9 +100,24 @@
             </div>
           </li>
 
+          <!-- AI services dropdown -->
+          <li class="dt-nav__item" data-dt-menu>
+            <button type="button" class="dt-nav__link{% if u and k in ',ai_automation,ai_search,ai_development,chatgpt,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-ai" data-dt-menu-trigger>
+              AI services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="dt-drop" id="dt-menu-ai" data-dt-menu-panel>
+              <ul class="dt-drop__list">
+                <li><a class="dt-drop__link" href="{% url 'ai_automation' %}"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span><strong>AI automation</strong><small>CRM, calls &amp; leads</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'ai_search' %}"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i><span><strong>AI search optimisation</strong><small>Be found in AI answers</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'ai_development' %}"><i class="fa-solid fa-robot" aria-hidden="true"></i><span><strong>AI development</strong><small>Assistants &amp; agents</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'chatgpt' %}"><i class="fa-solid fa-comments" aria-hidden="true"></i><span><strong>ChatGPT ads</strong><small>Ads inside ChatGPT</small></span></a></li>
+              </ul>
+            </div>
+          </li>
+
           <!-- Real estate dropdown -->
           <li class="dt-nav__item" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,chatgpt,real_estate_agency_abudhabi,offplan_campaigns,realestate,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-realestate" data-dt-menu-trigger>
+            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,real_estate_agency_abudhabi,offplan_campaigns,realestate,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-realestate" data-dt-menu-trigger>
               Real estate <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <div class="dt-drop dt-drop--wide" id="dt-menu-realestate" data-dt-menu-panel>
@@ -113,12 +128,12 @@
                 <li><a class="dt-drop__link" href="{% url 'google_ads_agency_real_estate' %}"><i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i><span><strong>Google Ads agency</strong><small>Managed search campaigns</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'real-estate-seo-service-uae' %}"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i><span><strong>Real estate SEO</strong><small>Rank for projects &amp; areas</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'real-estate-social-media-marketing-uae' %}"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong>Real estate social media</strong><small>Content, Meta Ads &amp; targeting</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'chatgpt' %}"><i class="fa-solid fa-robot" aria-hidden="true"></i><span><strong>ChatGPT ads for real estate</strong><small>Be found in AI answers</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'real_estate_agency_abudhabi' %}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Real estate marketing Abu Dhabi</strong><small>Campaigns for the capital</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'offplan_campaigns' %}"><i class="fa-solid fa-building-circle-arrow-right" aria-hidden="true"></i><span><strong>Off-plan campaigns</strong><small>Launch marketing for new projects</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'areas_we_market' %}"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span><strong>Areas we market</strong><small>Dubai, Abu Dhabi &amp; Sharjah</small></span></a></li>
 <li><a class="dt-drop__link" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span><strong>Free website audit</strong><small>Check your site's score</small></span></a></li>
 <li><a class="dt-drop__link" href="{% url 'crm_lead_response' %}"><i class="fa-solid fa-headset" aria-hidden="true"></i><span><strong>CRM &amp; lead response</strong><small>Follow up every enquiry</small></span></a></li>
+<li><a class="dt-drop__link" href="{% url 'xopp_platform' %}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>X-OPP platform</strong><small>Our own product</small></span></a></li>
               </ul>
             </div>
           </li>
@@ -184,10 +199,16 @@
           </div>
         </details>
         <details class="dt-mobile__group">
+          <summary class="dt-mobile__link">AI services <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
+          <div class="dt-mobile__sub">
+            <a href="{% url 'ai_automation' %}">AI automation</a><a href="{% url 'ai_search' %}">AI search optimisation</a><a href="{% url 'ai_development' %}">AI development</a><a href="{% url 'chatgpt' %}">ChatGPT ads</a>
+          </div>
+        </details>
+        <details class="dt-mobile__group">
           <summary class="dt-mobile__link">Real estate <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
           <div class="dt-mobile__sub">
-            <a href="{% url 'marketing' %}">Dubai real estate marketing</a><a href="{% url 'real_estate_lead_agency' %}">Lead generation agency</a><a href="{% url 'googleads' %}">Google Ads for real estate</a><a href="{% url 'google_ads_agency_real_estate' %}">Google Ads agency</a><a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a><a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a><a href="{% url 'chatgpt' %}">ChatGPT ads for real estate</a><a href="{% url 'real_estate_agency_abudhabi' %}">Real estate marketing Abu Dhabi</a>
-         <a href="{% url 'offplan_campaigns' %}">Off-plan campaigns</a><a href="{% url 'areas_we_market' %}">Areas we market</a><a href="{% url 'website_audit' %}">Free website audit</a><a href="{% url 'crm_lead_response' %}">CRM &amp; lead response</a>
+            <a href="{% url 'marketing' %}">Dubai real estate marketing</a><a href="{% url 'real_estate_lead_agency' %}">Lead generation agency</a><a href="{% url 'googleads' %}">Google Ads for real estate</a><a href="{% url 'google_ads_agency_real_estate' %}">Google Ads agency</a><a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a><a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a><a href="{% url 'real_estate_agency_abudhabi' %}">Real estate marketing Abu Dhabi</a>
+         <a href="{% url 'offplan_campaigns' %}">Off-plan campaigns</a><a href="{% url 'areas_we_market' %}">Areas we market</a><a href="{% url 'website_audit' %}">Free website audit</a><a href="{% url 'crm_lead_response' %}">CRM &amp; lead response</a><a href="{% url 'xopp_platform' %}">X-OPP platform</a>
           </div>
         </details>
         <a class="dt-mobile__link" href="{% url 'projects' %}">Work</a>
