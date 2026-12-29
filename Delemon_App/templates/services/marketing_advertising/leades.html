@@ -67,6 +67,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'dt/industries.css' %}?v=5">
 <style>
     /* Real estate campaign landing pages ("rx-"): the few blocks with no shared dt-/dm- component. The ChatGPT Ads,
        the Google Ads and the Dubai real estate marketing page carry this same block. Colours come from the dt tokens,
@@ -225,7 +226,7 @@
                         Results</span>
                     <div class="dt-kpi rx-chip">
                         <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
-                        <div><strong>Qualified Enquiries</strong><span>Add your real result here</span></div>
+                        <div><strong>Property leads</strong><span>Meta and Google Ads</span></div>
                     </div>
                     <div class="rx-thumbs" id="rxResultThumbs">
                         <button type="button" class="rx-thumb" aria-label="Show this result in the main image">
@@ -238,6 +239,32 @@
         </div>
     </section>
 
+    <nav class="dt-section dt-dark dt-noise re-pick" aria-labelledby="re-pick-title">
+      <div class="dt-container">
+        <header class="re-head">
+          <p class="dt-eyebrow">Real estate services</p>
+          <h2 class="dt-h2" id="re-pick-title">What do you <em class="dt-accent">need?</em></h2>
+          <p>Pick a service to see how it works for Dubai property businesses.</p>
+        </header>
+        <ul class="re-grid">
+            <li><a class="re-tile re-tile--lead" href="{% url 'real_estate_lead_agency' %}"><em aria-hidden="true">01</em><i class="fa-solid fa-filter-circle-dollar" aria-hidden="true"></i><span><strong>Lead generation agency</strong><small>Qualified buyer and investor enquiries</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+            <li><a class="re-tile" href="{% url 'googleads' %}"><em aria-hidden="true">02</em><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span><strong>Google Ads for real estate</strong><small>Search campaigns for property buyers</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+            <li><a class="re-tile" href="{% url 'google_ads_agency_real_estate' %}"><em aria-hidden="true">03</em><i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i><span><strong>Google Ads agency</strong><small>Managed campaigns and reporting</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+            <li><a class="re-tile" href="{% url 'real-estate-seo-service-uae' %}"><em aria-hidden="true">04</em><i class="fa-solid fa-ranking-star" aria-hidden="true"></i><span><strong>Real estate SEO</strong><small>Rank for area and property searches</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+            <li><a class="re-tile" href="{% url 'real-estate-social-media-marketing-uae' %}"><em aria-hidden="true">05</em><i class="fa-solid fa-hashtag" aria-hidden="true"></i><span><strong>Real estate social media</strong><small>Content and ads that sell properties</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+            <li><a class="re-tile" href="{% url 'real_estate_agency_abudhabi' %}"><em aria-hidden="true">06</em><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Abu Dhabi marketing</strong><small>Campaigns for the Abu Dhabi market</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+            <li><a class="re-tile" href="{% url 'offplan_campaigns' %}"><em aria-hidden="true">07</em><i class="fa-solid fa-building-circle-arrow-right" aria-hidden="true"></i><span><strong>Off-plan campaigns</strong><small>Launch demand for new projects</small></span><b aria-hidden="true">Explore <i class="fa-solid fa-arrow-right"></i></b></a></li>
+        </ul>
+        <div class="re-tools">
+          <span>Tools</span>
+          <a class="re-chip" href="{% url 'areas_we_market' %}"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Areas we market</a>
+          <a class="re-chip" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Free website audit</a>
+          <a class="re-chip" href="{% url 'crm_lead_response' %}"><i class="fa-solid fa-headset" aria-hidden="true"></i>CRM &amp; lead response</a>
+          <a class="re-chip re-chip--gold" href="{% url 'industries' %}">All industries <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </nav>
+    <div class="re-main">
     <!-- ============================== INTRO ============================== -->
     <section class="dt-section dt-section--tight">
         <div class="dt-container dt-split dt-split--top">
@@ -443,6 +470,9 @@
             </div>
         </div>
     </section>
+
+    </div>
+    </div>
 
     <!-- ============================== FINAL CTA ============================== -->
     <section class="dt-section dt-section--tight" id="cta">

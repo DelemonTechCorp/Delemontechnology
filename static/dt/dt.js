@@ -78,6 +78,10 @@
     });
 
     /* Desktop dropdowns */
+    // Mark the menu link for the page being viewed
+    $$('a[href]', header).forEach(function (a) {
+      if (a.pathname === location.pathname && !a.hash && a.host === location.host) a.setAttribute('aria-current', 'page');
+    });
     var items = $$('[data-dt-menu]', header);
     var openItem = null, openTimer = null, closeTimer = null;
 
@@ -125,6 +129,32 @@
       });
     });
     on(doc, 'click', function (e) { if (openItem && !openItem.contains(e.target)) closeMenu(openItem); });
+
+    /* Services menu: hover or focus a category to list its links, then a link to list its related pages */
+    $$('[data-dt-cats]', header).forEach(function (box) {
+      var cats = $$('.dt-cat', box);
+      function openRow(cat, row) { $$('.dt-has-sub', cat).forEach(function (li) { li.classList.toggle('is-open', li === row); }); }
+      function show(cat) {
+        cats.forEach(function (c) {
+          c.classList.toggle('is-active', c === cat);
+          $('.dt-cat__btn', c).setAttribute('aria-expanded', String(c === cat));
+        });
+      }
+      cats.forEach(function (cat) {
+        var btn = $('.dt-cat__btn', cat);
+        ['mouseenter', 'focus', 'click'].forEach(function (type) { on(btn, type, function () { show(cat); openRow(cat, null); }); });
+        $$('.dt-cat__list > li', cat).forEach(function (li) {
+          var row = li.classList.contains('dt-has-sub') ? li : null;
+          on(li, 'mouseenter', function () { openRow(cat, row); });
+          on(li, 'focusin', function () { openRow(cat, row); });
+        });
+      });
+      var current = $('.dt-cat__list a[aria-current="page"]', box);
+      if (current) {
+        show(current.closest('.dt-cat'));
+        openRow(current.closest('.dt-cat'), current.closest('.dt-has-sub'));
+      }
+    });
 
     /* Mobile menu */
     var burger = $('[data-dt-burger]', header);
@@ -1691,7 +1721,7 @@
       { ch: 'meta', t: 'New enquiry · Meta lead form', s: '2-bed off-plan · sent to CRM' },
       { ch: 'google', t: 'Form submitted · Google Search', s: 'Villa enquiry · agent notified on WhatsApp' },
       { ch: 'seo', t: 'Call click · SEO landing page', s: 'Downtown apartment · logged in CRM' },
-      { ch: 'social', t: 'New DM · Instagram', s: 'Payment plan question · meeting booked' }
+      { ch: 'ai', t: 'New enquiry · AI search', s: 'Off-plan question · follow-up sent' }
     ];
     var i = 0, timer = null;
     function light(ch) {

@@ -1,0 +1,8 @@
+/* FMCG marketing page ("fm-"), on top of the other industry page styles */
+.pr .rs-split .rs-ticks.fm-list { grid-template-columns: 1fr; }
+.rs .fm-note { margin: 24px auto 0; }
+.mf-steps.fm-steps { grid-template-columns: repeat(4, 1fr); }
+.hc .fm-cta { background: linear-gradient(rgba(4, 5, 10, .82), rgba(4, 5, 10, .9)), url("../img/fmcg/store.webp") center / cover; }
+@media (max-width: 960px) { .mf-steps.fm-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .mf-steps.fm-steps { grid-template-columns: 1fr; } }
+.fm .hc-hero p.fm-tagline { margin-top: 16px; font-size: clamp(17px, 1.7vw, 20px); font-weight: 600; color: var(--dt-gold-text); }

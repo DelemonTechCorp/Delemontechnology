@@ -1,0 +1,77 @@
+/* Home: team film ("tv"). One headline first; scrolling (or resting the pointer on it) raises the
+   film through six vertical shutters until it covers the screen. home-team.js sets --grow and --show. */
+.tv { position: relative; background: var(--dt-ink); }
+.tv__stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding-block: clamp(72px, 9vw, 130px); overflow: clip; }
+.tv__title { max-width: 14em; padding-inline: var(--dt-gutter); text-align: center; font-size: clamp(40px, 8.4vw, 140px); line-height: .98; letter-spacing: -.05em; font-weight: 700; color: #fff; text-transform: uppercase; }
+.tv__w { display: inline-block; }
+.tv__w--gold { color: transparent; background: linear-gradient(100deg, #FAB206 20%, #FFF1C2 40%, #FAB206 60%, #FF8A1E); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: tv-shine 5s linear infinite; }
+@keyframes tv-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.tv__frame { position: relative; margin: 0; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0E111C; }
+.tv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+
+/* Caption over the film */
+.tv__end { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding: 90px 210px 24px var(--dt-gutter); background: linear-gradient(transparent, rgba(4, 5, 10, .9)); pointer-events: none; }
+.tv__end p { max-width: 560px; color: #E4E7F0; font-size: 16px; line-height: 1.6; }
+.tv__link { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding-bottom: 6px; color: #fff; font-weight: 600; background: linear-gradient(#FAB206, #FAB206) 0 100% / 100% 1px no-repeat; transition: gap .35s var(--dt-ease), color .25s; }
+.tv__link:hover { gap: 20px; color: #FFC53D; }
+
+/* Square controls */
+.tv__controls { position: absolute; right: calc(var(--dt-gutter) + 64px); bottom: 24px; display: flex; }
+.tv__btn { position: relative; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .3); background: linear-gradient(#FAB206, #FAB206) 0 100% / 100% 0 no-repeat, rgba(4, 5, 10, .55); color: #fff; cursor: pointer; transition: background-size .35s var(--dt-ease), color .25s; }
+.tv__btn + .tv__btn { border-left: 0; }
+.tv__btn:hover { background-size: 100% 100%, auto; color: #05060B; }
+/* play / pause: one shape that morphs */
+.tv__ico { width: 14px; height: 16px; background: currentColor; transition: clip-path .35s var(--dt-ease); clip-path: polygon(0 0, 50% 25%, 50% 75%, 0 100%, 0 0, 50% 25%, 100% 50%, 100% 50%, 50% 75%, 50% 25%, 0 0); }
+.tv__frame.is-playing .tv__ico { clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0, 0 0); }
+/* sound: bars that lie flat when muted and dance when on */
+.tv__eq { display: flex; align-items: center; gap: 3px; height: 18px; }
+.tv__eq i { width: 2px; height: 3px; background: currentColor; transition: height .35s var(--dt-ease); }
+.tv__btn.is-on .tv__eq i { height: 18px; animation: tv-eq .9s ease-in-out infinite alternate; }
+.tv__btn.is-on .tv__eq i:nth-child(2) { animation-delay: -.6s; }
+.tv__btn.is-on .tv__eq i:nth-child(3) { animation-delay: -.3s; }
+.tv__btn.is-on .tv__eq i:nth-child(4) { animation-delay: -.75s; }
+@keyframes tv-eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+.tv__big { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: clamp(60px, 7vw, 92px); aspect-ratio: 1; display: grid; place-items: center; border: 0; background: #FAB206; color: #05060B; font-size: 22px; cursor: pointer; transition: opacity .35s, scale .35s var(--dt-ease), visibility .35s; }
+.tv__big:hover { scale: 1.08; }
+.tv__frame.is-playing .tv__big { opacity: 0; scale: .7; visibility: hidden; }
+.tv button:focus-visible, .tv__link:focus-visible { outline: 2px solid #FFE08A; outline-offset: 3px; }
+
+/* Scroll motion */
+.tv.is-live { --grow: 0; --show: 0; }
+.tv.is-live .tv__track { height: 220vh; }
+.tv.is-live .tv__stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
+.tv.is-live .tv__title { transform: translate3d(0, calc(var(--grow) * -48px), 0); opacity: calc(1 - var(--grow) * 1.5); }
+.tv.is-live .tv__w { opacity: 0; transform: translateY(.35em); transition: opacity .9s var(--dt-ease), transform 1.1s var(--dt-ease); transition-delay: calc(var(--i) * 80ms); }
+.tv.is-live.is-in .tv__w { opacity: 1; transform: none; }
+/* one soft fade and settle: only opacity and transform change, so it stays fluid */
+.tv.is-live .tv__frame { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; background: none; opacity: var(--grow); transform: translate3d(0, calc((1 - var(--grow)) * 6vh), 0) scale(calc(.9 + var(--grow) * .1)); will-change: opacity, transform; }
+.tv.is-live .tv__frame:not(.is-shown) { pointer-events: none; }
+.tv.is-live .tv__video { transform: scale(calc(1.08 - var(--grow) * .08)); }
+.tv.is-live .tv__end { opacity: var(--show); transform: translateY(calc((1 - var(--show)) * 30px)); }
+.tv.is-live .tv__controls { opacity: var(--show); transform: translateY(calc((1 - var(--show)) * 30px)); }
+.tv.is-live .tv__end:focus-within, .tv.is-live .tv__controls:focus-within { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .tv__end { position: static; padding: 16px 16px 4px; background: none; }
+  .tv__controls { right: 0; bottom: auto; top: 0; }
+  .tv__btn { width: 38px; height: 38px; }
+  .tv__frame { aspect-ratio: auto; }
+  .tv__video { position: static; display: block; height: auto; aspect-ratio: 16 / 9; }
+  .tv__big { top: 28vw; }
+  .tv.is-live .tv__frame { top: 50%; bottom: auto; height: auto; translate: 0 -50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv__w--gold, .tv__btn.is-on .tv__eq i { animation: none; }
+}
+
+/* ---- White theme ---- */
+html[data-dt-theme="light"] .tv { background: #FFFFFF; }
+html[data-dt-theme="light"] .tv__title { color: #11141D; }
+html[data-dt-theme="light"] .tv__w--gold { color: transparent; background-image: linear-gradient(100deg, #A86400 20%, #D98E00 40%, #A86400 60%, #C25100); }
+/* on phones the caption sits under the film, on the white page */
+@media (max-width: 760px) {
+  html[data-dt-theme="light"] .tv__end p { color: #454C5E; }
+  html[data-dt-theme="light"] .tv__link { color: #11141D; }
+  html[data-dt-theme="light"] .tv__link:hover { color: #8A5A00; }
+}

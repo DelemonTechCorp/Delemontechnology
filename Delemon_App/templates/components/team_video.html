@@ -1,0 +1,9 @@
+{% load static %}
+{% comment %}"Watch our team" button. The video file is only requested after the visitor clicks; without JavaScript it is a normal link.{% endcomment %}
+<link rel="stylesheet" href="{% static 'dt/team-video.css' %}?v=2">
+<a class="dt-btn dt-btn--gold dt-btn--lg" href="{% static 'dt/img/teamvdo-web.mp4' %}" target="_blank" rel="noopener" data-team-video><i class="fa-solid fa-play" aria-hidden="true"></i> Watch our team</a>
+<dialog class="tmv" aria-label="Team video">
+  <button type="button" class="tmv__close" aria-label="Close video">&times;</button>
+  <div class="tmv__frame"></div>
+</dialog>
+<script src="{% static 'dt/team-video.js' %}?v=2" defer></script>

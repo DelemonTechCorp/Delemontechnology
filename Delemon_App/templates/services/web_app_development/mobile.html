@@ -80,6 +80,7 @@
                                 aria-hidden="true"></i></a>
                         <a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"
                             aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
                     </div>
                 </div>
 
@@ -112,6 +113,36 @@
                 <img src="{% static 'img/external/erp-mobile-app-f665be.webp' %}"
                     alt="Mobile app development illustration" loading="lazy" decoding="async">
             </figure>
+        </div>
+    </section>
+
+    <!-- ============================== APP SERVICES ============================== -->
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head" data-reveal>
+                <p class="dt-eyebrow">App services</p>
+                <h2 class="dt-h2">Choose your <em class="dt-accent">platform</em></h2>
+            </div>
+            <div class="dt-cards">
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <span class="dt-card__icon"><i class="fa-brands fa-apple" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">iOS app development</h3>
+                    <p class="dt-card__text">Apps built for iPhone and iPad.</p>
+                    <a class="dt-card__link" href="{% url 'ios' %}">Explore iOS app development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <span class="dt-card__icon"><i class="fa-brands fa-android" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Android app development</h3>
+                    <p class="dt-card__text">Apps built for Android phones and tablets.</p>
+                    <a class="dt-card__link" href="{% url 'android' %}">Explore Android app development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <span class="dt-card__icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+                    <h3 class="dt-card__title">Flutter app development</h3>
+                    <p class="dt-card__text">One codebase for both iOS and Android.</p>
+                    <a class="dt-card__link" href="{% url 'flutter' %}">Explore Flutter app development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            </div>
         </div>
     </section>
 

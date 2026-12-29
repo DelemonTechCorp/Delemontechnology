@@ -1,0 +1,89 @@
+{% with u=request.resolver_match.url_name|default:"-" %}{% with k=","|add:u|add:"," %}
+{% if k in ",web,customeweb,react,angular,nodejs,python,php,java,dotnet,softwaretesting,blockchain," %}
+<nav class="dt-scope dt-related" aria-label="Software development pages">
+  <div class="dt-container">
+    <h2 class="dt-related__title">More in Software development</h2>
+    <div class="dt-related__links">
+      <a class="dt-chip" href="{% url 'web' %}">Web development</a>
+      <a class="dt-chip" href="{% url 'customeweb' %}">Custom software</a>
+      <a class="dt-chip" href="{% url 'react' %}">React development</a>
+      <a class="dt-chip" href="{% url 'angular' %}">Angular development</a>
+      <a class="dt-chip" href="{% url 'nodejs' %}">Node.js development</a>
+      <a class="dt-chip" href="{% url 'python' %}">Python development</a>
+      <a class="dt-chip" href="{% url 'php' %}">PHP development</a>
+      <a class="dt-chip" href="{% url 'java' %}">Java development</a>
+      <a class="dt-chip" href="{% url 'dotnet' %}">.NET development</a>
+      <a class="dt-chip" href="{% url 'softwaretesting' %}">Software testing &amp; QA</a>
+      <a class="dt-chip" href="{% url 'blockchain' %}">Blockchain development</a>
+    </div>
+  </div>
+</nav>
+{% elif k in ",ecommerce,shopify,wordpress,ecommerce-website-development-dubai,woocommerce,magento," %}
+<nav class="dt-scope dt-related" aria-label="E-commerce and CMS pages">
+  <div class="dt-container">
+    <h2 class="dt-related__title">More in E-commerce and CMS</h2>
+    <div class="dt-related__links">
+      <a class="dt-chip" href="{% url 'ecommerce' %}">E-commerce development</a>
+      <a class="dt-chip" href="{% url 'shopify' %}">Shopify</a>
+      <a class="dt-chip" href="{% url 'wordpress' %}">WordPress</a>
+      <a class="dt-chip" href="{% url 'ecommerce-website-development-dubai' %}">E-commerce websites Dubai</a>
+      <a class="dt-chip" href="{% url 'woocommerce' %}">WooCommerce</a>
+      <a class="dt-chip" href="{% url 'magento' %}">Magento</a>
+    </div>
+  </div>
+</nav>
+{% elif k in ",mobile,ios,android,flutter," %}
+<nav class="dt-scope dt-related" aria-label="App development pages">
+  <div class="dt-container">
+    <h2 class="dt-related__title">More in App development</h2>
+    <div class="dt-related__links">
+      <a class="dt-chip" href="{% url 'mobile' %}">Mobile app development</a>
+      <a class="dt-chip" href="{% url 'ios' %}">iOS app development</a>
+      <a class="dt-chip" href="{% url 'android' %}">Android app development</a>
+      <a class="dt-chip" href="{% url 'flutter' %}">Flutter app development</a>
+    </div>
+  </div>
+</nav>
+{% elif k in ",ppc,sem,advertising,googleads,seo," %}
+<nav class="dt-scope dt-related" aria-label="Paid ads and search pages">
+  <div class="dt-container">
+    <h2 class="dt-related__title">More in Paid ads and search</h2>
+    <div class="dt-related__links">
+      <a class="dt-chip" href="{% url 'ppc' %}">Google Ads &amp; PPC</a>
+      <a class="dt-chip" href="{% url 'sem' %}">Search engine marketing</a>
+      <a class="dt-chip" href="{% url 'advertising' %}">Advertising &amp; media buying</a>
+      <a class="dt-chip" href="{% url 'googleads' %}">Google Ads for real estate</a>
+      <a class="dt-chip" href="{% url 'seo' %}">SEO services</a>
+    </div>
+  </div>
+</nav>
+{% elif k in ",social,social_media_marketing_agency_dubai,meta_ads_agency_dubai,tiktok_advertising_agency_dubai,influencer," %}
+<nav class="dt-scope dt-related" aria-label="Social media pages">
+  <div class="dt-container">
+    <h2 class="dt-related__title">More in Social media</h2>
+    <div class="dt-related__links">
+      <a class="dt-chip" href="{% url 'social' %}">Social media marketing</a>
+      <a class="dt-chip" href="{% url 'social_media_marketing_agency_dubai' %}">Social media agency Dubai</a>
+      <a class="dt-chip" href="{% url 'meta_ads_agency_dubai' %}">Meta Ads</a>
+      <a class="dt-chip" href="{% url 'tiktok_advertising_agency_dubai' %}">TikTok advertising</a>
+      <a class="dt-chip" href="{% url 'influencer' %}">Influencer marketing</a>
+    </div>
+  </div>
+</nav>
+{% elif k in ",uiux,branding,logo_design,graphic,print_design,product_design,animation,digital_design," %}
+<nav class="dt-scope dt-related" aria-label="Design and creative pages">
+  <div class="dt-container">
+    <h2 class="dt-related__title">More in Design and creative</h2>
+    <div class="dt-related__links">
+      <a class="dt-chip" href="{% url 'uiux' %}">UI/UX design</a>
+      <a class="dt-chip" href="{% url 'branding' %}">Branding &amp; identity</a>
+      <a class="dt-chip" href="{% url 'logo_design' %}">Logo design</a>
+      <a class="dt-chip" href="{% url 'graphic' %}">Graphic design</a>
+      <a class="dt-chip" href="{% url 'print_design' %}">Print design</a>
+      <a class="dt-chip" href="{% url 'product_design' %}">Product design</a>
+      <a class="dt-chip" href="{% url 'animation' %}">Motion &amp; animation</a>
+      <a class="dt-chip" href="{% url 'digital_design' %}">Digital design</a>
+    </div>
+  </div>
+</nav>
+{% endif %}{% endwith %}{% endwith %}

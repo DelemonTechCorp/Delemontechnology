@@ -73,6 +73,36 @@ def real_estate_lead_agency(request):
 def google_ads_agency_real_estate(request):
     return render(request, 'services/marketing_advertising/google_ads_agency_real_estate.html')
 
+def restaurant_marketing(request):
+    return render(request, "services/marketing_advertising/restaurant_marketing.html")
+
+def yacht_marketing(request):
+    return render(request, "services/marketing_advertising/yacht_marketing.html")
+
+
+def healthcare_marketing(request):
+    return render(request, "services/marketing_advertising/healthcare_marketing.html")
+
+
+def professional_services(request):
+    return render(request, "services/marketing_advertising/professional_services.html")
+
+
+def manufacturing_marketing(request):
+    return render(request, "services/marketing_advertising/manufacturing_marketing.html")
+
+
+def fmcg_marketing(request):
+    return render(request, "services/marketing_advertising/fmcg_marketing.html")
+
+
+def holiday_homes(request):
+    return render(request, "services/marketing_advertising/holiday_homes.html")
+
+
+def renovation_interior(request):
+    return render(request, "services/marketing_advertising/renovation_interior.html")
+
 def meta_ads_agency_dubai(request):
     return render(request, "services/marketing_advertising/meta_ads_agency_dubai.html")
 
@@ -656,9 +686,23 @@ def sitemap(request):
 
         # Added pages
         {'loc': reverse('areas_we_market'), 'priority': '0.7'},
+        {'loc': reverse('restaurant_marketing'), 'priority': '0.8'},
+        {'loc': reverse('yacht_marketing'), 'priority': '0.8'},
+        {'loc': reverse('healthcare_marketing'), 'priority': '0.8'},
+        {'loc': reverse('professional_services'), 'priority': '0.8'},
+        {'loc': reverse('manufacturing_marketing'), 'priority': '0.8'},
+        {'loc': reverse('fmcg_marketing'), 'priority': '0.8'},
+        {'loc': reverse('holiday_homes'), 'priority': '0.8'},
+        {'loc': reverse('renovation_interior'), 'priority': '0.8'},
         {'loc': reverse('website_audit'), 'priority': '0.7'},
         {'loc': reverse('crm_lead_response'), 'priority': '0.7'},
         {'loc': reverse('ai_automation'), 'priority': '0.8'},
+        {'loc': reverse('whatsapp_automation'), 'priority': '0.8'},
+        {'loc': reverse('ai_marketing_automation'), 'priority': '0.8'},
+        {'loc': reverse('industries'), 'priority': '0.8'},
+        {'loc': reverse('ai_video_editing'), 'priority': '0.8'},
+        {'loc': reverse('social_media_automation'), 'priority': '0.8'},
+        {'loc': reverse('whatsapp_marketing'), 'priority': '0.8'},
         {'loc': reverse('ai_search'), 'priority': '0.8'},
         {'loc': reverse('ai_development'), 'priority': '0.8'},
         {'loc': reverse('xopp_platform'), 'priority': '0.8'},
@@ -1241,6 +1285,30 @@ def website_audit_run(request):
         "load_time": f"{elapsed:.2f}",
         "categories": categories,
     })
+
+
+def whatsapp_marketing(request):
+    return render(request, 'main/whatsapp_marketing.html')
+
+
+def social_media_automation(request):
+    return render(request, 'main/social_media_automation.html')
+
+
+def ai_video_editing(request):
+    return render(request, 'main/ai_video_editing.html')
+
+
+def industries(request):
+    return render(request, 'main/industries.html')
+
+
+def ai_marketing_automation(request):
+    return render(request, 'main/ai_marketing_automation.html')
+
+
+def whatsapp_automation(request):
+    return render(request, 'main/whatsapp_automation.html')
 
 
 def ai_automation(request):

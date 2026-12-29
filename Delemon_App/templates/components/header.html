@@ -15,74 +15,126 @@
 
           <!-- Services mega menu -->
           <li class="dt-nav__item dt-nav__item--mega" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',services,digital,seo,ppc,sem,social,content,email,influencer,branding,advertising,research,pps,social_media_marketing_agency_dubai,meta_ads_agency_dubai,tiktok_advertising_agency_dubai,web,mobile,ios,android,flutter,ecommerce,ecommerce-website-development-dubai,shopify,woocommerce,magento,wordpress,customeweb,python,react,nodejs,angular,java,php,dotnet,blockchain,softwaretesting,uiux,digital_design,logo_design,graphic,product_design,print_design,animation,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-services" data-dt-menu-trigger>
+            <button type="button" class="dt-nav__link{% if u and k in ',whatsapp_marketing,services,digital,seo,ppc,sem,social,content,email,influencer,branding,advertising,research,pps,social_media_marketing_agency_dubai,meta_ads_agency_dubai,tiktok_advertising_agency_dubai,web,mobile,ios,android,flutter,ecommerce,ecommerce-website-development-dubai,shopify,woocommerce,magento,wordpress,customeweb,python,react,nodejs,angular,java,php,dotnet,blockchain,softwaretesting,uiux,digital_design,logo_design,graphic,product_design,print_design,animation,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-services" data-dt-menu-trigger>
               Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <div class="dt-mega" id="dt-menu-services" data-dt-menu-panel>
               <div class="dt-container dt-mega__inner">
-                <div class="dt-mega__cols">
-                  <div class="dt-mega__col">
-                    <p class="dt-mega__title"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Digital marketing</p>
-                    <ul>
-                      <li><a href="{% url 'digital' %}">Digital marketing</a></li>
-                      <li><a href="{% url 'seo' %}">SEO services</a></li>
-                      <li><a href="{% url 'ppc' %}">PPC advertising</a></li>
-                      <li><a href="{% url 'sem' %}">Search engine marketing</a></li>
-                      <li><a href="{% url 'social' %}">Social media marketing</a></li>
-                      <li><a href="{% url 'meta_ads_agency_dubai' %}">Meta Ads agency Dubai</a></li>
-                      <li><a href="{% url 'tiktok_advertising_agency_dubai' %}">TikTok advertising Dubai</a></li>
-                      <li><a href="{% url 'content' %}">Content marketing</a></li>
-                      <li><a href="{% url 'email' %}">Email marketing</a></li>
-                      <li><a href="{% url 'influencer' %}">Influencer marketing</a></li>
-                      <li><a href="{% url 'branding' %}">Branding &amp; identity</a></li>
-                      <li><a href="{% url 'advertising' %}">Advertising &amp; media buying</a></li>
-                      <li><a href="{% url 'research' %}">Market research</a></li>
-                      <li><a href="{% url 'pps' %}">Podcast production</a></li>
+                <div class="dt-cats" data-dt-cats>
+                  <div class="dt-cat is-active">
+                    <button type="button" class="dt-cat__btn" aria-expanded="true"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Digital Marketing</span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list">
+                      <li><a href="{% url 'digital' %}">Digital Marketing</a></li>
+                      <li class="dt-has-sub"><a href="{% url 'seo' %}">SEO Services <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="SEO Services pages">
+                          <li><a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a></li>
+                          <li><a href="{% url 'ai_search' %}">AI search optimisation</a></li>
+                        </ul>
+                      </li>
+                      <li class="dt-has-sub"><a href="{% url 'ppc' %}">Google Ads &amp; PPC <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Google Ads &amp; PPC pages">
+                          <li><a href="{% url 'sem' %}">Search engine marketing</a></li>
+                          <li><a href="{% url 'googleads' %}">Google Ads for real estate</a></li>
+                          <li><a href="{% url 'advertising' %}">Advertising &amp; media buying</a></li>
+                        </ul>
+                      </li>
+                      <li class="dt-has-sub"><a href="{% url 'social' %}">Social Media Marketing <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Social Media Marketing pages">
+                          <li><a href="{% url 'social_media_marketing_agency_dubai' %}">Social media agency Dubai</a></li>
+                          <li><a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="{% url 'meta_ads_agency_dubai' %}">Meta Ads Management</a></li>
+                      <li><a href="{% url 'tiktok_advertising_agency_dubai' %}">TikTok Advertising</a></li>
+                      <li class="dt-has-sub"><a href="{% url 'real_estate_lead_agency' %}">Lead Generation <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Lead Generation pages">
+                          <li><a href="{% url 'lead_generation' %}">Lead campaign results</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="{% url 'content' %}">Content Marketing</a></li>
+                      <li class="dt-has-sub"><a href="{% url 'whatsapp_marketing' %}">WhatsApp Marketing <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="WhatsApp Marketing pages">
+                          <li><a href="{% url 'whatsapp_automation' %}">WhatsApp automation</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="{% url 'email' %}">Email Marketing</a></li>
+                      <li><a href="{% url 'influencer' %}">Influencer Marketing</a></li>
                     </ul>
                   </div>
-                  <div class="dt-mega__col">
-                    <p class="dt-mega__title"><i class="fa-solid fa-display" aria-hidden="true"></i> Web &amp; apps</p>
-                    <ul>
-                      <li><a href="{% url 'web' %}">Web development</a></li>
-                      <li><a href="{% url 'mobile' %}">Mobile app development</a></li>
-                      <li><a href="{% url 'ios' %}">iOS apps</a></li>
-                      <li><a href="{% url 'android' %}">Android apps</a></li>
-                      <li><a href="{% url 'flutter' %}">Flutter apps</a></li>
-                      <li><a href="{% url 'ecommerce' %}">E-commerce development</a></li>
-                      <li><a href="{% url 'ecommerce-website-development-dubai' %}">E-commerce websites Dubai</a></li>
-                      <li><a href="{% url 'shopify' %}">Shopify</a></li>
-                      <li><a href="{% url 'woocommerce' %}">WooCommerce</a></li>
-                      <li><a href="{% url 'magento' %}">Magento</a></li>
-                      <li><a href="{% url 'wordpress' %}">WordPress</a></li>
+                  <div class="dt-cat">
+                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-display" aria-hidden="true"></i><span>Website &amp; Apps</span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list">
+                      <li class="dt-has-sub"><a href="{% url 'web' %}">Web Development <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Web Development pages">
+                          <li><a href="{% url 'customeweb' %}">Custom software</a></li>
+                          <li><a href="{% url 'react' %}">React development</a></li>
+                          <li><a href="{% url 'angular' %}">Angular development</a></li>
+                          <li><a href="{% url 'nodejs' %}">Node.js development</a></li>
+                          <li><a href="{% url 'python' %}">Python development</a></li>
+                          <li><a href="{% url 'php' %}">PHP development</a></li>
+                          <li><a href="{% url 'java' %}">Java development</a></li>
+                          <li><a href="{% url 'dotnet' %}">.NET development</a></li>
+                          <li><a href="{% url 'softwaretesting' %}">Software testing &amp; QA</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="{% url 'web' %}">Website Design</a></li>
+                      <li class="dt-has-sub"><a href="{% url 'mobile' %}">Mobile App Development <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Mobile App Development pages">
+                          <li><a href="{% url 'ios' %}">iOS app development</a></li>
+                          <li><a href="{% url 'android' %}">Android app development</a></li>
+                          <li><a href="{% url 'flutter' %}">Flutter app development</a></li>
+                        </ul>
+                      </li>
+                      <li class="dt-has-sub"><a href="{% url 'ecommerce' %}">E-commerce Development <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="E-commerce Development pages">
+                          <li><a href="{% url 'ecommerce-website-development-dubai' %}">E-commerce websites Dubai</a></li>
+                          <li><a href="{% url 'woocommerce' %}">WooCommerce</a></li>
+                          <li><a href="{% url 'magento' %}">Magento</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="{% url 'wordpress' %}">WordPress Development</a></li>
+                      <li><a href="{% url 'shopify' %}">Shopify Development</a></li>
+                      <li><a href="{% url 'web' %}">Landing Page Development</a></li>
+                      <li><a href="{% url 'web' %}">Website Maintenance</a></li>
                     </ul>
                   </div>
+                  <div class="dt-cat">
+                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span>Design &amp; Creative</span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list">
+                      <li><a href="{% url 'uiux' %}">UI/UX Design</a></li>
+                      <li class="dt-has-sub"><a href="{% url 'branding' %}">Branding &amp; Identity <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Branding &amp; Identity pages">
+                          <li><a href="{% url 'logo_design' %}">Logo design</a></li>
+                        </ul>
+                      </li>
+                      <li class="dt-has-sub"><a href="{% url 'graphic' %}">Graphic Design <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <ul class="dt-sub" aria-label="Graphic Design pages">
+                          <li><a href="{% url 'print_design' %}">Print design</a></li>
+                        </ul>
+                      </li>
+                      <li><a href="{% url 'product_design' %}">Product Design</a></li>
+                      <li><a href="{% url 'animation' %}">Motion Graphics &amp; Animation</a></li>
+                      <li><a href="{% url 'animation' %}">Video Production</a></li>
+                      <li><a href="{% url 'digital_design' %}">Social Media Creative Design</a></li>
+                    </ul>
+                  </div>
+                  {% comment %} Software engineering column removed from the header; these pages are linked under Web Development.
                   <div class="dt-mega__col">
                     <p class="dt-mega__title"><i class="fa-solid fa-code" aria-hidden="true"></i> Software engineering</p>
                     <ul>
                       <li><a href="{% url 'customeweb' %}">Custom software</a></li>
-                      <li><a href="{% url 'python' %}">Python development</a></li>
                       <li><a href="{% url 'react' %}">React development</a></li>
-                      <li><a href="{% url 'nodejs' %}">Node.js development</a></li>
                       <li><a href="{% url 'angular' %}">Angular development</a></li>
-                      <li><a href="{% url 'java' %}">Java development</a></li>
+                      <li><a href="{% url 'nodejs' %}">Node.js development</a></li>
+                      <li><a href="{% url 'python' %}">Python development</a></li>
                       <li><a href="{% url 'php' %}">PHP development</a></li>
+                      <li><a href="{% url 'java' %}">Java development</a></li>
                       <li><a href="{% url 'dotnet' %}">.NET development</a></li>
-                      <li><a href="{% url 'blockchain' %}">Blockchain development</a></li>
                       <li><a href="{% url 'softwaretesting' %}">Software testing &amp; QA</a></li>
+                      <li><a href="{% url 'blockchain' %}">Blockchain development</a></li>
                     </ul>
                   </div>
-                  <div class="dt-mega__col">
-                    <p class="dt-mega__title"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Design</p>
-                    <ul>
-                      <li><a href="{% url 'uiux' %}">UI/UX design</a></li>
-                      <li><a href="{% url 'digital_design' %}">Digital design</a></li>
-                      <li><a href="{% url 'logo_design' %}">Logo design</a></li>
-                      <li><a href="{% url 'graphic' %}">Graphic design</a></li>
-                      <li><a href="{% url 'product_design' %}">Product design</a></li>
-                      <li><a href="{% url 'print_design' %}">Print design</a></li>
-                      <li><a href="{% url 'animation' %}">Animation &amp; motion</a></li>
-                    </ul>
-                  </div>
+                  {% endcomment %}
                 </div>
                 <aside class="dt-mega__feature">
                   <span class="dt-mega__badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Most requested</span>
@@ -102,41 +154,25 @@
 
           <!-- AI services dropdown -->
           <li class="dt-nav__item" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',ai_automation,ai_search,ai_development,chatgpt,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-ai" data-dt-menu-trigger>
+            <button type="button" class="dt-nav__link{% if u and k in ',ai_automation,whatsapp_automation,ai_marketing_automation,social_media_automation,ai_video_editing,ai_search,ai_development,chatgpt,xopp_platform,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-ai" data-dt-menu-trigger>
               AI services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <div class="dt-drop" id="dt-menu-ai" data-dt-menu-panel>
               <ul class="dt-drop__list">
                 <li><a class="dt-drop__link" href="{% url 'ai_automation' %}"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span><strong>AI automation</strong><small>CRM, calls &amp; leads</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'whatsapp_automation' %}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span><strong>WhatsApp automation</strong><small>Replies &amp; follow-ups</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'ai_marketing_automation' %}"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span><strong>AI marketing automation</strong><small>Campaigns &amp; lead nurturing</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'social_media_automation' %}"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span><strong>Social media automation</strong><small>Posting, replies &amp; leads</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'ai_video_editing' %}"><i class="fa-solid fa-film" aria-hidden="true"></i><span><strong>AI video editing</strong><small>Reels, subtitles &amp; promos</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'ai_search' %}"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i><span><strong>AI search optimisation</strong><small>Be found in AI answers</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'ai_development' %}"><i class="fa-solid fa-robot" aria-hidden="true"></i><span><strong>AI development</strong><small>Assistants &amp; agents</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'chatgpt' %}"><i class="fa-solid fa-comments" aria-hidden="true"></i><span><strong>ChatGPT ads</strong><small>Ads inside ChatGPT</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'xopp_platform' %}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>X-OPP platform</strong><small>Our own product</small></span></a></li>
               </ul>
             </div>
           </li>
 
-          <!-- Real estate dropdown -->
-          <li class="dt-nav__item" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,real_estate_agency_abudhabi,offplan_campaigns,realestate,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-realestate" data-dt-menu-trigger>
-              Real estate <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
-            <div class="dt-drop dt-drop--wide" id="dt-menu-realestate" data-dt-menu-panel>
-              <ul class="dt-drop__grid">
-                <li><a class="dt-drop__link" href="{% url 'marketing' %}"><i class="fa-solid fa-city" aria-hidden="true"></i><span><strong>Dubai real estate marketing</strong><small>Full-funnel property marketing</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real_estate_lead_agency' %}"><i class="fa-solid fa-filter-circle-dollar" aria-hidden="true"></i><span><strong>Lead generation agency</strong><small>Qualified buyer &amp; investor leads</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'googleads' %}"><i class="fa-brands fa-google" aria-hidden="true"></i><span><strong>Google Ads for real estate</strong><small>Capture high-intent searches</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'google_ads_agency_real_estate' %}"><i class="fa-solid fa-magnifying-glass-dollar" aria-hidden="true"></i><span><strong>Google Ads agency</strong><small>Managed search campaigns</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real-estate-seo-service-uae' %}"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i><span><strong>Real estate SEO</strong><small>Rank for projects &amp; areas</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real-estate-social-media-marketing-uae' %}"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong>Real estate social media</strong><small>Content, Meta Ads &amp; targeting</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_abudhabi' %}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Real estate marketing Abu Dhabi</strong><small>Campaigns for the capital</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'offplan_campaigns' %}"><i class="fa-solid fa-building-circle-arrow-right" aria-hidden="true"></i><span><strong>Off-plan campaigns</strong><small>Launch marketing for new projects</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'areas_we_market' %}"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span><strong>Areas we market</strong><small>Dubai, Abu Dhabi &amp; Sharjah</small></span></a></li>
-<li><a class="dt-drop__link" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span><strong>Free website audit</strong><small>Check your site's score</small></span></a></li>
-<li><a class="dt-drop__link" href="{% url 'crm_lead_response' %}"><i class="fa-solid fa-headset" aria-hidden="true"></i><span><strong>CRM &amp; lead response</strong><small>Follow up every enquiry</small></span></a></li>
-<li><a class="dt-drop__link" href="{% url 'xopp_platform' %}"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span><strong>X-OPP platform</strong><small>Our own product</small></span></a></li>
-              </ul>
-            </div>
-          </li>
+          <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',industries,marketing,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,real_estate_agency_abudhabi,offplan_campaigns,realestate,restaurant_marketing,yacht_marketing,healthcare_marketing,professional_services,manufacturing_marketing,fmcg_marketing,holiday_homes,renovation_interior,' %} is-current{% endif %}" href="{% url 'industries' %}">Industries</a></li>
 
           <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',projects,luxuryacres,chronocorp,' %} is-current{% endif %}" href="{% url 'projects' %}">Work</a></li>
 
@@ -187,30 +223,57 @@
         <details class="dt-mobile__group">
           <summary class="dt-mobile__link">Services <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
           <div class="dt-mobile__sub">
-            <p>Digital marketing</p>
-            <a href="{% url 'digital' %}">Digital marketing</a><a href="{% url 'seo' %}">SEO services</a><a href="{% url 'ppc' %}">PPC advertising</a><a href="{% url 'sem' %}">Search engine marketing</a><a href="{% url 'social' %}">Social media marketing</a><a href="{% url 'meta_ads_agency_dubai' %}">Meta Ads agency Dubai</a><a href="{% url 'tiktok_advertising_agency_dubai' %}">TikTok advertising Dubai</a><a href="{% url 'content' %}">Content marketing</a><a href="{% url 'email' %}">Email marketing</a><a href="{% url 'influencer' %}">Influencer marketing</a><a href="{% url 'branding' %}">Branding &amp; identity</a><a href="{% url 'advertising' %}">Advertising &amp; media buying</a><a href="{% url 'research' %}">Market research</a><a href="{% url 'pps' %}">Podcast production</a>
-            <p>Web &amp; apps</p>
-            <a href="{% url 'web' %}">Web development</a><a href="{% url 'mobile' %}">Mobile app development</a><a href="{% url 'ios' %}">iOS apps</a><a href="{% url 'android' %}">Android apps</a><a href="{% url 'flutter' %}">Flutter apps</a><a href="{% url 'ecommerce' %}">E-commerce development</a><a href="{% url 'shopify' %}">Shopify</a><a href="{% url 'woocommerce' %}">WooCommerce</a><a href="{% url 'magento' %}">Magento</a><a href="{% url 'wordpress' %}">WordPress</a>
-            <p>Software engineering</p>
-            <a href="{% url 'customeweb' %}">Custom software</a><a href="{% url 'python' %}">Python</a><a href="{% url 'react' %}">React</a><a href="{% url 'nodejs' %}">Node.js</a><a href="{% url 'angular' %}">Angular</a><a href="{% url 'java' %}">Java</a><a href="{% url 'php' %}">PHP</a><a href="{% url 'dotnet' %}">.NET</a><a href="{% url 'blockchain' %}">Blockchain</a><a href="{% url 'softwaretesting' %}">Testing &amp; QA</a>
-            <p>Design</p>
-            <a href="{% url 'uiux' %}">UI/UX design</a><a href="{% url 'digital_design' %}">Digital design</a><a href="{% url 'logo_design' %}">Logo design</a><a href="{% url 'graphic' %}">Graphic design</a><a href="{% url 'product_design' %}">Product design</a><a href="{% url 'print_design' %}">Print design</a><a href="{% url 'animation' %}">Animation &amp; motion</a>
+            <details class="dt-mobile__cat" name="dt-mobile-cat">
+              <summary>Digital Marketing <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+              <div>
+                <a href="{% url 'digital' %}">Digital Marketing</a>
+                <a href="{% url 'seo' %}">SEO Services</a><a class="dt-mobile__child" href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a><a class="dt-mobile__child" href="{% url 'ai_search' %}">AI search optimisation</a>
+                <a href="{% url 'ppc' %}">Google Ads &amp; PPC</a><a class="dt-mobile__child" href="{% url 'sem' %}">Search engine marketing</a><a class="dt-mobile__child" href="{% url 'googleads' %}">Google Ads for real estate</a><a class="dt-mobile__child" href="{% url 'advertising' %}">Advertising &amp; media buying</a>
+                <a href="{% url 'social' %}">Social Media Marketing</a><a class="dt-mobile__child" href="{% url 'social_media_marketing_agency_dubai' %}">Social media agency Dubai</a><a class="dt-mobile__child" href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a>
+                <a href="{% url 'meta_ads_agency_dubai' %}">Meta Ads Management</a>
+                <a href="{% url 'tiktok_advertising_agency_dubai' %}">TikTok Advertising</a>
+                <a href="{% url 'real_estate_lead_agency' %}">Lead Generation</a><a class="dt-mobile__child" href="{% url 'lead_generation' %}">Lead campaign results</a>
+                <a href="{% url 'content' %}">Content Marketing</a>
+                <a href="{% url 'whatsapp_marketing' %}">WhatsApp Marketing</a><a class="dt-mobile__child" href="{% url 'whatsapp_automation' %}">WhatsApp automation</a>
+                <a href="{% url 'email' %}">Email Marketing</a>
+                <a href="{% url 'influencer' %}">Influencer Marketing</a>
+              </div>
+            </details>
+            <details class="dt-mobile__cat" name="dt-mobile-cat">
+              <summary>Website &amp; Apps <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+              <div>
+                <a href="{% url 'web' %}">Web Development</a><a class="dt-mobile__child" href="{% url 'customeweb' %}">Custom software</a><a class="dt-mobile__child" href="{% url 'react' %}">React development</a><a class="dt-mobile__child" href="{% url 'angular' %}">Angular development</a><a class="dt-mobile__child" href="{% url 'nodejs' %}">Node.js development</a><a class="dt-mobile__child" href="{% url 'python' %}">Python development</a><a class="dt-mobile__child" href="{% url 'php' %}">PHP development</a><a class="dt-mobile__child" href="{% url 'java' %}">Java development</a><a class="dt-mobile__child" href="{% url 'dotnet' %}">.NET development</a><a class="dt-mobile__child" href="{% url 'softwaretesting' %}">Software testing &amp; QA</a>
+                <a href="{% url 'web' %}">Website Design</a>
+                <a href="{% url 'mobile' %}">Mobile App Development</a><a class="dt-mobile__child" href="{% url 'ios' %}">iOS app development</a><a class="dt-mobile__child" href="{% url 'android' %}">Android app development</a><a class="dt-mobile__child" href="{% url 'flutter' %}">Flutter app development</a>
+                <a href="{% url 'ecommerce' %}">E-commerce Development</a><a class="dt-mobile__child" href="{% url 'ecommerce-website-development-dubai' %}">E-commerce websites Dubai</a><a class="dt-mobile__child" href="{% url 'woocommerce' %}">WooCommerce</a><a class="dt-mobile__child" href="{% url 'magento' %}">Magento</a>
+                <a href="{% url 'wordpress' %}">WordPress Development</a>
+                <a href="{% url 'shopify' %}">Shopify Development</a>
+                <a href="{% url 'web' %}">Landing Page Development</a>
+                <a href="{% url 'web' %}">Website Maintenance</a>
+              </div>
+            </details>
+            <details class="dt-mobile__cat" name="dt-mobile-cat">
+              <summary>Design &amp; Creative <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+              <div>
+                <a href="{% url 'uiux' %}">UI/UX Design</a>
+                <a href="{% url 'branding' %}">Branding &amp; Identity</a><a class="dt-mobile__child" href="{% url 'logo_design' %}">Logo design</a>
+                <a href="{% url 'graphic' %}">Graphic Design</a><a class="dt-mobile__child" href="{% url 'print_design' %}">Print design</a>
+                <a href="{% url 'product_design' %}">Product Design</a>
+                <a href="{% url 'animation' %}">Motion Graphics &amp; Animation</a>
+                <a href="{% url 'animation' %}">Video Production</a>
+                <a href="{% url 'digital_design' %}">Social Media Creative Design</a>
+              </div>
+            </details>
             <a class="dt-mobile__all" href="{% url 'services' %}">Browse all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </details>
         <details class="dt-mobile__group">
           <summary class="dt-mobile__link">AI services <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
           <div class="dt-mobile__sub">
-            <a href="{% url 'ai_automation' %}">AI automation</a><a href="{% url 'ai_search' %}">AI search optimisation</a><a href="{% url 'ai_development' %}">AI development</a><a href="{% url 'chatgpt' %}">ChatGPT ads</a>
+            <a href="{% url 'ai_automation' %}">AI automation</a><a href="{% url 'whatsapp_automation' %}">WhatsApp automation</a><a href="{% url 'ai_marketing_automation' %}">AI marketing automation</a><a href="{% url 'social_media_automation' %}">Social media automation</a><a href="{% url 'ai_video_editing' %}">AI video editing</a><a href="{% url 'ai_search' %}">AI search optimisation</a><a href="{% url 'ai_development' %}">AI development</a><a href="{% url 'chatgpt' %}">ChatGPT ads</a><a href="{% url 'xopp_platform' %}">X-OPP platform</a>
           </div>
         </details>
-        <details class="dt-mobile__group">
-          <summary class="dt-mobile__link">Real estate <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
-          <div class="dt-mobile__sub">
-            <a href="{% url 'marketing' %}">Dubai real estate marketing</a><a href="{% url 'real_estate_lead_agency' %}">Lead generation agency</a><a href="{% url 'googleads' %}">Google Ads for real estate</a><a href="{% url 'google_ads_agency_real_estate' %}">Google Ads agency</a><a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a><a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a><a href="{% url 'real_estate_agency_abudhabi' %}">Real estate marketing Abu Dhabi</a>
-         <a href="{% url 'offplan_campaigns' %}">Off-plan campaigns</a><a href="{% url 'areas_we_market' %}">Areas we market</a><a href="{% url 'website_audit' %}">Free website audit</a><a href="{% url 'crm_lead_response' %}">CRM &amp; lead response</a><a href="{% url 'xopp_platform' %}">X-OPP platform</a>
-          </div>
-        </details>
+        <a class="dt-mobile__link" href="{% url 'industries' %}">Industries</a>
         <a class="dt-mobile__link" href="{% url 'projects' %}">Work</a>
         <details class="dt-mobile__group">
           <summary class="dt-mobile__link">Company <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>

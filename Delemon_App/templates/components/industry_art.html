@@ -1,0 +1,13 @@
+{% load static %}
+{% comment %}Industry hero artwork: a photo in a gold frame with a floating glass chat panel. The chat is an illustration.{% endcomment %}
+<link rel="stylesheet" href="{% static 'dt/industry-art.css' %}?v=3">
+<figure class="ia" data-reveal="scale" style="--d:140ms">
+  <img class="ia__photo" src="{% static img %}" alt="{{ alt }}" width="1200" height="800" fetchpriority="high">
+  <span class="ia__badge"><i class="{{ icon }}" aria-hidden="true"></i>{{ title }}</span>
+  <div class="ia__panel" aria-hidden="true">
+    <p class="ia__head"><i class="{{ icon }}"></i> Enquiry assistant <span>Example</span></p>
+    <p class="ia__msg">{{ q1 }}</p>
+    <p class="ia__msg ia__msg--us">{{ a1 }}</p>
+    <p class="ia__status"><i class="fa-solid fa-circle-check"></i> {{ status }}</p>
+  </div>
+</figure>
