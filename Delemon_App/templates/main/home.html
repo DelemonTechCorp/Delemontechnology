@@ -14,17 +14,19 @@
 <link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=8">
 <script src="{% static 'dt/home-team.js' %}?v=6" defer></script>
 <style>
+  /* Social links: a centred row in the hero on phones, a rail on the left on wide screens */
+  .hm-social { position: relative; z-index: 5; display: flex; justify-content: center; gap: 12px; margin: 20px auto 4px; padding: 0 16px; list-style: none; }
+  .hm-social a { display: flex; align-items: center; width: max-content; height: 44px; border: 1px solid rgba(250, 178, 6, .4); border-radius: 999px; background: rgba(8, 10, 18, .78); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .25s, color .25s, border-color .25s, box-shadow .3s; }
+  .hm-social i { flex: none; width: 42px; text-align: center; font-size: 17px; }
+  .hm-social span { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 600; transition: max-width .4s cubic-bezier(.22, 1, .36, 1), padding .4s; }
+  .hm-social a:hover, .hm-social a:focus-visible { background: #FAB206; border-color: #FAB206; color: #14100A; box-shadow: 0 10px 30px -10px rgba(250, 178, 6, .8); }
+  .hm-social a:hover span, .hm-social a:focus-visible span { max-width: 110px; padding-right: 16px; }
+  @media (max-width: 1099px) { .hm-social span { display: none; } .hm-social a { width: 44px; justify-content: center; } }
+  @media (min-width: 1100px) { .hm-social { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); display: grid; margin: 0; padding: 0; } .dt-hero--orbit .dt-hero__scroll { display: none; } }
   /* Audit link, bottom left of the hero: floats above the badges on wide screens, sits in the flow on smaller ones */
   .hm-audit { text-align: center; }
   @media (min-width: 1100px) {
     .dt-hero__badges { position: relative; }
-    .hm-social { position: absolute; z-index: 5; left: 18px; top: 50%; transform: translateY(-50%); display: none; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .hm-social a { display: flex; align-items: center; width: max-content; height: 44px; border: 1px solid rgba(250, 178, 6, .4); border-radius: 999px; background: rgba(8, 10, 18, .78); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .25s, color .25s, border-color .25s, box-shadow .3s; }
-    .hm-social i { flex: none; width: 42px; text-align: center; font-size: 17px; }
-    .hm-social span { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 600; transition: max-width .4s cubic-bezier(.22, 1, .36, 1), padding .4s; }
-    .hm-social a:hover, .hm-social a:focus-visible { background: #FAB206; border-color: #FAB206; color: #14100A; box-shadow: 0 10px 30px -10px rgba(250, 178, 6, .8); }
-    .hm-social a:hover span, .hm-social a:focus-visible span { max-width: 110px; padding-right: 16px; }
-    @media (min-width: 1100px) { .hm-social { display: grid; } .dt-hero--orbit .dt-hero__scroll { display: none; } }
     .hm-audit { position: absolute; left: 0; right: 0; bottom: 100%; text-align: left; pointer-events: none; }
     .hm-audit .dt-btn { pointer-events: auto; }
   }
@@ -97,13 +99,6 @@
   <!-- ============================== HERO ============================== -->
   <section class="dt-hero dt-hero--orbit dt-dark" data-dt-spotlight data-dt-progress="out">
     <div class="dt-glow" aria-hidden="true"></div>
-    <ul class="hm-social" aria-label="Follow Delemon Technology">
-      <li><a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a></li>
-      <li><a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
-      <li><a href="https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
-      <li><a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a></li>
-      <li><a href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></li>
-    </ul>
     <div class="dt-hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
 
     <div class="dt-container dt-hero__inner dt-hero__inner--center">
@@ -157,6 +152,13 @@
       </div>
     </div>
 
+    <ul class="hm-social" aria-label="Follow Delemon Technology">
+      <li><a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a></li>
+      <li><a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+      <li><a href="https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a></li>
+      <li><a href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></li>
+    </ul>
     <div class="dt-hero__badges">
       <div class="dt-container hm-audit"><a class="dt-btn dt-btn--ghost dt-btn--sm" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Free website audit</a></div>
       <div class="dt-container dt-hero__badges-inner">

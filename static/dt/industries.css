@@ -57,3 +57,14 @@
 .re-chip--gold i { color: #14100A; }
 @media (max-width: 1100px) { .re-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .re-grid { grid-template-columns: minmax(0, 1fr); } .re-grid li:first-child { grid-column: auto; } .re-tile { min-height: 0; } }
+/* Industry cards: full-bleed picture with a glass label */
+.in-card { border-color: rgba(255, 255, 255, .12); background: #05060B; }
+.in-card__main { position: relative; color: #fff; }
+.in-card__main:hover, .in-card__main:focus-visible { color: #fff; }
+.in-card__media img { aspect-ratio: 4 / 5; filter: saturate(1.12) contrast(1.06); }
+.in-card__media::after { background: linear-gradient(180deg, transparent 40%, rgba(4, 5, 10, .75)); }
+.in-card__body { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; gap: 6px; padding: 18px 20px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 16px; background: rgba(10, 13, 22, .58); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.in-card__body h2 { color: #fff; font-size: 20px; }
+.in-card__body > span { color: rgba(255, 255, 255, .84); opacity: 1; font-size: 14px; line-height: 1.5; }
+.in-card__body strong { color: #FAB206; padding-top: 6px; }
+@media (max-width: 620px) { .in-card__media img { aspect-ratio: 4 / 4.6; } }
