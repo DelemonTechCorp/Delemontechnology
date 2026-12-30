@@ -22,8 +22,8 @@
               <div class="dt-container dt-mega__inner">
                 <div class="dt-cats" data-dt-cats>
                   <div class="dt-cat is-active">
-                    <button type="button" class="dt-cat__btn" aria-expanded="true"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Digital Marketing</span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
-                    <ul class="dt-cat__list">
+                    <button type="button" class="dt-cat__btn" aria-expanded="true"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Digital Marketing<small>SEO, ads, social and leads</small></span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list" data-title="Marketing services">
                       <li><a href="{% url 'digital' %}">Digital Marketing</a></li>
                       <li class="dt-has-sub"><a href="{% url 'seo' %}">SEO Services <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
                         <ul class="dt-sub" aria-label="SEO Services pages">
@@ -62,8 +62,8 @@
                     </ul>
                   </div>
                   <div class="dt-cat">
-                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-display" aria-hidden="true"></i><span>Website &amp; Apps</span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
-                    <ul class="dt-cat__list">
+                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-display" aria-hidden="true"></i><span>Website &amp; Apps<small>Web, mobile and e-commerce</small></span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list" data-title="Website and app services">
                       <li class="dt-has-sub"><a href="{% url 'web' %}">Web Development <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
                         <ul class="dt-sub" aria-label="Web Development pages">
                           <li><a href="{% url 'customeweb' %}">Custom software</a></li>
@@ -99,8 +99,8 @@
                     </ul>
                   </div>
                   <div class="dt-cat">
-                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span>Design &amp; Creative</span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
-                    <ul class="dt-cat__list">
+                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span>Design &amp; Creative<small>Brand, UI/UX and video</small></span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list" data-title="Design services">
                       <li><a href="{% url 'uiux' %}">UI/UX Design</a></li>
                       <li class="dt-has-sub"><a href="{% url 'branding' %}">Branding &amp; Identity <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
                         <ul class="dt-sub" aria-label="Branding &amp; Identity pages">
@@ -140,6 +140,12 @@
                   <span class="dt-mega__badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Most requested</span>
                   <p class="dt-mega__feature-title">Real estate lead generation</p>
                   <p class="dt-mega__feature-text">Websites, Meta &amp; Google Ads, SEO and CRM run by one team, measured by cost per lead and meetings booked.</p>
+                  <ul class="dt-mega__points">
+                    <li><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Websites built for enquiries</span></li>
+                    <li><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span>Meta &amp; Google Ads</span></li>
+                    <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>SEO</span></li>
+                    <li><i class="fa-solid fa-address-book" aria-hidden="true"></i><span>CRM follow-up</span></li>
+                  </ul>
                   <a class="dt-mega__feature-link" href="{% url 'real_estate_lead_agency' %}">Explore the lead engine <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </aside>
               </div>

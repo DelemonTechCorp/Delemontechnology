@@ -88,10 +88,13 @@
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'dt/ai-pages.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'dt/ai-automation.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'dt/ai-fx.css' %}?v=2">
+<script src="{% static 'dt/ai-fx.js' %}?v=2" defer></script>
 {% endblock %}
 
 {% block content %}
-<main class="dt-page dt-page--aa">
+<main class="dt-page dt-page--aa dt-page--ai">
 
   <section class="dt-page-hero dt-noise aa-hero">
     <div class="dt-gridlines" aria-hidden="true"></div>
@@ -105,6 +108,11 @@
           <a href="#aa-review" class="dt-btn dt-btn--gold dt-btn--lg">Book a free automation review <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a href="#aa-how" class="dt-btn dt-btn--ghost dt-btn--lg">See how it works</a>
         </div>
+        <ul class="aa-caps" aria-label="What we automate">
+          <li><i class="fa-solid fa-bolt" aria-hidden="true"></i>Lead capture</li>
+          <li><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Call transcription</li>
+          <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp alerts</li>
+        </ul>
       </div>
 
       {% if demo_video %}
@@ -113,10 +121,38 @@
         <figcaption>One lead: ad to CRM to agent.</figcaption>
       </figure>
       {% else %}
-      <figure class="dt-card ai-proof">
-        <img src="{% static 'img/xopp-app.jpeg' %}" alt="X-OPP app on two phones: the sign-in screen and the workspace dashboard" width="1024" height="1536">
-        <figcaption>X-OPP, the platform we built: sign-in and workspace screens.</figcaption>
-      </figure>
+      <div class="aa-core" aria-label="Example workflow: enquiries from ads, website, calls and WhatsApp pass through automation to your CRM, agents and alerts" role="img">
+        <div class="aa-core__map" aria-hidden="true">
+          <svg viewBox="0 0 500 440" preserveAspectRatio="none" focusable="false">
+            <g class="aa-core__wires">
+              <path d="M70 62C170 62 150 220 250 220"/><path d="M70 167C160 167 160 220 250 220"/>
+              <path d="M70 273C160 273 160 220 250 220"/><path d="M70 378C170 378 150 220 250 220"/>
+              <path d="M250 220C340 220 340 100 430 100"/><path d="M250 220L430 220"/><path d="M250 220C340 220 340 340 430 340"/>
+            </g>
+            <g class="aa-core__pulses">
+              <path pathLength="100" d="M70 62C170 62 150 220 250 220"/><path pathLength="100" d="M70 167C160 167 160 220 250 220"/>
+              <path pathLength="100" d="M70 273C160 273 160 220 250 220"/><path pathLength="100" d="M70 378C170 378 150 220 250 220"/>
+              <path pathLength="100" d="M250 220C340 220 340 100 430 100"/><path pathLength="100" d="M250 220L430 220"/><path pathLength="100" d="M250 220C340 220 340 340 430 340"/>
+            </g>
+          </svg>
+          <span class="aa-node" style="--x:14%;--y:14.1%"><i class="fa-brands fa-meta"></i><b>Meta ads</b></span>
+          <span class="aa-node" style="--x:14%;--y:38%"><i class="fa-solid fa-globe"></i><b>Website</b></span>
+          <span class="aa-node" style="--x:14%;--y:62%"><i class="fa-solid fa-phone"></i><b>Calls</b></span>
+          <span class="aa-node" style="--x:14%;--y:85.9%"><i class="fa-brands fa-whatsapp"></i><b>WhatsApp</b></span>
+          <span class="aa-orb"><span></span><span></span><strong>AI</strong><small>automation</small></span>
+          <span class="aa-node aa-node--out" style="--x:86%;--y:22.7%"><i class="fa-solid fa-database"></i><b>CRM</b></span>
+          <span class="aa-node aa-node--out" style="--x:86%;--y:50%"><i class="fa-solid fa-user-check"></i><b>Agent</b></span>
+          <span class="aa-node aa-node--out" style="--x:86%;--y:77.3%"><i class="fa-solid fa-bell"></i><b>Alerts</b></span>
+        </div>
+        <div class="aa-feed" aria-hidden="true">
+          <span class="aa-feed__label">Example workflow</span>
+          <span class="aa-feed__lines">
+            <span><i class="fa-solid fa-inbox"></i>New enquiry captured in your CRM</span>
+            <span><i class="fa-solid fa-user-check"></i>Assigned to an agent by your rules</span>
+            <span><i class="fa-solid fa-bell"></i>Overdue follow-up flagged</span>
+          </span>
+        </div>
+      </div>
       {% endif %}
     </div>
   </section>

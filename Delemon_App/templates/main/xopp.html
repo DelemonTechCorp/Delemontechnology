@@ -99,11 +99,13 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'dt/service.css' %}?v=2">
-<link rel="stylesheet" href="{% static 'dt/ai-pages.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'dt/ai-pages.css' %}?v=14">
+<link rel="stylesheet" href="{% static 'dt/ai-fx.css' %}?v=3">
+<script src="{% static 'dt/ai-fx.js' %}?v=2" defer></script>
 {% endblock %}
 
 {% block content %}
-<main class="dt-page dt-page--xo">
+<main class="dt-page dt-page--xo dt-page--ai">
 
   <section class="dt-page-hero dt-noise aa-hero">
     <div class="dt-gridlines" aria-hidden="true"></div>
@@ -139,6 +141,9 @@
           <p>X-OPP is an AI-powered business management platform that connects CRM, ERP, finance, HR, task management and reporting in one ecosystem. It helps service businesses across the UAE streamline workflows, improve team coordination and reduce manual work.</p>
         </div>
       </div>
+      <figure class="ai-proof xo-video">
+        <video src="{% static 'video/xopp-wide.mp4' %}" autoplay muted loop controls playsinline preload="metadata" width="1920" height="1080" aria-label="X-OPP video"></video>
+      </figure>
     </div>
   </section>
 

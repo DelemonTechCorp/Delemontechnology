@@ -24,7 +24,9 @@ def home(request):
     latest_blogs = Blog.objects.order_by('-created_at')[:3]
     return render(request, 'main/home.html', {'latest_blogs': latest_blogs})
 
-
+# def homenew(request):
+#     latest_blogs = Blog.objects.order_by('-created_at')[:3]
+#     return render(request, 'main/homenew.html', {'latest_blogs': latest_blogs})
 
 def robots_txt(request):
     lines = [

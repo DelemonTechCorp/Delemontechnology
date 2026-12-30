@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block robots %}index, follow{% endblock %}
-{% block title %}AI-Powered Real Estate Marketing Agency in Dubai | Delemon {% endblock %}
+{% block title %}Digital Marketing Agency in Dubai | Delemon {% endblock %}
 {% block body_class %}dt-modern dt-overlay-header{% endblock %}
 {% block legacy_head %}{% endblock %}
 {% block legacy_scripts %}{% endblock %}
@@ -30,6 +30,17 @@
     .hm-audit { position: absolute; left: 0; right: 0; bottom: 100%; text-align: left; pointer-events: none; }
     .hm-audit .dt-btn { pointer-events: auto; }
   }
+  /* Hero heading on one wide line, industries as a quiet row under it */
+  .dt-home .dt-hero--orbit .dt-hero__copy { max-width: 1200px; }
+  .dt-home .dt-hero--orbit .dt-hero__copy .dt-display { max-width: none; font-size: clamp(36px, 5vw, 74px); text-wrap: balance; }
+  @media (min-width: 992px) { .dt-home .dt-hero--orbit .dt-hero__copy .dt-display { white-space: nowrap; } }
+  .hm-inds { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; max-width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
+  .hm-inds li { display: flex; align-items: center; }
+  .hm-inds li + li::before { content: ""; width: 3px; height: 3px; margin: 0 12px; border-radius: 50%; background: #FAB206; }
+  .hm-inds a { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--dt-text-2); transition: color .25s; }
+  .hm-inds a:hover, .hm-inds a:focus-visible { color: #FAB206; }
+  .dt-hero--orbit .dt-hero__copy .dt-lead { text-wrap: balance; }
+  @media (max-width: 767px) { .hm-inds { max-width: 340px; } .hm-inds li + li::before { display: none; } .hm-inds li { padding: 0 8px; } }
 </style>
 {% endblock %}
 {% block extra_js %}
@@ -38,7 +49,7 @@
 {% endblock %}
 
 {% block head_meta %}
-<meta name="description" content="AI-powered real estate marketing agency in Dubai. Get qualified property leads through Meta Ads, Google Ads, SEO, AI search and CRM automation.">
+<meta name="description" content="Delemon Technology is a digital marketing agency in Dubai offering SEO, Google Ads, social media marketing, web development and AI-powered business solutions.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Delemon Technology">
 <meta property="og:title" content="Delemon Technology | Digital Marketing Agency in Dubai">
@@ -106,7 +117,18 @@
         <a class="dt-pill" href="{% url 'about' %}" data-reveal>
           <span class="dt-pill__tag">Dubai</span> Google Partner &amp; Meta Business Partner <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <h1 class="dt-display" data-reveal="split" data-dt-split style="--d:80ms">AI-Powered Real Estate Marketing Agency in <em class="dt-accent">Dubai</em></h1>
+        <h1 class="dt-display" data-reveal="split" data-dt-split style="--d:80ms">Digital Marketing Agency in <em class="dt-accent">Dubai</em></h1>
+        <ul class="hm-inds" aria-label="Industries we serve">
+          <li><a href="{% url 'marketing' %}">Real estate</a></li>
+          <li><a href="{% url 'restaurant_marketing' %}">Restaurants</a></li>
+          <li><a href="{% url 'yacht_marketing' %}">Yachts</a></li>
+          <li><a href="{% url 'healthcare_marketing' %}">Healthcare</a></li>
+          <li><a href="{% url 'professional_services' %}">Professional</a></li>
+          <li><a href="{% url 'manufacturing_marketing' %}">Manufacturing</a></li>
+          <li><a href="{% url 'fmcg_marketing' %}">FMCG</a></li>
+          <li><a href="{% url 'holiday_homes' %}">Holiday homes</a></li>
+          <li><a href="{% url 'renovation_interior' %}">Interiors</a></li>
+        </ul>
         <p class="dt-lead" data-reveal style="--d:160ms">We help Dubai brokerages and developers win more buyers with Meta and Google Ads, SEO, AI search and automated lead follow-up, all run by one team.</p>
         <div class="dt-hero__ctas" data-reveal style="--d:240ms">
           <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>Get a free growth plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>

@@ -142,13 +142,14 @@
       }
       cats.forEach(function (cat) {
         var btn = $('.dt-cat__btn', cat);
-        ['mouseenter', 'focus', 'click'].forEach(function (type) { on(btn, type, function () { show(cat); openRow(cat, null); }); });
+        ['mouseenter', 'focus', 'click'].forEach(function (type) { on(btn, type, function () { show(cat); openRow(cat, $('.dt-has-sub', cat)); }); });
         $$('.dt-cat__list > li', cat).forEach(function (li) {
           var row = li.classList.contains('dt-has-sub') ? li : null;
           on(li, 'mouseenter', function () { openRow(cat, row); });
           on(li, 'focusin', function () { openRow(cat, row); });
         });
       });
+      if (cats[0]) openRow(cats[0], $('.dt-has-sub', cats[0]));
       var current = $('.dt-cat__list a[aria-current="page"]', box);
       if (current) {
         show(current.closest('.dt-cat'));
@@ -430,6 +431,7 @@
      Pointer effects: spotlight, parallax, spotlight cards, magnetic buttons
      ------------------------------------------------------------------------ */
   function initPointerFx() {
+    if (doc.querySelector('.dt-page--ai')) return; /* AI pages: no cursor effects */
     if (!finePointer || reduceMotion) return;
 
     /* The section-wide cursor spotlight was removed: it restyled whole sections on every
@@ -1365,6 +1367,7 @@
      `rotate` property so it composes with reveal and hover transforms.
      ------------------------------------------------------------------------ */
   function initTilt() {
+    if (doc.querySelector('.dt-page--ai')) return; /* AI pages: no cursor effects */
     if (!finePointer || reduceMotion) return;
     $$('[data-dt-tilt]').forEach(function (el) {
       var max = parseFloat(el.getAttribute('data-dt-tilt')) || 6;
@@ -1634,6 +1637,7 @@
   /* Neon edge that follows the pointer around glass cards */
   var FX_CARDS = '.dt-card, .dt-svc, .dt-camp, .dt-ccard, .dt-role, .dt-member, .dt-post, .dt-tst__card, .dt-process__card, .dt-ind, .dt-aside-card, .dt-formcard, .dt-author, .dt-explorer__panel, .dt-steps__panel, .dt-calc';
   function initFxCards() {
+    if (doc.querySelector('.dt-page--ai')) return; /* AI pages: no cursor effects */
     if (!isModern() || !finePointer) return;
     $$(FX_CARDS).forEach(function (card) {
       if (card.closest('.dt-footer')) return;

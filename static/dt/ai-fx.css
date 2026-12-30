@@ -1,0 +1,74 @@
+/* Shared "AI" look for the AI service pages. Visual only, scoped to .dt-page--ai */
+@property --fx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.dt-page--ai > .dt-page-hero { position: relative; isolation: isolate; overflow: hidden; }
+.dt-page--ai .ai-net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35), #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35), #000 60%); }
+.dt-page--ai > .dt-page-hero > .dt-container { position: relative; z-index: 2; }
+.dt-page--ai > .dt-page-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; z-index: 1;
+  background: linear-gradient(90deg, transparent, #FAB206, #FF9A1F, transparent); background-size: 50% 100%; background-repeat: no-repeat;
+  animation: fx-beam 5s linear infinite;
+}
+@keyframes fx-beam { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+
+/* Hero visual: rotating light border, scan line, gentle float */
+.dt-page--ai .aa-hero__grid > :is(figure.dt-card, div.ai-proof) {
+  position: relative; overflow: hidden; border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--dt-white), var(--dt-white)) padding-box,
+    conic-gradient(from var(--fx-a), rgba(250, 178, 6, .95), rgba(170, 190, 255, .12) 25%, rgba(255, 154, 31, .95) 50%, rgba(170, 190, 255, .12) 75%, rgba(250, 178, 6, .95)) border-box;
+  box-shadow: 0 40px 90px -50px rgba(250, 178, 6, .6), 0 30px 80px -45px rgba(255, 154, 31, .5);
+}
+.dt-page--ai .aa-hero__grid > :is(figure.dt-card, div.ai-proof) { animation: fx-turn 6s linear infinite, fx-float 7s ease-in-out infinite; }
+
+.dt-page--ai .aa-hero__grid > :is(figure.dt-card, div.ai-proof)::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 90px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 154, 31, .14), transparent); transform: translateY(-100px); animation: fx-scan 5.5s ease-in-out infinite;
+}
+@keyframes fx-turn { to { --fx-a: 360deg; } }
+@keyframes fx-float { 50% { translate: 0 -10px; } }
+@keyframes fx-scan { 60%, 100% { transform: translateY(900px); } }
+.dt-page--ai .dm-visual { animation: fx-float 7s ease-in-out infinite; }
+
+/* Workflow lists in the hero: each step lights up in turn */
+.dt-page--ai .am-flow li { position: relative; animation: fx-step 8s ease-in-out infinite; }
+.dt-page--ai .am-flow li:not(:last-child)::after { content: ""; position: absolute; left: 27px; top: 100%; width: 2px; height: 13px; background: linear-gradient(#FAB206, #FF9A1F); opacity: .6; }
+.dt-page--ai .am-flow li:nth-child(2) { animation-delay: 2s; }
+.dt-page--ai .am-flow li:nth-child(3) { animation-delay: 4s; }
+.dt-page--ai .am-flow li:nth-child(4) { animation-delay: 6s; }
+@keyframes fx-step { 6%, 22% { border-color: rgba(250, 178, 6, .75); background: rgba(250, 178, 6, .1); box-shadow: 0 0 28px -8px rgba(250, 178, 6, .7); translate: 6px 0; } 32%, 100% { translate: 0 0; } }
+
+/* Example chat: messages arrive one after another */
+.dt-page--ai .wa-chat > p { animation: fx-msg .5s var(--dt-ease) both; }
+.dt-page--ai .wa-chat > p:nth-of-type(1) { animation-delay: .5s; }
+.dt-page--ai .wa-chat > p:nth-of-type(2) { animation-delay: 1.5s; }
+.dt-page--ai .wa-chat > p:nth-of-type(3) { animation-delay: 2.5s; }
+.dt-page--ai .wa-chat > p:nth-of-type(4) { animation-delay: 3.5s; }
+@keyframes fx-msg { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
+/* Ad to follow-up diagram: a pulse moving through the four cards */
+.dt-page--ai .ai-flow__list > li.dt-card:not(.fx-wait) { animation: fx-node 6s ease-in-out infinite; }
+.dt-page--ai .ai-flow__list > li.dt-card:nth-child(2) { animation-delay: 1.5s; }
+.dt-page--ai .ai-flow__list > li.dt-card:nth-child(3) { animation-delay: 3s; }
+.dt-page--ai .ai-flow__list > li.dt-card:nth-child(4) { animation-delay: 4.5s; }
+@keyframes fx-node { 8%, 20% { border-color: rgba(250, 178, 6, .7); box-shadow: 0 0 40px -12px rgba(250, 178, 6, .75); } }
+
+/* Cards: rise in, light line on hover, icons react */
+.dt-page--ai .fx-wait { opacity: 0; translate: 0 28px; }
+.dt-page--ai .fx-wait { transition: opacity .7s var(--dt-ease), translate .7s var(--dt-ease); }
+.dt-page--ai .fx-wait.fx-in { opacity: 1; translate: 0 0; }
+.dt-page--ai .aa-grid > .dt-card, .dt-page--ai .aa-ticks--cards > .dt-card { position: relative; overflow: hidden; }
+.dt-page--ai .aa-grid > .dt-card::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, #FAB206, #FF9A1F); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--dt-ease);
+}
+.dt-page--ai .aa-grid > .dt-card:hover::after { transform: scaleX(1); }
+.dt-page--ai > section .dt-card__icon > i { transition: transform .45s var(--dt-ease); }
+.dt-page--ai > section .dt-card:hover .dt-card__icon > i { transform: scale(1.2) rotate(-8deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-page--ai > .dt-page-hero::after, .dt-page--ai .am-flow li, .dt-page--ai .wa-chat > p, .dt-page--ai .ai-flow__list > li,
+  .dt-page--ai .aa-hero__grid > *, .dt-page--ai .dm-visual { animation: none !important; }
+  .dt-page--ai .aa-hero__grid > ::after { display: none; }
+}

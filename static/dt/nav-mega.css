@@ -1,0 +1,70 @@
+/* Services mega menu: category cards, link panel, related pages, highlight card */
+.dt-header .dt-mega {
+  background:
+    radial-gradient(60% 80% at 0% 0%, rgba(250, 178, 6, .09), transparent 60%),
+    radial-gradient(50% 70% at 100% 100%, rgba(255, 197, 61, .07), transparent 60%),
+    var(--dt-white);
+  border-bottom-color: rgba(250, 178, 6, .28);
+}
+.dt-header .dt-mega::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dt-gold) 30%, rgba(255, 197, 61, .7) 70%, transparent);
+}
+.dt-header .dt-mega__inner { padding-block: 26px; gap: 28px; }
+.dt-header .dt-cats { min-height: 488px; }
+
+/* Categories */
+.dt-header .dt-cat__btn {
+  position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr) 10px; gap: 14px; width: 272px;
+  margin-bottom: 10px; padding: 14px; border-radius: 16px; border-color: var(--dt-line); background: rgba(170, 190, 255, .03);
+}
+.dt-header .dt-cat__btn > i:first-child {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font-size: 16px;
+  background: rgba(250, 178, 6, .1); box-shadow: inset 0 0 0 1px rgba(250, 178, 6, .28); transition: background-color .25s, color .25s;
+}
+.dt-header .dt-cat__btn small { display: block; margin-top: 3px; font: 500 12px/1.35 var(--dt-font); color: var(--dt-text-3); }
+.dt-header .dt-cat__arrow { margin: 0; transition: transform .3s var(--dt-ease); }
+.dt-header .dt-cat.is-active > .dt-cat__btn {
+  background: linear-gradient(110deg, rgba(250, 178, 6, .2), rgba(250, 178, 6, .04)); border-color: rgba(250, 178, 6, .5);
+  box-shadow: 0 14px 34px -20px rgba(250, 178, 6, .8);
+}
+.dt-header .dt-cat.is-active > .dt-cat__btn > i:first-child { background: var(--dt-gold); color: #05060B; }
+.dt-header .dt-cat.is-active .dt-cat__arrow { opacity: 1; color: var(--dt-gold-text); transform: translateX(3px); }
+
+/* Links and related pages */
+.dt-header .dt-cat__list { left: 296px; width: calc((100% - 296px) / 2 - 8px); padding: 0 0 0 18px; }
+.dt-header .dt-cat__list::before,
+.dt-header .dt-sub::before {
+  display: block; margin: 0 0 6px; padding: 0 12px 10px; border-bottom: 1px solid var(--dt-line);
+  font: 600 11px/1.2 var(--dt-font); letter-spacing: .16em; text-transform: uppercase; color: var(--dt-text-3);
+}
+.dt-header .dt-cat__list::before { content: attr(data-title); }
+.dt-header .dt-sub::before { content: attr(aria-label); }
+.dt-header .dt-cat__list a {
+  position: relative; min-height: 36px; padding: 0 12px; border-radius: 10px;
+  transition: background-color .2s, color .2s, padding .25s var(--dt-ease);
+}
+.dt-header .dt-cat__list a::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 0; border-radius: 3px;
+  background: var(--dt-gold); transform: translateY(-50%); transition: height .25s var(--dt-ease);
+}
+.dt-header .dt-cat__list a:hover, .dt-header .dt-cat__list li.is-open > a { background: var(--dt-gold-tint); padding-left: 16px; }
+.dt-header .dt-cat__list a:hover::before, .dt-header .dt-cat__list li.is-open > a::before { height: 18px; }
+.dt-header .dt-sub { left: calc(100% + 16px); padding: 0 0 0 18px; }
+
+/* Highlight card */
+.dt-header .dt-mega__feature { border: 1px solid rgba(250, 178, 6, .3); box-shadow: 0 30px 60px -36px rgba(250, 178, 6, .6); isolation: isolate; }
+.dt-header .dt-mega__feature::after {
+  content: ""; position: absolute; z-index: -1; right: -70px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%;
+  border: 1px solid rgba(250, 178, 6, .3);
+  box-shadow: 0 0 0 28px rgba(250, 178, 6, .05), 0 0 0 58px rgba(250, 178, 6, .03);
+}
+.dt-header .dt-mega__points { display: grid; gap: 9px; margin: 4px 0 12px; padding: 0; list-style: none; }
+.dt-header .dt-mega__points li { display: flex; align-items: center; gap: 10px; font: 500 13.5px/1.3 var(--dt-font); }
+.dt-header .dt-mega__points i { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(250, 178, 6, .14); color: var(--dt-gold); font-size: 12px; }
+.dt-header .dt-mega__foot { background: rgba(170, 190, 255, .04); }
+.dt-header .dt-mega__foot-inner { padding-block: 13px; }
+
+@media (min-width: 1101px) {
+  .dt-header .dt-mega__inner { grid-template-columns: minmax(0, 1fr) 300px; }
+}

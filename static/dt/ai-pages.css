@@ -11,6 +11,8 @@
 .ai-proof.dt-card { padding: 0; margin: 0 auto; width: 100%; max-width: 440px; }
 .ai-proof img, .ai-proof video { display: block; width: 100%; height: auto; }
 .ai-proof img { aspect-ratio: 4 / 5; object-fit: cover; }
+.ai-proof.xo-video { width: 100%; margin: clamp(28px, 4vw, 48px) 0 0; overflow: hidden; border-radius: clamp(12px, 1.8vw, 24px); }
+.ai-proof.xo-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .ai-proof figcaption { padding: 14px 20px; font-size: 14px; color: var(--dt-text-2); border-top: 1px solid var(--dt-line); }
 .ai-proof--num { max-width: 420px; }
 .ai-proof--num > div { padding: clamp(24px, 3vw, 36px); }

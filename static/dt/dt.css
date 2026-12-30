@@ -956,7 +956,7 @@ body.dt-modern {
 .dt-footer .dt-footer__cta-title em { font-family: var(--dt-serif); font-style: italic; font-weight: 400; color: var(--dt-gold); letter-spacing: -.01em; }
 .dt-footer .dt-footer__cta-text { margin-top: 20px; font-size: 17px; line-height: 1.6; color: var(--dt-on-dark-2); max-width: 560px; }
 .dt-footer .dt-footer__cta-actions { display: flex; flex-direction: column; gap: 12px; }
-.dt-footer .dt-footer__main { display: grid; grid-template-columns: 1.55fr 1fr 1fr .8fr 1.3fr; gap: 40px 32px; padding-block: clamp(56px, 7vw, 80px) 40px; }
+.dt-footer .dt-footer__main { display: grid; grid-template-columns: 1.4fr 1fr 1.1fr 1.1fr 1.3fr; gap: 40px 32px; padding-block: clamp(56px, 7vw, 80px) 40px; }
 .dt-footer .dt-footer__about { margin: 22px 0 26px; max-width: 360px; line-height: 1.65; color: var(--dt-on-dark-2); font-size: 14.5px; }
 .dt-footer .dt-footer__social { display: flex; gap: 10px; }
 .dt-footer .dt-footer__social a {
@@ -973,7 +973,8 @@ body.dt-modern {
 .dt-footer .dt-footer__contact a.dt-footer__contact-link { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: #fff; font-size: 14.5px; }
 .dt-footer .dt-footer__contact a.dt-footer__contact-link:hover { color: var(--dt-gold); }
 .dt-footer .dt-footer__contact i { color: var(--dt-gold); width: 16px; }
-.dt-footer .dt-footer__badges { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 40px; padding-block: 28px; border-top: 1px solid var(--dt-ink-line); }
+.dt-footer .dt-footer__badges { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 40px; padding-block: 28px; position: relative; }
+.dt-footer .dt-footer__badges::before { content: ""; position: absolute; top: 0; left: var(--dt-gutter); right: var(--dt-gutter); height: 1px; background: var(--dt-ink-line); }
 .dt-footer .dt-footer__badges > span { font: 600 12px/1.2 var(--dt-font); letter-spacing: .14em; text-transform: uppercase; color: var(--dt-on-dark-2); }
 .dt-footer .dt-footer__badges ul { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
 .dt-footer .dt-footer__badges img { height: 28px; width: auto; opacity: .55; transition: opacity .3s; }
@@ -1154,7 +1155,7 @@ body.dt-modern {
   .dt-hero__visual { max-width: 620px; width: 100%; margin-inline: auto; }
   .dt-stats { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
   .dt-stat:nth-child(4) { border-left: 0; padding-left: 0; }
-  .dt-footer .dt-footer__main { grid-template-columns: 1fr 1fr 1fr; }
+  .dt-footer .dt-footer__main { grid-template-columns: repeat(4, 1fr); }
   .dt-footer .dt-footer__brand { grid-column: 1 / -1; }
   .dt-header .dt-mega__inner { grid-template-columns: 1fr; }
   .dt-header .dt-mega__feature { display: none; }
@@ -2343,3 +2344,11 @@ body.dt-modern::after {
 
 #dt-menu-ai { width: min(580px, 92vw); }
 #dt-menu-ai .dt-drop__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+
+/* Footer on phones: two equal columns, AI services and Company take the full row */
+@media (max-width: 620px) {
+  .dt-footer .dt-footer__main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .dt-footer .dt-footer__main > nav[aria-label="AI services"], .dt-footer .dt-footer__stack { grid-column: 1 / -1; }
+  .dt-footer nav[aria-label="AI services"] ul { columns: 2; column-gap: 20px; }
+  .dt-footer nav[aria-label="AI services"] li { break-inside: avoid; margin: 0 0 11px; }
+}
