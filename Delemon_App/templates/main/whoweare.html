@@ -326,9 +326,10 @@
                     <p>If you have any requirement please share with us at <span>sales@delemontechnology.com</span> or
                         simply send us your inquiry by filling out the form below.</p>
                 </div>
-                <form class="dt-form" id="contact-form-3" action="https://api.web3forms.com/submit" method="POST"
+                <form class="dt-form" id="contact-form-3" action="{% url 'contact_submit' %}" method="POST"
                     novalidate>
-                    <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
+        {% csrf_token %}
+        {% include "components/antispam.html" %}
                     <input type="hidden" name="subject" value="Free Quote Request From Delemon Website">
                     <div class="dt-form__row">
                         <div class="dt-field">
@@ -388,7 +389,7 @@
             });
         });
 
-        /* Free quote form: name, email and phone are required (as before); sent to web3forms without leaving the page */
+        /* Free quote form: name, email and phone are required (as before); sent without leaving the page */
         var form = document.getElementById("contact-form-3");
         var requiredIds = ["name-quote", "email-quote", "phone-quote"];
         var button = form.querySelector('button[type="submit"]');
@@ -431,13 +432,17 @@
 
             fetch(form.action, { method: "POST", body: new FormData(form) })
                 .then(function (response) {
-                    if (!response.ok) throw new Error(response.statusText);
+                    return response.json().catch(function () { return {}; }).then(function (data) {
+                        if (!response.ok || !data.success) throw new Error(data.error || "");
+                    });
+                })
+                .then(function () {
                     alert("Thank You for Contacting Us");
                     form.reset();
                 })
                 .catch(function (error) {
                     console.error("Form submission failed:", error);
-                    status.textContent = "We could not send your message. Please try again, or call us.";
+                    status.textContent = error.message || "We could not send your message. Please try again, or call us.";
                     status.classList.add("is-error");
                 })
                 .then(function () {

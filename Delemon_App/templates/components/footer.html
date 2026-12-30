@@ -143,6 +143,7 @@
 
         <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
           {% csrf_token %}
+            {% include "components/antispam.html" %}
           <input type="hidden" name="source" value="Quote form">
           <input type="hidden" name="page" value="{{ request.path }}">
           <fieldset class="dt-form__fieldset">

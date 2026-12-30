@@ -348,8 +348,9 @@
       </div>
       <div class="dt-formcard" data-dt-form-host>
         <div data-dt-form-wrap>
-          <form class="dt-form" data-dt-lexo-form action="{% url 'contact_submit' %}" method="post" novalidate>
+          <form class="dt-form" data-dt-lead-form action="{% url 'contact_submit' %}" method="post" novalidate>
             {% csrf_token %}
+            {% include "components/antispam.html" %}
             <input type="hidden" name="source" value="X-OPP page">
             <input type="hidden" name="page" value="{{ request.path }}">
             <input type="hidden" name="service" value="X-OPP demo">

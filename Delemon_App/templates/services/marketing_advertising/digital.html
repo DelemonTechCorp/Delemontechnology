@@ -599,9 +599,10 @@
                     <div class="dt-formcard__head">
                         <h2>Have any questions?</h2>
                     </div>
-                    <form id="web-page-form" class="dt-form" action="https://api.web3forms.com/submit" method="POST"
+                    <form id="web-page-form" class="dt-form" action="{% url 'contact_submit' %}" method="POST"
                         onsubmit="return validatecontact(event)" novalidate>
-                        <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
+        {% csrf_token %}
+        {% include "components/antispam.html" %}
                         <input type="hidden" name="subject" value="Form Submission From Delemon Website">
                         <div class="dt-form__row">
                             <div class="dt-field">
@@ -983,15 +984,16 @@ prioritise transparency, results, and long-term relationships. Are we perfect? N
 
         fetch(form.action, { method: "POST", body: formData })
             .then(function (response) {
-                if (response.ok) {
-                    alert("Thank You for Contacting Us");
-                    form.reset();
-                } else {
-                    console.error("Form submission failed:", response.statusText);
-                }
+                return response.json().catch(function () { return {}; }).then(function (data) {
+                    if (!response.ok || !data.success) throw new Error(data.error || "");
+                });
+            })
+            .then(function () {
+                alert("Thank You for Contacting Us");
+                form.reset();
             })
             .catch(function (error) {
-                console.error("Error:", error);
+                alert(error.message || "We could not send your message. Please try again, or call us.");
             });
     }
 </script>

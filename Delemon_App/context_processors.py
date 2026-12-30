@@ -4,6 +4,8 @@ from functools import lru_cache
 
 from django.template.loader import get_template
 
+from . import antispam
+
 
 @lru_cache(maxsize=1)
 def _count_services():
@@ -15,3 +17,7 @@ def _count_services():
 
 def service_counts(request):
     return {'service_counts': _count_services}
+
+
+def form_guard(request):
+    return {'form_token': antispam.form_token}

@@ -4,7 +4,13 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 import logging
 from django.contrib import messages
-from django.core.mail import send_mail
+import logging
+
+from django.core.mail import EmailMessage, send_mail
+
+from . import antispam
+
+logger = logging.getLogger(__name__)
 from django.conf import settings
 import requests
 from django.http import JsonResponse
@@ -298,32 +304,6 @@ def news_detail(request, slug):
     related_news_items = news_items.exclude(id=news.id)[:3]
     canonical_url = request.build_absolute_uri()
 
-    if request.method == 'POST':
-        # Collect form data
-        name = request.POST.get('customername')
-        mobile = request.POST.get('phone')
-        email = request.POST.get('email')
-        service = request.POST.get('service')
-        company = request.POST.get('company', '')  # Default to an empty string if not provided
-
-        # Validate form data
-        if not all([name, mobile, email, service]):
-            messages.error(request, "All fields are required.")
-        else:
-            try:
-                # Save the contact request
-                ContactRequest.objects.create(
-                    name=name,
-                    mobile=mobile,
-                    email=email,
-                    company=company,  # Optional
-                    service=service
-                )
-                messages.success(request, "Your contact request has been submitted successfully.")
-                return redirect('news_detail', slug=slug)
-            except Exception as e:
-                messages.error(request, f"An error occurred: {e}")
-
     return render(request, 'main/news_detail.html', {
         'news': news,
         'related_news_items': related_news_items,
@@ -337,51 +317,6 @@ def blog_detail(request, slug):
     related_blogs = Blog.objects.exclude(id=blog.id).order_by('-created_at')[:4]
     canonical_url = request.build_absolute_uri()
     faqs = blog.faqs.all()   # 👈 fetch related FAQs
-    if request.method == 'POST':
-        name = request.POST.get('name')
-        mobile = request.POST.get('mobile')
-        email = request.POST.get('email')
-        company = request.POST.get('company')
-        service = request.POST.get('services')
-
-        # Create the contact request
-        ContactRequest.objects.create(
-            name=name,
-            mobile=mobile,
-            email=email,
-            company=company,
-            service=service
-        )
-
-        # Send a thank-you email
-        send_mail(
-            subject='New Contact Request from Blog Page',
-            message=(
-                f"Hello,\n\n"
-                f"You have received a new contact request from the blog detail page.\n\n"
-                f"Contact Details:\n"
-                f"-----------------\n"
-                f"Name    : {name}\n"
-                f"Mobile  : {mobile}\n"
-                f"Email   : {email}\n"
-                f"Company : {company}\n"
-                f"Service : {service}\n\n"
-                f"Blog Slug : {slug}\n"
-                f"Page URL  : {canonical_url}\n\n"
-                f"Please follow up with the user as soon as possible.\n\n"
-                f"Best regards,\n"
-                f"Website System"
-            ),
-            from_email=settings.EMAIL_HOST_USER,
-            recipient_list=['sales@delemontechnology.com'],
-            fail_silently=False,
-        )
-
-
-        # Display success message and redirect
-        messages.success(request, "Your contact request has been submitted successfully.")
-        return redirect('blog_detail', slug=slug)
-
     return render(request, 'main/blog_detail.html', {'blog': blog, 'related_blogs': related_blogs,'faqs': faqs ,'canonical_url':canonical_url})
 
 
@@ -598,44 +533,6 @@ def news_detail(request, slug):
     news_items = News.objects.filter(is_published=True).order_by('-published_date')
     related_news_items = news_items.exclude(id=news.id)[:3]
 
-    if request.method == 'POST':
-        # Collect form data
-        name = request.POST.get('customername')
-        mobile = request.POST.get('phone')
-        email = request.POST.get('email')
-        service = request.POST.get('service')
-
-        # Validate form data
-        if not all([name, mobile, email, service]):
-            messages.error(request, "All fields are required.")
-        else:
-            try:
-                # Save the contact request
-                ContactRequest.objects.create(
-                    name=name,
-                    mobile=mobile,
-                    email=email,
-                    company="",  # Optional if not in the form
-                    service=service
-                )
-
-                send_mail(
-                    subject='Thank You for Contacting Us',
-                    message=(
-                        f"Hi {name},\n\n"
-                        "Thank you for reaching out to us. We have received your contact request and "
-                        "will get back to you shortly.\n\n"
-                        "Best regards,\nDelemon Technology"
-                    ),
-                    from_email=settings.EMAIL_HOST_USER,  # Replace with your email
-                    recipient_list=['sales@delemontechnology.com'],
-                    fail_silently=False,  # Set to True to suppress errors during email sending
-        )
-                messages.success(request, "Your contact request has been submitted successfully.")
-                return redirect('news_detail', slug=slug)
-            except Exception as e:
-                messages.error(request, f"An error occurred: {e}")
-
     return render(request, 'main/news_detail.html', {
         'news': news,
         'related_news_items': related_news_items,
@@ -788,6 +685,35 @@ def sitemap(request):
 
     return HttpResponse(xml_content, content_type='application/xml')
 
+def _send_lead_email(payload, reply_to):
+    """Email the enquiry to sales. Web3Forms first, the site's own SMTP account if that fails."""
+    try:
+        response = requests.post(
+            "https://api.web3forms.com/submit",
+            json={"access_key": settings.WEB3FORMS_ACCESS_KEY, **payload},
+            timeout=15,
+        )
+        if response.status_code == 200:
+            return True
+        logger.warning("Web3Forms refused the enquiry: %s %s", response.status_code, response.text[:300])
+    except requests.exceptions.RequestException as exc:
+        logger.warning("Web3Forms unreachable: %s", exc)
+
+    body = "\n".join(f"{key}: {value}" for key, value in payload.items() if key != "subject" and value)
+    try:
+        EmailMessage(
+            subject=payload["subject"],
+            body=body,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            to=[settings.CONTACT_RECIPIENT_EMAIL],
+            reply_to=[reply_to] if reply_to else None,
+        ).send()
+        return True
+    except Exception:
+        logger.exception("Enquiry email could not be sent; it is saved in the admin")
+        return False
+
+
 @require_POST
 def contact_submit(request):
 
@@ -801,24 +727,40 @@ def contact_submit(request):
     # Lengths follow the ContactRequest columns so long input can't break the insert
     name = field("Name", "name", limit=255)
     email = field("Email", "email", limit=254)
-    phone = field("PhoneNumber", "phone", limit=20)
+    phone = field("PhoneNumber", "phone", "phonenumber", limit=40)
     company = field("company", limit=255)
+    role = field("role", limit=100)  # job applications
+    service = field("role", "service", "Enquiry", "Message", limit=100)
 
-    # ✅ FIX: safe fallback for service (prevents NULL crash)
-    service = field("service", "Enquiry", "Message", limit=100)
-
-    # Optional details sent by the redesigned forms; forwarded to the CRM and email, not stored
-    message = field("message", limit=3000)
+    # Optional details sent by the forms; forwarded to the CRM and email, not stored
+    message = "\n".join(filter(None, (field("message", limit=3000), field("text", limit=3000))))
     budget = field("budget", limit=100)
     timeline = field("timeline", limit=100)
-    source = field("source", limit=100)
+    business_type = field("business_type", limit=100)
+    area = field("area", limit=100)
+    source = field("source", "from_name", limit=100)
     page = field("page", limit=300)
+    cv_link = field("file", limit=500)
+    subject = " ".join(field("subject", limit=150).split()) or "Contact Request From Delemon Website"
 
-    extra_lines = [
-        f"{label}: {value}"
+    short_texts = [v for v in (company, service, budget, timeline, business_type, area, source) if v]
+    try:
+        phone = antispam.check_submission(
+            request, name=name, email=email, phone=phone, short_texts=short_texts, message=message
+        )
+        if cv_link and not re.match(r"^https?://\S+\.\S+$", cv_link):
+            raise antispam.Rejected("Please paste a link to your CV, starting with https://")
+    except antispam.Rejected as exc:
+        return JsonResponse({"success": False, "error": exc.message}, status=exc.status)
+
+    details = [
+        (label, value)
         for label, value in (
+            ("Business type", business_type),
+            ("Area", area),
             ("Budget", budget),
             ("Timeline", timeline),
+            ("CV link", cv_link),
             ("Message", message),
             ("Form", source),
             ("Page", page),
@@ -827,90 +769,47 @@ def contact_submit(request):
     ]
 
     try:
-        # ------------------------
-        # Save to Database
-        # ------------------------
-        contact = ContactRequest.objects.create(
-            name=name,
-            email=email,
-            mobile=phone,
-            company=company,
-            service=service,  # now always safe
+        ContactRequest.objects.create(
+            name=name, email=email, mobile=phone[:20], company=company, service=service,
+        )
+    except Exception:
+        logger.exception("Could not save an enquiry")
+        return JsonResponse(
+            {"success": False, "error": "Something went wrong. Please message us on WhatsApp."}, status=500
         )
 
-        # ------------------------
-        # Safe name parsing
-        # ------------------------
-        clean_name = name.strip() if name else ""
-        full_name = clean_name.split(" ", 1)
+    antispam.record_success(request, email=email, phone=phone, message=message, short_texts=short_texts)
 
-        first_name = full_name[0] if len(full_name) > 0 else ""
-        last_name = full_name[1] if len(full_name) > 1 else ""
-
-        # ------------------------
-        # Send to Opper API
-        # ------------------------
-        opper_payload = {
-            "api_token": "cc8e1000-2b95-47e1-9237-8c9c76729bce",
-            "first_name": first_name,
-            "last_name": last_name,
-            "email": email,
-            "phone": phone,
-            "message": "\n".join([f"Service: {service}", f"Company: {company}"] + extra_lines)
-        }
-
+    # Job applications are not sales leads, so they stay out of the CRM
+    if not role:
+        first_name, _, last_name = name.partition(" ")
         try:
-            opper_response = requests.post(
+            requests.post(
                 "https://x-opperp.com/api/v1/integrations/webhooks/website-lead/",
-                json=opper_payload,
-                timeout=15
+                json={
+                    "api_token": settings.OPPER_API_TOKEN,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "email": email,
+                    "phone": phone,
+                    "message": "\n".join(
+                        [f"Service: {service}", f"Company: {company}"] + [f"{k}: {v}" for k, v in details]
+                    ),
+                },
+                timeout=15,
             )
-            print("Opper Response:", opper_response.text)
+        except requests.exceptions.RequestException as exc:
+            logger.warning("CRM webhook failed: %s", exc)
 
-        except requests.exceptions.RequestException as e:
-            print("Opper API failed but form continues:", str(e))
+    payload = {"subject": subject, "Name": name, "Email": email, "PhoneNumber": phone,
+               "company": company, "service": service}
+    payload.update({label: value for label, value in details})
+    _send_lead_email(payload, email)
 
-        # ------------------------
-        # Send to Web3Forms
-        # ------------------------
-        web3_payload = {
-            "access_key": "816a78b3-9e8c-432c-af11-c2d79b0abd52",
-            "subject": "Contact Request From Delemon Website",
-            "Name": name,
-            "Email": email,
-            "PhoneNumber": phone,
-            "company": company,
-            "service": service,
-        }
-        for key, value in (("budget", budget), ("timeline", timeline), ("message", message), ("form", source), ("page", page)):
-            if value:
-                web3_payload[key] = value
-
-        web3_response = requests.post(
-            "https://api.web3forms.com/submit",
-            json=web3_payload,
-            timeout=15
-        )
-
-        # Add these two lines to catch silent failures
-        print("Web3Forms Status:", web3_response.status_code)
-        print("Web3Forms Response:", web3_response.text)
-
-        if web3_response.status_code != 200:
-            print("Web3Forms ERROR:", web3_response.text)
-
-        print("Web3Forms Response:", web3_response.text)
-
-        return JsonResponse({
-            "success": True,
-            "message": "Thank you for contacting us. Our team will get back to you shortly."
-        })
-
-    except Exception as e:
-        return JsonResponse({
-            "success": False,
-            "error": str(e)
-        }, status=500)
+    return JsonResponse({
+        "success": True,
+        "message": "Thank you for contacting us. Our team will get back to you shortly."
+    })
 
 """
 Website audit tool: page view + JSON endpoint.
@@ -1236,15 +1135,9 @@ def website_audit(request):
     return render(request, "main/website_audit.html")
 
 
-def _client_ip(request):
-    # If you are behind nginx or a proxy, make sure it sets X-Forwarded-For itself.
-    fwd = request.META.get("HTTP_X_FORWARDED_FOR")
-    return fwd.split(",")[0].strip() if fwd else request.META.get("REMOTE_ADDR", "unknown")
-
-
 @require_POST
 def website_audit_run(request):
-    key = f"website_audit:{_client_ip(request)}"
+    key = f"website_audit:{antispam.client_ip(request)}"
     cache.add(key, 0, RATE_WINDOW)
     try:
         used = cache.incr(key)

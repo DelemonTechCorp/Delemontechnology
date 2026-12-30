@@ -105,12 +105,12 @@
               <h2>Open application</h2>
               <p>Share your details and a link to your CV. Our HR team reviews every application.</p>
             </div>
-            <form class="dt-form" style="margin-top:24px" action="https://api.web3forms.com/submit" method="post" novalidate data-dt-lead-form data-dt-json data-dt-event="job_application" data-dt-apply-form>
-              <input type="hidden" name="access_key" value="816a78b3-9e8c-432c-af11-c2d79b0abd52">
+            <form class="dt-form" style="margin-top:24px" action="{% url 'contact_submit' %}" method="post" novalidate data-dt-lead-form data-dt-event="job_application" data-dt-apply-form>
               <input type="hidden" name="subject" value="Job application: Open application">
               <input type="hidden" name="from_name" value="Delemon careers page">
               <input type="hidden" name="role" value="Open application">
-              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+              {% csrf_token %}
+              {% include "components/antispam.html" %}
               <div class="dt-field">
                 <label for="a-name">Full name</label>
                 <input id="a-name" name="name" type="text" autocomplete="name" required maxlength="120">

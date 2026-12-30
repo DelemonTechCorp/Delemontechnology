@@ -76,6 +76,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'Delemon_App.context_processors.service_counts',
+                'Delemon_App.context_processors.form_guard',
             ],
         },
     },
@@ -256,3 +257,18 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 
 EMAIL_USE_TLS=True
 EMAIL_USE_SSL=False
+
+# Form spam protection (Delemon_App/antispam.py). Files are shared by all server processes.
+CACHES = {
+    'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'},
+    'antispam': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': os.path.join(BASE_DIR, '.antispam_cache'),
+    },
+}
+# Only needed behind a CDN, e.g. HTTP_CF_CONNECTING_IP for Cloudflare
+CLIENT_IP_HEADER = os.getenv('CLIENT_IP_HEADER', '')
+
+# Kept server side only. Set new values in .env and replace the old keys.
+WEB3FORMS_ACCESS_KEY = os.getenv('WEB3FORMS_ACCESS_KEY', '816a78b3-9e8c-432c-af11-c2d79b0abd52')
+OPPER_API_TOKEN = os.getenv('OPPER_API_TOKEN', 'cc8e1000-2b95-47e1-9237-8c9c76729bce')

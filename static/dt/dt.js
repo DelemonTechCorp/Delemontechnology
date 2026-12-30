@@ -318,7 +318,7 @@
         return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, data: j }; });
       })
       .then(function (res) {
-        if (!(res.ok && res.data && res.data.success)) throw new Error('failed');
+        if (!(res.ok && res.data && res.data.success)) throw new Error((res.data && res.data.error) || '');
         var host = form.closest('[data-dt-form-host]') || form.closest('.dt-drawer__body');
         var wrap = host && $('[data-dt-form-wrap]', host);
         var ok = host && $('[data-dt-success]', host);
@@ -328,9 +328,9 @@
         else if (status) { status.textContent = 'Thank you! Our team will get back to you shortly.'; }
         track(form.getAttribute('data-dt-event') || 'generate_lead', { form_source: data.get('source') || 'website', form_service: data.get('service') || data.get('role') || '' });
       })
-      .catch(function () {
+      .catch(function (err) {
         if (status) {
-          status.textContent = 'Sorry, something went wrong while sending. Please try again, or message us on WhatsApp at +971 50 348 2299.';
+          status.textContent = (err && err.name === 'Error' && err.message) || 'Sorry, something went wrong while sending. Please try again, or message us on WhatsApp at +971 50 348 2299.';
           status.classList.add('is-error');
         }
       })
