@@ -3,6 +3,7 @@ from .models import *
 from django.core.paginator import Paginator
 from django.db.models import Q
 import logging
+import threading
 from django.contrib import messages
 import logging
 
@@ -714,6 +715,22 @@ def _send_lead_email(payload, reply_to):
         return False
 
 
+def _notify_lead(crm_lead_data, payload, reply_to):
+    """Send a saved enquiry to the CRM and to sales by email."""
+    if crm_lead_data:
+        try:
+            response = requests.post(
+                "https://x-opperp.com/api/v1/integrations/webhooks/website-lead/",
+                json=crm_lead_data,
+                timeout=15,
+            )
+            if not response.ok:
+                logger.warning("CRM webhook refused the lead: %s %s", response.status_code, response.text[:300])
+        except requests.exceptions.RequestException as exc:
+            logger.warning("CRM webhook failed: %s", exc)
+    _send_lead_email(payload, reply_to)
+
+
 @require_POST
 def contact_submit(request):
 
@@ -778,33 +795,34 @@ def contact_submit(request):
             {"success": False, "error": "Something went wrong. Please message us on WhatsApp."}, status=500
         )
 
-    antispam.record_success(request, email=email, phone=phone, message=message, short_texts=short_texts)
+    # The enquiry is saved. Nothing below may turn the visitor's success into an error.
+    try:
+        antispam.record_success(request, email=email, phone=phone, message=message, short_texts=short_texts)
+    except Exception:
+        logger.exception("Could not record the enquiry for spam limits")
 
     # Job applications are not sales leads, so they stay out of the CRM
+    crm_lead_data = None
     if not role:
         first_name, _, last_name = name.partition(" ")
-        try:
-            requests.post(
-                "https://x-opperp.com/api/v1/integrations/webhooks/website-lead/",
-                json={
-                    "api_token": settings.OPPER_API_TOKEN,
-                    "first_name": first_name,
-                    "last_name": last_name,
-                    "email": email,
-                    "phone": phone,
-                    "message": "\n".join(
-                        [f"Service: {service}", f"Company: {company}"] + [f"{k}: {v}" for k, v in details]
-                    ),
-                },
-                timeout=15,
-            )
-        except requests.exceptions.RequestException as exc:
-            logger.warning("CRM webhook failed: %s", exc)
+        crm_lead_data = {
+            "api_token": settings.OPPER_API_TOKEN,
+            "first_name": first_name,
+            "last_name": last_name,
+            "email": email,
+            "phone": phone,
+            "message": "\n".join(
+                [f"Service: {service}", f"Company: {company}"] + [f"{k}: {v}" for k, v in details]
+            ),
+        }
 
     payload = {"subject": subject, "Name": name, "Email": email, "PhoneNumber": phone,
                "company": company, "service": service}
     payload.update({label: value for label, value in details})
-    _send_lead_email(payload, email)
+
+    # The CRM and mail servers can take longer than the web server allows a request,
+    # so they are contacted after the visitor has had a reply.
+    threading.Thread(target=_notify_lead, args=(crm_lead_data, payload, email)).start()
 
     return JsonResponse({
         "success": True,

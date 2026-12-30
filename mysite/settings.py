@@ -257,6 +257,7 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 
 EMAIL_USE_TLS=True
 EMAIL_USE_SSL=False
+EMAIL_TIMEOUT = 15  # without this a blocked mail server hangs forever
 
 # Form spam protection (Delemon_App/antispam.py). Files are shared by all server processes.
 CACHES = {
