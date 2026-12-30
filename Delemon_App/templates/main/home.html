@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static site_text %}
 {% block robots %}index, follow{% endblock %}
 {% block title %}Digital Marketing Agency in Dubai | Delemon {% endblock %}
 {% block body_class %}dt-modern dt-overlay-header{% endblock %}
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="{% static 'dt/reels.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'dt/home-ai.css' %}?v=11">
 <link rel="stylesheet" href="{% static 'dt/home-xopp.css' %}?v=2">
-<link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=8">
+<link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=9">
 <script src="{% static 'dt/home-team.js' %}?v=6" defer></script>
 <style>
   /* Social links: a centred row in the hero on phones, a rail on the left on wide screens */
@@ -175,11 +175,11 @@
     </div>
 
     <ul class="hm-social" aria-label="Follow Delemon Technology">
-      <li><a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a></li>
-      <li><a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
-      <li><a href="https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
-      <li><a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a></li>
-      <li><a href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></li>
+      <li><a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a></li>
+      <li><a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+      <li><a href="https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a></li>
+      <li><a href="https://wa.me/971503482299" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></li>
     </ul>
     <div class="dt-hero__badges">
       <div class="dt-container hm-audit"><a class="dt-btn dt-btn--ghost dt-btn--sm" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Free website audit</a></div>
@@ -782,14 +782,14 @@
       </div>
       <ul class="dt-ind-grid" data-dt-spotlight-cards data-dt-progress>
         <li class="dt-ind" data-reveal><i class="fa-solid fa-building" aria-hidden="true"></i><span>Real estate</span></li>
-        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>E-commerce</span></li>
-        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Healthcare</span></li>
-        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-hotel" aria-hidden="true"></i><span>Hospitality &amp; hotels</span></li>
-        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Education</span></li>
-        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>Finance</span></li>
-        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i><span>Travel</span></li>
-        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Mobile apps</span></li>
-        <li class="dt-ind" data-reveal style="--d:240ms"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Marketing</span></li>
+        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Restaurants</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-sailboat" aria-hidden="true"></i><span>Yachts</span></li>
+        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Healthcare</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Professional services</span></li>
+        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-industry" aria-hidden="true"></i><span>Manufacturing</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i><span>FMCG</span></li>
+        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Holiday homes</span></li>
+        <li class="dt-ind" data-reveal style="--d:240ms"><i class="fa-solid fa-couch" aria-hidden="true"></i><span>Interiors &amp; renovation</span></li>
       </ul>
     </div>
   </section>
@@ -1008,7 +1008,7 @@
           <div class="dt-post__body">
             <p class="dt-post__meta"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ post.created_at|date:"M j, Y" }}</span><span><i class="fa-regular fa-user" aria-hidden="true"></i>{{ post.author_name }}</span></p>
             <h3 class="dt-post__title">{{ post.title }}</h3>
-            <p class="dt-post__excerpt">{{ post.content|striptags|truncatewords:24 }}</p>
+            <p class="dt-post__excerpt">{{ post.content|plaintext|truncatewords:24 }}</p>
             <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>

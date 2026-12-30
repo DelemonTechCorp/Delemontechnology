@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_text %}
 
 {% block robots %}index, follow{% endblock %}
 {% block title %}{{ blog.seo_Title|default:blog.title }}{% endblock %}
@@ -9,7 +9,7 @@
 {% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com{% url 'blog_detail' blog.slug %}"/>{% endblock %}
 
 {% block head_meta %}
-{% with desc=blog.seo_Description|default:blog.content|striptags|cut:"#"|truncatewords:30 %}
+{% with desc=blog.seo_Description|default:blog.content|plaintext|cut:"#"|truncatewords:30 %}
 <meta name="description" content="{{ desc }}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Delemon Technology">
@@ -134,7 +134,7 @@
             <div class="dt-share">
               {% for key, url in blog.author_social_links.items %}
                 {% if url and 'author_username' not in url %}
-                <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ key|capfirst }}"><i class="fa-brands fa-{% if key == 'linkedin' %}linkedin-in{% elif key == 'facebook' %}facebook-f{% elif key == 'twitter' %}x-twitter{% else %}{{ key }}{% endif %}" aria-hidden="true"></i></a>
+                <a href="{{ url|social_url:key }}" target="_blank" rel="noopener" aria-label="{{ key|capfirst }}"><i class="fa-brands fa-{% if key == 'linkedin' %}linkedin-in{% elif key == 'facebook' %}facebook-f{% elif key == 'twitter' %}x-twitter{% else %}{{ key }}{% endif %}" aria-hidden="true"></i></a>
                 {% endif %}
               {% endfor %}
             </div>

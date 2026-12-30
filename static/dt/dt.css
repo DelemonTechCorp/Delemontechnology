@@ -2352,3 +2352,15 @@ body.dt-modern::after {
   .dt-footer nav[aria-label="AI services"] ul { columns: 2; column-gap: 20px; }
   .dt-footer nav[aria-label="AI services"] li { break-inside: avoid; margin: 0 0 11px; }
 }
+
+/* Budget calculator: room above and below the panel, and amounts stay on one line */
+.dt-modern .dt-container.dt-calc { padding-block: clamp(24px, 3vw, 44px); }
+.dt-calc__list div { gap: 16px; }
+.dt-calc__list strong { white-space: nowrap; }
+
+/* Footer wordmark: an opaque fill over the stroke hides the font's overlapping outlines */
+.dt-footer .dt-footer__wordmark { color: #0B0C11; -webkit-text-stroke: 2px #3C3E45; paint-order: stroke fill; }
+.dt-footer .dt-wm__l:hover { color: #1D170C; -webkit-text-stroke-color: #B5830B; }
+
+/* Jump links on the work page stop below the sticky header */
+h2[id^="work-"] { scroll-margin-top: calc(var(--dt-header-h) + 96px); }

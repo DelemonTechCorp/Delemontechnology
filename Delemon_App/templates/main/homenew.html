@@ -1,0 +1,1025 @@
+{% extends "base.html" %}
+{% load static site_text %}
+{% block robots %}noindex, follow{% endblock %}
+{% block title %}Digital Marketing Agency in Dubai | Delemon {% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://www.delemontechnology.com/" />{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/reels.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'dt/home-ai.css' %}?v=11">
+<link rel="stylesheet" href="{% static 'dt/home-xopp.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=9">
+<script src="{% static 'dt/home-team.js' %}?v=6" defer></script>
+<link rel="stylesheet" href="{% static 'dt/homenew.css' %}?v=5">
+<script src="{% static 'dt/homenew.js' %}?v=7" defer></script>
+<style>
+  /* Social links: a centred row in the hero on phones, a rail on the left on wide screens */
+  .hm-social { position: relative; z-index: 5; display: flex; justify-content: center; gap: 12px; margin: 20px auto 4px; padding: 0 16px; list-style: none; }
+  .hm-social a { display: flex; align-items: center; width: max-content; height: 44px; border: 1px solid rgba(250, 178, 6, .4); border-radius: 999px; background: rgba(8, 10, 18, .78); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .25s, color .25s, border-color .25s, box-shadow .3s; }
+  .hm-social i { flex: none; width: 42px; text-align: center; font-size: 17px; }
+  .hm-social span { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 600; transition: max-width .4s cubic-bezier(.22, 1, .36, 1), padding .4s; }
+  .hm-social a:hover, .hm-social a:focus-visible { background: #FAB206; border-color: #FAB206; color: #14100A; box-shadow: 0 10px 30px -10px rgba(250, 178, 6, .8); }
+  .hm-social a:hover span, .hm-social a:focus-visible span { max-width: 110px; padding-right: 16px; }
+  @media (max-width: 1099px) { .hm-social span { display: none; } .hm-social a { width: 44px; justify-content: center; } }
+  @media (min-width: 1100px) { .hm-social { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); display: grid; margin: 0; padding: 0; } .dt-hero--orbit .dt-hero__scroll { display: none; } }
+  /* Audit link, bottom left of the hero: floats above the badges on wide screens, sits in the flow on smaller ones */
+  .hm-audit { text-align: center; }
+  @media (min-width: 1100px) {
+    .dt-hero__badges { position: relative; }
+    .hm-audit { position: absolute; left: 0; right: 0; bottom: 100%; text-align: left; pointer-events: none; }
+    .hm-audit .dt-btn { pointer-events: auto; }
+  }
+  /* Hero heading on one wide line, industries as a quiet row under it */
+  .dt-home .dt-hero--orbit .dt-hero__copy { max-width: 1200px; }
+  .dt-home .dt-hero--orbit .dt-hero__copy .dt-display { max-width: none; font-size: clamp(36px, 5vw, 74px); text-wrap: balance; }
+  @media (min-width: 992px) { .dt-home .dt-hero--orbit .dt-hero__copy .dt-display { white-space: nowrap; } }
+  .hm-inds { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 4px; max-width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
+  .hm-inds li { display: flex; align-items: center; }
+  .hm-inds li + li::before { content: ""; width: 3px; height: 3px; margin: 0 12px; border-radius: 50%; background: #FAB206; }
+  .hm-inds a { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--dt-text-2); transition: color .25s; }
+  .hm-inds a:hover, .hm-inds a:focus-visible { color: #FAB206; }
+  .dt-hero--orbit .dt-hero__copy .dt-lead { text-wrap: balance; }
+  @media (max-width: 767px) { .hm-inds { max-width: 340px; } .hm-inds li + li::before { display: none; } .hm-inds li { padding: 0 8px; } }
+</style>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'dt/reels.js' %}?v=2" defer></script>
+<script src="{% static 'dt/home-ai.js' %}?v=3" defer></script>
+{% endblock %}
+
+{% block head_meta %}
+<meta name="description" content="Delemon Technology is a digital marketing agency in Dubai offering SEO, Google Ads, social media marketing, web development and AI-powered business solutions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Delemon Technology | Digital Marketing Agency in Dubai">
+<meta property="og:description" content="SEO, paid media, social, websites and apps under one roof, measured on leads and sales.">
+<meta property="og:url" content="https://www.delemontechnology.com/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://www.delemontechnology.com/#organization",
+  "@type": "ProfessionalService",
+  "name": "Delemon Technology",
+  "legalName": "Delemon Technology L.L.C", "foundingDate": "2018",
+  "url": "https://www.delemontechnology.com/",
+  "logo": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
+  "image": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}",
+  "telephone": "+971503482299",
+  "email": "sales@delemontechnology.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Office 407, 4th Floor, Al Moosa Tower 1, Sheikh Zayed Road",
+    "addressLocality": "Dubai",
+    "addressCountry": "AE"
+  },
+  "areaServed": "United Arab Emirates",
+  "sameAs": [
+    "https://www.instagram.com/delemon_technology",
+    "https://www.linkedin.com/company/delemon-technology/",
+    "https://www.facebook.com/profile.php?id=61554857870065",
+    "https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "I need to boost my online presence. How can your digital marketing services help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our strategic digital marketing approach enhances visibility, engages your target audience and boosts conversions across search, social and paid media." } },
+    { "@type": "Question", "name": "Can you revamp my e-commerce platform for better user experience and increased sales?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our tailored e-commerce solutions improve user experience and drive higher conversions on Shopify, WooCommerce, Magento and custom stores." } },
+    { "@type": "Question", "name": "Our website is outdated and not mobile-friendly. How can your web development services help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We specialise in modern web development, creating fast, visually appealing, responsive websites built for search engines and conversions." } },
+    { "@type": "Question", "name": "How can your strategies help create and manage effective online ads?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our team crafts and manages targeted campaigns on Meta, Google and Microsoft Advertising, optimised for cost per lead and return on ad spend." } },
+    { "@type": "Question", "name": "We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. From website design to comprehensive digital marketing, we support startups with end-to-end solutions run by one team." } }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<main class="dt-home">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="dt-hero dt-hero--orbit dt-dark" data-dt-spotlight data-dt-progress="out">
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+    <div class="dt-container dt-hero__inner dt-hero__inner--center">
+      <div class="dt-hero__copy">
+        <a class="dt-pill" href="{% url 'about' %}" data-reveal>
+          <span class="dt-pill__tag">Dubai</span> Google Partner &amp; Meta Business Partner <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <h1 class="dt-display" data-reveal="split" data-dt-split style="--d:80ms">Digital Marketing Agency in <em class="dt-accent">Dubai</em></h1>
+        <ul class="hm-inds" aria-label="Industries we serve">
+          <li><a href="{% url 'marketing' %}">Real estate</a></li>
+          <li><a href="{% url 'restaurant_marketing' %}">Restaurants</a></li>
+          <li><a href="{% url 'yacht_marketing' %}">Yachts</a></li>
+          <li><a href="{% url 'healthcare_marketing' %}">Healthcare</a></li>
+          <li><a href="{% url 'professional_services' %}">Professional</a></li>
+          <li><a href="{% url 'manufacturing_marketing' %}">Manufacturing</a></li>
+          <li><a href="{% url 'fmcg_marketing' %}">FMCG</a></li>
+          <li><a href="{% url 'holiday_homes' %}">Holiday homes</a></li>
+          <li><a href="{% url 'renovation_interior' %}">Interiors</a></li>
+        </ul>
+        <p class="dt-lead" data-reveal style="--d:160ms">We help Dubai brokerages and developers win more buyers with Meta and Google Ads, SEO, AI search and automated lead follow-up, all run by one team.</p>
+        <div class="dt-hero__ctas" data-reveal style="--d:240ms">
+          <button type="button" class="dt-btn dt-btn--gold dt-btn--lg" data-dt-quote data-dt-magnetic>Get a free growth plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <a class="dt-btn dt-btn--ghost dt-btn--lg" href="{% url 'projects' %}#work-campaigns" data-dt-magnetic>See real results</a>
+          <div class="dt-hero__trust">
+            <div class="dt-avatars" aria-hidden="true">
+              <img src="{% static 'img/malak.jpeg' %}" alt="" width="38" height="38">
+              <img src="{% static 'img/ali.jpeg' %}" alt="" width="38" height="38">
+              <img src="{% static 'img/nasser.jpeg' %}" alt="" width="38" height="38">
+              <img src="{% static 'img/tanweer.jpeg' %}" alt="" width="38" height="38">
+            </div>
+            <div>
+              <span class="dt-stars" aria-hidden="true">★★★★★</span>
+              <strong>4.8/5</strong> from Google reviews
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fx-bus" data-fx-bus data-reveal style="--d:420ms">
+      <div class="fx-planet fx-sun" aria-hidden="true"><span class="fx-sun__rays"></span><span class="fx-sun__surface"></span><span class="fx-planet__rim"></span><span class="fx-planet__sweep"></span></div>
+        <canvas class="hn-solar" data-hn-solar aria-hidden="true"></canvas>
+        <div class="fx-bus__rail" aria-hidden="true"><i class="fx-bus__pulse"></i><i class="fx-bus__pulse fx-bus__pulse--b"></i></div>
+        <div class="fx-bus__side">
+          <span class="fx-bus__cap">Channels</span>
+          <ul class="fx-bus__chips">
+            <li class="fx-bus__chip" data-ch="meta"><a class="fx-bus__link" href="{% url 'meta_ads_agency_dubai' %}"><i class="fa-brands fa-meta" aria-hidden="true"></i>Meta Ads</a></li>
+            <li class="fx-bus__chip" data-ch="google"><a class="fx-bus__link" href="{% url 'ppc' %}"><i class="fa-brands fa-google" aria-hidden="true"></i>Google Ads</a></li>
+            <li class="fx-bus__chip" data-ch="seo"><a class="fx-bus__link" href="{% url 'seo' %}"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>SEO</a></li>
+            <li class="fx-bus__chip" data-ch="ai"><a class="fx-bus__link" href="{% url 'ai_search' %}"><i class="fa-solid fa-robot" aria-hidden="true"></i>AI search</a></li>
+          </ul>
+        </div>
+        <div class="fx-bus__core" aria-hidden="true"><img src="{% static 'img/delemon-logo.png' %}" alt="" width="56" height="56"></div>
+        <div class="fx-bus__side fx-bus__side--out">
+          <span class="fx-bus__cap">Outcomes</span>
+          <ul class="fx-bus__chips">
+            <li class="fx-bus__chip"><a class="fx-bus__link" href="{% url 'crm_lead_response' %}"><i class="fa-solid fa-database" aria-hidden="true"></i>CRM</a></li>
+            <li class="fx-bus__chip"><a class="fx-bus__link" href="https://wa.me/971503482299?text=Hi%20Delemon%20Technology%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a></li>
+            <li class="fx-bus__chip"><button type="button" class="fx-bus__link" data-dt-quote><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>Meetings</button></li>
+            <li class="fx-bus__chip"><a class="fx-bus__link" href="{% url 'ai_automation' %}"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>AI follow-up</a></li>
+          </ul>
+        </div>
+        <p class="fx-bus__feed" aria-hidden="true"><span class="fx-bus__live">Example</span><b data-fx-feed-t>New enquiry · Meta lead form</b><span data-fx-feed-s>2-bed off-plan · sent to CRM</span></p>
+      </div>
+    </div>
+
+    <ul class="hm-social" aria-label="Follow Delemon Technology">
+      <li><a href="https://www.instagram.com/delemon_technology" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a></li>
+      <li><a href="https://www.linkedin.com/company/delemon-technology/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+      <li><a href="https://www.youtube.com/channel/UCsppxu8rhrrQb_Jf71iPpsA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61554857870065" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a></li>
+      <li><a href="https://wa.me/971503482299" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a></li>
+    </ul>
+    <div class="dt-hero__badges">
+      <div class="dt-container hm-audit"><a class="dt-btn dt-btn--ghost dt-btn--sm" href="{% url 'website_audit' %}"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Free website audit</a></div>
+      <div class="dt-container dt-hero__badges-inner">
+        <p>Certified &amp; recognised</p>
+        <ul>
+          <li><img src="{% static 'img/svg.svg' %}" alt="MENA Search Awards" width="150" height="44"></li>
+          <li><img src="{% static 'img/svg2.svg' %}" alt="Google Partner" width="90" height="42"></li>
+          <li><img src="{% static 'img/svg3.svg' %}" alt="Meta Business Partner" width="110" height="38"></li>
+          <li><img src="{% static 'img/svg4.svg' %}" alt="HubSpot Certified Partner" width="97" height="44"></li>
+          <li><img src="{% static 'img/svg5.svg' %}" alt="Semrush Certified" width="86" height="44"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TEAM FILM (scroll-driven) ============================== -->
+  <section class="tv dt-dark" data-team-film aria-labelledby="tv-title">
+    <div class="tv__track">
+      <div class="tv__stage">
+        <h2 class="tv__title" id="tv-title"><span class="tv__w" style="--i:0">Great</span> <span class="tv__w" style="--i:1">People.</span> <span class="tv__w" style="--i:2">Bold</span> <span class="tv__w" style="--i:3">Ideas.</span> <span class="tv__w tv__w--gold" style="--i:4">Better</span> <span class="tv__w tv__w--gold" style="--i:5">Results.</span></h2>
+        <figure class="tv__frame">
+          <!-- The poster and the file are only requested when the section is near (home-team.js) -->
+          <video class="tv__video" muted loop playsinline preload="none"
+            data-poster="{% static 'img/teamvdo-poster.webp' %}"
+            data-src="{% static 'dt/img/teamvdo-web.mp4' %}"
+            data-src-small="{% static 'dt/img/teamvdo-mobile.mp4' %}"
+            aria-label="The Delemon Technology team working together in the office"></video>
+          <button type="button" class="tv__big" aria-label="Play the team video"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+          <figcaption class="tv__end">
+            <p>Behind every successful project is a team of creative thinkers, strategists and technology experts working together to make things happen.</p>
+            <a class="tv__link" href="{% url 'team' %}">Meet Our Team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </figcaption>
+          <div class="tv__controls">
+            <button type="button" class="tv__btn" data-tv-play aria-label="Play video"><span class="tv__ico tv__ico--play" aria-hidden="true"></span></button>
+            <button type="button" class="tv__btn" data-tv-sound aria-label="Turn sound on"><span class="tv__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          </div>
+        </figure>
+        <noscript><a class="tv__link" href="{% static 'dt/img/teamvdo-web.mp4' %}">Watch the Delemon Technology team video</a></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CLIENT LOGOS ============================== -->
+  <section class="dt-logos" aria-label="Clients">
+    <div class="dt-container">
+      <p class="dt-logos__label"><strong>Trusted by 100+ brands</strong> across the UAE, from boutique brokerages to established developers</p>
+    </div>
+    <div class="dt-marquee" data-dt-marquee style="--dt-marquee-s:80s">
+      <div class="dt-marquee__track">
+        <ul class="dt-marquee__list">
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/bkb-grey.webp' %}" alt="BKB Signature Properties" width="107" height="49" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/discovery-grey.webp' %}" alt="Discovery Homes" width="122" height="43" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/aijustoffplan-grey.webp' %}" alt="AI Just Offplan" width="148" height="20" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/hanland-grey.webp' %}" alt="Hanland Estate" width="93" height="56" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kaysan-grey.webp' %}" alt="Kaysan Properties" width="91" height="57" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kif_consultancy-grey.webp' %}" alt="KIF Consultancy" width="124" height="42" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/five_luxury-grey.webp' %}" alt="Five Luxury Properties" width="47" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/buy_offplan-grey.webp' %}" alt="Buy Offplan UAE" width="148" height="12" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/livington-grey.webp' %}" alt="Livington Properties" width="148" height="32" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/ktop-grey.webp' %}" alt="Key to Paradise Real Estate" width="83" height="63" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/lovino-grey.webp' %}" alt="Lovino Real Estate" width="97" height="54" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/aile-grey.webp' %}" alt="AILE" width="99" height="52" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/lumena-grey.webp' %}" alt="Lumena" width="148" height="24" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kif_realty-grey.webp' %}" alt="KIF Realty" width="57" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/goldvault-grey.webp' %}" alt="Gold Vault" width="148" height="34" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/leadersfort-grey.webp' %}" alt="Leaders Fort Real Estate" width="125" height="41" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/cash_buyer-grey.webp' %}" alt="Cash Buyer Property" width="115" height="45" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/legacy-grey.webp' %}" alt="Legacy" width="68" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/kismet-grey.webp' %}" alt="Kismet Homes" width="120" height="43" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/distress_deal-grey.webp' %}" alt="Distress Deal" width="89" height="58" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/he_properties-grey.webp' %}" alt="HE Properties" width="116" height="45" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/lohana-grey.webp' %}" alt="Lohana" width="80" height="65" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/fibs-grey.webp' %}" alt="FIBS" width="117" height="44" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/oromax-grey.webp' %}" alt="oromax" width="73" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/hayat-grey.webp' %}" alt="hayat" width="148" height="21" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/hammerhand-grey.webp' %}" alt="hammerhand" width="92" height="57" loading="lazy"></li>
+
+        </ul>
+      </div>
+    </div>
+    <div class="dt-marquee dt-marquee--reverse" data-dt-marquee style="--dt-marquee-s:90s">
+      <div class="dt-marquee__track">
+        <ul class="dt-marquee__list">
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/utopia-grey.webp' %}" alt="Realty Utopia" width="110" height="47" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/omega-grey.webp' %}" alt="Omega Real Estate" width="74" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/royal-grey.webp' %}" alt="Royal Ideal Properties" width="125" height="42" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/spacesmith-grey.webp' %}" alt="Spacesmith Real Estate" width="148" height="30" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/positive-grey.webp' %}" alt="Positive Properties" width="108" height="48" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/zamindaar-grey.webp' %}" alt="Zamindaar Properties" width="99" height="53" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/rose_island-grey.webp' %}" alt="Rose Island Real Estate" width="133" height="39" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/offplan_market-grey.webp' %}" alt="Offplan Market" width="148" height="19" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/viona-grey.webp' %}" alt="Viona Properties" width="59" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/topten-grey.webp' %}" alt="Top Ten Properties" width="109" height="48" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/rich_brokers-grey.webp' %}" alt="Rich Brokers" width="89" height="58" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/stride_homes-grey.webp' %}" alt="Stride Homes" width="60" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/noor-grey.webp' %}" alt="Noor" width="77" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/orangespace-grey.webp' %}" alt="Orange Spaces" width="66" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/nborn-grey.webp' %}" alt="Nborn Properties" width="118" height="44" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/whiterock-grey.webp' %}" alt="Whiterock Properties" width="121" height="43" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/quantis-grey.webp' %}" alt="Quantis" width="143" height="36" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/seeknsettle-grey.webp' %}" alt="Seek n Settle" width="90" height="58" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/parva-grey.webp' %}" alt="Parva" width="83" height="63" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/neos-grey.webp' %}" alt="Neos Properties" width="133" height="39" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/rada-grey.webp' %}" alt="Rada" width="128" height="41" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/young_right-grey.webp' %}" alt="Young &amp; Right" width="83" height="63" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/mega-grey.webp' %}" alt="mega" width="70" height="66" loading="lazy"></li>
+          <li class="dt-marquee__item"><img src="{% static 'img/clients/mahira-grey.webp' %}" alt="mahira" width="37" height="66" loading="lazy"></li>
+
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW WE USE AI ============================== -->
+  <section class="dt-section hm-ai" id="ai" data-hm-ai aria-labelledby="hm-ai-title">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--center" data-reveal>
+        <p class="dt-eyebrow">AI-powered</p>
+        <h2 class="dt-h2" id="hm-ai-title">How we use AI to <em class="dt-accent">win you more buyers</em></h2>
+      </div>
+
+      <div class="hm-ai__art" data-reveal="fade" aria-hidden="true">
+        <img class="hm-ai__layer hm-ai__bg hm-ai__dark" src="{% static 'img/ai/ai-bg-gold.webp' %}" width="1602" height="961" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__bg hm-ai__light" src="{% static 'img/ai/ai-bg-light.webp' %}?v=7" width="1184" height="710" alt="" loading="lazy" decoding="async">
+        <svg class="hm-ai__fx" viewBox="0 0 1184 710">
+          <path class="hm-ai__flow" style="--i:0" pathLength="100" d="M597,480 L597,325 C591,296 562,286 510,286 L469,288 L452,334"/>
+          <path class="hm-ai__flow" style="--i:1" pathLength="100" d="M597,480 L597,310 C576,266 532,251 510,229 C488,203 473,151 423,144"/>
+          <path class="hm-ai__flow" style="--i:2" pathLength="100" d="M602,480 L602,288 C591,244 551,214 532,192 C510,155 480,111 431,69"/>
+          <path class="hm-ai__flow" style="--i:3" pathLength="100" d="M612,480 L612,192 C617,163 650,133 676,96 L721,28"/>
+          <path class="hm-ai__flow" style="--i:4" pathLength="100" d="M615,480 L615,310 C628,273 658,244 680,207 C698,163 721,149 802,146"/>
+          <path class="hm-ai__flow" style="--i:5" pathLength="100" d="M617,480 L617,318 C628,292 650,285 702,286 C728,296 739,321 782,338"/>
+          <circle class="hm-ai__node-dot" style="--i:0" cx="321" cy="213" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:1" cx="370" cy="260" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:2" cx="421" cy="144" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:3" cx="429" cy="69" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:4" cx="721" cy="28" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:5" cx="802" cy="146" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:6" cx="835" cy="188" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:7" cx="715" cy="378" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:8" cx="782" cy="338" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:9" cx="452" cy="334" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:10" cx="562" cy="109" r="5"/>
+          <circle class="hm-ai__node-dot" style="--i:11" cx="464" cy="234" r="5"/>
+        </svg>
+        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--robot hm-ai__dark" src="{% static 'img/ai/ai-robot-gold.webp' %}?v=2" width="1602" height="961" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--robot hm-ai__light" src="{% static 'img/ai/ai-robot-light.webp' %}?v=7" width="1184" height="710" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--human hm-ai__dark" src="{% static 'img/ai/ai-human-gold.webp' %}?v=2" width="1602" height="961" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--human hm-ai__light" src="{% static 'img/ai/ai-human-light.webp' %}?v=7" width="1184" height="710" alt="" loading="lazy" decoding="async">
+        <span class="hm-ai__spark"><b></b><b></b><b></b></span>
+        <span class="hm-ai__dust"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></span>
+      </div>
+      <p class="hm-ai__status" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-hm-status>Routing the new lead to an agent</span></p>
+
+      <ul class="hm-ai__points" data-reveal>
+        <li class="hm-ai__point is-active" data-status="Routing the new lead to an agent">
+          <span class="hm-ai__bar" aria-hidden="true"></span>
+          <span class="hm-ai__num" aria-hidden="true">01</span>
+          <h3><button type="button" aria-pressed="true">Faster follow-up</button></h3>
+          <p>Every new lead is assigned to an agent, with an alert if nobody calls.</p>
+        </li>
+        <li class="hm-ai__point" data-status="Turning the sales call into notes">
+          <span class="hm-ai__bar" aria-hidden="true"></span>
+          <span class="hm-ai__num" aria-hidden="true">02</span>
+          <h3><button type="button" aria-pressed="false">Clearer calls</button></h3>
+          <p>AI turns sales calls into notes your managers can check.</p>
+        </li>
+        <li class="hm-ai__point" data-status="Matching properties to the buyer">
+          <span class="hm-ai__bar" aria-hidden="true"></span>
+          <span class="hm-ai__num" aria-hidden="true">03</span>
+          <h3><button type="button" aria-pressed="false">Better matches</button></h3>
+          <p>Agents find suitable properties while the buyer is on the phone.</p>
+        </li>
+        <li class="hm-ai__point" data-status="Checking how AI answers mention you">
+          <span class="hm-ai__bar" aria-hidden="true"></span>
+          <span class="hm-ai__num" aria-hidden="true">04</span>
+          <h3><button type="button" aria-pressed="false">More visibility</button></h3>
+          <p>We help your brand appear in ChatGPT, Gemini and Google AI answers.</p>
+        </li>
+      </ul>
+
+      <div class="hm-ai__cta" data-reveal>
+        <a class="dt-btn dt-btn--gold dt-btn--lg" href="{% url 'ai_automation' %}">See our AI services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STATEMENT + STATS ============================== -->
+  <section class="dt-section">
+    <div class="dt-container">
+      <p class="dt-eyebrow" data-reveal>Who we are</p>
+      <p class="dt-statement" data-dt-words>Since 2018, Delemon Technology has brought search engine optimisation, tailored web design, branding, social media marketing and strategic management <em>under one roof</em>, so every campaign, page and lead works towards the same goal: <em>your growth.</em></p>
+
+      <div class="dt-stats" data-reveal>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span class="dt-stat__pre">AED</span><span data-dt-count="100">100</span><span class="dt-stat__suf">M+</span></div>
+          <p class="dt-stat__label">in sales generated for our clients</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span class="dt-stat__pre">Since</span><span>2018</span></div>
+          <p class="dt-stat__label">in business</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="4.8" data-dt-decimals="1">4.8</span><span class="dt-stat__suf">/5</span></div>
+          <p class="dt-stat__label">average Google rating</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="100">100</span><span class="dt-stat__suf">+</span></div>
+          <p class="dt-stat__label">happy clients across the UAE</p>
+        </div>
+        <div class="dt-stat">
+          <div class="dt-stat__value"><span data-dt-count="5">5</span><span class="dt-stat__suf">+</span></div>
+          <p class="dt-stat__label">industry awards and counting</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== KINETIC SERVICES BAND ============================== -->
+  <!-- Decorative shortcut: every service here is also linked in the explorer below, the menu and the footer -->
+  <div class="dt-kinetic" data-dt-kinetic aria-hidden="true">
+   <div class="dt-kinetic__pin">
+    <div class="dt-kinetic__row">
+      <a href="{% url 'seo' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">SEO</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ppc' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Google Ads</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'social' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Social media</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'web' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Web development</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'branding' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Branding</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'content' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Content</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ai_development' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">AI development</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ai_automation' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">AI automation</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ai_search' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">AI search</a><span class="dt-kinetic__sep">✦</span>
+    </div>
+    <div class="dt-kinetic__row dt-kinetic__row--outline">
+      <a href="{% url 'real_estate_lead_agency' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Lead generation</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'mobile' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">App development</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'ecommerce' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">E-commerce</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'uiux' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">UI/UX design</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'influencer' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Influencers</a><span class="dt-kinetic__sep">✦</span>
+      <a href="{% url 'pps' %}" tabindex="-1" data-cursor="Explore" data-cursor-style="ink">Podcasts</a><span class="dt-kinetic__sep">✦</span>
+    </div>
+   </div>
+  </div>
+
+  <!-- ============================== SERVICES EXPLORER ============================== -->
+  <section class="dt-section dt-section--white" id="services">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">What we do</p>
+          <h2 class="dt-h2" data-dt-split>Everything your brand needs to <em class="dt-accent">grow online</em></h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="dt-lead">Explore our core services below, or browse all {{ service_counts.total }} specialist services, from Shopify builds to Google Ads for real estate.</p>
+          <div class="dt-section-head__actions"><a class="dt-link-arrow" href="{% url 'services' %}">Browse all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+
+      <div class="dt-explorer" data-dt-tabs data-dt-tabs-hover data-dt-progress>
+        <div class="dt-explorer__list" role="tablist" aria-label="Core services" aria-orientation="vertical" data-reveal>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-1" aria-controls="svc-panel-1" aria-selected="true">
+            <span class="dt-explorer__num">01</span><span class="dt-explorer__name">AI automation</span><span class="dt-explorer__tag">Follow up every lead</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-2" aria-controls="svc-panel-2" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">02</span><span class="dt-explorer__name">Social media marketing</span><span class="dt-explorer__tag">Boost engagement &amp; reach</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-3" aria-controls="svc-panel-3" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">03</span><span class="dt-explorer__name">Web development</span><span class="dt-explorer__tag">Elevate your online presence</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-4" aria-controls="svc-panel-4" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">04</span><span class="dt-explorer__name">App development</span><span class="dt-explorer__tag">Innovative mobile solutions</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-5" aria-controls="svc-panel-5" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">05</span><span class="dt-explorer__name">Search engine marketing</span><span class="dt-explorer__tag">Reach buyers, drive conversions</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dt-explorer__tab" role="tab" id="svc-tab-6" aria-controls="svc-panel-6" aria-selected="false" tabindex="-1">
+            <span class="dt-explorer__num">06</span><span class="dt-explorer__name">Search engine optimisation</span><span class="dt-explorer__tag">Rank higher, sell more</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="dt-explorer__panels" data-reveal style="--d:120ms">
+          <div class="dt-explorer__panel is-active" role="tabpanel" data-dt-tilt="3" id="svc-panel-1" aria-labelledby="svc-tab-1">
+            <span class="dt-explorer__big" aria-hidden="true">01</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+            <h3>AI automation that follows up every lead</h3>
+            <p>As an AI automation agency in Dubai, we capture, assign and follow up leads across your CRM, calls and WhatsApp, so your sales team spends its time on real buyers.</p>
+            <ul class="dt-checks">
+              <li>Lead capture &amp; assignment</li>
+              <li>WhatsApp &amp; overdue follow-up alerts</li>
+              <li>Call transcription &amp; property matching</li>
+              <li>CRM, ERP &amp; workflow automation</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'ai_search' %}">AI search optimisation</a>
+              <a href="{% url 'ai_development' %}">AI development</a>
+              <a href="{% url 'crm_lead_response' %}">CRM lead response</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'ai_automation' %}">Explore AI automation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-2" aria-labelledby="svc-tab-2">
+            <span class="dt-explorer__big" aria-hidden="true">02</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+            <h3>Social media that builds audiences and books enquiries</h3>
+            <p>As a social media marketing agency in Dubai, we create strategies that grow your presence, spark engagement and turn followers into customers, with every campaign tracked to the lead.</p>
+            <ul class="dt-checks">
+              <li>Content strategy &amp; monthly calendars</li>
+              <li>Reels, carousels &amp; short-form video</li>
+              <li>Meta &amp; TikTok ad campaigns</li>
+              <li>Community management &amp; reporting</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'social_media_marketing_agency_dubai' %}">Social media agency Dubai</a>
+              <a href="{% url 'content' %}">Content marketing</a>
+              <a href="{% url 'influencer' %}">Influencer marketing</a>
+              <a href="{% url 'real-estate-social-media-marketing-uae' %}">Real estate social media</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'social' %}">Explore social media marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-3" aria-labelledby="svc-tab-3">
+            <span class="dt-explorer__big" aria-hidden="true">03</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+            <h3>Websites engineered to convert visitors into customers</h3>
+            <p>Our Dubai-based developers build fast, secure and user-friendly websites, from corporate sites and landing pages to full online stores, so your digital presence works as hard as your sales team.</p>
+            <ul class="dt-checks">
+              <li>Custom design &amp; development</li>
+              <li>Shopify, WooCommerce &amp; Magento stores</li>
+              <li>SEO-ready, mobile-first builds</li>
+              <li>Analytics &amp; conversion tracking</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'ecommerce' %}">E-commerce</a>
+              <a href="{% url 'shopify' %}">Shopify</a>
+              <a href="{% url 'wordpress' %}">WordPress</a>
+              <a href="{% url 'uiux' %}">UI/UX design</a>
+              <a href="{% url 'customeweb' %}">Custom software</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'web' %}">Explore web development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-4" aria-labelledby="svc-tab-4">
+            <span class="dt-explorer__big" aria-hidden="true">04</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+            <h3>Mobile apps that help your business stand out</h3>
+            <p>We design and build mobile apps tailored to your goals, from customer apps to internal tools, as one of Dubai's trusted app development teams.</p>
+            <ul class="dt-checks">
+              <li>Native iOS &amp; Android apps</li>
+              <li>Flutter cross-platform apps</li>
+              <li>UX research, design &amp; prototyping</li>
+              <li>Testing &amp; quality assurance</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'ios' %}">iOS apps</a>
+              <a href="{% url 'android' %}">Android apps</a>
+              <a href="{% url 'flutter' %}">Flutter apps</a>
+              <a href="{% url 'softwaretesting' %}">Testing &amp; QA</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'mobile' %}">Explore app development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-5" aria-labelledby="svc-tab-5">
+            <span class="dt-explorer__big" aria-hidden="true">05</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+            <h3>Paid search managed for cost per lead, not clicks</h3>
+            <p>Our Google Ads and Microsoft Advertising specialists build tailored search marketing strategies that put you in front of buyers at the moment they are searching, and keep optimising until the numbers work.</p>
+            <ul class="dt-checks">
+              <li>Search, Performance Max &amp; display</li>
+              <li>Keyword &amp; competitor research</li>
+              <li>Landing pages &amp; conversion tracking</li>
+              <li>Clear reporting on cost per lead</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'sem' %}">Search engine marketing</a>
+              <a href="{% url 'googleads' %}">Google Ads for real estate</a>
+              <a href="{% url 'google_ads_agency_real_estate' %}">Google Ads agency</a>
+              <a href="{% url 'advertising' %}">Advertising &amp; media buying</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'ppc' %}">Explore PPC management <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <div class="dt-explorer__panel" role="tabpanel" data-dt-tilt="3" id="svc-panel-6" aria-labelledby="svc-tab-6">
+            <span class="dt-explorer__big" aria-hidden="true">06</span>
+            <span class="dt-explorer__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span>
+            <h3>SEO services in Dubai that compound every month</h3>
+            <p>As an SEO agency in Dubai, we improve your rankings, grow organic traffic and keep your brand visible in a competitive market, with technical fixes, content and authority working together.</p>
+            <ul class="dt-checks">
+              <li>Technical SEO audits &amp; fixes</li>
+              <li>Keyword strategy &amp; content</li>
+              <li>Local SEO &amp; Google Business Profile</li>
+              <li>Authority building &amp; digital PR</li>
+            </ul>
+            <div class="dt-explorer__links">
+              <a href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO</a>
+              <a href="{% url 'content' %}">Content marketing</a>
+              <a href="{% url 'research' %}">Market research</a>
+            </div>
+            <a class="dt-btn dt-btn--dark dt-explorer__cta" href="{% url 'seo' %}">Explore SEO services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== REAL ESTATE FUNNEL ============================== -->
+  <section class="dt-section dt-dark dt-funnel" id="real-estate" data-dt-spotlight data-dt-progress>
+    <div class="dt-gridlines" aria-hidden="true"></div>
+    <div class="dt-glow" aria-hidden="true"></div>
+    <div class="dt-container" style="position:relative">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">Why Delemon</p>
+          <h2 class="dt-h2" data-dt-split>One team for every part of your <em class="dt-accent">real estate lead</em></h2>
+        </div>
+        <p class="dt-lead" data-reveal style="--d:100ms">Most agencies in Dubai use one company for ads, another for the website and a third for the CRM, and leads slip through the gaps. Our marketers and developers work as one team across Dubai and Kerala, so a new off-plan launch page, its campaigns and its CRM tracking are planned and built together.</p>
+      </div>
+
+      <div class="dt-team-band" data-reveal>
+        <div>
+          <h3>60+ people. One floor. One goal: your growth.</h3>
+          <p>Meet the marketers, designers and developers behind your campaigns, working together from our Thalassery office with our Dubai team.</p>
+        </div>
+        <div>{% include "components/team_video.html" %}</div>
+      </div>
+
+      <div class="dt-steps" data-dt-steps data-reveal>
+        <div class="dt-steps__nav" role="tablist" aria-label="How the lead engine works">
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-1" aria-controls="st-panel-1" aria-selected="true"><span class="dt-steps__idx">1</span><span class="dt-steps__txt">Property website &amp; landing pages</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-2" aria-controls="st-panel-2" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">2</span><span class="dt-steps__txt">Meta Ads &amp; Google Ads</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-3" aria-controls="st-panel-3" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">3</span><span class="dt-steps__txt">SEO for projects &amp; areas</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-4" aria-controls="st-panel-4" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">4</span><span class="dt-steps__txt">CRM &amp; WhatsApp integration</span><span class="dt-steps__bar"></span></button>
+          <button type="button" class="dt-steps__btn" role="tab" id="st-tab-5" aria-controls="st-panel-5" aria-selected="false" tabindex="-1"><span class="dt-steps__idx">5</span><span class="dt-steps__txt">Meetings for your sales team</span><span class="dt-steps__bar"></span></button>
+        </div>
+
+        <div class="dt-steps__panels">
+          <div class="dt-steps__panel is-active" role="tabpanel" id="st-panel-1" aria-labelledby="st-tab-1">
+            <div>
+              <p class="dt-steps__kicker">Step 01 · Build</p>
+              <h3>Property websites and launch pages built to convert</h3>
+              <p>We build fast property websites and off-plan launch pages designed to turn visitors into enquiries, with tracking wired in from day one.</p>
+              <ul class="dt-checks"><li>A launch page for every new project</li><li>Mobile-first, fast-loading layouts</li><li>Pixel, GA4 &amp; conversion tracking set up</li></ul>
+              <a class="dt-link-arrow" href="{% url 'web' %}">Web development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__bar"><i></i><i></i><i></i><span class="dt-mock__url">yourproject.ae/launch</span></div>
+                <div class="dt-mock__hero"><b>Waterfront residences,<br>handover 2027</b><small>1–3 bed apartments · flexible payment plan</small><span class="dt-mock__btn">Register interest</span></div>
+                <div class="dt-mock__lines"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-2" aria-labelledby="st-tab-2">
+            <div>
+              <p class="dt-steps__kicker">Step 02 · Attract</p>
+              <h3>Campaigns built for qualified leads, not cheap clicks</h3>
+              <p>We run Meta Ads and Google Ads around your projects and buyer profiles, for local residents and overseas investors alike.</p>
+              <ul class="dt-checks"><li>Meta lead forms &amp; instant experiences</li><li>Google Search for high-intent buyers</li><li>Audience targeting for UAE &amp; overseas investors</li></ul>
+              <a class="dt-link-arrow" href="{% url 'real_estate_lead_agency' %}">Real estate lead generation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__ad"><span class="dt-mock__ad-media"></span><span><strong>Own a sea-view apartment</strong><small>Sponsored · Instant form</small><span class="dt-mock__tag">Get brochure</span></span></div>
+                <div class="dt-mock__ad"><span class="dt-mock__ad-media" style="background:linear-gradient(135deg,#20314a,#4d7bb5)"></span><span><strong>Off-plan apartments in Dubai</strong><small>Ad · Starting prices &amp; payment plans</small><span class="dt-mock__tag">Call now</span></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-3" aria-labelledby="st-tab-3">
+            <div>
+              <p class="dt-steps__kicker">Step 03 · Rank</p>
+              <h3>Be found for the projects and areas buyers search</h3>
+              <p>We handle SEO for your projects, communities and developers, so you keep earning enquiries long after a campaign ends.</p>
+              <ul class="dt-checks"><li>Area &amp; project landing pages</li><li>Technical SEO and site speed</li><li>Local SEO &amp; Google Business Profile</li></ul>
+              <a class="dt-link-arrow" href="{% url 'real-estate-seo-service-uae' %}">Real estate SEO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <ul class="dt-mock__serp">
+                  <li class="is-you"><span class="dt-mock__rank">1</span><span><b>Your agency · Off-plan in Dubai Hills</b><small>yourproject.ae</small></span></li>
+                  <li><span class="dt-mock__rank">2</span><span><b>Property portal listing</b><small>portal.com</small></span></li>
+                  <li><span class="dt-mock__rank">3</span><span><b>Competitor brokerage</b><small>competitor.ae</small></span></li>
+                  <li><span class="dt-mock__rank">4</span><span><b>Developer page</b><small>developer.com</small></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-4" aria-labelledby="st-tab-4">
+            <div>
+              <p class="dt-steps__kicker">Step 04 · Connect</p>
+              <h3>Every enquiry lands in your CRM, instantly</h3>
+              <p>We connect every form, call and chat to your CRM and alert your agents on WhatsApp, so they can respond within minutes while the buyer is still interested.</p>
+              <ul class="dt-checks"><li>CRM integration &amp; lead routing</li><li>Instant WhatsApp alerts for agents</li><li>Source tracking for every lead</li></ul>
+              <a class="dt-link-arrow" href="{% url 'contact' %}">Talk to our team <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__head"><b>New leads</b><span class="dt-mock__pill dt-mock__pill--gold">Example</span></div>
+                <div style="margin-top:10px">
+                  <div class="dt-mock__lead"><span class="dt-mock__avatar">SA</span><span><b>2-bed enquiry</b><small>Meta lead form · assigned to agent</small></span><span class="dt-mock__pill">WhatsApp sent</span></div>
+                  <div class="dt-mock__lead"><span class="dt-mock__avatar">RK</span><span><b>Villa viewing request</b><small>Google Search · assigned to agent</small></span><span class="dt-mock__pill">WhatsApp sent</span></div>
+                  <div class="dt-mock__lead"><span class="dt-mock__avatar">MJ</span><span><b>Payment plan question</b><small>SEO landing page · new</small></span><span class="dt-mock__pill dt-mock__pill--gold">Routing</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-steps__panel" role="tabpanel" id="st-panel-5" aria-labelledby="st-tab-5">
+            <div>
+              <p class="dt-steps__kicker">Step 05 · Measure</p>
+              <h3>We report on what you care about</h3>
+              <p>Cost per lead, lead quality and meetings booked for your sales team. Budget moves to whatever brings real buyers.</p>
+              <ul class="dt-checks"><li>Regular performance reporting</li><li>Creative &amp; audience testing</li><li>Budget shifted to what converts</li></ul>
+              <a class="dt-link-arrow" href="{% url 'marketing' %}">Dubai real estate marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="dt-steps__mockwrap" aria-hidden="true">
+              <div class="dt-mock" data-dt-tilt="7">
+                <div class="dt-mock__head"><b>Sales meetings this week</b><span class="dt-mock__pill">Booked</span></div>
+                <div class="dt-mock__days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+                <div class="dt-mock__cal">
+                  <span class="is-booked"></span><span></span><span class="is-booked"></span><span></span><span class="is-booked"></span>
+                  <span></span><span class="is-booked"></span><span class="is-booked"></span><span></span><span></span>
+                  <span class="is-booked"></span><span></span><span></span><span class="is-booked"></span><span class="is-booked"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-kpis" data-dt-spotlight-cards>
+        <div class="dt-kpi" data-reveal><i class="fa-solid fa-coins" aria-hidden="true"></i><div><strong>Cost per lead</strong><span>What every enquiry costs you, by channel and campaign.</span></div></div>
+        <div class="dt-kpi" data-reveal style="--d:100ms"><i class="fa-solid fa-user-check" aria-hidden="true"></i><div><strong>Lead quality</strong><span>Real buyers and investors, not form fillers.</span></div></div>
+        <div class="dt-kpi" data-reveal style="--d:200ms"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><div><strong>Meetings booked</strong><span>The number your sales team actually feels.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LEAD CALCULATOR ============================== -->
+  <section class="dt-section" id="calculator">
+    <div class="dt-container dt-calc">
+      <div class="dt-calc__intro" data-reveal="fade">
+        <p class="dt-eyebrow">Plan your budget</p>
+        <h2 class="dt-h2" data-dt-split>What could your ad budget <em class="dt-accent">bring in?</em></h2>
+        <p class="dt-lead">Move the sliders to estimate leads, meetings and commission from a monthly campaign. The default AED 40 cost per lead is close to the blended AED 38 across nine recent Meta lead campaigns we manage.</p>
+        <p class="dt-calc__disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Estimates for planning only, not a guarantee. Results depend on your market, offer, creative and how quickly your team follows up.</p>
+      </div>
+
+      <div class="dt-calc__card" data-dt-calc data-dt-progress="in" data-reveal style="--d:120ms">
+        <div class="dt-calc__inputs">
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-budget">Monthly ad budget</label><output for="calc-budget" data-calc-out="budget">AED 15,000</output></div>
+            <input id="calc-budget" type="range" min="3000" max="150000" step="1000" value="15000" data-calc="budget">
+            <div class="dt-range__scale" aria-hidden="true"><span>AED 3K</span><span>AED 150K</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-cpl">Cost per lead</label><output for="calc-cpl" data-calc-out="cpl">AED 40</output></div>
+            <input id="calc-cpl" type="range" min="10" max="250" step="1" value="40" data-calc="cpl">
+            <div class="dt-range__scale" aria-hidden="true"><span>AED 10</span><span>AED 250</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-meet">Leads that become meetings</label><output for="calc-meet" data-calc-out="meet">8%</output></div>
+            <input id="calc-meet" type="range" min="1" max="30" step="1" value="8" data-calc="meet">
+            <div class="dt-range__scale" aria-hidden="true"><span>1%</span><span>30%</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-close">Meetings that close</label><output for="calc-close" data-calc-out="close">10%</output></div>
+            <input id="calc-close" type="range" min="1" max="40" step="1" value="10" data-calc="close">
+            <div class="dt-range__scale" aria-hidden="true"><span>1%</span><span>40%</span></div>
+          </div>
+          <div class="dt-range">
+            <div class="dt-range__top"><label for="calc-comm">Average commission per deal</label><output for="calc-comm" data-calc-out="comm">AED 50,000</output></div>
+            <input id="calc-comm" type="range" min="5000" max="300000" step="5000" value="50000" data-calc="comm">
+            <div class="dt-range__scale" aria-hidden="true"><span>AED 5K</span><span>AED 300K</span></div>
+          </div>
+        </div>
+        <div class="dt-calc__out" data-dt-spotlight>
+          <div class="dt-calc__hero"><span>Estimated leads per month</span><strong><span data-calc-res="leads">375</span><small>leads</small></strong></div>
+          <div class="dt-calc__list">
+            <div><span>Sales meetings</span><strong data-calc-res="meetings">30</strong></div>
+            <div><span>Closed deals</span><strong data-calc-res="deals">3.0</strong></div>
+            <div class="is-gold"><span>Estimated commission</span><strong data-calc-res="revenue">AED 150,000</strong></div>
+            <div><span>Return on ad spend</span><strong data-calc-res="roas">10.0×</strong></div>
+          </div>
+          <button type="button" class="dt-btn dt-btn--gold dt-btn--block" data-dt-quote="Real estate lead generation" data-dt-calc-cta>Get a real forecast <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== INDUSTRIES ============================== -->
+  <section class="dt-section dt-section--paper2">
+    <div class="dt-container dt-industries">
+      <div class="dt-industries__copy" data-reveal="fade">
+        <p class="dt-eyebrow">Expertise</p>
+        <h2 class="dt-h2" data-dt-split>Industries <em class="dt-accent">we serve</em></h2>
+        <p class="dt-lead">From Dubai restaurants to respected schools, healthcare providers and major brands, our methods adapt to every industry. We take the time to understand your business and its values, and that personal approach is what sets us apart.</p>
+        <button type="button" class="dt-btn dt-btn--dark" data-dt-quote data-dt-magnetic>Discuss your industry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <ul class="dt-ind-grid" data-dt-spotlight-cards data-dt-progress>
+        <li class="dt-ind" data-reveal><i class="fa-solid fa-building" aria-hidden="true"></i><span>Real estate</span></li>
+        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>E-commerce</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Healthcare</span></li>
+        <li class="dt-ind" data-reveal style="--d:60ms"><i class="fa-solid fa-hotel" aria-hidden="true"></i><span>Hospitality &amp; hotels</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Education</span></li>
+        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>Finance</span></li>
+        <li class="dt-ind" data-reveal style="--d:120ms"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i><span>Travel</span></li>
+        <li class="dt-ind" data-reveal style="--d:180ms"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Mobile apps</span></li>
+        <li class="dt-ind" data-reveal style="--d:240ms"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>Marketing</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== PROCESS ============================== -->
+  <section class="dt-section">
+    <div class="dt-container dt-process">
+      <div class="dt-process__sticky" data-reveal="fade">
+        <p class="dt-eyebrow">Process of work</p>
+        <h2 class="dt-h2" data-dt-split>Our 3 key pillars of <em class="dt-accent">success</em></h2>
+        <p class="dt-lead">A simple, transparent way of working, so you always know what is happening, why, and what it is delivering.</p>
+      </div>
+      <div class="dt-process__list" data-dt-process data-dt-spotlight-cards>
+        <span class="dt-process__line" aria-hidden="true"><span></span></span>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">01 — Discover &amp; plan</p>
+          <h3>Understand the business before touching the budget</h3>
+          <p>We audit your market, competitors and current funnel, then agree targets you can measure: cost per lead, qualified leads and sales.</p>
+          <ul class="dt-tags"><li>Market research</li><li>Competitor audit</li><li>KPI plan</li></ul>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">02 — Build &amp; launch</p>
+          <h3>Launch fast, with tracking in place from day one</h3>
+          <p>Websites, landing pages, creatives and campaigns go live quickly, with analytics and CRM connections set up before the first click.</p>
+          <ul class="dt-tags"><li>Websites &amp; landing pages</li><li>Creative production</li><li>Campaign setup</li></ul>
+        </article>
+        <article class="dt-process__card" data-reveal>
+          <p class="dt-process__num">03 — Measure &amp; scale</p>
+          <h3>Double down on what brings real customers</h3>
+          <p>Regular reporting, constant testing and budget moved to the channels and creatives that convert, so results improve month after month.</p>
+          <ul class="dt-tags"><li>Reporting</li><li>A/B testing</li><li>Scaling winners</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================== X-OPP: OUR OWN PLATFORM ============================== -->
+  <section class="dt-section dt-section--paper2" id="x-opp" aria-labelledby="hm-xopp-title">
+    <div class="dt-container hm-xopp">
+      <div class="hm-xopp__intro" data-reveal="fade">
+        <p class="dt-eyebrow">Our own platform</p>
+        <h2 class="dt-h2" id="hm-xopp-title" data-dt-split>Meet X-OPP, the <em class="dt-accent">AI autonomy platform</em> we built</h2>
+        <p class="dt-lead"><strong>We don’t only use AI tools. We build them.</strong> X-OPP connects CRM, property, HR, finance and tasks for service businesses, so routine work moves forward and people make the decisions.</p>
+        <div class="hm-xopp__ctas">
+          <a class="dt-btn dt-btn--gold dt-btn--lg" href="{% url 'xopp_platform' %}">Explore X-OPP <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="dt-btn dt-btn--outline dt-btn--lg" href="https://x-opp.com" target="_blank" rel="noopener">Visit x-opp.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="hm-xopp__card" data-reveal style="--d:120ms">
+        <div class="hm-xopp__bar"><span>X-OPP · AI autonomy platform</span><span class="hm-xopp__tag">Built by Delemon</span></div>
+        <div class="hm-xopp__body">
+          <ul class="hm-xopp__mods" aria-label="What X-OPP connects">
+              <li><span class="hm-xopp__mod" style="--n:0"><i class="fa-solid fa-address-book" aria-hidden="true"></i>CRM</span></li>
+              <li><span class="hm-xopp__mod" style="--n:1"><i class="fa-solid fa-building" aria-hidden="true"></i>Property</span></li>
+              <li><span class="hm-xopp__mod" style="--n:2"><i class="fa-solid fa-people-group" aria-hidden="true"></i>HR</span></li>
+              <li><span class="hm-xopp__mod" style="--n:3"><i class="fa-solid fa-coins" aria-hidden="true"></i>Finance</span></li>
+              <li><span class="hm-xopp__mod" style="--n:4"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Tasks</span></li>
+          </ul>
+          <svg class="hm-xopp__wires" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="hm-xopp__wire" d="M0,40 C60,40 60,200 120,200"/>
+              <path class="hm-xopp__wire" d="M0,120 C60,120 60,200 120,200"/>
+              <path class="hm-xopp__wire" d="M0,200 C60,200 60,200 120,200"/>
+              <path class="hm-xopp__wire" d="M0,280 C60,280 60,200 120,200"/>
+              <path class="hm-xopp__wire" d="M0,360 C60,360 60,200 120,200"/>
+              <path class="hm-xopp__pulse" style="--n:0" pathLength="100" d="M0,40 C60,40 60,200 120,200"/>
+              <path class="hm-xopp__pulse" style="--n:1" pathLength="100" d="M0,120 C60,120 60,200 120,200"/>
+              <path class="hm-xopp__pulse" style="--n:2" pathLength="100" d="M0,200 C60,200 60,200 120,200"/>
+              <path class="hm-xopp__pulse" style="--n:3" pathLength="100" d="M0,280 C60,280 60,200 120,200"/>
+              <path class="hm-xopp__pulse" style="--n:4" pathLength="100" d="M0,360 C60,360 60,200 120,200"/>
+          </svg>
+          <figure class="hm-xopp__device">
+            <img src="{% static 'img/xopp-app.jpeg' %}" width="1024" height="1536" alt="X-OPP mobile app: the sign-in screen and the My Workspace dashboard, shown with sample data" loading="lazy" decoding="async">
+            <span class="hm-xopp__hub" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <figcaption><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Real screens · sample data</figcaption>
+          </figure>
+        </div>
+        <div class="hm-xopp__foot">
+          <div><i class="fa-solid fa-forward" aria-hidden="true"></i><span><b>Routine work</b>moves forward</span></div>
+          <div><i class="fa-solid fa-user-check" aria-hidden="true"></i><span><b>Decisions</b>stay with people</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TESTIMONIALS ============================== -->
+  <section class="dt-section dt-section--white" style="overflow:hidden">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">What our clients say</p>
+          <h2 class="dt-h2" data-dt-split>Real words from <em class="dt-accent">real partners</em></h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <div class="dt-google-rating">
+            <i class="fa-brands fa-google" aria-hidden="true"></i>
+            <div><strong>4.8</strong> <span class="dt-stars" style="display:inline" aria-hidden="true">★★★★★</span><small>450+ reviews on Google</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dt-tst" data-dt-carousel data-dt-progress>
+      <div class="dt-tst__track" data-dt-carousel-track data-cursor="Drag" tabindex="0" aria-label="Client testimonials, scroll horizontally">
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Their team is responsive, knowledgeable, and always ready to provide support whenever needed. It has been a pleasure working with them, and I highly recommend Delemon Technology to any business looking for a reliable digital marketing partner.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/malak.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Malak</strong><small>Manager, Leaders Fort Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“We have been working with Delemon Technology for more than 1 year, and our experience has been excellent. They are very active, professional, responsive, and always provide high-quality service. Highly recommended!”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/nasser.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Nasser Dehghan</strong><small>CEO, AlkhAail Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Great support, fast response, and one of the best leads in the market. At our first campaign with them we managed to have 4 meetings with different clients!”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/anwar.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Anwar Hamada</strong><small>CEO</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“We have been working with Delemon Technology for lead generation and digital marketing in the Dubai real estate (off-plan) market. The team has been professional, responsive, and supportive throughout the process.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/tanweer.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Tanweer Nadir Khan</strong><small>CEO, Discovery Homes Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“I had a great experience working with Delemon Technology. Their marketing strategies generated high-quality leads and helped grow both my real estate business in Dubai and my holiday homes business in India.”</blockquote></div>
+          <figcaption class="dt-tst__person"><span class="dt-tst__initials" aria-hidden="true">MT</span><span><strong>Manoj Thangaraj</strong><small>Managing Director, Noor Ishraq Real Estate</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Excellent digital marketing company with strong expertise in lead generation. Their team helped improve our online reach and brought quality leads consistently.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/sidharth.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Siddhant Jain</strong><small>Range International</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“They are reliable, proactive, and always ready to support our business whenever required. I highly recommend Delemon Technology to any company looking for a dependable IT, website, SEO, and digital marketing partner.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/pareeshkumar.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Paresh Kumar</strong><small>CEO, Monarch Capital Real Estate LLC</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“It has been a pleasure working with Delemon Technology, and I highly recommend them to anyone looking for a reliable and experienced technology and digital solutions partner. I look forward to continuing our successful collaboration.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/ali.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Ali Asgar</strong><small>Sales Executive Director, Kaysan Properties</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Working with Delemon Technology has been an excellent experience. Their team demonstrated professionalism, creativity, and a strong commitment to delivering high-quality results.”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/bassam.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Bassam</strong><small>Managing Director, Domaine Properties</small></span></figcaption>
+        </figure>
+        <figure class="dt-tst__card">
+          <div><div class="dt-tst__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="dt-tst__quote">“Great team with quick response and excellent service. Highly recommended!”</blockquote></div>
+          <figcaption class="dt-tst__person"><img src="{% static 'img/anjna.jpeg' %}" alt="" loading="lazy" width="50" height="50"><span><strong>Anjana Sugunan</strong><small>Sales Manager, Luxe Haven Realty LLC</small></span></figcaption>
+        </figure>
+      </div>
+      <div class="dt-container">
+        <div class="dt-tst__controls">
+          <div class="dt-tst__progress" aria-hidden="true"><span data-dt-carousel-progress></span></div>
+          <button type="button" class="dt-round-btn" data-dt-magnetic data-dt-carousel-prev aria-label="Previous testimonials"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          <button type="button" class="dt-round-btn" data-dt-magnetic data-dt-carousel-next aria-label="Next testimonials"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client video reviews (Instagram reels) -->
+    {% include "components/video_reviews.html" %}
+  
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="dt-section">
+    <div class="dt-container dt-faq">
+      <div class="dt-faq__aside" data-reveal="fade">
+        <p class="dt-eyebrow">FAQ</p>
+        <h2 class="dt-h2" data-dt-split>Questions, <em class="dt-accent">answered</em></h2>
+        <p class="dt-lead">The things clients usually ask before we start working together.</p>
+        <div class="dt-faq__help">
+          <strong>Still have a question?</strong>
+          <p>Talk to a specialist on WhatsApp or call +971 50 348 2299. Our team will get back to you shortly.</p>
+          <a class="dt-btn dt-btn--gold dt-btn--sm" href="https://wa.me/971503482299" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+        <details open>
+          <summary>I need to boost my online presence. How can your digital marketing services help?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Our strategic digital marketing approach enhances visibility, engages your target audience and boosts conversions across search, social and paid media. Explore our <a class="dt-link-arrow" style="border:0;padding:0" href="{% url 'projects' %}">projects</a> to see how we've helped other brands.</div></div>
+        </details>
+        <details>
+          <summary>Can you revamp my e-commerce platform for better user experience and increased sales?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Absolutely. Our tailored e-commerce solutions improve user experience and drive higher conversions on Shopify, WooCommerce, Magento and custom-built stores.</div></div>
+        </details>
+        <details>
+          <summary>Our website is outdated and not mobile-friendly. How can your web development services help?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>We specialise in modern web development, creating visually appealing, fast and responsive websites that are built for search engines and conversions from the start.</div></div>
+        </details>
+        <details>
+          <summary>How can your strategies help create and manage effective online ads?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Our team crafts and manages targeted campaigns on Meta, Google and Microsoft Advertising, optimised for cost per lead and return on ad spend, with clear reporting so you always know what your budget delivers.</div></div>
+        </details>
+        <details>
+          <summary>We're a growing startup. Can you provide end-to-end digital solutions tailored to our needs?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+          <div class="dt-acc__body"><div>Absolutely. From website design to comprehensive digital marketing, we support startups with end-to-end solutions run by one team, so you can focus on building the business.</div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== INSIGHTS ============================== -->
+  {% if latest_blogs %}
+  <section class="dt-section dt-section--white">
+    <div class="dt-container">
+      <div class="dt-section-head dt-section-head--split">
+        <div data-reveal="fade">
+          <p class="dt-eyebrow">Insights</p>
+          <h2 class="dt-h2" data-dt-split>Latest from the <em class="dt-accent">blog</em></h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="dt-lead">Practical ideas on SEO, paid media, social and technology for businesses in the UAE.</p>
+          <div class="dt-section-head__actions"><a class="dt-link-arrow" href="{% url 'blog' %}">All articles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+      <div class="dt-post-grid">
+        {% for post in latest_blogs %}
+        <a class="dt-post" href="{% url 'blog_detail' post.slug %}" data-reveal style="--d:{% widthratio forloop.counter0 1 100 %}ms" data-dt-tilt="5" data-dt-progress data-cursor="Read">
+          <div class="dt-post__media">{% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}</div>
+          <div class="dt-post__body">
+            <p class="dt-post__meta"><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ post.created_at|date:"M j, Y" }}</span><span><i class="fa-regular fa-user" aria-hidden="true"></i>{{ post.author_name }}</span></p>
+            <h3 class="dt-post__title">{{ post.title }}</h3>
+            <p class="dt-post__excerpt">{{ post.content|plaintext|truncatewords:24 }}</p>
+            <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+</main>
+{% endblock %}

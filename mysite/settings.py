@@ -31,7 +31,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ALLOWED_HOSTS = ['www.delemontechnology.com','*']
 
 SECRET_KEY = os.getenv('SECRET_KEY')
-DEBUG = os.getenv('DEBUG')
+# Off unless .env says so: any other text (even "False") used to switch it on
+DEBUG = os.getenv('DEBUG', '').strip().lower() in ('1', 'true', 'yes')
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
 
 # ALLOWED_HOSTS = ['*']
@@ -176,7 +177,6 @@ else:
 
 OPPER_API_TOKEN = "cc8e1000-2b95-47e1-9237-8c9c76729bce"
 
-WEB3FORMS_ACCESS_KEY = "816a78b3-9e8c-432c-af11-c2d79b0abd52"
 # Password validation
 # https://docs.djangoproject.com/en/4.0/ref/settings/#auth-password-validators
 
@@ -271,5 +271,8 @@ CACHES = {
 CLIENT_IP_HEADER = os.getenv('CLIENT_IP_HEADER', '')
 
 # Kept server side only. Set new values in .env and replace the old keys.
-WEB3FORMS_ACCESS_KEY = os.getenv('WEB3FORMS_ACCESS_KEY', '816a78b3-9e8c-432c-af11-c2d79b0abd52')
+# Enquiry emails are sent through Brevo. Set both values in .env.
+# The sender address must be a verified sender in the Brevo account.
+BREVO_API_KEY = os.getenv('BREVO_API_KEY', '')
+BREVO_SENDER_EMAIL = os.getenv('BREVO_SENDER_EMAIL') or DEFAULT_FROM_EMAIL
 OPPER_API_TOKEN = os.getenv('OPPER_API_TOKEN', 'cc8e1000-2b95-47e1-9237-8c9c76729bce')

@@ -4,6 +4,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 import logging
 import threading
+from email.utils import parseaddr
 from django.contrib import messages
 import logging
 
@@ -607,7 +608,6 @@ def sitemap(request):
         {'loc': reverse('ai_development'), 'priority': '0.8'},
         {'loc': reverse('xopp_platform'), 'priority': '0.8'},
         {'loc': reverse('lead_generation'), 'priority': '0.7'},
-        {'loc': reverse('landingservice'), 'priority': '0.7'},
         {'loc': reverse('ios'), 'priority': '0.7'},
         {'loc': reverse('android'), 'priority': '0.7'},
         {'loc': reverse('flutter'), 'priority': '0.7'},
@@ -686,21 +686,41 @@ def sitemap(request):
 
     return HttpResponse(xml_content, content_type='application/xml')
 
-def _send_lead_email(payload, reply_to):
-    """Email the enquiry to sales. Web3Forms first, the site's own SMTP account if that fails."""
+def _send_via_brevo(subject, body, reply_to):
+    """Send the enquiry to sales through Brevo's email API. True if Brevo accepted it."""
+    if not settings.BREVO_API_KEY:
+        logger.warning("BREVO_API_KEY is not set")
+        return False
+    message = {
+        "sender": {"name": "Delemon Website", "email": parseaddr(settings.BREVO_SENDER_EMAIL or "")[1]},
+        "to": [{"email": settings.CONTACT_RECIPIENT_EMAIL}],
+        "subject": subject,
+        "textContent": body,
+    }
+    if reply_to:
+        message["replyTo"] = {"email": reply_to}
     try:
         response = requests.post(
-            "https://api.web3forms.com/submit",
-            json={"access_key": settings.WEB3FORMS_ACCESS_KEY, **payload},
+            "https://api.brevo.com/v3/smtp/email",
+            headers={"api-key": settings.BREVO_API_KEY},
+            json=message,
             timeout=15,
         )
-        if response.status_code == 200:
-            return True
-        logger.warning("Web3Forms refused the enquiry: %s %s", response.status_code, response.text[:300])
     except requests.exceptions.RequestException as exc:
-        logger.warning("Web3Forms unreachable: %s", exc)
+        logger.warning("Brevo unreachable: %s", exc)
+        return False
+    if response.ok:
+        return True
+    logger.warning("Brevo refused the enquiry: %s %s", response.status_code, response.text[:300])
+    return False
 
+
+def _send_lead_email(payload, reply_to):
+    """Email the enquiry to sales. Brevo first, the site's own SMTP account if that fails."""
     body = "\n".join(f"{key}: {value}" for key, value in payload.items() if key != "subject" and value)
+    if _send_via_brevo(payload["subject"], body, reply_to):
+        return True
+
     try:
         EmailMessage(
             subject=payload["subject"],

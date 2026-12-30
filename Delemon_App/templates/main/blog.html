@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_text %}
 
 {% block robots %}{% if query %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
-{% block title %}Social Media Marketing Agency in Dubai,uae{% endblock %}
+{% block title %}Digital Marketing Blog | Delemon Technology{% endblock %}
 {% block body_class %}dt-modern dt-overlay-header{% endblock %}
 {% block legacy_head %}{% endblock %}
 {% block legacy_scripts %}{% endblock %}
@@ -88,7 +88,7 @@
               <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio post.content|striptags|wordcount|add:100 200 1 %} min read</span>
             </div>
             <h2 class="dt-post__title">{{ post.title }}</h2>
-            <p class="dt-post__excerpt">{{ post.content|striptags|cut:"#"|truncatewords:40 }}</p>
+            <p class="dt-post__excerpt">{{ post.content|plaintext|cut:"#"|truncatewords:40 }}</p>
             <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
@@ -103,7 +103,7 @@
               <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio post.content|striptags|wordcount|add:100 200 1 %} min read</span>
             </div>
             <h2 class="dt-post__title">{{ post.title }}</h2>
-            <p class="dt-post__excerpt">{{ post.content|striptags|cut:"#"|truncatewords:24 }}</p>
+            <p class="dt-post__excerpt">{{ post.content|plaintext|cut:"#"|truncatewords:24 }}</p>
             <span class="dt-post__more">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>

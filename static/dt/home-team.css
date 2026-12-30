@@ -75,3 +75,6 @@ html[data-dt-theme="light"] .tv__w--gold { color: transparent; background-image:
   html[data-dt-theme="light"] .tv__link { color: #11141D; }
   html[data-dt-theme="light"] .tv__link:hover { color: #8A5A00; }
 }
+
+/* The tight letter spacing made the gradient stop short of the last letter */
+.tv__w--gold { padding-right: .08em; margin-right: -.08em; }

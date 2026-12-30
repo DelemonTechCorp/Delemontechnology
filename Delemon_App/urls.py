@@ -4,13 +4,13 @@ from django.views.generic import RedirectView
 
 
 urlpatterns = [
-    path('base', views.base, name='base'),
+    path('base', RedirectView.as_view(pattern_name='home', permanent=True), name='base'),
     path('', views.home, name='home'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     # path('homenew', views.homenew, name='homenew'),
     path('homenew', RedirectView.as_view(pattern_name='home', permanent=True), name='homenew'),
     path('lead_generation', views.lead_generation, name='lead_generation'),
-    path('landingservice', views.landingservice, name='landingservice'),
+    path('landingservice', RedirectView.as_view(pattern_name='services', permanent=True), name='landingservice'),
     path('privacy-policy-digital-services', views.privacy, name='privacy'),
     path('terms-and-conditions-digital-marketing', views.terms, name='terms'),
     path('contact-digital-experts', views.contact, name='contact'),
@@ -23,7 +23,6 @@ urlpatterns = [
     path('android-app-development-services', views.android, name='android'),
     path('flutter-app-development-services', views.flutter, name='flutter'),    
     path('ecommerce-development-solutions', views.ecommerce, name='ecommerce'),
-    path('react-development-solutions',views.react,name='react'),
     path('ui-ux-design-for-better-experience', views.uiux, name='uiux'),
     path('animation-design-and-services', views.animation, name='animation'),
     path('clinical', views.clinical, name='clinical'),
@@ -100,8 +99,8 @@ urlpatterns = [
     path('python-development', RedirectView.as_view(url='/python-development-solutions', permanent=True), name='python_development_redirect'),
     path('python-development-solutions', views.python, name='python'),
     
-    path('react-development-solutions', RedirectView.as_view(url='/react-development', permanent=True), name='react_redirect'),
-    path('react-development', views.react, name='react'),
+    path('react-development', RedirectView.as_view(url='/react-development-solutions', permanent=True), name='react_redirect'),
+    path('react-development-solutions', views.react, name='react'),
     
     path('shopify-development-services', RedirectView.as_view(url='/shopify-development-solutions', permanent=True), name='shopify_redirect'),
     path('shopify-development-solutions', views.shopify, name='shopify'),

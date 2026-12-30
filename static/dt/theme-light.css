@@ -141,7 +141,7 @@ html[data-dt-theme="light"] .dt-footer .dt-footer__social a:hover { color: #0506
 /* ---- Floating bars and drawer ---- */
 html[data-dt-theme="light"] .dt-dock .dt-dock__wa { background: #FFFFFF; color: var(--dt-text); border-color: var(--dt-line-strong); }
 html[data-dt-theme="light"] .dt-dock .dt-dock__wa:hover { color: var(--dt-text); }
-html[data-dt-theme="light"] .dt-dock .dt-dock__wa i { color: #128C4A; }
+html[data-dt-theme="light"] .dt-dock .dt-dock__wa i { color: #FFFFFF; }
 html[data-dt-theme="light"] .dt-scope.dt-actionbar { background: rgba(255, 255, 255, .94); border-color: var(--dt-line-strong); }
 html[data-dt-theme="light"] .dt-actionbar a { color: var(--dt-text); }
 
@@ -245,3 +245,6 @@ html[data-dt-theme="light"] .dt-header-spacer { background: #FFFFFF; }
 
 /* The floating stars belong to the dark theme only */
 html[data-dt-theme="light"] .fx-stars { display: none; }
+
+html[data-dt-theme="light"] .dt-footer .dt-footer__wordmark { color: #ECEEF3; -webkit-text-stroke-color: #AEB3BF; }
+html[data-dt-theme="light"] .dt-footer .dt-wm__l:hover { color: #F6EEDC; -webkit-text-stroke-color: #D68C00; }
