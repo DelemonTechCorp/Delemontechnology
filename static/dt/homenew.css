@@ -1,4 +1,3 @@
-/* /homenew only: extra motion on the hero sun (flares, sparks, beams, pulses).
-   The sun itself is the original from dt.css; homenew.js draws on top of it. */
-.hn-solar { position: absolute; z-index: -1; pointer-events: none; max-width: none; }
-.dt-modern .hn-solar { max-width: none; }
+/* /homenew only: the growth curves behind the hero, drawn by homenew.js. */
+.hn-tech { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dt-modern canvas.hn-tech { width: 100%; height: 100%; max-width: none; }

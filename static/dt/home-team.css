@@ -4,7 +4,7 @@
 .tv__stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding-block: clamp(72px, 9vw, 130px); overflow: clip; }
 .tv__title { max-width: 14em; padding-inline: var(--dt-gutter); text-align: center; font-size: clamp(40px, 8.4vw, 140px); line-height: .98; letter-spacing: -.05em; font-weight: 700; color: #fff; text-transform: uppercase; }
 .tv__w { display: inline-block; }
-.tv__w--gold { color: transparent; background: linear-gradient(100deg, #FAB206 20%, #FFF1C2 40%, #FAB206 60%, #FF8A1E); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: tv-shine 5s linear infinite; }
+.tv__w--gold { color: transparent; background: linear-gradient(100deg, #FAB206 20%, #FFF1C2 40%, #FAB206 60%, #FF9A1F 80%, #FAB206); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: tv-shine 5s linear infinite; }
 @keyframes tv-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 .tv__frame { position: relative; margin: 0; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0E111C; }
 .tv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
@@ -12,7 +12,7 @@
 /* Caption over the film */
 .tv__end { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding: 90px 210px 24px var(--dt-gutter); background: linear-gradient(transparent, rgba(4, 5, 10, .9)); pointer-events: none; }
 .tv__end p { max-width: 560px; color: #E4E7F0; font-size: 16px; line-height: 1.6; }
-.tv__link { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding-bottom: 6px; color: #fff; font-weight: 600; background: linear-gradient(#FAB206, #FAB206) 0 100% / 100% 1px no-repeat; transition: gap .35s var(--dt-ease), color .25s; }
+.tv__link { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding-bottom: 6px; color: #fff; font-weight: 600; transition: gap .35s var(--dt-ease), color .25s; }
 .tv__link:hover { gap: 20px; color: #FFC53D; }
 
 /* Square controls */
@@ -39,15 +39,24 @@
 
 /* Scroll motion */
 .tv.is-live { --grow: 0; --show: 0; }
-.tv.is-live .tv__track { height: 220vh; }
-.tv.is-live .tv__stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
-.tv.is-live .tv__title { transform: translate3d(0, calc(var(--grow) * -48px), 0); opacity: calc(1 - var(--grow) * 1.5); }
-.tv.is-live .tv__w { opacity: 0; transform: translateY(.35em); transition: opacity .9s var(--dt-ease), transform 1.1s var(--dt-ease); transition-delay: calc(var(--i) * 80ms); }
-.tv.is-live.is-in .tv__w { opacity: 1; transform: none; }
-/* one soft fade and settle: only opacity and transform change, so it stays fluid */
-.tv.is-live .tv__frame { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; background: none; opacity: var(--grow); transform: translate3d(0, calc((1 - var(--grow)) * 6vh), 0) scale(calc(.9 + var(--grow) * .1)); will-change: opacity, transform; }
+.tv.is-live .tv__track { height: 320vh; }
+.tv.is-live .tv__stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; perspective: 1000px; }
+/* headline: words rise out of a soft blur one after another, then a gold rule draws under them */
+.tv.is-live .tv__title { transform: translate3d(0, calc(var(--grow) * -64px), 0) scale(calc(1 - var(--grow) * .08)); opacity: calc(1 - var(--grow) * 2.3); }
+.tv__title::after { content: ""; display: block; width: min(240px, 40%); height: 2px; margin: .32em auto 0; background: linear-gradient(90deg, transparent, #FAB206 30%, #FF9A1F 70%, transparent); }
+.tv.is-live .tv__title::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.22, 1, .36, 1) .75s; }
+.tv.is-live.is-in .tv__title::after { transform: none; }
+.tv.is-live .tv__w { opacity: 0; filter: blur(14px); transform: translate3d(0, .6em, 0) rotateX(-55deg); transform-origin: 50% 100%;
+  transition: opacity 1s cubic-bezier(.22, 1, .36, 1), filter 1s cubic-bezier(.22, 1, .36, 1), transform 1.3s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i) * 95ms); }
+.tv.is-live.is-in .tv__w { opacity: 1; filter: blur(0); transform: none; }
+/* film: opens from a smaller frame to the full screen while the picture settles */
+.tv.is-live .tv__frame { position: absolute; z-index: 1; inset: 0; height: 100%; aspect-ratio: auto; background: none;
+  opacity: min(1, calc(var(--grow) * 3));
+  transform: translate3d(0, calc((1 - var(--grow)) * 16vh), 0);
+  clip-path: inset(calc((1 - var(--grow)) * 28%) calc((1 - var(--grow)) * 32%));
+  will-change: opacity, transform, clip-path; }
 .tv.is-live .tv__frame:not(.is-shown) { pointer-events: none; }
-.tv.is-live .tv__video { transform: scale(calc(1.08 - var(--grow) * .08)); }
+.tv.is-live .tv__video { transform: scale(calc(1.3 - var(--grow) * .3)); }
 .tv.is-live .tv__end { opacity: var(--show); transform: translateY(calc((1 - var(--show)) * 30px)); }
 .tv.is-live .tv__controls { opacity: var(--show); transform: translateY(calc((1 - var(--show)) * 30px)); }
 .tv.is-live .tv__end:focus-within, .tv.is-live .tv__controls:focus-within { opacity: 1; transform: none; }
@@ -68,7 +77,7 @@
 /* ---- White theme ---- */
 html[data-dt-theme="light"] .tv { background: #FFFFFF; }
 html[data-dt-theme="light"] .tv__title { color: #11141D; }
-html[data-dt-theme="light"] .tv__w--gold { color: transparent; background-image: linear-gradient(100deg, #A86400 20%, #D98E00 40%, #A86400 60%, #C25100); }
+html[data-dt-theme="light"] .tv__w--gold { color: transparent; background-image: linear-gradient(100deg, #A86400 20%, #D98E00 40%, #A86400 60%, #C25100 80%, #A86400); }
 /* on phones the caption sits under the film, on the white page */
 @media (max-width: 760px) {
   html[data-dt-theme="light"] .tv__end p { color: #454C5E; }

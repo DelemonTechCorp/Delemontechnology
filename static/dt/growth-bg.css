@@ -1,0 +1,28 @@
+/* /homenew hero background "the growth current" (drawn by growth-bg.js). */
+.gb { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.dt-modern .gb canvas { display: block; width: 100%; height: 100%; max-width: none; }
+.dt-hero.gb-hero::after { content: none; }
+.dt-modern main > .gb-hero + section { border-top-color: transparent; border-image: none; }
+.fx-stars { transition: opacity .6s; }
+body.gb-on .fx-stars { opacity: 0; }
+
+/* A chip lights up as a lead passes behind it: glow only, never size or position */
+.dt-hero.gb-hero .fx-bus__chip { transition: border-color .6s, box-shadow .6s, color .3s, translate .4s var(--dt-ease); }
+html .dt-hero.gb-hero .fx-bus__chip.gb-lit { border-color: rgba(253, 207, 87, .95); box-shadow: 0 0 0 1px rgba(251, 176, 7, .45), 0 0 26px -2px rgba(251, 176, 7, .85); }
+html .dt-hero.gb-hero .fx-bus__side--out .fx-bus__chip.gb-lit { border-color: rgba(37, 211, 102, .95); box-shadow: 0 0 0 1px rgba(37, 211, 102, .4), 0 0 26px -2px rgba(37, 211, 102, .8); }
+
+/* No WebGL2 or no JavaScript: a still glow in the same colours */
+.dt-no-js .gb, .gb.gb--none {
+  background:
+    radial-gradient(14% 11% at 50% 68%, rgba(253, 207, 87, .45), transparent 100%),
+    radial-gradient(46% 8% at 30% 70%, rgba(245, 129, 20, .35), transparent 100%),
+    radial-gradient(46% 8% at 72% 68%, rgba(251, 176, 7, .3), transparent 100%),
+    radial-gradient(28% 24% at 100% 46%, rgba(219, 97, 12, .22), transparent 100%),
+    linear-gradient(to bottom, #03040A, #05040A 45%, #120F0A 76%, rgba(3, 4, 10, 0));
+}
+html[data-dt-theme="light"] .gb.gb--none {
+  background:
+    radial-gradient(46% 9% at 50% 69%, rgba(233, 196, 106, .5), transparent 100%),
+    radial-gradient(28% 24% at 100% 46%, rgba(237, 213, 165, .55), transparent 100%),
+    linear-gradient(to bottom, #FFFFFF, #FBF7EE 40%, #F8EFDD 76%, rgba(255, 255, 255, 0));
+}

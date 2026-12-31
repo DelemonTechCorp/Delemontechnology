@@ -1,0 +1,31 @@
+/* Home hero background "liquid gold desert at sunrise" (drawn by hero-bg.js). */
+.hb { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.dt-modern .hb canvas { display: block; width: 100%; height: 100%; max-width: none; }
+
+/* A still frame of the animation shows with the first paint, while the live one gets ready */
+.hb:not(.hb--live):not(.hb--none) { background: url(hero-poster-dark.webp) center bottom / cover no-repeat; }
+html[data-dt-theme="light"] .hb:not(.hb--live):not(.hb--none) { background-image: url(hero-poster-light.webp?v=3); }
+
+/* The canvas fades out by itself, so the old bottom band would only cover it */
+.dt-hero.hb-hero::after { content: none; }
+/* ...and the next section's divider would read as a cut line under the dunes */
+.dt-modern main > .hb-hero + section { border-top-color: transparent; border-image: none; }
+
+/* The page's drifting stars rest while the hero is on screen */
+.fx-stars { transition: opacity .6s; }
+body.hb-on .fx-stars { opacity: 0; }
+
+/* No WebGL or no JavaScript: a still sunrise in the same colours */
+.dt-no-js .hb, .hb.hb--none {
+  background:
+    radial-gradient(55% 22% at 50% 76%, rgba(251, 176, 7, .42), rgba(219, 97, 12, .22) 45%, transparent 72%),
+    radial-gradient(80% 30% at 18% 92%, rgba(245, 129, 20, .28), transparent 70%),
+    radial-gradient(75% 28% at 84% 88%, rgba(76, 28, 6, .7), transparent 70%),
+    linear-gradient(to bottom, #05040A 40%, #120F0A 72%, rgba(3, 4, 10, 0) 100%);
+}
+html[data-dt-theme="light"] .hb.hb--none {
+  background:
+    radial-gradient(55% 22% at 50% 76%, rgba(253, 207, 87, .55), rgba(237, 213, 165, .35) 45%, transparent 72%),
+    radial-gradient(80% 30% at 18% 92%, rgba(237, 213, 165, .6), transparent 70%),
+    linear-gradient(to bottom, #FBF7EE 40%, #F8EFDD 74%, rgba(255, 255, 255, 0) 100%);
+}

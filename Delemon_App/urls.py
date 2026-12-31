@@ -7,7 +7,7 @@ urlpatterns = [
     path('base', RedirectView.as_view(pattern_name='home', permanent=True), name='base'),
     path('', views.home, name='home'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
-    # path('homenew', views.homenew, name='homenew'),
+    
     path('homenew', RedirectView.as_view(pattern_name='home', permanent=True), name='homenew'),
     path('lead_generation', views.lead_generation, name='lead_generation'),
     path('landingservice', RedirectView.as_view(pattern_name='services', permanent=True), name='landingservice'),

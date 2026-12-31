@@ -9,7 +9,8 @@ from blog_automation.models import GeneratedBlog
 
 
 def unique_slug(text):
-    base = slugify(text)[:190] or "blog"
+    size = Blog._meta.get_field("slug").max_length
+    base = slugify(text)[:size - 6].strip("-") or "blog"   # room for "-2", "-3"...
     slug, n = base, 1
     while Blog.objects.filter(slug=slug).exists():
         n += 1

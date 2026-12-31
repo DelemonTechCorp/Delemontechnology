@@ -1,3 +1,4 @@
+import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
 
@@ -14,6 +15,9 @@ FENCE = re.compile(r"^```[a-zA-Z]*\s*|\s*```$")
 def chat(prompt, **kw):
     """LLM text with any ```html fences removed (they would show up as text)."""
     return FENCE.sub("", _chat(prompt, **kw).strip())
+
+
+log = logging.getLogger(__name__)
 
 
 # ---------- settings (read from settings.py, with safe defaults) ----------
@@ -69,6 +73,47 @@ PRICE = re.compile(
     r"|[$€£]\s?\d|\bpric(?:e|es|ed|ing)\b", re.I)
 
 
+# A year is used only when the topic title mentions it
+_Y = r"20[1-4]\d"
+YEAR = re.compile(
+    rf"\s*\(\s*{_Y}(?:\s*[-\u2013]\s*{_Y})?\s*\)"
+    rf"|(?:\b(?:in|for|of|during|since|by|from|until)\s+(?:the\s+year\s+)?)?"
+    rf"(?<![\d,./])\b{_Y}\b(?:\s*[-\u2013]\s*{_Y}\b)?(?![,.]?\d)"
+    rf"(?!\s?(?:%|sq\b|units\b|leads\b|visitors\b|words\b))", re.I)
+
+
+def _topic_years(topic):
+    return list(dict.fromkeys(re.findall(rf"\b{_Y}\b", topic)))
+
+
+def _year_rule(topic):
+    years = _topic_years(topic)
+    if years:
+        return (f" The topic is about {', '.join(years)}: use this year in the title "
+                f"and naturally in the content. Do not mention any other year.")
+    return " Do not mention any year anywhere."
+
+
+def _strip_years(text, allowed):
+    """Remove years the topic did not mention."""
+    def repl(m):
+        return m[0] if set(re.findall(_Y, m[0])) <= set(allowed) else ""
+
+    new = YEAR.sub(repl, text)
+    if new == text:
+        return text
+    new = re.sub(r" {2,}", " ", new)
+    new = re.sub(r" +([,.;:!?])", r"\1", new)
+    return re.sub(r"(^|[.!?]\s+),\s*(\w)", lambda m: m[1] + m[2].upper(), new)
+
+
+def _strip_years_html(html, allowed):
+    soup = BeautifulSoup(html, "html.parser")
+    for node in soup.find_all(string=YEAR):     # text only, never link addresses
+        node.replace_with(_strip_years(str(node), allowed))
+    return str(soup)
+
+
 # ---------- helpers ----------
 def _count_words(html):
     text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
@@ -109,10 +154,17 @@ def _trim_to_limit(html):
 
 
 def _enforce_word_range(html):
-    for _ in range(2):
-        n = _count_words(html)
-        if MIN_WORDS <= n <= MAX_WORDS:
-            return html
+    """Try to reach MIN_WORDS-MAX_WORDS. Never stops generation: if the model
+    still misses the range, the closest version is kept."""
+    def gap(h):
+        n = _count_words(h)
+        return max(MIN_WORDS - n, n - MAX_WORDS, 0)
+
+    best = html
+    for _ in range(TRIES):
+        n = _count_words(best)
+        if not gap(best):
+            return best
         if n > MAX_WORDS:
             task = (f"This HTML article has {n} words, which is too long. Rewrite it "
                     f"to about {TARGET_WORDS} words (never more than {MAX_WORDS}). "
@@ -125,19 +177,22 @@ def _enforce_word_range(html):
                     f"body section (not in the introduction, conclusion or FAQ), "
                     f"with practical detail. The final article must be about "
                     f"{TARGET_WORDS} words and never fewer than {MIN_WORDS}.")
-        html = chat(f"{task} Keep the FAQ section and valid HTML. Do not add "
-                    f"statistics or dates you are unsure of. Return HTML only.\n\n{html}",
-                    max_tokens=3000)
-        html = _clean(html)
+        try:
+            new = _clean(chat(f"{task} Keep the FAQ section and valid HTML. Do not add "
+                              f"prices, money amounts, statistics or dates. "
+                              f"Return HTML only.\n\n{best}", max_tokens=3000))
+        except Exception as e:
+            log.warning("Length rewrite failed, keeping the article: %s", e)
+            break
+        if not BANNED.search(new) and gap(new) < gap(best):
+            best = new
 
-    if _count_words(html) > MAX_WORDS:
-        html = _trim_to_limit(html)
-
-    n = _count_words(html)
-    if not MIN_WORDS <= n <= MAX_WORDS:
-        raise ValueError(f"Article has {n} words; it must be "
-                         f"{MIN_WORDS}-{MAX_WORDS}.")
-    return html
+    if _count_words(best) > MAX_WORDS:
+        best = _trim_to_limit(best)
+    if gap(best):
+        log.warning("Article kept with %s words (wanted %s-%s).",
+                    _count_words(best), MIN_WORDS, MAX_WORDS)
+    return best
 
 
 def _only_known_links(html):
@@ -150,10 +205,41 @@ def _only_known_links(html):
     return str(soup)
 
 
-def _check(text, where):
-    m = BANNED.search(text)
-    if m:
-        raise ValueError(f"India-specific content in {where}: '{m.group(0)}'")
+def _uae_text(text):
+    """Short fields (topic, title, headings): swap India terms for UAE ones."""
+    def repl(m):
+        word = m[0].lower()
+        if word == "gst":
+            return "VAT"
+        if word.startswith(("nri", "inr", "rupee", "lakh", "crore")) or word == "\u20b9":
+            return ""
+        return "UAE"
+
+    if not BANNED.search(text):
+        return text
+    new = BANNED.sub(repl, text)
+    new = re.sub(r"\bUAE(?:(?:\s*,\s*|\s+and\s+|\s+)UAE\b)+", "UAE", new)
+    return re.sub(r" {2,}", " ", new).strip()
+
+
+def _localise(html):
+    """If the article mentions India, have it rewritten with UAE content.
+    Anything still left is removed, and the length step then tops it up."""
+    for _ in range(TRIES):
+        if not BANNED.search(html):
+            return html
+        try:
+            new = _clean(chat("This HTML article refers to India. Rewrite those parts with "
+                              "content about the UAE (Dubai, Abu Dhabi, Sharjah): UAE buyers, "
+                              "places, laws and authorities. Never mention India, Indian "
+                              "places, rupees, GST or prices. Keep every heading and the same "
+                              f"length. Return HTML only.\n\n{html}", max_tokens=3000))
+        except Exception as e:
+            log.warning("UAE rewrite failed, removing the sentences instead: %s", e)
+            break
+        if _count_words(new) >= _count_words(html) * 0.7:     # not a cut-off reply
+            html = new
+    return _strip(html, BANNED)
 
 
 # ---------- planning ----------
@@ -169,6 +255,7 @@ Pick the keywords people most likely search. Prefer higher-ranked suggestions,
 rising queries and clear intent. If the lists are empty, choose sensible
 keywords for the topic yourself.
 Do not choose keywords, headings or FAQs about price, cost or fees.
+{_year_rule(topic)}
 Return JSON with exactly these keys:
 {{"title": "SEO title under 60 chars, Title Case, main keyword first, e.g. 'Property Website SEO Optimization in Dubai'",
   "meta_title": "max 60 chars",
@@ -198,14 +285,39 @@ def _all_fields(p):
                       *p["outline"], *p["faqs"]])
 
 
-def plan(topic, data):
-    _check(topic, "the topic title (edit it in Topics)")
-    for _ in range(TRIES):
-        p = _plan_once(topic, data)
-        if not BANNED.search(_all_fields(p)) and not PRICE.search(_all_fields(p)):
-            return p
-    _check(_all_fields(p), "the article plan")
+def _apply_year_rule(topic, p):
+    years = _topic_years(topic)
+    for key in ("title", "meta_title", "meta_description", "primary_keyword"):
+        p[key] = _strip_years(p[key], years).strip()
+    for key in ("secondary_keywords", "outline", "faqs"):
+        p[key] = [_strip_years(v, years).strip() for v in p[key]]
+    if years and not any(y in p["title"] for y in years):
+        p["title"] = f'{p["title"]} in {years[0]}'
+        if len(p["meta_title"]) <= 60 and years[0] not in p["meta_title"]:
+            p["meta_title"] = f'{p["meta_title"]} {years[0]}'
     return p
+
+
+def plan(topic, data):
+    topic = _uae_text(topic)
+    p = error = None
+    for _ in range(TRIES):
+        try:
+            p = _plan_once(topic, data)
+        except Exception as e:          # bad JSON or no outline: ask again
+            error = e
+            continue
+        if not BANNED.search(_all_fields(p)) and not PRICE.search(_all_fields(p)):
+            break
+    if p is None:
+        raise error
+    for key in ("title", "meta_title", "meta_description", "primary_keyword"):
+        p[key] = _uae_text(p[key])
+    for key in ("secondary_keywords", "outline", "faqs"):
+        p[key] = [_uae_text(v) for v in p[key]]
+    for key in ("secondary_keywords", "outline", "faqs"):   # drop price items
+        p[key] = [v for v in p[key] if not PRICE.search(v)] or p[key]
+    return _apply_year_rule(topic, p)
 
 
 # ---------- writing ----------
@@ -233,17 +345,20 @@ def _part(base, headings, words, intro=False, ending=None):
                        "Remove all prices, costs, fees and amounts.")
         else:
             return text
-    _check(text, "the article body")
-    return text
+    return text          # write() rewrites or removes whatever is left
 
 def _strip_prices(html):
-    """Remove sentences, list items or FAQs that mention prices, instead of failing."""
+    return _strip(html, PRICE)
+
+
+def _strip(html, pattern):
+    """Remove sentences, list items or FAQs that match, instead of failing."""
     soup = BeautifulSoup(html, "html.parser")
-    for el in soup.find_all(["h2", "h3", "p", "li"]):
-        if el.parent is None:           # already removed with its parent
+    for el in soup.find_all(["h2", "h3", "p", "li", "tr", "blockquote"]):
+        if el.decomposed:               # already removed with its parent
             continue
         text = el.get_text(" ", strip=True)
-        if not PRICE.search(text):
+        if not pattern.search(text):
             continue
         if el.name in ("h2", "h3"):
             if el.name == "h3":         # an FAQ question: remove its answer too
@@ -252,17 +367,24 @@ def _strip_prices(html):
                     nxt.decompose()
             el.decompose()
             continue
-        kept = [s for s in re.split(r"(?<=[.!?])\s+", text) if not PRICE.search(s)]
+        if el.name == "tr":
+            el.decompose()
+            continue
+        kept = [s for s in re.split(r"(?<=[.!?])\s+", text) if not pattern.search(s)]
         if kept:
             el.string = " ".join(kept)
         else:
             el.decompose()
+    for node in soup.find_all(string=pattern):    # anything left outside those tags
+        kept = [s for s in re.split(r"(?<=[.!?])\s+", str(node)) if not pattern.search(s)]
+        node.replace_with(" ".join(kept))
     return str(soup)
 
 def write(topic, p):
+    topic = _uae_text(topic)
     kws = ", ".join(p["secondary_keywords"])
     base = (f'Article title: {p["title"]}\nPrimary keyword: {p["primary_keyword"]}\n'
-            f'Secondary keywords: {kws}\n{RULES} You may use <h2> for the given '
+            f'Secondary keywords: {kws}\n{RULES}{_year_rule(topic)} You may use <h2> for the given '
             f'headings.\n')
 
     # words left for the body sections after intro, conclusion and FAQs
@@ -285,17 +407,13 @@ def write(topic, p):
         second = pool.submit(_part, base, p["outline"][half:], per_section, ending=ending)
         parts = [first.result(), second.result()]
 
-    html = _clean("\n".join(parts))
-    html = _strip_prices(html)
+    years = _topic_years(topic)
+    html = _localise(_clean("\n".join(parts)))
+    # prices and other years are removed, then the length is topped up again
+    html = _strip_years_html(_strip_prices(html), years)
     html = _enforce_word_range(html)
-    html = _strip_prices(html)          # the rewrite step may add prices back
+    html = _strip_years_html(_strip_prices(html), years)
+    html = _strip(html, BANNED)         # final safety net
     html = _only_known_links(html)
-
-    m = PRICE.search(html)
-    if m:
-        raise ValueError(f"Pricing found in the article: '{m.group(0)}'")
-
-    _check(html, "the article body")    # final safety net
-    _check(_all_fields(p), "the title, meta or keywords")
     meta = {"meta_title": p["meta_title"], "meta_description": p["meta_description"]}
     return html, meta

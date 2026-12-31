@@ -49,14 +49,14 @@
       if (!visible) { forced = false; ask(); }
       auto();
     }).observe(box);
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) box.classList.add('is-in'); }, { threshold: 0.5 }).observe(title);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) box.classList.add('is-in'); }, { threshold: 0.3 }).observe(title);
   } else {
     load();
     visible = true;
     box.classList.add('is-in');
   }
 
-  function ease(t) { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }
+  function ease(t) { t = Math.min(1, Math.max(0, t)); return t * t * t * (t * (t * 6 - 15) + 10); } /* gentle start and stop */
   var shown = null, raf = 0, last = 0;
   function paint(now) {
     var r = track.getBoundingClientRect(), vh = window.innerHeight;
@@ -65,8 +65,9 @@
     /* same softness on 60Hz and 120Hz screens */
     var step = last && now ? Math.min(64, now - last) : 16;
     last = now || 0;
-    shown = shown === null || Math.abs(t - shown) < 0.001 ? t : shown + (t - shown) * (1 - Math.exp(-step / 140));
-    var grow = ease(shown / 0.72), show = ease((shown - 0.7) / 0.18);
+    shown = shown === null || Math.abs(t - shown) < 0.001 ? t : shown + (t - shown) * (1 - Math.exp(-step / 160));
+    var p = Math.min(1, Math.max(0, shown / 0.86));
+    var grow = 0.65 * p + 0.35 * ease(p), show = ease((shown - 0.8) / 0.16); /* moves from the first scroll, so it never feels stuck */
     box.style.setProperty('--grow', grow.toFixed(4));
     box.style.setProperty('--show', show.toFixed(4));
     frame.classList.toggle('is-shown', grow > 0.6);

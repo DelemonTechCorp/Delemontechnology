@@ -5,11 +5,13 @@ import sys
 from django import forms
 from django.conf import settings
 from django.contrib import admin, messages
+from django.db import transaction
 from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from Delemon_App.models import Blog
 from .models import TopicBatch, Topic, GeneratedBlog
 from .services.publisher import sync_to_blog
 from .services.slots import is_running, log_tail, next_free_slot
@@ -78,7 +80,8 @@ def _set_status(request, qs, status):
         gb.status = status
         gb.save(update_fields=["status"])
         try:
-            sync_to_blog(gb)
+            with transaction.atomic():
+                sync_to_blog(gb)
             ok += 1
         except Exception as e:
             gb.status = GeneratedBlog.STATUS_DRAFT
@@ -121,8 +124,23 @@ def start_generation_in_background():
         **kwargs)
 
 
+class GeneratedBlogForm(forms.ModelForm):
+    def clean_slug(self):
+        slug = self.cleaned_data.get("slug", "")
+        if slug and not self.instance.published_blog_id:
+            size = Blog._meta.get_field("slug").max_length
+            if len(slug) > size:
+                raise forms.ValidationError(f"Slug is too long (maximum {size} characters).")
+            if Blog.objects.filter(slug=slug).exists():
+                raise forms.ValidationError(
+                    f"Duplicate slug: '{slug}' is already used by a website blog. "
+                    "Enter a different slug.")
+        return slug
+
+
 @admin.register(GeneratedBlog)
 class GeneratedBlogAdmin(admin.ModelAdmin):
+    form = GeneratedBlogForm
     change_list_template = "admin/blog_automation/generatedblog/change_list.html"
     list_display = ("title", "primary_keyword", "status", "created_at",
                     "planned_publish_at", "blog_status")
@@ -184,7 +202,8 @@ class GeneratedBlogAdmin(admin.ModelAdmin):
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
         try:
-            sync_to_blog(obj)
+            with transaction.atomic():
+                sync_to_blog(obj)
         except Exception as e:
             obj.status = GeneratedBlog.STATUS_DRAFT
             obj.save(update_fields=["status"])

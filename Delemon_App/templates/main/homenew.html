@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="{% static 'dt/home-xopp.css' %}?v=2">
 <link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=9">
 <script src="{% static 'dt/home-team.js' %}?v=6" defer></script>
-<link rel="stylesheet" href="{% static 'dt/homenew.css' %}?v=5">
-<script src="{% static 'dt/homenew.js' %}?v=7" defer></script>
+<link rel="stylesheet" href="{% static 'dt/growth-bg.css' %}?v=1">
+<script src="{% static 'dt/growth-bg.js' %}?v=6" defer></script>
 <style>
   /* Social links: a centred row in the hero on phones, a rail on the left on wide screens */
   .hm-social { position: relative; z-index: 5; display: flex; justify-content: center; gap: 12px; margin: 20px auto 4px; padding: 0 16px; list-style: none; }
@@ -110,8 +110,8 @@
 <main class="dt-home">
 
   <!-- ============================== HERO ============================== -->
-  <section class="dt-hero dt-hero--orbit dt-dark" data-dt-spotlight data-dt-progress="out">
-    <div class="dt-glow" aria-hidden="true"></div>
+  <section class="dt-hero dt-hero--orbit dt-dark gb-hero" data-dt-spotlight data-dt-progress="out">
+    <div class="gb" data-growth-bg aria-hidden="true"><canvas></canvas></div>
     <div class="dt-hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
 
     <div class="dt-container dt-hero__inner dt-hero__inner--center">
@@ -151,8 +151,6 @@
       </div>
 
       <div class="fx-bus" data-fx-bus data-reveal style="--d:420ms">
-      <div class="fx-planet fx-sun" aria-hidden="true"><span class="fx-sun__rays"></span><span class="fx-sun__surface"></span><span class="fx-planet__rim"></span><span class="fx-planet__sweep"></span></div>
-        <canvas class="hn-solar" data-hn-solar aria-hidden="true"></canvas>
         <div class="fx-bus__rail" aria-hidden="true"><i class="fx-bus__pulse"></i><i class="fx-bus__pulse fx-bus__pulse--b"></i></div>
         <div class="fx-bus__side">
           <span class="fx-bus__cap">Channels</span>
@@ -890,7 +888,7 @@
         <div data-reveal style="--d:100ms">
           <div class="dt-google-rating">
             <i class="fa-brands fa-google" aria-hidden="true"></i>
-            <div><strong>4.8</strong> <span class="dt-stars" style="display:inline" aria-hidden="true">★★★★★</span><small>450+ reviews on Google</small></div>
+            <div><strong>4.8</strong> <span class="dt-stars" style="display:inline" aria-hidden="true">★★★★★</span><small>Average rating on Google</small></div>
           </div>
         </div>
       </div>

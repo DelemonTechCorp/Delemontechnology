@@ -1,8 +1,31 @@
+from django import forms
 from django.contrib import admin
 from django.db import models
+from django.utils.text import slugify
 from .models import *
 from import_export.admin import ExportMixin, ImportExportModelAdmin
 from import_export import resources
+
+class UniqueSlugForm(forms.ModelForm):
+    """Show a "duplicate slug" message on the form instead of a server error.
+    An empty slug is filled from the title and checked the same way."""
+
+    def clean(self):
+        data = super().clean()
+        if "slug" not in data:          # the slug box already has its own error
+            return data
+        model = self._meta.model
+        size = model._meta.get_field("slug").max_length
+        slug = data["slug"] or slugify(data.get("title", ""))[:size].strip("-")
+        if not slug:
+            self.add_error("slug", "Enter a slug (it could not be made from the title).")
+        elif model.objects.filter(slug=slug).exclude(pk=self.instance.pk).exists():
+            self.add_error("slug", f"Duplicate slug: '{slug}' is already used. "
+                                   "Enter a different slug.")
+        else:
+            data["slug"] = slug
+        return data
+
 
 class FAQInline(admin.TabularInline):
     model = FAQ
@@ -39,6 +62,7 @@ class KeywordAdmin(admin.ModelAdmin):
 # News Admin
 @admin.register(News)
 class NewsAdmin(admin.ModelAdmin):
+    form = UniqueSlugForm
     list_display = ('title', 'published_date', 'is_published')  # Display these fields in the list view
     list_filter = ('is_published', 'published_date')  # Add filters for "is_published" and "published_date"
     search_fields = ('title', 'content')  # Enable search functionality for title and content
@@ -62,6 +86,7 @@ admin.site.register(ContactRequest, ContactRequestAdmin)
 
 @admin.register(Blog)
 class BlogAdmin(ImportExportModelAdmin):
+    form = UniqueSlugForm
     resource_class = BlogResource
     list_display = ('title', 'created_at')
     search_fields = ('title',)

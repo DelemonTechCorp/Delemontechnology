@@ -11,8 +11,10 @@
 <link rel="stylesheet" href="{% static 'dt/reels.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'dt/home-ai.css' %}?v=11">
 <link rel="stylesheet" href="{% static 'dt/home-xopp.css' %}?v=2">
-<link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=9">
-<script src="{% static 'dt/home-team.js' %}?v=6" defer></script>
+<link rel="stylesheet" href="{% static 'dt/home-team.css' %}?v=17">
+<script src="{% static 'dt/home-team.js' %}?v=11" defer></script>
+<link rel="stylesheet" href="{% static 'dt/hero-bg.css' %}?v=5">
+<script src="{% static 'dt/hero-bg.js' %}?v=13" defer></script>
 <style>
   /* Social links: a centred row in the hero on phones, a rail on the left on wide screens */
   .hm-social { position: relative; z-index: 5; display: flex; justify-content: center; gap: 12px; margin: 20px auto 4px; padding: 0 16px; list-style: none; }
@@ -41,6 +43,33 @@
   .hm-inds a:hover, .hm-inds a:focus-visible { color: #FAB206; }
   .dt-hero--orbit .dt-hero__copy .dt-lead { text-wrap: balance; }
   @media (max-width: 767px) { .hm-inds { max-width: 340px; } .hm-inds li + li::before { display: none; } .hm-inds li { padding: 0 8px; } }
+  /* Home only: tighter gaps between sections */
+  .dt-home { --dt-section-y: clamp(52px, 6vw, 88px); }
+  .dt-home .dt-section-head { margin-bottom: clamp(28px, 3.5vw, 44px); }
+  /* Desktop: the hero is one screen tall, so "Certified & recognised" shows without scrolling */
+  @media (min-width: 1061px) {
+    .dt-home .dt-hero--orbit { min-height: 100svh; padding-top: calc(var(--dt-header-h) + clamp(64px, 35svh - 210px, 122px)); }
+    .dt-home .dt-hero--orbit .dt-hero__inner--center { justify-content: flex-start; }   /* no extra gap above the heading */
+  }
+  @media (min-width: 1061px) and (max-height: 820px) {
+    .dt-home .dt-hero--orbit .dt-hero__copy .dt-display { margin-top: 8px; font-size: clamp(38px, min(5vw, 9.4vh), 74px); }
+    .dt-home .hm-inds { margin-top: 16px; }
+    .dt-home .dt-hero--orbit .dt-hero__copy .dt-lead { margin-top: 10px; font-size: 16px; line-height: 1.55; }
+    .dt-home .dt-hero--orbit .dt-hero__ctas { margin-top: 16px; }
+    .dt-home .dt-hero--orbit .dt-hero__inner--center { gap: 20px; }
+    .dt-home .fx-bus__feed { margin-top: 8px; }
+    .dt-home .dt-hero--orbit .dt-hero__badges { margin-top: 8px; }
+    .dt-home .dt-hero--orbit .dt-hero__badges-inner { padding-block: 12px; }
+  }
+  @media (min-width: 1061px) and (max-height: 660px) {
+    .dt-home .dt-hero--orbit .dt-hero__copy .dt-display { margin-top: 4px; }
+    .dt-home .hm-inds { margin-top: 12px; }
+    .dt-home .dt-hero--orbit .dt-hero__copy .dt-lead { margin-top: 6px; font-size: 15px; line-height: 1.45; }
+    .dt-home .dt-hero--orbit .dt-hero__ctas { margin-top: 10px; }
+    .dt-home .dt-hero--orbit .dt-hero__inner--center { gap: 12px; }
+    .dt-home .dt-hero--orbit .dt-hero__badges { margin-top: 2px; }
+    .dt-home .dt-hero--orbit .dt-hero__badges-inner { padding-block: 6px; }
+  }
 </style>
 {% endblock %}
 {% block extra_js %}
@@ -108,8 +137,8 @@
 <main class="dt-home">
 
   <!-- ============================== HERO ============================== -->
-  <section class="dt-hero dt-hero--orbit dt-dark" data-dt-spotlight data-dt-progress="out">
-    <div class="dt-glow" aria-hidden="true"></div>
+  <section class="dt-hero dt-hero--orbit dt-dark hb-hero" data-dt-spotlight data-dt-progress="out">
+    <div class="hb" data-hero-bg aria-hidden="true"><canvas></canvas></div>
     <div class="dt-hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
 
     <div class="dt-container dt-hero__inner dt-hero__inner--center">
@@ -149,7 +178,6 @@
       </div>
 
       <div class="fx-bus" data-fx-bus data-reveal style="--d:420ms">
-      <div class="fx-planet fx-sun" aria-hidden="true"><span class="fx-sun__rays"></span><span class="fx-sun__surface"></span><span class="fx-planet__rim"></span><span class="fx-planet__sweep"></span></div>
         <div class="fx-bus__rail" aria-hidden="true"><i class="fx-bus__pulse"></i><i class="fx-bus__pulse fx-bus__pulse--b"></i></div>
         <div class="fx-bus__side">
           <span class="fx-bus__cap">Channels</span>
@@ -303,7 +331,7 @@
       </div>
 
       <div class="hm-ai__art" data-reveal="fade" aria-hidden="true">
-        <img class="hm-ai__layer hm-ai__bg hm-ai__dark" src="{% static 'img/ai/ai-bg-gold.webp' %}" width="1602" height="961" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__bg hm-ai__dark" src="{% static 'img/ai/ai-bg-grad.webp' %}" width="1602" height="961" alt="" loading="lazy" decoding="async">
         <img class="hm-ai__layer hm-ai__bg hm-ai__light" src="{% static 'img/ai/ai-bg-light.webp' %}?v=7" width="1184" height="710" alt="" loading="lazy" decoding="async">
         <svg class="hm-ai__fx" viewBox="0 0 1184 710">
           <path class="hm-ai__flow" style="--i:0" pathLength="100" d="M597,480 L597,325 C591,296 562,286 510,286 L469,288 L452,334"/>
@@ -325,9 +353,9 @@
           <circle class="hm-ai__node-dot" style="--i:10" cx="562" cy="109" r="5"/>
           <circle class="hm-ai__node-dot" style="--i:11" cx="464" cy="234" r="5"/>
         </svg>
-        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--robot hm-ai__dark" src="{% static 'img/ai/ai-robot-gold.webp' %}?v=2" width="1602" height="961" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--robot hm-ai__dark" src="{% static 'img/ai/ai-robot-grad.webp' %}?v=3" width="1602" height="961" alt="" loading="lazy" decoding="async">
         <img class="hm-ai__layer hm-ai__hand hm-ai__hand--robot hm-ai__light" src="{% static 'img/ai/ai-robot-light.webp' %}?v=7" width="1184" height="710" alt="" loading="lazy" decoding="async">
-        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--human hm-ai__dark" src="{% static 'img/ai/ai-human-gold.webp' %}?v=2" width="1602" height="961" alt="" loading="lazy" decoding="async">
+        <img class="hm-ai__layer hm-ai__hand hm-ai__hand--human hm-ai__dark" src="{% static 'img/ai/ai-human-grad.webp' %}?v=4" width="1602" height="961" alt="" loading="lazy" decoding="async">
         <img class="hm-ai__layer hm-ai__hand hm-ai__hand--human hm-ai__light" src="{% static 'img/ai/ai-human-light.webp' %}?v=7" width="1184" height="710" alt="" loading="lazy" decoding="async">
         <span class="hm-ai__spark"><b></b><b></b><b></b></span>
         <span class="hm-ai__dust"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></span>
@@ -597,14 +625,6 @@
         <p class="dt-lead" data-reveal style="--d:100ms">Most agencies in Dubai use one company for ads, another for the website and a third for the CRM, and leads slip through the gaps. Our marketers and developers work as one team across Dubai and Kerala, so a new off-plan launch page, its campaigns and its CRM tracking are planned and built together.</p>
       </div>
 
-      <div class="dt-team-band" data-reveal>
-        <div>
-          <h3>60+ people. One floor. One goal: your growth.</h3>
-          <p>Meet the marketers, designers and developers behind your campaigns, working together from our Thalassery office with our Dubai team.</p>
-        </div>
-        <div>{% include "components/team_video.html" %}</div>
-      </div>
-
       <div class="dt-steps" data-dt-steps data-reveal>
         <div class="dt-steps__nav" role="tablist" aria-label="How the lead engine works">
           <button type="button" class="dt-steps__btn" role="tab" id="st-tab-1" aria-controls="st-panel-1" aria-selected="true"><span class="dt-steps__idx">1</span><span class="dt-steps__txt">Property website &amp; landing pages</span><span class="dt-steps__bar"></span></button>
@@ -626,7 +646,7 @@
             <div class="dt-steps__mockwrap" aria-hidden="true">
               <div class="dt-mock" data-dt-tilt="7">
                 <div class="dt-mock__bar"><i></i><i></i><i></i><span class="dt-mock__url">yourproject.ae/launch</span></div>
-                <div class="dt-mock__hero"><b>Waterfront residences,<br>handover 2027</b><small>1–3 bed apartments · flexible payment plan</small><span class="dt-mock__btn">Register interest</span></div>
+                <div class="dt-mock__hero"><b>Waterfront residences,<br>handover 2027.</b><small>1–3 bed apartments · flexible payment plan</small><span class="dt-mock__btn">Register interest</span></div>
                 <div class="dt-mock__lines"><span></span><span></span><span></span></div>
               </div>
             </div>
@@ -887,7 +907,7 @@
         <div data-reveal style="--d:100ms">
           <div class="dt-google-rating">
             <i class="fa-brands fa-google" aria-hidden="true"></i>
-            <div><strong>4.8</strong> <span class="dt-stars" style="display:inline" aria-hidden="true">★★★★★</span><small>450+ reviews on Google</small></div>
+            <div><strong>4.8</strong> <span class="dt-stars" style="display:inline" aria-hidden="true">★★★★★</span><small>Average rating on Google</small></div>
           </div>
         </div>
       </div>

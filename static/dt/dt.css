@@ -1511,6 +1511,7 @@ html.dt-cursor-on :is(input:not([type="range"]):not([type="checkbox"]):not([type
 .dt-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05); }
 
 /* Sticky toolbar: search + chips (services, work, team) */
+@media (min-width: 1061px) { html .dt-toolbar { top: calc(var(--dt-header-h) + 8px); } }
 [data-dt-filter] { scroll-margin-top: calc(var(--dt-header-h) - 40px); }
 .dt-toolbar {
   position: sticky; top: 12px; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
@@ -2215,7 +2216,7 @@ body.dt-modern::after {
 .dt-hero--orbit .dt-hero__copy .dt-display { font-size: clamp(38px, min(5.8vw, 10vh), 88px); }
 @media (max-height: 860px) and (min-width: 900px) {
   .dt-hero--orbit { padding-top: calc(var(--dt-header-h) + 18px); }
-  .dt-hero--orbit .dt-hero__copy .dt-display { margin-top: 20px; }
+  .dt-hero--orbit .dt-hero__copy .dt-display { margin-top: 10px; }
   .dt-hero--orbit .dt-hero__copy .dt-lead { max-width: 780px; margin-top: 16px; font-size: 17px; }
   .dt-hero--orbit .dt-hero__ctas { margin-top: 24px; }
   .dt-hero__inner--center, .dt-hero--orbit .dt-hero__inner--center { gap: 40px; }

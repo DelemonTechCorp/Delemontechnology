@@ -72,7 +72,8 @@
       var y = window.scrollY;
       header.classList.toggle('is-scrolled', y > 10);
       var busy = header.classList.contains('is-menu-open') || header.classList.contains('has-open-menu');
-      if (!busy && y > 360 && y > lastY + 6) header.classList.add('is-hidden');
+      /* desktop keeps the navbar in view; it only tucks away where the burger menu is used */
+      if (!busy && window.innerWidth <= 1060 && y > 360 && y > lastY + 6) header.classList.add('is-hidden');
       else if (y < lastY - 6 || y <= 360) header.classList.remove('is-hidden');
       lastY = y;
     });
