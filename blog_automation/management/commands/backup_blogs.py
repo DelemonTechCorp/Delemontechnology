@@ -1,6 +1,8 @@
 """
 Daily backup of the blogs and their images. Runs on PostgreSQL (the live server) only;
 on a local SQLite database it stops without saving anything.
+Blogs are handled one at a time, so it needs little memory however many there are.
+If it is ever stopped halfway, just run it again: it carries on where it stopped.
 
     python manage.py backup_blogs
 
@@ -13,6 +15,7 @@ settings.py needs one line, with your own app and model name:
 If blogs have child tables, use a list with the blog first:
     BLOG_BACKUP_MODEL = ["main.BlogPost", "main.BlogImage"]
 """
+import hashlib
 import json
 import os
 import re
@@ -63,44 +66,63 @@ def is_account(model):
     return model._meta.label == settings.AUTH_USER_MODEL or model._meta.app_label in ("auth", "contenttypes")
 
 
-def read_backup():
-    """Latest version of every row in the file, as {(model, id): row}, in file order."""
-    rows, bad = {}, 0
+def digest(row):
+    """Short fingerprint of a row's content, used to see whether a blog was edited."""
+    content = {k: v for k, v in row["fields"].items() if k not in COUNTERS}
+    return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).digest()
+
+
+def read_fingerprints():
+    """{(model, id): fingerprint} of the latest version of every row in the file."""
+    saved, bad = {}, 0
     path = backup_file()
     if path.is_file():
-        with open(path, encoding="utf-8") as fh:
+        with open(path, "rb") as fh:
             for line in fh:
                 if line.strip():
                     try:
                         row = json.loads(line)
-                        rows[row["model"], str(row["pk"])] = row
-                    except (ValueError, KeyError, TypeError):
+                        saved[row["model"], str(row["pk"])] = digest(row)
+                    except (ValueError, KeyError, TypeError, AttributeError):
                         bad += 1  # e.g. a half-written line after a power cut
-    return rows, bad
+    return saved, bad
 
 
-def content_of(row):
-    return {k: v for k, v in row["fields"].items() if k not in COUNTERS}
-
-
-def collect(obj, found):
-    """Add obj to found, after the categories, authors and tags it points to."""
+def with_links(obj, seen):
+    """Yield obj after the categories, authors and tags it points to, each only once."""
     key = (obj._meta.label_lower, str(obj.pk))
-    if key in found or is_account(type(obj)):
+    if key in seen or is_account(type(obj)):
         return
-    found[key] = None  # reserves the key, so circular links can't loop
+    seen.add(key)
     for field in obj._meta.concrete_fields:
         if field.is_relation and getattr(obj, field.attname) is not None:
             target = field.related_model._base_manager.filter(
                 **{field.target_field.attname: getattr(obj, field.attname)}).first()
             if target:
-                collect(target, found)
+                yield from with_links(target, seen)
     for field in obj._meta.many_to_many:
         if hasattr(field, "m2m_db_table"):
             for target in getattr(obj, field.name).all():
-                collect(target, found)
-    del found[key]  # re-insert, so it comes after everything it needs
-    found[key] = obj
+                yield from with_links(target, seen)
+    yield obj
+
+
+def all_rows(blogs):
+    seen = set()
+    for model in blogs:
+        for pk in list(model._base_manager.order_by("pk").values_list("pk", flat=True)):
+            obj = model._base_manager.filter(pk=pk).first()  # one blog in memory at a time
+            if obj:
+                yield from with_links(obj, seen)
+
+
+def open_for_append(path):
+    fh = open(path, "ab+")
+    if fh.seek(0, os.SEEK_END):
+        fh.seek(-1, os.SEEK_END)
+        if fh.read(1) != b"\n":  # finish a half-written last line first
+            fh.write(b"\n")
+    return fh
 
 
 def images_of(obj):
@@ -148,47 +170,37 @@ class Command(BaseCommand):
             )
         path = backup_file()
         path.parent.mkdir(parents=True, exist_ok=True)
-        saved, bad = read_backup()
+        saved, bad = read_fingerprints()
 
-        found = {}
-        for model in blogs:
-            for obj in model._base_manager.order_by("pk"):
-                collect(obj, found)
-
-        new = updated = related = 0
-        lines, images = [], {"copied": 0, "same": 0, "missing": 0}
-        seen, missing = set(), []
         main = blogs[0]._meta.label_lower
-        for key, obj in found.items():
-            line = serializers.serialize("jsonl", [obj]).strip()
-            old = saved.get(key)
-            if old is None or content_of(old) != content_of(json.loads(line)):
-                lines.append(line)
-                if key[0] != main:
-                    related += 1  # category, author, tag or child row
-                elif old is None:
-                    new += 1
-                else:
-                    updated += 1
-            for storage, name in images_of(obj):
-                if name not in seen:
-                    seen.add(name)
-                    result = copy_image(storage, name)
-                    images[result] += 1
-                    if result == "missing":
-                        missing.append(name)
+        new = updated = related = total = 0
+        images = {"copied": 0, "same": 0, "missing": 0}
+        checked, missing = set(), []
 
-        if lines:
-            with open(path, "ab+") as fh:
-                if fh.seek(0, os.SEEK_END):
-                    fh.seek(-1, os.SEEK_END)
-                    if fh.read(1) != b"\n":  # finish a half-written last line first
-                        fh.write(b"\n")
-                fh.write(("\n".join(lines) + "\n").encode("utf-8"))
-                fh.flush()
-                os.fsync(fh.fileno())
+        with open_for_append(path) as fh:
+            for obj in all_rows(blogs):
+                label = obj._meta.label_lower
+                line = serializers.serialize("jsonl", [obj]).strip()
+                old = saved.get((label, str(obj.pk)))
+                if old != digest(json.loads(line)):
+                    fh.write(line.encode("utf-8") + b"\n")
+                    if label != main:
+                        related += 1  # category, author, tag or child row
+                    elif old is None:
+                        new += 1
+                    else:
+                        updated += 1
+                total += label == main
+                for storage, name in images_of(obj):
+                    if name not in checked:
+                        checked.add(name)
+                        result = copy_image(storage, name)
+                        images[result] += 1
+                        if result == "missing":
+                            missing.append(name)
+            fh.flush()
+            os.fsync(fh.fileno())
 
-        total = sum(key[0] == main for key in found)
         self.stdout.write(self.style.SUCCESS(
             f"[{datetime.now():%Y-%m-%d %H:%M}] Blog backup OK: {new} new, {updated} updated "
             f"({total} blogs on the site)" + (f", {related} linked rows" if related else "")
