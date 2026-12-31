@@ -31,8 +31,18 @@ def publish_job():
         close_old_connections()
 
 
+def backup_job():
+    close_old_connections()
+    try:
+        call_command("backup_blogs")
+    except Exception:
+        log.exception("backup_blogs failed")
+    finally:
+        close_old_connections()
+
+
 class Command(BaseCommand):
-    help = "Runs daily blog generation and publishes scheduled blogs."
+    help = "Runs daily blog generation, publishes scheduled blogs and backs up the blogs."
 
     def add_arguments(self, parser):
         parser.add_argument("--generate-now", action="store_true",
@@ -48,9 +58,13 @@ class Command(BaseCommand):
                       misfire_grace_time=3600)
         sched.add_job(publish_job, "interval", minutes=1, id="publish_scheduled",
                       max_instances=1, coalesce=True)
+        sched.add_job(backup_job, CronTrigger(hour=23, minute=30, timezone="Asia/Dubai"),
+                      id="backup_blogs", max_instances=1, coalesce=True,
+                      misfire_grace_time=3600)
 
         self.stdout.write(f"Scheduler started: generate daily at {hour:02d}:{minute:02d} "
-                          f"({settings.BLOG_GENERATE_TIMEZONE}), publish check every minute.")
+                          f"({settings.BLOG_GENERATE_TIMEZONE}), publish check every minute, "
+                          "blog backup daily at 23:30 (Asia/Dubai).")
         if opts["generate_now"]:
             generate_job()
         try:
