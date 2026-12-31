@@ -8,7 +8,8 @@ from email.utils import parseaddr
 from django.contrib import messages
 import logging
 
-from django.core.mail import EmailMessage, send_mail
+from django.core.mail import EmailMultiAlternatives, send_mail
+from django.utils.html import escape
 
 from . import antispam
 
@@ -686,7 +687,54 @@ def sitemap(request):
 
     return HttpResponse(xml_content, content_type='application/xml')
 
-def _send_via_brevo(subject, body, reply_to):
+# Labels for the enquiry email, in place of the form's field names
+_LEAD_LABELS = {"PhoneNumber": "Phone", "company": "Company", "service": "Service"}
+
+
+def _lead_rows(payload):
+    return [(_LEAD_LABELS.get(key, key), str(value).strip())
+            for key, value in payload.items() if key != "subject" and value]
+
+
+def _lead_html(payload):
+    """The enquiry as a two-column table. Inline styles only, which is what Gmail keeps.
+    Everything typed by the visitor is escaped."""
+    cells = []
+    for label, value in _lead_rows(payload):
+        shown = escape(value).replace("\r\n", "\n").replace("\n", "<br>")
+        link = ""
+        if label == "Email":
+            link = "mailto:" + value
+        elif label == "Phone":
+            link = "tel:" + re.sub(r"[^\d+]", "", value)
+        elif value.lower().startswith(("http://", "https://")) and " " not in value:
+            link = value
+        if link:
+            shown = f'<a href="{escape(link)}" style="color:#8a5a00;text-decoration:underline;">{shown}</a>'
+        cells.append(
+            '<tr>'
+            '<td width="130" valign="top" style="width:130px;padding:11px 12px 11px 0;border-bottom:1px solid #eeeeee;'
+            f'font-size:13px;line-height:20px;color:#6b7280;font-weight:bold;">{escape(label)}</td>'
+            '<td valign="top" style="padding:11px 0;border-bottom:1px solid #eeeeee;'
+            f'font-size:14px;line-height:20px;color:#111827;word-break:break-word;">{shown}</td>'
+            '</tr>')
+    return (
+        '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f4f5;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f5;">'
+        '<tr><td align="center" style="padding:24px 12px;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        'style="max-width:600px;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;'
+        'font-family:Arial,Helvetica,sans-serif;text-align:left;">'
+        '<tr><td style="padding:20px 24px;border-bottom:3px solid #FAB206;">'
+        '<div style="font-size:18px;line-height:24px;font-weight:bold;color:#111827;">New website enquiry</div>'
+        f'<div style="font-size:13px;line-height:20px;color:#6b7280;">{escape(payload["subject"])}</div></td></tr>'
+        '<tr><td style="padding:8px 24px 20px;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+        + "".join(cells) +
+        '</table></td></tr></table></td></tr></table></body></html>')
+
+
+def _send_via_brevo(subject, body, reply_to, html):
     """Send the enquiry to sales through Brevo's email API. True if Brevo accepted it."""
     if not settings.BREVO_API_KEY:
         logger.warning("BREVO_API_KEY is not set")
@@ -696,6 +744,7 @@ def _send_via_brevo(subject, body, reply_to):
         "to": [{"email": settings.CONTACT_RECIPIENT_EMAIL}],
         "subject": subject,
         "textContent": body,
+        "htmlContent": html,
     }
     if reply_to:
         message["replyTo"] = {"email": reply_to}
@@ -717,18 +766,21 @@ def _send_via_brevo(subject, body, reply_to):
 
 def _send_lead_email(payload, reply_to):
     """Email the enquiry to sales. Brevo first, the site's own SMTP account if that fails."""
-    body = "\n".join(f"{key}: {value}" for key, value in payload.items() if key != "subject" and value)
-    if _send_via_brevo(payload["subject"], body, reply_to):
+    body = "\n".join(f"{label}: {value}" for label, value in _lead_rows(payload))
+    html = _lead_html(payload)
+    if _send_via_brevo(payload["subject"], body, reply_to, html):
         return True
 
     try:
-        EmailMessage(
+        email = EmailMultiAlternatives(
             subject=payload["subject"],
             body=body,
             from_email=settings.DEFAULT_FROM_EMAIL,
             to=[settings.CONTACT_RECIPIENT_EMAIL],
             reply_to=[reply_to] if reply_to else None,
-        ).send()
+        )
+        email.attach_alternative(html, "text/html")
+        email.send()
         return True
     except Exception:
         logger.exception("Enquiry email could not be sent; it is saved in the admin")
@@ -777,6 +829,8 @@ def contact_submit(request):
     area = field("area", limit=100)
     source = field("source", "from_name", limit=100)
     page = field("page", limit=300)
+    if page.startswith("/"):  # the forms send only the path; "/" is the home page
+        page = "https://www.delemontechnology.com" + page
     cv_link = field("file", limit=500)
     subject = " ".join(field("subject", limit=150).split()) or "Contact Request From Delemon Website"
 
