@@ -145,6 +145,7 @@
           <button type="button" class="dt-chip" data-dt-filter-btn="ai" aria-pressed="false">AI services <span class="dt-chip__count">{{ service_counts.ai }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="marketing" aria-pressed="false">Digital marketing <span class="dt-chip__count">{{ service_counts.marketing }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="realestate" aria-pressed="false">Real estate growth <span class="dt-chip__count">{{ service_counts.realestate }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="industry" aria-pressed="false">Industry marketing <span class="dt-chip__count">{{ service_counts.industry }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="web" aria-pressed="false">Web, e-commerce &amp; apps <span class="dt-chip__count">{{ service_counts.web }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="software" aria-pressed="false">Software development <span class="dt-chip__count">{{ service_counts.software }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="design" aria-pressed="false">Design &amp; creative <span class="dt-chip__count">{{ service_counts.design }}</span></button>
@@ -161,6 +162,11 @@
           <a class="dt-svc" href="{% url 'ai_automation' %}" data-dt-filter-item data-cat="ai" data-text="ai automation agency dubai crm, calls and lead follow-up. artificial intelligence whatsapp lead assignment call transcription ai services software development">
             <span class="dt-svc__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
             <span class="dt-svc__body"><span class="dt-svc__title">AI automation</span><span class="dt-svc__desc">CRM, calls and WhatsApp connected so every lead is followed up.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'crm_lead_response' %}" data-dt-filter-item data-cat="ai" data-text="crm lead response x-opp real estate property enquiries capture assign follow up measure">
+            <span class="dt-svc__icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">CRM &amp; lead response</span><span class="dt-svc__desc">Capture, assign and follow up property enquiries in one place.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
           </a>
           <a class="dt-svc" href="{% url 'ai_search' %}" data-dt-filter-item data-cat="ai" data-text="ai search optimisation geo aeo agency dubai chatgpt gemini perplexity google ai overviews digital marketing">
@@ -349,9 +355,58 @@
         </div>
       </section>
 
+      <section class="dt-dir__group" data-dt-filter-group id="industry-services" aria-labelledby="industry-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="industry-title"><span>04</span>Industry marketing</h2>
+          <p>Marketing planned around how your industry wins customers.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'restaurant_marketing' %}" data-dt-filter-item data-cat="industry" data-text="restaurant food hospitality seo google ads social media bookings">
+            <span class="dt-svc__icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Restaurant marketing</span><span class="dt-svc__desc">SEO, social, ads and websites that win more bookings.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'yacht_marketing' %}" data-dt-filter-item data-cat="industry" data-text="yacht charter rental brokerage marine seo ads lead generation">
+            <span class="dt-svc__icon"><i class="fa-solid fa-sailboat" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Yacht marketing</span><span class="dt-svc__desc">Leads for yacht charter, rental and brokerage businesses.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'healthcare_marketing' %}" data-dt-filter-item data-cat="industry" data-text="healthcare clinic medical patient leads seo google ads branding">
+            <span class="dt-svc__icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Healthcare marketing</span><span class="dt-svc__desc">SEO, ads and branding that bring in patient enquiries.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'professional_services' %}" data-dt-filter-item data-cat="industry" data-text="professional services consultancy legal accounting visibility leads">
+            <span class="dt-svc__icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Professional services marketing</span><span class="dt-svc__desc">Online visibility and targeted leads for service firms.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'manufacturing_marketing' %}" data-dt-filter-item data-cat="industry" data-text="manufacturing manufacturers b2b industrial seo google ads lead generation">
+            <span class="dt-svc__icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Manufacturing marketing</span><span class="dt-svc__desc">SEO, Google Ads and B2B lead generation for manufacturers.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'fmcg_marketing' %}" data-dt-filter-item data-cat="industry" data-text="fmcg consumer brands distributors ecommerce social branding">
+            <span class="dt-svc__icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">FMCG marketing</span><span class="dt-svc__desc">Marketing for consumer brands, distributors and makers.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'holiday_homes' %}" data-dt-filter-item data-cat="industry" data-text="holiday homes short term rental direct booking airbnb seo ads website">
+            <span class="dt-svc__icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Holiday homes marketing</span><span class="dt-svc__desc">SEO, ads and direct booking websites for holiday homes.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'renovation_interior' %}" data-dt-filter-item data-cat="industry" data-text="renovation interior decor fit out design seo google ads social">
+            <span class="dt-svc__icon"><i class="fa-solid fa-paint-roller" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Renovation &amp; interiors marketing</span><span class="dt-svc__desc">SEO, ads and social for renovation and interior firms.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
       <section class="dt-dir__group" data-dt-filter-group id="web-services" aria-labelledby="web-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="web-title"><span>04</span>Web, e-commerce &amp; apps</h2>
+          <h2 id="web-title"><span>05</span>Web, e-commerce &amp; apps</h2>
           <p>Fast websites, online stores and mobile apps that are easy to run and built to convert.</p>
         </div>
         <div class="dt-dir__grid">
@@ -415,7 +470,7 @@
 
       <section class="dt-dir__group" data-dt-filter-group id="software-services" aria-labelledby="software-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="software-title"><span>05</span>Software development</h2>
+          <h2 id="software-title"><span>06</span>Software development</h2>
           <p>Custom platforms, APIs and quality assurance by engineers who ship.</p>
         </div>
         <div class="dt-dir__grid">
@@ -479,7 +534,7 @@
 
       <section class="dt-dir__group" data-dt-filter-group id="design-services" aria-labelledby="design-title">
         <div class="dt-dir__head" data-reveal>
-          <h2 id="design-title"><span>06</span>Design &amp; creative</h2>
+          <h2 id="design-title"><span>07</span>Design &amp; creative</h2>
           <p>Brand, interface and motion design that makes every touchpoint look the part.</p>
         </div>
         <div class="dt-dir__grid">

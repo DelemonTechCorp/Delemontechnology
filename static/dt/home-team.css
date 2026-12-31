@@ -70,6 +70,14 @@
   .tv__big { top: 28vw; }
   .tv.is-live .tv__frame { top: 50%; bottom: auto; height: auto; translate: 0 -50%; }
 }
+/* phones: compact section, quick headline and film fade, no scroll pinning */
+@media (max-width: 760px) {
+  .tv__stage { gap: 20px; padding-block: 36px; }
+  .tv__title::after { margin-top: .5em; }
+  .tv.is-flow .tv__w, .tv.is-flow .tv__frame { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+  .tv.is-flow .tv__w { transition-delay: calc(var(--i) * 40ms); }
+  .tv.is-flow.is-in .tv__w, .tv.is-flow.is-in .tv__frame { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tv__w--gold, .tv__btn.is-on .tv__eq i { animation: none; }
 }

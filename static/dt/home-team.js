@@ -74,10 +74,17 @@
     raf = shown === t ? 0 : requestAnimationFrame(paint);
     if (!raf) last = 0;
   }
-  function ask() { if (!calm && !raf) raf = requestAnimationFrame(paint); }
+  function ask() { if (box.classList.contains('is-live') && !raf) raf = requestAnimationFrame(paint); }
 
   if (calm) { box.classList.add('is-in'); return; }
-  box.classList.add('is-live');
+  /* phones get the film in the normal page flow: no pinned screen, nothing to wait for */
+  var phone = window.matchMedia('(max-width: 760px)');
+  function mode() {
+    box.classList.toggle('is-live', !phone.matches);
+    box.classList.toggle('is-flow', phone.matches);
+    if (phone.matches) frame.classList.remove('is-shown'); else { shown = null; ask(); }
+  }
+  if (phone.addEventListener) phone.addEventListener('change', mode);
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
   /* resting the pointer on the headline opens the film without scrolling */
@@ -86,5 +93,5 @@
     title.addEventListener('mouseenter', function () { wait = setTimeout(function () { forced = true; ask(); }, 350); });
     title.addEventListener('mouseleave', function () { clearTimeout(wait); });
   }
-  paint();
+  mode();
 })();
