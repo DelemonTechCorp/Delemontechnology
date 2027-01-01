@@ -254,6 +254,12 @@ def real_estate_agency_ajman(request):
 def real_estate_agency_sharjah(request):
     return render(request, 'services/marketing_advertising/real_estate_agency_sharjah.html')
 
+def digital_marketing_umm_al_quwain(request):
+    return render(request, 'services/marketing_advertising/digital_marketing_umm_al_quwain.html')
+
+def digital_marketing_ras_al_khaimah(request):
+    return render(request, 'services/marketing_advertising/digital_marketing_ras_al_khaimah.html')
+
 def whoweare(request):
     return render(request, 'main/whoweare.html')
 
@@ -658,6 +664,8 @@ def sitemap(request):
         {'loc': reverse('real_estate_agency_abudhabi'), 'priority': '0.7'},
         {'loc': reverse('real_estate_agency_ajman'), 'priority': '0.7'},
         {'loc': reverse('real_estate_agency_sharjah'), 'priority': '0.7'},
+        {'loc': reverse('digital_marketing_umm_al_quwain'), 'priority': '0.7'},
+        {'loc': reverse('digital_marketing_ras_al_khaimah'), 'priority': '0.7'},
         {'loc': reverse('meta_ads_agency_dubai'), 'priority': '0.7'},
         {'loc': reverse('tiktok_advertising_agency_dubai'), 'priority': '0.7'},
     ]

@@ -119,12 +119,14 @@
                     </ul>
                   </div>
                   <div class="dt-cat">
-                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Locations<small>Real estate by emirate</small></span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Locations<small>Marketing by emirate</small></span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
                     <ul class="dt-cat__list" data-title="Location pages">
                       <li><a href="{% url 'marketing' %}">Dubai</a></li>
                       <li><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a></li>
                       <li><a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a></li>
                       <li><a href="{% url 'real_estate_agency_ajman' %}">Ajman</a></li>
+                      <li><a href="{% url 'digital_marketing_umm_al_quwain' %}">Umm Al Quwain</a></li>
+                      <li><a href="{% url 'digital_marketing_ras_al_khaimah' %}">Ras Al Khaimah</a></li>
                     </ul>
                   </div>
                   {% comment %} Software engineering column removed from the header; these pages are linked under Web Development.
@@ -191,7 +193,7 @@
 
           <!-- Locations dropdown -->
           <li class="dt-nav__item" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_agency_abudhabi,real_estate_agency_sharjah,real_estate_agency_ajman,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-locations" data-dt-menu-trigger>
+            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_agency_abudhabi,real_estate_agency_sharjah,real_estate_agency_ajman,digital_marketing_umm_al_quwain,digital_marketing_ras_al_khaimah,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-locations" data-dt-menu-trigger>
               Locations <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <div class="dt-drop" id="dt-menu-locations" data-dt-menu-panel>
@@ -200,6 +202,8 @@
                 <li><a class="dt-drop__link" href="{% url 'real_estate_agency_abudhabi' %}"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span><strong>Abu Dhabi</strong><small>Property marketing</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'real_estate_agency_sharjah' %}"><i class="fa-solid fa-mosque" aria-hidden="true"></i><span><strong>Sharjah</strong><small>Agency property guide</small></span></a></li>
                 <li><a class="dt-drop__link" href="{% url 'real_estate_agency_ajman' %}"><i class="fa-solid fa-water" aria-hidden="true"></i><span><strong>Ajman</strong><small>Property marketing</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'digital_marketing_umm_al_quwain' %}"><i class="fa-solid fa-anchor" aria-hidden="true"></i><span><strong>Umm Al Quwain</strong><small>Digital marketing</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'digital_marketing_ras_al_khaimah' %}"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i><span><strong>Ras Al Khaimah</strong><small>Digital marketing</small></span></a></li>
               </ul>
             </div>
           </li>
@@ -301,6 +305,8 @@
                 <a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a>
                 <a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a>
                 <a href="{% url 'real_estate_agency_ajman' %}">Ajman</a>
+                <a href="{% url 'digital_marketing_umm_al_quwain' %}">Umm Al Quwain</a>
+                <a href="{% url 'digital_marketing_ras_al_khaimah' %}">Ras Al Khaimah</a>
               </div>
             </details>
             <a class="dt-mobile__all" href="{% url 'services' %}">Browse all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -316,7 +322,7 @@
         <details class="dt-mobile__group">
           <summary class="dt-mobile__link">Locations <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
           <div class="dt-mobile__sub">
-            <a href="{% url 'marketing' %}">Dubai</a><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a><a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a><a href="{% url 'real_estate_agency_ajman' %}">Ajman</a>
+            <a href="{% url 'marketing' %}">Dubai</a><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a><a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a><a href="{% url 'real_estate_agency_ajman' %}">Ajman</a><a href="{% url 'digital_marketing_umm_al_quwain' %}">Umm Al Quwain</a><a href="{% url 'digital_marketing_ras_al_khaimah' %}">Ras Al Khaimah</a>
           </div>
         </details>
         <a class="dt-mobile__link" href="{% url 'projects' %}">Work</a>

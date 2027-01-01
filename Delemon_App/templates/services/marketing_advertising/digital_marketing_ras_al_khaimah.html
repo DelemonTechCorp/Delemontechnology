@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Digital Marketing Agency in Ras Al Khaimah | Delemon{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/digital-marketing-agency-in-ras-al-khaimah/" />
+{% endblock %}
+
+{% block head_meta %}
+<meta name="keywords" content="Digital Marketing Agency in Ras Al Khaimah,SEO Ras Al Khaimah,Google Ads Ras Al Khaimah,Meta Ads Ras Al Khaimah,RAKEZ marketing">
+<meta name="description"
+    content="Grow your business with Delemon Technology, a digital marketing agency in Ras Al Khaimah offering SEO, Google Ads, Meta Ads and AI marketing solutions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Digital Marketing Agency in Ras Al Khaimah | Delemon">
+<meta property="og:description"
+    content="Grow your business with Delemon Technology, a digital marketing agency in Ras Al Khaimah offering SEO, Google Ads, Meta Ads and AI marketing solutions.">
+<meta property="og:url" content="https://www.delemontechnology.com/digital-marketing-agency-in-ras-al-khaimah/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What services does a digital marketing agency in Ras Al Khaimah provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A digital marketing agency provides SEO, social media marketing, Google Ads, Meta Ads, content marketing, website development, lead generation and marketing automation services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose the best digital marketing agency in Ras Al Khaimah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evaluate the agency's industry experience, service capabilities, previous projects, communication, performance reporting and understanding of your business objectives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can digital marketing help small businesses in Ras Al Khaimah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Digital marketing helps small businesses improve online visibility, reach relevant customers, build brand recognition and generate business enquiries through targeted campaigns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is local SEO important for businesses in Ras Al Khaimah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Local SEO helps businesses improve visibility in location-based searches, attract relevant local customers and strengthen their presence on Google Search and Google Maps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does digital marketing take to deliver results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paid advertising can generate traffic shortly after campaign approval and launch, while SEO typically requires several months of consistent optimisation. Results depend on competition, budget, website quality and marketing strategy."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<style>
+    /* Landing pages ("lp-"): the few blocks with no shared dt-/dm- component. The e-commerce and the real estate
+       landing page carry this same block. Colours come from the dt tokens, so the light theme follows. */
+
+    /* Hero visual: a sample screen in a glass .dt-card, rows are .dt-kpi, floating tags are .dm-photo__tag */
+    .lp-visual {
+        position: relative; width: 100%; max-width: 470px; margin-inline: auto; padding-block: 26px;
+        pointer-events: none;
+    }
+    .lp-mock__head { display: flex; align-items: center; gap: 14px; }
+    .lp-mock__head > div { flex: 1; min-width: 0; }
+    .lp-mock__head strong { display: block; font: 600 17px/1.25 var(--fx-display); letter-spacing: -.02em; }
+    .lp-mock__head small { display: block; margin-top: 2px; font-size: 13px; color: var(--dt-text-3); }
+    .lp-mock__cart { position: relative; margin-right: 8px; font-size: 18px; color: var(--dt-text-2); }
+    .lp-mock__cart b {
+        position: absolute; top: -12px; right: -12px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+        display: grid; place-items: center; background: var(--dt-gold); color: #05060B; font: 700 11px/1 var(--dt-font);
+    }
+    .lp-mock__rows { margin-top: 20px; display: grid; gap: 10px; }
+    .lp-mock__rows .dt-kpi { align-items: center; padding: 12px 16px 12px 12px; border-radius: 16px; }
+    .lp-mock__rows .dt-kpi strong { font-size: 15px; }
+    .lp-mock__rows .dt-kpi span { margin-top: 2px; font-size: 13px; }
+    .lp-mock__rows .dt-kpi b { margin-left: auto; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+    .lp-mock__foot {
+        margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--dt-line-strong); display: flex;
+        align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--dt-text-2);
+    }
+    .lp-mock__foot b { font: 600 18px/1 var(--fx-display); color: var(--dt-text); }
+    .lp-mock__foot i { color: var(--dt-gold-text); }
+    .lp-mock .dt-btn { margin-top: 14px; }
+    .lp-float { z-index: 1; border: 1px solid rgba(250, 178, 6, .35); }
+    .lp-float--a { left: auto; bottom: auto; top: 0; right: -8px; }
+    .lp-float--b { left: -8px; bottom: 0; }
+
+    /* Icon tiles: .dt-kpis (three columns in dt.css) in other column counts */
+    .dt-kpis.lp-tiles { margin-top: 0; }
+    .dt-kpis.lp-tiles--1 { grid-template-columns: 1fr; gap: 12px; }
+    .dt-kpis.lp-tiles--2 { grid-template-columns: repeat(2, 1fr); }
+    .dt-kpis.lp-tiles--strip { grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 64px); }
+    .lp-tiles .dt-kpi { align-items: center; }
+    .lp-narrow { max-width: 940px; margin-inline: auto; }
+
+    /* Small mono label above a list */
+    .lp-label {
+        margin-bottom: 16px; font: 500 12px/1.5 var(--fx-mono); letter-spacing: .16em; text-transform: uppercase;
+        color: var(--dt-text-3);
+    }
+    .lp-label--center { text-align: center; }
+    .lp-tag { text-transform: uppercase; }
+
+    /* Card that holds a titled list (ticks, pills) instead of an icon and a paragraph */
+    .lp-panel { padding: clamp(26px, 3vw, 40px); }
+    .lp-panel > :first-child { margin-top: 0; }
+    .lp-panel > * + .dt-card__title, .lp-panel > * + .lp-label { margin-top: 30px; }
+    .lp-panel .dt-checklist { margin-top: 20px; }
+    .lp-panel .lp-label + .dt-checklist { margin-top: 0; }
+    .lp-pills { margin-top: 18px; gap: 8px; }
+    .lp-pills li { padding: 9px 14px; font-size: 14px; }
+    .lp-stack > * + .lp-label { margin-top: 30px; }
+
+    /* Full-width card: copy on the left, pills and a closing line on the right */
+    .lp-wide {
+        grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px clamp(28px, 4vw, 56px);
+        align-items: center;
+    }
+    .lp-wide > * { min-width: 0; }
+    .lp-wide .lp-pills { margin-top: 0; }
+
+    /* Intro line, unbroken word in a heading, split with the panel on the left, closing line / pull quote
+       (a .dm-note without a title) */
+    .lp-intro { max-width: 860px; margin-top: 24px; }
+    .lp-nb { white-space: nowrap; }
+    .lp-flip > .dt-split__copy { order: 2; }
+    .lp-note { max-width: 820px; margin: clamp(28px, 4vw, 48px) auto 0; align-items: center; }
+    .lp-note p { font-size: 16px; color: var(--dt-text); }
+
+    /* Call-to-action slab with a card in place of the button row */
+    .dm-cta.lp-cta { grid-template-columns: 1.1fr .9fr; }
+    .lp-cta .dt-tags, .lp-cta .dm-cta__actions { margin-top: 24px; }
+
+    /* Long button labels wrap instead of running out of a narrow card or a small phone */
+    .dt-btn.lp-wrap {
+        height: auto; min-height: var(--dt-btn-h); max-width: 100%; padding-block: 10px; white-space: normal;
+        text-align: center; line-height: 1.2;
+    }
+
+    @media (max-width: 1100px) {
+        .dt-kpis.lp-tiles--strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+        .dm-cta.lp-cta, .lp-wide { grid-template-columns: 1fr; }
+        .lp-flip > .dt-split__copy { order: 0; }
+    }
+    @media (max-width: 640px) {
+        .dt-kpis.lp-tiles--2, .dt-kpis.lp-tiles--strip { grid-template-columns: 1fr; }
+        .lp-float--a { right: 0; }
+        .lp-float--b { left: 0; }
+        .lp-cta .lp-panel { padding: 22px 20px; }
+    }
+
+    /* Light theme: the floating tags are white chips instead of dark ones */
+    html[data-dt-theme="light"] .lp-float {
+        background: #FFFFFF; color: var(--dt-text); box-shadow: 0 10px 24px -14px rgba(20, 30, 60, .35);
+    }
+    html[data-dt-theme="light"] .lp-float i { color: var(--dt-gold-text); }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--dm-rak">
+
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Digital Marketing · Ras Al Khaimah</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Digital Marketing Agency <em
+                            class="dt-accent">in Ras Al Khaimah</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">Build a stronger online presence and create
+                        sustainable growth with creative strategy, artificial intelligence and data-driven
+                        advertising.</p>
+                    <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+                        <a href="{% url 'contact' %}" class="dt-btn dt-btn--gold lp-wrap">Get Your Free Digital Marketing Consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="#services" class="dt-btn dt-btn--ghost">Our Services</a>
+                    </div>
+                </div>
+
+                <div class="lp-visual" data-reveal="scale" style="--d:200ms" aria-hidden="true">
+                    <div class="dt-card lp-panel lp-mock">
+                        <div class="lp-mock__head"><span class="dt-card__icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                            <div><strong>Ras Al Khaimah</strong><small>One connected marketing system</small></div>
+                        </div>
+                        <ul class="lp-mock__rows">
+                            <li class="dt-kpi"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><div><strong>Get found</strong><span>SEO, GEO and Google Maps</span></div></li>
+                            <li class="dt-kpi"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><div><strong>Get enquiries</strong><span>Google and Meta ads</span></div></li>
+                            <li class="dt-kpi"><i class="fa-solid fa-comments" aria-hidden="true"></i><div><strong>Follow up</strong><span>WhatsApp, email and CRM</span></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Why it matters</p>
+                <h2 class="dt-h2">Why Digital Marketing Is <em class="dt-accent">Essential in Ras Al Khaimah</em></h2>
+                <p class="dt-lead">Real estate, tourism, hospitality, manufacturing, healthcare and retail are creating new opportunity. A strong digital presence helps you reach local and international customers, understand their behaviour and generate relevant enquiries.</p>
+            </div>
+            <ul class="dt-pills lp-pills" style="justify-content:center">
+                <li>Al Hamra</li>
+                <li>Al Marjan Island</li>
+                <li>Al Nakheel</li>
+                <li>Al Dhait</li>
+                <li>RAKEZ</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--white" id="services">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Services</p>
+                <h2 class="dt-h2">Digital Marketing <em class="dt-accent">Services in Ras Al Khaimah</em></h2>
+            </div>
+            <div class="dt-cards dm-cycle">
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Search Engine Optimisation (SEO)</h3>
+                    <p class="dt-card__text">Keyword research, technical and on-page SEO, content, internal linking and ethical link building, measured in Search Console and GA4.</p>
+                    <a class="dt-card__link" href="{% url 'seo' %}">SEO services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">Local SEO &amp; Google Business Profile</h3>
+                    <p class="dt-card__text">Profile optimisation for eligible businesses, location-specific content, consistent business information and reputation management for Search and Maps.</p>
+                    <a class="dt-card__link" href="{% url 'seo' %}">SEO services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">Social Media Marketing</h3>
+                    <p class="dt-card__text">Platform strategies for Instagram, Facebook, LinkedIn, TikTok and YouTube: content planning, video, Reels, design and performance analysis.</p>
+                    <a class="dt-card__link" href="{% url 'social' %}">Social media <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span><span class="dt-card__num">04</span></div>
+                    <h3 class="dt-card__title">Google Ads &amp; PPC</h3>
+                    <p class="dt-card__text">Keyword targeting, bidding, audience segmentation, landing pages and conversion tracking, monitored to manage acquisition costs.</p>
+                    <a class="dt-card__link" href="{% url 'ppc' %}">PPC advertising <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-users-viewfinder" aria-hidden="true"></i></span><span class="dt-card__num">05</span></div>
+                    <h3 class="dt-card__title">Meta Ads</h3>
+                    <p class="dt-card__text">Facebook and Instagram campaigns with engaging creatives, audience research, lead generation and remarketing.</p>
+                    <a class="dt-card__link" href="{% url 'social' %}">Social media <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span><span class="dt-card__num">06</span></div>
+                    <h3 class="dt-card__title">Content &amp; Digital Branding</h3>
+                    <p class="dt-card__text">SEO-friendly blogs, landing page content, social creatives, promotional videos and brand storytelling in one consistent voice.</p>
+                    <a class="dt-card__link" href="{% url 'content' %}">Content marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span><span class="dt-card__num">07</span></div>
+                    <h3 class="dt-card__title">Website Development &amp; CRO</h3>
+                    <p class="dt-card__text">Responsive websites and landing pages with better navigation, calls to action, enquiry forms and page performance.</p>
+                    <a class="dt-card__link" href="{% url 'web' %}">Web development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="dt-card__num">08</span></div>
+                    <h3 class="dt-card__title">WhatsApp &amp; Email Marketing</h3>
+                    <p class="dt-card__text">Personalised campaigns that manage enquiries, share updates and nurture customers, with appropriate consent and automation.</p>
+                    <a class="dt-card__link" href="{% url 'whatsapp_marketing' %}">WhatsApp marketing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span><span class="dt-card__num">09</span></div>
+                    <h3 class="dt-card__title">AI Marketing &amp; Automation</h3>
+                    <p class="dt-card__text">Audience insights, AI-assisted content, CRM integration and automated follow-ups, plus GEO and AEO for AI-powered search.</p>
+                    <a class="dt-card__link" href="{% url 'ai_marketing_automation' %}">AI marketing automation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--paper2">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Industries</p>
+                <h2 class="dt-h2">Industry-Specific <em class="dt-accent">Marketing Solutions</em></h2>
+                <p class="dt-lead">Strategies built around your objectives, customer expectations and competition.</p>
+            </div>
+            <ul class="dt-kpis lp-tiles lp-tiles--2" data-dt-spotlight-cards>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-building" aria-hidden="true"></i>
+                    <div><strong>Real Estate</strong><span>Property promotion, investor targeting, project landing pages and buyer leads through Google and Meta Ads</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+                    <div><strong>Healthcare</strong><span>Clinic visibility, patient education, appointments and reputation, subject to healthcare advertising regulations</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
+                    <div><strong>Hospitality &amp; Tourism</strong><span>Destination promotion, hotel visibility, travel enquiries, direct bookings and video</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                    <div><strong>Restaurants</strong><span>Local search, food photography, promotions, social engagement and retention</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-industry" aria-hidden="true"></i>
+                    <div><strong>Manufacturing &amp; Logistics</strong><span>B2B leads, distributor acquisition, industrial services and brand positioning</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    <div><strong>Retail &amp; E-commerce</strong><span>Product visibility, shopping campaigns, remarketing and online sales</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                    <div><strong>SMEs &amp; Startups</strong><span>Brand development, market research, targeted ads and scalable strategy</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                    <div><strong>Professional Services</strong><span>Authority building, consultation enquiries, educational content and client acquisition</span></div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Process</p>
+                <h2 class="dt-h2">Our Digital Marketing <em class="dt-accent">Strategy</em></h2>
+            </div>
+            <div class="dt-cards dm-cycle">
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Business &amp; Market Research</h3>
+                    <p class="dt-card__text">Understand your objectives, industry, competitors and target customers.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-chess" aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">Customised Strategy</h3>
+                    <p class="dt-card__text">Choose the right channels, campaign objectives and audience segments.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">Content &amp; Campaign Creation</h3>
+                    <p class="dt-card__text">Engaging content, ad creatives and conversion-focused landing pages.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span><span class="dt-card__num">04</span></div>
+                    <h3 class="dt-card__title">Campaign Execution</h3>
+                    <p class="dt-card__text">SEO, paid advertising, social media and automation.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><span class="dt-card__num">05</span></div>
+                    <h3 class="dt-card__title">Performance Monitoring</h3>
+                    <p class="dt-card__text">Website traffic, engagement, qualified leads and conversions.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span><span class="dt-card__num">06</span></div>
+                    <h3 class="dt-card__title">Continuous Optimisation</h3>
+                    <p class="dt-card__text">Refine campaigns from performance insights and changing customer needs.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--white">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Measurement</p>
+                <h2 class="dt-h2">Data-Driven Marketing and <em class="dt-accent">Performance</em></h2>
+                <p class="dt-lead">Success is more than impressions and visits. We report on how campaigns contribute to customer acquisition, which channels are working and where to improve.</p>
+            </div>
+            <ul class="dt-pills lp-pills" style="justify-content:center">
+                <li>Organic traffic</li>
+                <li>Cost per lead</li>
+                <li>Cost per click</li>
+                <li>Click-through rate</li>
+                <li>Conversion rate</li>
+                <li>Customer acquisition cost</li>
+                <li>ROI</li>
+                <li>ROAS</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--tight">
+        <div class="dt-container">
+            <div class="dm-cta lp-cta" data-reveal="scale">
+                <div>
+                    <p class="dt-eyebrow">Why Delemon</p>
+                    <h2 class="dt-h2">Grow Your Business in <em class="dt-accent">Ras Al Khaimah</em></h2>
+                    <p class="dt-lead">We bring marketing and business technology together into integrated solutions
+                        that support long-term growth.</p>
+                    <ul class="dt-checklist">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Customised strategies for your industry and audience</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>AI and automation that support efficiency and communication</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>SEO, paid ads, social, web and CRM working together</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Campaign decisions backed by data and measurable objectives</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>English and Arabic marketing for diverse UAE audiences</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Regular evaluation and continuous optimisation</span></li>
+                    </ul>
+                </div>
+                <div class="dt-card lp-panel">
+                    <h3 class="dt-card__title">Talk to us</h3>
+                    <p class="dt-card__text">Tell us your goals and we will shape a strategy around them.</p>
+                    <div class="dm-cta__actions">
+                        <a href="{% url 'contact' %}" class="dt-btn dt-btn--gold dt-btn--block lp-wrap">Get Your Free Digital Marketing Consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost dt-btn--block" target="_blank"
+                            rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat On WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section" id="faq">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <p class="dt-eyebrow">FAQ</p>
+                <h2 class="dt-h2">Frequently Asked <em class="dt-accent">Questions</em></h2>
+                <p style="margin-top:16px">Common questions about digital marketing in Ras Al Khaimah.</p>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>What services does a digital marketing agency in Ras Al Khaimah provide?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>A digital marketing agency provides SEO, social media marketing, Google Ads, Meta Ads, content marketing, website development, lead generation and marketing automation services.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How do I choose the best digital marketing agency in Ras Al Khaimah?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Evaluate the agency's industry experience, service capabilities, previous projects, communication, performance reporting and understanding of your business objectives.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How can digital marketing help small businesses in Ras Al Khaimah?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Digital marketing helps small businesses improve online visibility, reach relevant customers, build brand recognition and generate business enquiries through targeted campaigns.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Why is local SEO important for businesses in Ras Al Khaimah?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Local SEO helps businesses improve visibility in location-based searches, attract relevant local customers and strengthen their presence on Google Search and Google Maps.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How long does digital marketing take to deliver results?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Paid advertising can generate traffic shortly after campaign approval and launch, while SEO typically requires several months of consistent optimisation. Results depend on competition, budget, website quality and marketing strategy.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
