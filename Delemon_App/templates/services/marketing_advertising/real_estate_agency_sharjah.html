@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% load static %}
+{% block robots %}index, follow{% endblock %}
+{% block title %}Best Real Estate Agency in Sharjah | Property Guide{% endblock %}
+{% block body_class %}dt-modern dt-overlay-header{% endblock %}
+{% block legacy_head %}{% endblock %}
+{% block legacy_scripts %}{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://www.delemontechnology.com/best-real-estate-agency-in-sharjah/" />
+{% endblock %}
+
+{% block head_meta %}
+<meta name="keywords" content="Best Real Estate Agency in Sharjah,Real Estate Agents in Sharjah,Property Brokers in Sharjah,Off-Plan Properties Sharjah,Freehold Property Sharjah,Property Investment Sharjah">
+<meta name="description"
+    content="Discover the best real estate agency in Sharjah for luxury properties, off-plan investments, residential sales and professional property consultancy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:title" content="Best Real Estate Agency in Sharjah | Property Guide">
+<meta property="og:description"
+    content="Discover the best real estate agency in Sharjah for luxury properties, off-plan investments, residential sales and professional property consultancy.">
+<meta property="og:url" content="https://www.delemontechnology.com/best-real-estate-agency-in-sharjah/">
+<meta property="og:image" content="https://www.delemontechnology.com{% static 'img/areas/sharjah-hero.webp' %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best real estate agency in Sharjah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A reliable agency offers professional licensing, local market expertise, transparent transactions and personalised property consultancy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can foreigners buy property in Sharjah?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Foreign investors can purchase properties in designated developments, subject to applicable ownership regulations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which areas are best for property investment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aljada, Al Zahia, Tilal City, Muwaileh and Al Khan offer diverse residential opportunities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What services do real estate agencies provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agencies provide property sales, leasing, investment consultancy, valuation and property management services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can real estate agencies attract more customers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Professional websites, SEO, targeted advertising and automated lead management can improve customer acquisition."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'dt/service.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'dt/industry-art.css' %}?v=3">
+<style>
+    /* Landing pages ("lp-"): the few blocks with no shared dt-/dm- component. The e-commerce and the real estate
+       landing page carry this same block. Colours come from the dt tokens, so the light theme follows. */
+
+    /* Hero visual: a sample screen in a glass .dt-card, rows are .dt-kpi, floating tags are .dm-photo__tag */
+    .lp-visual {
+        position: relative; width: 100%; max-width: 470px; margin-inline: auto; padding-block: 26px;
+        pointer-events: none;
+    }
+    .lp-mock__head { display: flex; align-items: center; gap: 14px; }
+    .lp-mock__head > div { flex: 1; min-width: 0; }
+    .lp-mock__head strong { display: block; font: 600 17px/1.25 var(--fx-display); letter-spacing: -.02em; }
+    .lp-mock__head small { display: block; margin-top: 2px; font-size: 13px; color: var(--dt-text-3); }
+    .lp-mock__cart { position: relative; margin-right: 8px; font-size: 18px; color: var(--dt-text-2); }
+    .lp-mock__cart b {
+        position: absolute; top: -12px; right: -12px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+        display: grid; place-items: center; background: var(--dt-gold); color: #05060B; font: 700 11px/1 var(--dt-font);
+    }
+    .lp-mock__rows { margin-top: 20px; display: grid; gap: 10px; }
+    .lp-mock__rows .dt-kpi { align-items: center; padding: 12px 16px 12px 12px; border-radius: 16px; }
+    .lp-mock__rows .dt-kpi strong { font-size: 15px; }
+    .lp-mock__rows .dt-kpi span { margin-top: 2px; font-size: 13px; }
+    .lp-mock__rows .dt-kpi b { margin-left: auto; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+    .lp-mock__foot {
+        margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--dt-line-strong); display: flex;
+        align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--dt-text-2);
+    }
+    .lp-mock__foot b { font: 600 18px/1 var(--fx-display); color: var(--dt-text); }
+    .lp-mock__foot i { color: var(--dt-gold-text); }
+    .lp-mock .dt-btn { margin-top: 14px; }
+    .lp-float { z-index: 1; border: 1px solid rgba(250, 178, 6, .35); }
+    .lp-float--a { left: auto; bottom: auto; top: 0; right: -8px; }
+    .lp-float--b { left: -8px; bottom: 0; }
+
+    /* Icon tiles: .dt-kpis (three columns in dt.css) in other column counts */
+    .dt-kpis.lp-tiles { margin-top: 0; }
+    .dt-kpis.lp-tiles--1 { grid-template-columns: 1fr; gap: 12px; }
+    .dt-kpis.lp-tiles--2 { grid-template-columns: repeat(2, 1fr); }
+    .dt-kpis.lp-tiles--strip { grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 5vw, 64px); }
+    .lp-tiles .dt-kpi { align-items: center; }
+    .lp-narrow { max-width: 940px; margin-inline: auto; }
+
+    /* Small mono label above a list */
+    .lp-label {
+        margin-bottom: 16px; font: 500 12px/1.5 var(--fx-mono); letter-spacing: .16em; text-transform: uppercase;
+        color: var(--dt-text-3);
+    }
+    .lp-label--center { text-align: center; }
+    .lp-tag { text-transform: uppercase; }
+
+    /* Card that holds a titled list (ticks, pills) instead of an icon and a paragraph */
+    .lp-panel { padding: clamp(26px, 3vw, 40px); }
+    .lp-panel > :first-child { margin-top: 0; }
+    .lp-panel > * + .dt-card__title, .lp-panel > * + .lp-label { margin-top: 30px; }
+    .lp-panel .dt-checklist { margin-top: 20px; }
+    .lp-panel .lp-label + .dt-checklist { margin-top: 0; }
+    .lp-pills { margin-top: 18px; gap: 8px; }
+    .lp-pills li { padding: 9px 14px; font-size: 14px; }
+    .lp-stack > * + .lp-label { margin-top: 30px; }
+
+    /* Full-width card: copy on the left, pills and a closing line on the right */
+    .lp-wide {
+        grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px clamp(28px, 4vw, 56px);
+        align-items: center;
+    }
+    .lp-wide > * { min-width: 0; }
+    .lp-wide .lp-pills { margin-top: 0; }
+
+    /* Intro line, unbroken word in a heading, split with the panel on the left, closing line / pull quote
+       (a .dm-note without a title) */
+    .lp-intro { max-width: 860px; margin-top: 24px; }
+    .lp-nb { white-space: nowrap; }
+    .lp-flip > .dt-split__copy { order: 2; }
+    .lp-note { max-width: 820px; margin: clamp(28px, 4vw, 48px) auto 0; align-items: center; }
+    .lp-note p { font-size: 16px; color: var(--dt-text); }
+
+    /* Call-to-action slab with a card in place of the button row */
+    .dm-cta.lp-cta { grid-template-columns: 1.1fr .9fr; }
+    .lp-cta .dt-tags, .lp-cta .dm-cta__actions { margin-top: 24px; }
+
+    /* Long button labels wrap instead of running out of a narrow card or a small phone */
+    .dt-btn.lp-wrap {
+        height: auto; min-height: var(--dt-btn-h); max-width: 100%; padding-block: 10px; white-space: normal;
+        text-align: center; line-height: 1.2;
+    }
+
+    @media (max-width: 1100px) {
+        .dt-kpis.lp-tiles--strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+        .dm-cta.lp-cta, .lp-wide { grid-template-columns: 1fr; }
+        .lp-flip > .dt-split__copy { order: 0; }
+    }
+    @media (max-width: 640px) {
+        .dt-kpis.lp-tiles--2, .dt-kpis.lp-tiles--strip { grid-template-columns: 1fr; }
+        .lp-float--a { right: 0; }
+        .lp-float--b { left: 0; }
+        .lp-cta .lp-panel { padding: 22px 20px; }
+    }
+
+    /* Light theme: the floating tags are white chips instead of dark ones */
+    html[data-dt-theme="light"] .lp-float {
+        background: #FFFFFF; color: var(--dt-text); box-shadow: 0 10px 24px -14px rgba(20, 30, 60, .35);
+    }
+    html[data-dt-theme="light"] .lp-float i { color: var(--dt-gold-text); }
+
+    /* Hero artwork: keep the whole model in view, with no dark wash over it */
+    .shj-art { max-width: 640px; margin-bottom: 0; }
+    .shj-art .ia__photo { aspect-ratio: 3 / 2; }
+    .shj-art.ia::after { display: none; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="dt-page dt-page--re-sharjah">
+
+    <section class="dt-page-hero dt-noise dm-hero" data-dt-spotlight>
+        <div class="dt-gridlines" aria-hidden="true"></div>
+        <div class="dt-glow" aria-hidden="true"></div>
+        <div class="dt-container">
+            <div class="dt-page-hero__grid">
+                <div>
+                    <p class="dt-eyebrow" style="margin-top:28px" data-reveal>Property Guide · Sharjah</p>
+                    <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Best Real Estate Agency <em
+                            class="dt-accent">in Sharjah</em></h1>
+                    <p class="dt-lead" data-reveal style="--d:160ms">Find your ideal property, invest confidently and
+                        build your future. From waterfront apartments and villas to commercial spaces and off-plan
+                        developments, here is how to choose the right agency.</p>
+                    <div class="dt-page-hero__actions" data-reveal style="--d:240ms">
+                        <a href="#choose" class="dt-btn dt-btn--gold lp-wrap">How to Choose an Agency <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="#grow" class="dt-btn dt-btn--ghost">For Real Estate Businesses</a>
+                    </div>
+                </div>
+
+                <figure class="ia shj-art" data-reveal="scale" style="--d:200ms">
+                    <img class="ia__photo" src="{% static 'img/areas/sharjah-hero.png' %}" width="1554" height="1012"
+                        alt="3D model of a Sharjah waterfront community with apartment towers, villas and a lagoon"
+                        fetchpriority="high">
+                    <span class="ia__badge"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Sharjah</span>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">What to look for</p>
+                <h2 class="dt-h2">What Makes the Best <em class="dt-accent">Real Estate Agency in Sharjah?</em></h2>
+                <p class="dt-lead">The top agencies combine industry experience, local market knowledge and personalised support.</p>
+            </div>
+            <ul class="dt-kpis lp-tiles lp-tiles--2" data-dt-spotlight-cards>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-id-badge" aria-hidden="true"></i><strong>Licensed brokers and experienced consultants</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-circle-check" aria-hidden="true"></i><strong>Verified residential and commercial listings</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-handshake" aria-hidden="true"></i><strong>Negotiation and documentation assistance</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-building" aria-hidden="true"></i><strong>Reliable developer relationships</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i><strong>Transparent property transactions</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-chart-line" aria-hidden="true"></i><strong>Personalised investment strategies</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-headset" aria-hidden="true"></i><strong>Comprehensive after-sales support</strong></li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-heart" aria-hidden="true"></i><strong>Customer satisfaction and informed decisions</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--white">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Services</p>
+                <h2 class="dt-h2">Comprehensive <em class="dt-accent">Real Estate Services in Sharjah</em></h2>
+            </div>
+            <div class="dt-cards dm-cycle">
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Residential Property</h3>
+                    <p class="dt-card__text">Apartments, villas and townhouses suited to your lifestyle, with help on selection, negotiation and ownership procedures.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">Luxury Real Estate</h3>
+                    <p class="dt-card__text">Premium residences with sophisticated architecture and exceptional amenities, introduced by experienced luxury brokers.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">Off-Plan Investment</h3>
+                    <p class="dt-card__text">Guidance on emerging developments, payment plans and developer credibility. Check construction timelines and contract terms.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span><span class="dt-card__num">04</span></div>
+                    <h3 class="dt-card__title">Commercial Real Estate</h3>
+                    <p class="dt-card__text">Offices, retail spaces and commercial properties for businesses looking to set up or expand in Sharjah.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><span class="dt-card__num">05</span></div>
+                    <h3 class="dt-card__title">Property Management &amp; Leasing</h3>
+                    <p class="dt-card__text">Tenant management, maintenance, rental collection and leasing support for landlords.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span><span class="dt-card__num">06</span></div>
+                    <h3 class="dt-card__title">Valuation &amp; Consultancy</h3>
+                    <p class="dt-card__text">Property valuation and advice that helps owners and investors manage their assets effectively.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--paper2">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Communities</p>
+                <h2 class="dt-h2">Best Areas to <em class="dt-accent">Buy Property in Sharjah</em></h2>
+            </div>
+            <ul class="dt-kpis lp-tiles" data-dt-spotlight-cards>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-city" aria-hidden="true"></i>
+                    <div><strong>Aljada</strong><span>Modern residences and integrated lifestyle living</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-tree" aria-hidden="true"></i>
+                    <div><strong>Al Zahia</strong><span>Landscaped family communities</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <div><strong>Muwaileh</strong><span>Affordable properties</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <div><strong>Tilal City</strong><span>Mixed-use developments</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-water" aria-hidden="true"></i>
+                    <div><strong>Al Khan</strong><span>Waterfront properties</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-building" aria-hidden="true"></i>
+                    <div><strong>Al Majaz</strong><span>Established waterfront living</span></div>
+                </li>
+                <li class="dt-kpi" data-reveal><i class="fa-solid fa-people-roof" aria-hidden="true"></i>
+                    <div><strong>Hoshi &amp; Al Rahmaniya</strong><span>Spacious villas for families</span></div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dt-section">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Developers and investment</p>
+                <h2 class="dt-h2">Developers and <em class="dt-accent">Wealth Building</em></h2>
+            </div>
+            <div class="dt-cards dt-cards--2">
+                <article class="dt-card lp-panel" data-reveal>
+                    <h3 class="dt-card__title">Properties from leading developers</h3>
+                    <p class="dt-card__text">Good agencies know these portfolios, from apartments and townhouses to luxury villas. Freehold consultants can also help eligible buyers explore freehold options.</p>
+                    <ul class="dt-pills lp-pills">
+                <li>Arada</li>
+                <li>Alef Group</li>
+                <li>Tilal Properties</li>
+                <li>Eagle Hills</li>
+                <li>Tiger Group</li>
+                <li>Ajmal Makan</li>
+                    </ul>
+                </article>
+                <article class="dt-card lp-panel" data-reveal style="--d:100ms">
+                    <h3 class="dt-card__title">Invest with better information</h3>
+                    <p class="dt-card__text">Investment consultants help you read market trends, rental demand and capital appreciation potential. Before buying for rental yield, weigh:</p>
+                    <ul class="dt-checklist">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Occupancy levels</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Ownership expenses</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Market conditions</span></li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Portfolio diversification</span></li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--white" id="choose">
+        <div class="dt-container">
+            <div class="dt-section-head dt-section-head--center" data-reveal>
+                <p class="dt-eyebrow">Before you decide</p>
+                <h2 class="dt-h2">How to Choose a <em class="dt-accent">Reliable Agency</em></h2>
+            </div>
+            <div class="dt-cards dm-cycle">
+                <article class="dt-card" data-reveal style="--d:0ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><span class="dt-card__num">01</span></div>
+                    <h3 class="dt-card__title">Check credentials</h3>
+                    <p class="dt-card__text">Confirm professional licensing, read customer reviews and assess market expertise and service quality.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:80ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-file-contract" aria-hidden="true"></i></span><span class="dt-card__num">02</span></div>
+                    <h3 class="dt-card__title">Ask for transparency</h3>
+                    <p class="dt-card__text">Reliable property agents explain their brokerage services, fees and terms clearly.</p>
+                </article>
+                <article class="dt-card" data-reveal style="--d:160ms">
+                    <div class="dt-card__top"><span class="dt-card__icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span><span class="dt-card__num">03</span></div>
+                    <h3 class="dt-card__title">Buying from abroad</h3>
+                    <p class="dt-card__text">Choose an agency that knows the ownership regulations and registration procedures for foreign investors.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section dt-section--tight" id="grow">
+        <div class="dt-container">
+            <div class="dm-cta lp-cta" data-reveal="scale">
+                <div>
+                    <p class="dt-eyebrow">For Real Estate Businesses</p>
+                    <h2 class="dt-h2">Turn Your Real Estate Brand Into a <em class="dt-accent">Market Leader</em></h2>
+                    <p class="dt-lead">Successful agencies need more than strong portfolios. Delemon Technology is a
+                        digital marketing and technology partner that helps property businesses get seen, reach
+                        investors and generate qualified leads.</p>
+                    <ul class="dt-tags" aria-label="Services">
+                        <li>Websites</li>
+                        <li>SEO</li>
+                        <li>Digital Advertising</li>
+                        <li>CRM</li>
+                        <li>Lead Generation</li>
+                    </ul>
+                </div>
+                <div class="dt-card lp-panel">
+                    <h3 class="dt-card__title">Grow with Delemon Technology</h3>
+                    <p class="dt-card__text">Tailored marketing and technology solutions for measurable growth.</p>
+                    <div class="dm-cta__actions">
+                        <a href="{% url 'contact' %}" class="dt-btn dt-btn--gold dt-btn--block lp-wrap">Get a Free Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/971503482299" class="dt-btn dt-btn--ghost dt-btn--block" target="_blank"
+                            rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat On WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dt-section" id="faq">
+        <div class="dt-container dt-faq dm-faq">
+            <div class="dt-faq__aside" data-reveal="fade">
+                <p class="dt-eyebrow">FAQ</p>
+                <h2 class="dt-h2">Frequently Asked <em class="dt-accent">Questions</em></h2>
+                <p style="margin-top:16px">Choosing the best agency takes careful consideration of expertise, credibility and customer service.</p>
+            </div>
+            <div class="dt-acc" data-dt-accordion data-dt-spotlight-cards data-reveal style="--d:100ms">
+                <details open>
+                    <summary>What is the best real estate agency in Sharjah?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>A reliable agency offers professional licensing, local market expertise, transparent transactions and personalised property consultancy.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can foreigners buy property in Sharjah?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Foreign investors can purchase properties in designated developments, subject to applicable ownership regulations.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>Which areas are best for property investment?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Aljada, Al Zahia, Tilal City, Muwaileh and Al Khan offer diverse residential opportunities.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>What services do real estate agencies provide?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Agencies provide property sales, leasing, investment consultancy, valuation and property management services.</div>
+                    </div>
+                </details>
+                <details>
+                    <summary>How can real estate agencies attract more customers?<span class="dt-acc__icon" aria-hidden="true"></span></summary>
+                    <div class="dt-acc__body">
+                        <div>Professional websites, SEO, targeted advertising and automated lead management can improve customer acquisition.</div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

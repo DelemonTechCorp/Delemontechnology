@@ -398,12 +398,11 @@ body.dt-modern {
 .dt-header .dt-mobile__contact a:hover { color: #fff; }
 .dt-header .dt-mobile__contact i { color: var(--dt-gold); width: 16px; }
 
-@media (max-width: 1360px) {
-  .dt-header .dt-header__phone span { display: none; }
-  .dt-header .dt-header__phone { width: 40px; padding: 0; justify-content: center; }
-  .dt-header .dt-nav__link { padding: 0 11px; }
-  .dt-header .dt-nav__list { gap: 6px; }
-}
+/* Seven menu items plus the actions: phone shows as an icon and links sit closer */
+.dt-header .dt-header__phone span { display: none; }
+.dt-header .dt-header__phone { width: 40px; padding: 0; justify-content: center; }
+.dt-header .dt-nav__link { padding: 0 11px; }
+.dt-header .dt-nav__list { gap: 6px; }
 @media (max-width: 1060px) {
   .dt-header .dt-nav { display: none; }
   .dt-header .dt-burger { display: block; }
@@ -2309,9 +2308,9 @@ body.dt-modern::after {
 @media (min-width: 700px) { #ai-services .dt-dir__grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* Room for the extra "AI services" menu */
-@media (max-width: 1240px) and (min-width: 1061px) {
+@media (max-width: 1340px) and (min-width: 1061px) {
   .dt-header .dt-nav__list { gap: 0; }
-  .dt-header .dt-nav__link { padding: 0 8px; font-size: 14px; white-space: nowrap; }
+  .dt-header .dt-nav__link { padding: 0 6px; font-size: 14px; white-space: nowrap; }
   .dt-header .dt-header__phone { display: none; }
 }
 /* AI services sits above Company, so no column is left half empty */

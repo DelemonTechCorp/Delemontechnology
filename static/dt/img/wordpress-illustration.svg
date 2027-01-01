@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="t">
+  <title id="t">A website being built from content blocks in an editor, with plugins, a shop and speed checks</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD66B"/><stop offset=".45" stop-color="#FAB206"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141826"/><stop offset="1" stop-color="#070910"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FAB206" stop-opacity=".30"/><stop offset="1" stop-color="#FAB206" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .a{animation:f 6s ease-in-out infinite}.b{animation:f 7s ease-in-out -2s infinite}.c{animation:f 8s ease-in-out -4s infinite}
+    .drop{animation:d 5s cubic-bezier(.22,1,.36,1) infinite}
+    @keyframes f{50%{transform:translateY(-10px)}}
+    @keyframes d{0%,12%{transform:translate(60px,-34px);opacity:.55}45%,88%{transform:none;opacity:1}100%{transform:translate(60px,-34px);opacity:.55}}
+    @media (prefers-reduced-motion:reduce){.a,.b,.c,.drop{animation:none}}
+  </style>
+  <rect width="640" height="640" rx="28" fill="url(#bg)"/>
+  <circle cx="470" cy="150" r="230" fill="url(#glow)"/><circle cx="130" cy="520" r="200" fill="url(#glow)"/>
+
+  <!-- editor window -->
+  <g>
+    <rect x="62" y="112" width="516" height="400" rx="18" fill="#0F1320" stroke="#2A3044" stroke-width="2"/>
+    <path d="M62 156h516" stroke="#2A3044" stroke-width="2"/>
+    <circle cx="90" cy="134" r="6" fill="#FF6B5E"/><circle cx="112" cy="134" r="6" fill="#FAB206"/><circle cx="134" cy="134" r="6" fill="#3DD68C"/>
+    <rect x="170" y="125" width="220" height="18" rx="9" fill="#1C2234"/>
+    <rect x="490" y="123" width="68" height="22" rx="11" fill="url(#gold)"/>
+    <!-- block sidebar -->
+    <g fill="#1C2234"><rect x="80" y="176" width="44" height="44" rx="10"/><rect x="80" y="232" width="44" height="44" rx="10"/><rect x="80" y="288" width="44" height="44" rx="10"/><rect x="80" y="344" width="44" height="44" rx="10"/></g>
+    <g stroke="#FAB206" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M92 190h20M102 190v18"/>
+      <rect x="91" y="244" width="22" height="20" rx="3"/><path d="M93 260l7-7 5 5 4-4 4 4"/>
+      <path d="M92 302h20M92 310h20M92 318h12"/>
+      <rect x="91" y="358" width="22" height="16" rx="8"/><path d="M98 366h8"/>
+    </g>
+    <!-- page canvas -->
+    <rect x="144" y="176" width="416" height="316" rx="12" fill="#151A2A"/>
+    <rect x="164" y="196" width="376" height="104" rx="10" fill="url(#gold)"/>
+    <rect x="184" y="218" width="190" height="14" rx="7" fill="#11141D"/><rect x="184" y="240" width="140" height="9" rx="4.5" fill="#11141D" opacity=".55"/>
+    <rect x="184" y="262" width="84" height="22" rx="11" fill="#11141D"/>
+    <circle cx="478" cy="248" r="34" fill="#fff" opacity=".35"/><path d="M440 300l34-40 22 22 16-14 28 32z" fill="#11141D" opacity=".22"/>
+    <g fill="#1F2639"><rect x="164" y="316" width="116" height="100" rx="10"/><rect x="294" y="316" width="116" height="100" rx="10"/></g>
+    <g fill="#39425C"><rect x="178" y="372" width="88" height="8" rx="4"/><rect x="178" y="388" width="60" height="8" rx="4"/><rect x="308" y="372" width="88" height="8" rx="4"/><rect x="308" y="388" width="60" height="8" rx="4"/></g>
+    <g fill="#FAB206"><circle cx="196" cy="344" r="14"/><rect x="312" y="332" width="26" height="26" rx="7"/></g>
+    <rect x="424" y="316" width="116" height="100" rx="10" fill="none" stroke="#FAB206" stroke-width="2" stroke-dasharray="7 7"/>
+    <g fill="#39425C"><rect x="164" y="436" width="376" height="9" rx="4.5"/><rect x="164" y="456" width="300" height="9" rx="4.5"/></g>
+    <!-- a block being dropped into place -->
+    <g class="drop">
+      <rect x="424" y="316" width="116" height="100" rx="10" fill="#2A3350" stroke="#FFD66B" stroke-width="2"/>
+      <path d="M466 338l32 18-32 18z" fill="url(#gold)"/>
+      <rect x="440" y="390" width="84" height="8" rx="4" fill="#5A6586"/>
+      <path d="M522 398l4 30 8-9 10 14 8-5-9-14 12-2z" fill="#fff" stroke="#11141D" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- plugin -->
+  <g class="a">
+    <rect x="34" y="58" width="104" height="104" rx="22" fill="#171C2C" stroke="#FAB206" stroke-width="2"/>
+    <path d="M62 96h16c-3-14 19-14 16 0h16v16c14-3 14 19 0 16v10H94c3-12-19-12-16 0H62v-16c12 3 12-19 0-16z" fill="url(#gold)"/>
+  </g>
+  <!-- shop -->
+  <g class="b">
+    <rect x="508" y="452" width="108" height="108" rx="22" fill="#171C2C" stroke="#FAB206" stroke-width="2"/>
+    <g stroke="url(#gold)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M532 484h11l9 40h34l8-28h-46"/></g>
+    <circle cx="556" cy="538" r="6" fill="#FFD66B"/><circle cx="582" cy="538" r="6" fill="#FFD66B"/>
+  </g>
+  <!-- speed check -->
+  <g class="c">
+    <rect x="42" y="470" width="216" height="96" rx="22" fill="#171C2C" stroke="#2A3044" stroke-width="2"/>
+    <circle cx="92" cy="518" r="28" fill="none" stroke="#2A3044" stroke-width="8"/>
+    <circle cx="92" cy="518" r="28" fill="none" stroke="#3DD68C" stroke-width="8" stroke-linecap="round" stroke-dasharray="158 176" transform="rotate(-90 92 518)"/>
+    <path d="M81 518l8 8 15-17" fill="none" stroke="#3DD68C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="136" y="502" width="94" height="10" rx="5" fill="#E8EBF4"/><rect x="136" y="524" width="66" height="10" rx="5" fill="#5A6586"/>
+  </g>
+</svg>

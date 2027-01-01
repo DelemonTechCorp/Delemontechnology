@@ -43,6 +43,14 @@
 </script>
 {% endblock %}
 
+{% block extra_head %}
+<style>
+  /* Search button sits inside the right end of the box */
+  .dt-hero-search input { padding-right: 128px; }
+  .dt-hero-search .dt-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+</style>
+{% endblock %}
+
 {% block content %}
 <main class="dt-page dt-page--blog">
 
@@ -57,9 +65,10 @@
       <h1 class="dt-page-hero__title" data-reveal style="--d:80ms">Insights for brands growing <em class="dt-accent">online</em></h1>
       <p class="dt-lead" data-reveal style="--d:160ms">SEO, social media, paid ads, web development and branding tips from a digital marketing agency in Dubai.</p>
       <form class="dt-hero-search" action="{% url 'blog' %}" method="get" role="search" data-reveal style="--d:240ms">
-        <label class="dt-sr" for="blog-q">Search articles</label>
+        <label class="dt-sr" for="blog-q">Search articles by title</label>
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input id="blog-q" type="search" name="q" value="{{ query }}" placeholder="Search articles, e.g. SEO, Meta Ads, real estate" maxlength="100">
+        <input id="blog-q" type="search" name="q" value="{{ query }}" placeholder="Search by blog title" maxlength="100">
+        <button type="submit" class="dt-btn dt-btn--gold dt-btn--sm">Search</button>
       </form>
     </div>
   </section>
@@ -136,7 +145,7 @@
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         {% if query %}
         <strong>No articles match “{{ query }}”</strong>
-        <p>Try a shorter search, or browse all articles.</p>
+        <p>No title has those words. Try fewer words, or browse all articles.</p>
         <a class="dt-btn dt-btn--outline" href="{% url 'blog' %}">Show all articles</a>
         {% else %}
         <strong>New articles are on the way</strong>

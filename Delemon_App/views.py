@@ -248,6 +248,12 @@ def areas_we_market(request):
 def real_estate_agency_abudhabi(request):
     return render(request, 'services/marketing_advertising/real_estate_agency_abudhabi.html')
 
+def real_estate_agency_ajman(request):
+    return render(request, 'services/marketing_advertising/real_estate_agency_ajman.html')
+
+def real_estate_agency_sharjah(request):
+    return render(request, 'services/marketing_advertising/real_estate_agency_sharjah.html')
+
 def whoweare(request):
     return render(request, 'main/whoweare.html')
 
@@ -281,8 +287,9 @@ class FeaturedPaginator(Paginator):
 def blog(request):
     blogs = Blog.objects.all().order_by('-created_at')
     query = request.GET.get('q', '').strip()[:100]
-    if query:
-        blogs = blogs.filter(Q(title__icontains=query) | Q(content__icontains=query))
+    # Titles only; every word typed must appear in the title, in any order
+    for word in query.split():
+        blogs = blogs.filter(title__icontains=word)
 
     # Search results have no featured card, so they use normal pagination
     paginator_class = Paginator if query else FeaturedPaginator
@@ -649,6 +656,8 @@ def sitemap(request):
         {'loc': reverse('ecommerce-website-development-dubai'), 'priority': '0.7'},
         {'loc': reverse('social_media_marketing_agency_dubai'), 'priority': '0.7'},
         {'loc': reverse('real_estate_agency_abudhabi'), 'priority': '0.7'},
+        {'loc': reverse('real_estate_agency_ajman'), 'priority': '0.7'},
+        {'loc': reverse('real_estate_agency_sharjah'), 'priority': '0.7'},
         {'loc': reverse('meta_ads_agency_dubai'), 'priority': '0.7'},
         {'loc': reverse('tiktok_advertising_agency_dubai'), 'priority': '0.7'},
     ]

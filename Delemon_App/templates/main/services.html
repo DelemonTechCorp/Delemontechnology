@@ -94,7 +94,9 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.delemontechnology.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com/full-digital-services" }
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.delemontechnology.com/full-digital-services" },
+        { "@type": "ListItem", "position": 3, "name": "Real estate agency guide Sharjah", "url": "https://www.delemontechnology.com{% url 'real_estate_agency_sharjah' %}" },
+        { "@type": "ListItem", "position": 4, "name": "Real estate marketing Ajman", "url": "https://www.delemontechnology.com{% url 'real_estate_agency_ajman' %}" }
       ]
     }
   ]
@@ -149,6 +151,7 @@
           <button type="button" class="dt-chip" data-dt-filter-btn="web" aria-pressed="false">Web, e-commerce &amp; apps <span class="dt-chip__count">{{ service_counts.web }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="software" aria-pressed="false">Software development <span class="dt-chip__count">{{ service_counts.software }}</span></button>
           <button type="button" class="dt-chip" data-dt-filter-btn="design" aria-pressed="false">Design &amp; creative <span class="dt-chip__count">{{ service_counts.design }}</span></button>
+          <button type="button" class="dt-chip" data-dt-filter-btn="location" aria-pressed="false">Locations <span class="dt-chip__count">{{ service_counts.location }}</span></button>
         </div>
         <p class="dt-toolbar__count" aria-live="polite"><strong data-dt-filter-count>{{ service_counts.total }}</strong> services</p>
       </div>
@@ -312,11 +315,6 @@
             <span class="dt-svc__body"><span class="dt-svc__title">Real estate lead generation</span><span class="dt-svc__desc">Qualified buyer and investor leads for brokerages and developers.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i><span class="dt-svc__tag">Core</span>
           </a>
-          <a class="dt-svc" href="{% url 'marketing' %}" data-dt-filter-item data-cat="realestate" data-text="dubai real estate marketing full-funnel property marketing from launch page to signed deal. property marketing agency dubai real estate growth">
-            <span class="dt-svc__icon"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
-            <span class="dt-svc__body"><span class="dt-svc__title">Dubai real estate marketing</span><span class="dt-svc__desc">Full-funnel property marketing from launch page to signed deal.</span></span>
-            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
-          </a>
           <a class="dt-svc" href="{% url 'googleads' %}" data-dt-filter-item data-cat="realestate" data-text="google ads for real estate capture high-intent searches for projects, areas and developers. ppc property search ads real estate growth">
             <span class="dt-svc__icon"><i class="fa-brands fa-google" aria-hidden="true"></i></span>
             <span class="dt-svc__body"><span class="dt-svc__title">Google Ads for real estate</span><span class="dt-svc__desc">Capture high-intent searches for projects, areas and developers.</span></span>
@@ -340,11 +338,6 @@
           <a class="dt-svc" href="{% url 'offplan_campaigns' %}" data-dt-filter-item data-cat="realestate" data-text="off-plan campaigns launch marketing for new projects, from teaser to sell-out. offplan project launch developers property real estate growth">
             <span class="dt-svc__icon"><i class="fa-solid fa-building-circle-arrow-right" aria-hidden="true"></i></span>
             <span class="dt-svc__body"><span class="dt-svc__title">Off-plan campaigns</span><span class="dt-svc__desc">Launch marketing for new projects, from teaser to sell-out.</span></span>
-            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
-          </a>
-          <a class="dt-svc" href="{% url 'real_estate_agency_abudhabi' %}" data-dt-filter-item data-cat="realestate" data-text="real estate marketing abu dhabi campaigns tuned for abu dhabi buyers and investors. abu dhabi property real estate growth">
-            <span class="dt-svc__icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
-            <span class="dt-svc__body"><span class="dt-svc__title">Real estate marketing Abu Dhabi</span><span class="dt-svc__desc">Campaigns tuned for Abu Dhabi buyers and investors.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
           </a>
           <a class="dt-svc" href="{% url 'realestate' %}" data-dt-filter-item data-cat="realestate" data-text="real estate digital listings listing pages and portals that present every unit well. property listings portal real estate growth">
@@ -571,6 +564,35 @@
           <a class="dt-svc" href="{% url 'animation' %}" data-dt-filter-item data-cat="design" data-text="animation &amp; motion explainer videos, motion graphics and 3d animation. video motion graphics 3d explainer design &amp; creative">
             <span class="dt-svc__icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
             <span class="dt-svc__body"><span class="dt-svc__title">Animation &amp; motion</span><span class="dt-svc__desc">Explainer videos, motion graphics and 3D animation.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="dt-dir__group" data-dt-filter-group id="location-services" aria-labelledby="location-title">
+        <div class="dt-dir__head" data-reveal>
+          <h2 id="location-title"><span>08</span>Locations</h2>
+          <p>Real estate pages for the emirates we cover.</p>
+        </div>
+        <div class="dt-dir__grid">
+          <a class="dt-svc" href="{% url 'marketing' %}" data-dt-filter-item data-cat="location" data-text="dubai real estate marketing full-funnel property marketing from launch page to signed deal. dubai location real estate uae">
+            <span class="dt-svc__icon"><i class="fa-solid fa-city" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Dubai real estate marketing</span><span class="dt-svc__desc">Full-funnel property marketing from launch page to signed deal.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'real_estate_agency_abudhabi' %}" data-dt-filter-item data-cat="location" data-text="real estate marketing abu dhabi campaigns tuned for abu dhabi buyers and investors. abu dhabi location real estate uae">
+            <span class="dt-svc__icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate marketing Abu Dhabi</span><span class="dt-svc__desc">Campaigns tuned for Abu Dhabi buyers and investors.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'real_estate_agency_sharjah' %}" data-dt-filter-item data-cat="location" data-text="real estate agency guide sharjah how to choose an agency, with communities and investment tips. sharjah location real estate uae">
+            <span class="dt-svc__icon"><i class="fa-solid fa-mosque" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate agency guide Sharjah</span><span class="dt-svc__desc">How to choose an agency, with communities and investment tips.</span></span>
+            <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
+          </a>
+          <a class="dt-svc" href="{% url 'real_estate_agency_ajman' %}" data-dt-filter-item data-cat="location" data-text="real estate marketing ajman leads, ads and seo for ajman developers and brokers. ajman location real estate uae">
+            <span class="dt-svc__icon"><i class="fa-solid fa-water" aria-hidden="true"></i></span>
+            <span class="dt-svc__body"><span class="dt-svc__title">Real estate marketing Ajman</span><span class="dt-svc__desc">Leads, ads and SEO for Ajman developers and brokers.</span></span>
             <i class="fa-solid fa-arrow-right dt-svc__arrow" aria-hidden="true"></i>
           </a>
         </div>

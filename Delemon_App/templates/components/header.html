@@ -118,6 +118,15 @@
                       <li><a href="{% url 'digital_design' %}">Social Media Creative Design</a></li>
                     </ul>
                   </div>
+                  <div class="dt-cat">
+                    <button type="button" class="dt-cat__btn" aria-expanded="false"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Locations<small>Real estate by emirate</small></span><i class="fa-solid fa-chevron-right dt-cat__arrow" aria-hidden="true"></i></button>
+                    <ul class="dt-cat__list" data-title="Location pages">
+                      <li><a href="{% url 'marketing' %}">Dubai</a></li>
+                      <li><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a></li>
+                      <li><a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a></li>
+                      <li><a href="{% url 'real_estate_agency_ajman' %}">Ajman</a></li>
+                    </ul>
+                  </div>
                   {% comment %} Software engineering column removed from the header; these pages are linked under Web Development.
                   <div class="dt-mega__col">
                     <p class="dt-mega__title"><i class="fa-solid fa-code" aria-hidden="true"></i> Software engineering</p>
@@ -178,7 +187,22 @@
             </div>
           </li>
 
-          <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',industries,marketing,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,real_estate_agency_abudhabi,offplan_campaigns,realestate,restaurant_marketing,yacht_marketing,healthcare_marketing,professional_services,manufacturing_marketing,fmcg_marketing,holiday_homes,renovation_interior,' %} is-current{% endif %}" href="{% url 'industries' %}">Industries</a></li>
+          <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',industries,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,offplan_campaigns,realestate,restaurant_marketing,yacht_marketing,healthcare_marketing,professional_services,manufacturing_marketing,fmcg_marketing,holiday_homes,renovation_interior,' %} is-current{% endif %}" href="{% url 'industries' %}">Industries</a></li>
+
+          <!-- Locations dropdown -->
+          <li class="dt-nav__item" data-dt-menu>
+            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_agency_abudhabi,real_estate_agency_sharjah,real_estate_agency_ajman,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-locations" data-dt-menu-trigger>
+              Locations <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="dt-drop" id="dt-menu-locations" data-dt-menu-panel>
+              <ul class="dt-drop__list">
+                <li><a class="dt-drop__link" href="{% url 'marketing' %}"><i class="fa-solid fa-city" aria-hidden="true"></i><span><strong>Dubai</strong><small>Property marketing</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_abudhabi' %}"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span><strong>Abu Dhabi</strong><small>Property marketing</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_sharjah' %}"><i class="fa-solid fa-mosque" aria-hidden="true"></i><span><strong>Sharjah</strong><small>Agency property guide</small></span></a></li>
+                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_ajman' %}"><i class="fa-solid fa-water" aria-hidden="true"></i><span><strong>Ajman</strong><small>Property marketing</small></span></a></li>
+              </ul>
+            </div>
+          </li>
 
           <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',projects,luxuryacres,chronocorp,' %} is-current{% endif %}" href="{% url 'projects' %}">Work</a></li>
 
@@ -270,6 +294,15 @@
                 <a href="{% url 'digital_design' %}">Social Media Creative Design</a>
               </div>
             </details>
+            <details class="dt-mobile__cat" name="dt-mobile-cat">
+              <summary>Locations <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+              <div>
+                <a href="{% url 'marketing' %}">Dubai</a>
+                <a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a>
+                <a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a>
+                <a href="{% url 'real_estate_agency_ajman' %}">Ajman</a>
+              </div>
+            </details>
             <a class="dt-mobile__all" href="{% url 'services' %}">Browse all services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </details>
@@ -280,6 +313,12 @@
           </div>
         </details>
         <a class="dt-mobile__link" href="{% url 'industries' %}">Industries</a>
+        <details class="dt-mobile__group">
+          <summary class="dt-mobile__link">Locations <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
+          <div class="dt-mobile__sub">
+            <a href="{% url 'marketing' %}">Dubai</a><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a><a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a><a href="{% url 'real_estate_agency_ajman' %}">Ajman</a>
+          </div>
+        </details>
         <a class="dt-mobile__link" href="{% url 'projects' %}">Work</a>
         <details class="dt-mobile__group">
           <summary class="dt-mobile__link">Company <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
