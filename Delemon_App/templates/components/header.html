@@ -15,7 +15,7 @@
 
           <!-- Services mega menu -->
           <li class="dt-nav__item dt-nav__item--mega" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',whatsapp_marketing,services,digital,seo,ppc,sem,social,content,email,influencer,branding,advertising,research,pps,social_media_marketing_agency_dubai,meta_ads_agency_dubai,tiktok_advertising_agency_dubai,web,mobile,ios,android,flutter,ecommerce,ecommerce-website-development-dubai,shopify,woocommerce,magento,wordpress,customeweb,python,react,nodejs,angular,java,php,dotnet,blockchain,softwaretesting,uiux,digital_design,logo_design,graphic,product_design,print_design,animation,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-services" data-dt-menu-trigger>
+            <button type="button" class="dt-nav__link{% if u and k in ',whatsapp_marketing,services,digital,seo,ppc,sem,social,content,email,influencer,branding,advertising,research,pps,social_media_marketing_agency_dubai,meta_ads_agency_dubai,tiktok_advertising_agency_dubai,web,mobile,ios,android,flutter,ecommerce,ecommerce-website-development-dubai,shopify,woocommerce,magento,wordpress,customeweb,python,react,nodejs,angular,java,php,dotnet,blockchain,softwaretesting,uiux,digital_design,logo_design,graphic,product_design,print_design,animation,marketing,real_estate_agency_abudhabi,real_estate_agency_sharjah,real_estate_agency_ajman,digital_marketing_umm_al_quwain,digital_marketing_ras_al_khaimah,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-services" data-dt-menu-trigger>
               Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
             </button>
             <div class="dt-mega" id="dt-menu-services" data-dt-menu-panel>
@@ -191,23 +191,6 @@
 
           <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',industries,real_estate_lead_agency,googleads,google_ads_agency_real_estate,real-estate-seo-service-uae,real-estate-social-media-marketing-uae,offplan_campaigns,realestate,restaurant_marketing,yacht_marketing,healthcare_marketing,professional_services,manufacturing_marketing,fmcg_marketing,holiday_homes,renovation_interior,' %} is-current{% endif %}" href="{% url 'industries' %}">Industries</a></li>
 
-          <!-- Locations dropdown -->
-          <li class="dt-nav__item" data-dt-menu>
-            <button type="button" class="dt-nav__link{% if u and k in ',marketing,real_estate_agency_abudhabi,real_estate_agency_sharjah,real_estate_agency_ajman,digital_marketing_umm_al_quwain,digital_marketing_ras_al_khaimah,' %} is-current{% endif %}" aria-expanded="false" aria-controls="dt-menu-locations" data-dt-menu-trigger>
-              Locations <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
-            <div class="dt-drop" id="dt-menu-locations" data-dt-menu-panel>
-              <ul class="dt-drop__list">
-                <li><a class="dt-drop__link" href="{% url 'marketing' %}"><i class="fa-solid fa-city" aria-hidden="true"></i><span><strong>Dubai</strong><small>Property marketing</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_abudhabi' %}"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span><strong>Abu Dhabi</strong><small>Property marketing</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_sharjah' %}"><i class="fa-solid fa-mosque" aria-hidden="true"></i><span><strong>Sharjah</strong><small>Agency property guide</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'real_estate_agency_ajman' %}"><i class="fa-solid fa-water" aria-hidden="true"></i><span><strong>Ajman</strong><small>Property marketing</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'digital_marketing_umm_al_quwain' %}"><i class="fa-solid fa-anchor" aria-hidden="true"></i><span><strong>Umm Al Quwain</strong><small>Digital marketing</small></span></a></li>
-                <li><a class="dt-drop__link" href="{% url 'digital_marketing_ras_al_khaimah' %}"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i><span><strong>Ras Al Khaimah</strong><small>Digital marketing</small></span></a></li>
-              </ul>
-            </div>
-          </li>
-
           <li class="dt-nav__item"><a class="dt-nav__link{% if u and k in ',projects,luxuryacres,chronocorp,' %} is-current{% endif %}" href="{% url 'projects' %}">Work</a></li>
 
           <!-- Company dropdown -->
@@ -319,12 +302,6 @@
           </div>
         </details>
         <a class="dt-mobile__link" href="{% url 'industries' %}">Industries</a>
-        <details class="dt-mobile__group">
-          <summary class="dt-mobile__link">Locations <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
-          <div class="dt-mobile__sub">
-            <a href="{% url 'marketing' %}">Dubai</a><a href="{% url 'real_estate_agency_abudhabi' %}">Abu Dhabi</a><a href="{% url 'real_estate_agency_sharjah' %}">Sharjah</a><a href="{% url 'real_estate_agency_ajman' %}">Ajman</a><a href="{% url 'digital_marketing_umm_al_quwain' %}">Umm Al Quwain</a><a href="{% url 'digital_marketing_ras_al_khaimah' %}">Ras Al Khaimah</a>
-          </div>
-        </details>
         <a class="dt-mobile__link" href="{% url 'projects' %}">Work</a>
         <details class="dt-mobile__group">
           <summary class="dt-mobile__link">Company <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
