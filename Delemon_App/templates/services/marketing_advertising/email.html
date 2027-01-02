@@ -235,8 +235,8 @@
 
     {% comment %}
     "Platforms We Work With" logo row. The old page had this block switched off (it sat inside a comment tag), so it
-    stays switched off; it is kept here in the new markup in case it is wanted again. Check the logo files first:
-    they are hot-linked and several of them no longer exist.
+    stays switched off; it is kept here in the new markup in case it is wanted again. Logos that are no longer available are
+    shown as plain names.
 
     <section class="dt-section dt-section--tight">
         <div class="dt-container">
@@ -244,18 +244,14 @@
                 <h2 class="dt-h2">Platforms We <em class="dt-accent">Work With</em></h2>
             </div>
             <ul class="dm-logos" data-reveal>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Mailchimp_Logo.svg"
-                        alt="Mailchimp" loading="lazy" decoding="async"></li>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Klaviyo_logo.svg"
-                        alt="Klaviyo" loading="lazy" decoding="async"></li>
+                <li><span>Mailchimp</span></li>
+                <li><span>Klaviyo</span></li>
                 <li><img src="{% static 'img/external/diamond-badge-color-2472db.png' %}"
                         alt="HubSpot" loading="lazy" decoding="async"></li>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/SendGrid_Logo_2016.svg"
-                        alt="SendGrid" loading="lazy" decoding="async"></li>
+                <li><span>SendGrid</span></li>
                 <li><img src="{% static 'img/external/amazon-web-services-logo-87ffa2.png' %}"
                         alt="Amazon SES" loading="lazy" decoding="async"></li>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Brevo_logo.svg"
-                        alt="Brevo (Sendinblue)" loading="lazy" decoding="async"></li>
+                <li><span>Brevo (Sendinblue)</span></li>
             </ul>
         </div>
     </section>

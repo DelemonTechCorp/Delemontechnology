@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block robots %}index, follow{% endblock %}
-{% block title %}Luxury Acres Case Study | App & Website by Delemon{% endblock %}
+{% block title %}Luxury Acres Case Study | App & Website by Delemon AIO Technology{% endblock %}
 {% block body_class %}dt-modern dt-overlay-header{% endblock %}
 {% block legacy_head %}{% endblock %}
 {% block legacy_scripts %}{% endblock %}
@@ -14,7 +14,7 @@
     content="Discover how Delemon AIO Technology designed the Luxury Acres app and website, improving user journeys, engagement, and conversions with a seamless digital experience.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Delemon AIO Technology">
-<meta property="og:title" content="Luxury Acres Case Study | App &amp; Website by Delemon">
+<meta property="og:title" content="Luxury Acres Case Study | App &amp; Website by Delemon AIO Technology">
 <meta property="og:description"
     content="Discover how Delemon AIO Technology designed the Luxury Acres app and website, improving user journeys, engagement, and conversions with a seamless digital experience.">
 <meta property="og:url" content="https://www.delemontechnology.com/luxury-acres-digital-project">
@@ -158,9 +158,9 @@
     <section class="dt-section dt-section--tight" aria-label="Project images">
         <div class="dt-container">
             <div class="dt-work-grid">
-                <figure class="dm-visual dm-visual--square" data-reveal="scale">
-                    <img src="https://www.luxuryacresuae.com/media/media/property_images/aeae8826-f6cb-4ec3-afe5-3d7fe489d1dc.jpeg"
-                        alt="Property photo from the Luxury Acres website" loading="lazy" decoding="async">
+                <figure class="dm-visual dm-visual--square dm-visual--contain" data-reveal="scale">
+                    <img src="{% static 'img/luxuryacres-mockup.webp' %}" width="1600" height="1020"
+                        alt="Luxury Acres website shown on a laptop" loading="lazy" decoding="async">
                 </figure>
                 <figure class="dm-visual dm-visual--square dm-visual--contain" data-reveal="scale" style="--d:120ms">
                     <img src="{% static 'img/luxuryshot.png' %}" width="1642" height="1367"

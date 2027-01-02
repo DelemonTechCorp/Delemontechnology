@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -42,7 +42,7 @@
     right: 0;
     bottom: 0;
     background: 
-        url('https://commondelemon.s3.us-east-1.amazonaws.com/banner+image.jpg') center/cover no-repeat,
+        url('{% static 'img/healthcare/corridor.webp' %}') center/cover no-repeat,
         url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hexagons" width="50" height="43.4" patternUnits="userSpaceOnUse"><polygon fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" points="24,2 6,14 6,36 24,48 42,36 42,14"/></pattern></defs><rect width="100" height="100" fill="url(%23hexagons)"/></svg>') repeat;
     background-blend-mode: overlay;
     opacity: 0.3;

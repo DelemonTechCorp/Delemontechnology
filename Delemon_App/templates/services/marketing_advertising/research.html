@@ -281,8 +281,8 @@
 
     {% comment %}
     "Tools & Data Sources" logo row. The old page had this block switched off (it sat inside a comment tag), so it
-    stays switched off; it is kept here in the new markup in case it is wanted again. Check the logo files first:
-    they are hot-linked and several of them no longer exist.
+    stays switched off; it is kept here in the new markup in case it is wanted again. Logos that are no longer available are
+    shown as plain names.
 
     <section class="dt-section dt-section--tight">
         <div class="dt-container">
@@ -290,12 +290,9 @@
                 <h2 class="dt-h2">Tools &amp; <em class="dt-accent">Data Sources</em></h2>
             </div>
             <ul class="dm-logos" data-reveal>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Qualtrics-logo.svg"
-                        alt="Qualtrics" loading="lazy" decoding="async"></li>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/SurveyMonkey_logo.svg"
-                        alt="SurveyMonkey" loading="lazy" decoding="async"></li>
-                <li><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Hotjar_Logo.svg"
-                        alt="Hotjar" loading="lazy" decoding="async"></li>
+                <li><span>Qualtrics</span></li>
+                <li><span>SurveyMonkey</span></li>
+                <li><span>Hotjar</span></li>
                 <li><img src="{% static 'img/external/google-logo-transparent-background-free--44bde8.webp' %}"
                         alt="Google Analytics" loading="lazy" decoding="async"></li>
                 <li><img src="{% static 'img/external/similarweb-logo-97db5e.png' %}"
