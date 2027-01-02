@@ -126,7 +126,7 @@ BLOG_AUDIENCE = ("real estate developers, brokerage firms and property agencies 
                  "social media, Google Ads, web development and digital marketing")
 
 BLOG_BLOCK_INDIA = True
-BLOG_COMPANY = "Delemon Technology, a Dubai digital marketing and web development agency"
+BLOG_COMPANY = "Delemon AIO Technology, a Dubai digital marketing and web development agency"
 
 BLOG_SERVICE_LINKS = {
     "SEO services": "https://www.delemontechnology.com/seo-optimization-and-services",

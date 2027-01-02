@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Delemon Technology — site interactions
+   Delemon AIO Technology — site interactions
    Vanilla JS, no dependencies. Every module checks for its own markup, so the
    file is safe to load on every page (including the older Bootstrap pages).
    ========================================================================== */
@@ -1141,7 +1141,7 @@
       if (/[,;.]$/.test(w)) { stop = i; punct = true; break; }
     }
     if (stop < 1) return -1;
-    if (punct && isCapWord(words[stop])) {                       // "Approach At Delemon Technology, creativity ..."
+    if (punct && isCapWord(words[stop])) {                       // "Approach At Delemon AIO Technology, creativity ..."
       for (j = stop; j >= Math.max(1, stop - 4); j--) if (STARTER_W.test(normWord(words[j]))) return j;
       j = stop;
     } else {
@@ -1150,9 +1150,9 @@
     }
     if (j < 1) return -1;
     var last = j, extended = false;
-    while (j > 1 && isCapWord(words[j - 1]) && appearsEarlier(words, j - 1, last)) { j--; extended = true; } // "... in Dubai Delemon Technology is"
+    while (j > 1 && isCapWord(words[j - 1]) && appearsEarlier(words, j - 1, last)) { j--; extended = true; } // "... in Dubai Delemon AIO Technology is"
     if (j > 1 && isCapWord(words[j - 1]) && STARTER_W.test(normWord(words[j - 1]))) j--;
-    else if (extended && j > 1 && isCapWord(words[j - 1]) && /ing$/.test(bareWord(words[j - 1])) && !appearsEarlier(words, j - 1, j - 1)) j--; // "Choosing Delemon Technology as ..."
+    else if (extended && j > 1 && isCapWord(words[j - 1]) && /ing$/.test(bareWord(words[j - 1])) && !appearsEarlier(words, j - 1, j - 1)) j--; // "Choosing Delemon AIO Technology as ..."
     return j;
   }
   function splitInlineHeading(text, tag) {

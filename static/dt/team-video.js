@@ -10,7 +10,7 @@
     f.controls = true;
     f.autoplay = true;
     f.playsInline = true;
-    f.setAttribute('aria-label', 'Meet the Delemon Technology team');
+    f.setAttribute('aria-label', 'Meet the Delemon AIO Technology team');
     frame.replaceChildren(f);
     dialog.showModal();
   });

@@ -2,7 +2,7 @@
 {% load static site_text %}
 
 {% block robots %}{% if query %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
-{% block title %}Digital Marketing Blog | Delemon Technology{% endblock %}
+{% block title %}Digital Marketing Blog | Delemon AIO Technology{% endblock %}
 {% block body_class %}dt-modern dt-overlay-header{% endblock %}
 {% block legacy_head %}{% endblock %}
 {% block legacy_scripts %}{% endblock %}
@@ -11,8 +11,8 @@
 {% block head_meta %}
 <meta name="description" content="Explore insights from a digital marketing agency in Dubai. Learn SEO, social media, web development, and branding tips to grow your online presence.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Delemon Technology">
-<meta property="og:title" content="Insights | Delemon Technology Blog">
+<meta property="og:site_name" content="Delemon AIO Technology">
+<meta property="og:title" content="Insights | Delemon AIO Technology Blog">
 <meta property="og:description" content="Practical ideas on SEO, paid media, social and technology for businesses in the UAE.">
 <meta property="og:url" content="https://www.delemontechnology.com{% url 'blog' %}">
 <meta property="og:image" content="https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}">
@@ -25,7 +25,7 @@
   "@graph": [
     {
       "@type": "Blog",
-      "name": "Delemon Technology Insights",
+      "name": "Delemon AIO Technology Insights",
       "url": "https://www.delemontechnology.com{% url 'blog' %}",
       "blogPost": [{% for post in page_obj %}
         { "@type": "BlogPosting", "headline": "{{ post.title|escapejs }}", "url": "https://www.delemontechnology.com{% url 'blog_detail' post.slug %}", "datePublished": "{{ post.created_at|date:'c' }}" }{% if not forloop.last %},{% endif %}{% endfor %}

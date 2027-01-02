@@ -12,7 +12,7 @@
 {% with desc=news.content|plaintext|cut:"#"|truncatewords:30 %}
 <meta name="description" content="{{ desc }}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Delemon Technology">
+<meta property="og:site_name" content="Delemon AIO Technology">
 <meta property="og:title" content="{{ news.title }}">
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="https://www.delemontechnology.com{% url 'news_detail' news.slug %}">
@@ -29,11 +29,11 @@
       "description": "{{ desc|escapejs }}",
       {% if news.image %}"image": "https://www.delemontechnology.com{{ news.image.url }}",{% endif %}
       "datePublished": "{{ news.published_date|date:'c' }}",
-      "author": { "@type": "Organization", "name": "Delemon Technology" },
+      "author": { "@type": "Organization", "name": "Delemon AIO Technology" },
       "publisher": {
         "@type": "Organization",
-        "name": "Delemon Technology",
-        "legalName": "Delemon Technology L.L.C",
+        "name": "Delemon AIO Technology",
+        "legalName": "Delemon AIO Technology LLC",
         "logo": { "@type": "ImageObject", "url": "https://www.delemontechnology.com{% static 'img/delemon-logo.png' %}" }
       },
       "mainEntityOfPage": "https://www.delemontechnology.com{% url 'news_detail' news.slug %}"
@@ -69,7 +69,7 @@
       <h1 class="dt-page-hero__title" data-reveal>{{ news.title }}</h1>
       <div class="dt-page-hero__meta" data-reveal style="--d:100ms">
         <span><i class="fa-regular fa-calendar" aria-hidden="true"></i><time datetime="{{ news.published_date|date:'c' }}">{{ news.published_date|date:"F j, Y" }}</time></span>
-        <span><i class="fa-regular fa-building" aria-hidden="true"></i>Delemon Technology</span>
+        <span><i class="fa-regular fa-building" aria-hidden="true"></i>Delemon AIO Technology</span>
         <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{% widthratio news.content|striptags|wordcount|add:100 200 1 %} min read</span>
       </div>
     </div>
